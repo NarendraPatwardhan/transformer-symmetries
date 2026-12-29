@@ -98,6 +98,74 @@ impl Config {
             .collect()
     }
 }
+/// Frozen, evaluation-only operator. The order is part of the revision-002
+/// result profile; none of these regimes trains or changes model parameters.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum RoutingRegime {
+    Identity,
+    TrueLayer1,
+    TrueLayer2,
+    TrueBoth,
+    OffBoth,
+    CompensatedBoth,
+}
+impl RoutingRegime {
+    pub const ALL: [Self; 6] = [
+        Self::Identity,
+        Self::TrueLayer1,
+        Self::TrueLayer2,
+        Self::TrueBoth,
+        Self::OffBoth,
+        Self::CompensatedBoth,
+    ];
+
+    fn operation(self, layer: usize) -> LocalRouting {
+        match (self, layer) {
+            (Self::TrueLayer1, 0) | (Self::TrueLayer2, 1) | (Self::TrueBoth, _) => {
+                LocalRouting::True
+            }
+            (Self::OffBoth, _) => LocalRouting::Off,
+            (Self::CompensatedBoth, _) => LocalRouting::Compensated,
+            _ => LocalRouting::Identity,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum LocalRouting {
+    Identity,
+    True,
+    Off,
+    Compensated,
+}
+
+/// One layer's actual local computation, not a counterfactual recomputation
+/// from the identity regime. Earlier operated layers can alter this layer's
+/// incoming hidden state, and therefore its probabilities and raw values.
+#[derive(Clone, Debug)]
+pub struct RoutingLayerTrace {
+    /// Head/query/key order, immediately either side of the transposition.
+    pub probabilities_before: Vec<f32>,
+    pub probabilities_after: Vec<f32>,
+    /// Original, unmodified value tensor in token/feature order.
+    pub local_values: Vec<f32>,
+    /// Joined head contractions in query/feature order, before W_O.
+    pub contraction_before: Vec<f32>,
+    pub contraction_after: Vec<f32>,
+    /// Query/key-slot -> original value key. Compensation changes addresses
+    /// per query, not the global value tensor.
+    pub value_addresses: Vec<usize>,
+    /// Query/loop-iteration -> probability-slot key. Compensation visits
+    /// slots in original-key order to preserve exact f32 accumulation.
+    pub accumulation_order: Vec<usize>,
+}
+
+#[derive(Clone, Debug)]
+pub struct RoutingPrediction {
+    pub output: Vec<f32>,
+    pub layers: [RoutingLayerTrace; 2],
+}
+
 #[derive(Clone, Debug)]
 pub struct Tensor {
     pub name: String,
@@ -276,6 +344,33 @@ impl Model {
         Ok((loss, gradient))
     }
     fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
+        Ok(self.forward_inner(input, None)?.0)
+    }
+
+    /// The ordinary forward path and the intervention run the same blocks.
+    /// The evaluator may request a routing operation; authorization remains
+    /// the execution boundary's responsibility. loss_gradient always
+    /// takes the ordinary forward path.
+    pub fn routing_prediction(
+        &self,
+        input: &[f32],
+        regime: RoutingRegime,
+    ) -> Result<RoutingPrediction, &'static str> {
+        if self.config.layers != 2 || self.config.sequence < 5 {
+            return Err("unsupported two-layer routing profile");
+        }
+        let (tape, trace) = self.forward_inner(input, Some(regime))?;
+        Ok(RoutingPrediction {
+            output: tape.output,
+            layers: trace.try_into().map_err(|_| "routing trace layer shape")?,
+        })
+    }
+
+    fn forward_inner(
+        &self,
+        input: &[f32],
+        routing: Option<RoutingRegime>,
+    ) -> Result<(Tape, Vec<RoutingLayerTrace>), &'static str> {
         let n = self.config.sequence;
         let d = self.config.width;
         let m = self.config.inner;
@@ -302,13 +397,28 @@ impl Model {
             }
         }
         let mut blocks = Vec::new();
+        let mut trace = Vec::new();
         let scales = self.config.relation_scales();
-        for block in &self.blocks {
+        for (layer, block) in self.blocks.iter().enumerate() {
             let first = normalize(&hidden, self.values(&block.norm1), n, d)?;
             let q = linear(&first.output, self.values(&block.q), n, d, d);
             let k = linear(&first.output, self.values(&block.k), n, d, d);
             let v = linear(&first.output, self.values(&block.v), n, d, d);
-            let attention = attention(&self.config, &q, &k, &v, self.values(&block.bias), &scales)?;
+            let mut attention =
+                attention(&self.config, &q, &k, &v, self.values(&block.bias), &scales)?;
+            if let Some(regime) = routing {
+                let routed =
+                    route_local_attention(&self.config, &attention, &v, regime.operation(layer))?;
+                // This is the actual contraction consumed by W_O, not
+                // a diagnostic forward pass. Later blocks recompute from
+                // the new hidden state. Identity retains the original
+                // probability and contraction bit patterns.
+                attention
+                    .probability
+                    .clone_from(&routed.probabilities_after);
+                attention.output.clone_from(&routed.contraction_after);
+                trace.push(routed);
+            }
             let projected = linear(&attention.output, self.values(&block.o), n, d, d);
             let residual = add(&hidden, &projected);
             let second = normalize(&residual, self.values(&block.norm2), n, d)?;
@@ -338,11 +448,14 @@ impl Model {
         if output.iter().any(|v| !v.is_finite()) {
             return Err("nonfinite prediction");
         }
-        Ok(Tape {
-            blocks,
-            final_norm,
-            output,
-        })
+        Ok((
+            Tape {
+                blocks,
+                final_norm,
+                output,
+            },
+            trace,
+        ))
     }
     fn backward(&self, input: &[f32], tape: &Tape, output_gradient: &[f32]) -> Vec<f32> {
         let n = self.config.sequence;
@@ -649,6 +762,101 @@ fn attention(
         output,
     })
 }
+/// Operate on a locally computed, normalized probability row. The same
+/// original V tensor is used by both contractions. The off-target operation
+/// changes only the ±2 slots; compensation transposes both p and the lookup
+/// address of V at ±1 while preserving original-key accumulation order.
+fn route_local_attention(
+    config: &Config,
+    ordinary: &AttentionTape,
+    values: &[f32],
+    operation: LocalRouting,
+) -> Result<RoutingLayerTrace, &'static str> {
+    let n = config.sequence;
+    let d = config.width;
+    let h = config.heads;
+    let width = d / h;
+    if n < 5
+        || ordinary.probability.len() != h * n * n
+        || ordinary.output.len() != n * d
+        || values.len() != n * d
+        || ordinary
+            .probability
+            .iter()
+            .chain(&ordinary.output)
+            .chain(values)
+            .any(|value| !value.is_finite())
+    {
+        return Err("invalid local routing trace");
+    }
+    let mut probabilities_after = ordinary.probability.clone();
+    let mut value_addresses = (0..n).cycle().take(n * n).collect::<Vec<_>>();
+    let mut accumulation_order = value_addresses.clone();
+
+    let delta = match operation {
+        LocalRouting::Identity => None,
+        LocalRouting::True | LocalRouting::Compensated => Some(1),
+        LocalRouting::Off => Some(2),
+    };
+    if let Some(delta) = delta {
+        for query in 0..n {
+            let forward = (query + delta) % n;
+            let reverse = (query + n - delta) % n;
+            if forward == reverse || forward == query || reverse == query {
+                return Err("invalid routing transposition");
+            }
+            for head in 0..h {
+                let offset = (head * n + query) * n;
+                probabilities_after.swap(offset + forward, offset + reverse);
+            }
+            if operation == LocalRouting::Compensated {
+                let offset = query * n;
+                value_addresses.swap(offset + forward, offset + reverse);
+                accumulation_order.swap(offset + forward, offset + reverse);
+            }
+        }
+    }
+
+    let contraction_after = if operation == LocalRouting::Identity {
+        ordinary.output.clone()
+    } else {
+        let mut result = vec![0.0; n * d];
+        for head in 0..h {
+            for query in 0..n {
+                for &slot in &accumulation_order[query * n..(query + 1) * n] {
+                    let p = probabilities_after[(head * n + query) * n + slot];
+                    let value_key = value_addresses[query * n + slot];
+                    for f in 0..width {
+                        result[query * d + head * width + f] +=
+                            p * values[value_key * d + head * width + f];
+                    }
+                }
+            }
+        }
+        result
+    };
+    if contraction_after.iter().any(|value| !value.is_finite()) {
+        return Err("nonfinite routed attention output");
+    }
+    if operation == LocalRouting::Compensated
+        && contraction_after
+            .iter()
+            .zip(&ordinary.output)
+            .any(|(a, b)| a.to_bits() != b.to_bits())
+    {
+        return Err("compensated routing contraction changed");
+    }
+    Ok(RoutingLayerTrace {
+        probabilities_before: ordinary.probability.clone(),
+        probabilities_after,
+        local_values: values.to_vec(),
+        contraction_before: ordinary.output.clone(),
+        contraction_after,
+        value_addresses,
+        accumulation_order,
+    })
+}
+
 // dP=dH V^T; dS=P*(dP-<P,dP>); dQ=dS K/sqrt(dh),
 // dK=dS^T Q/sqrt(dh), dV=P^T dH. Bias gradients sum through
 // the orthonormal pair-orbit basis, not an arbitrary orbit average.

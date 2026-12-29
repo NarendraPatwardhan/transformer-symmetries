@@ -42,6 +42,16 @@ fn close(a: f64, b: f64, tolerance: f64) {
 // contractions, row normalization, relations and GELU are independently
 // formulated here. No reuse of main forward or its derivative.
 fn oracle(model: &Model, params: &[f64], input: &[f32]) -> Vec<f64> {
+    oracle_routed(model, params, input, crate::model::RoutingRegime::Identity)
+}
+
+fn oracle_routed(
+    model: &Model,
+    params: &[f64],
+    input: &[f32],
+    regime: crate::model::RoutingRegime,
+) -> Vec<f64> {
+    use crate::model::RoutingRegime;
     let c = model.config();
     let n = c.sequence;
     let d = c.width;
@@ -138,9 +148,44 @@ fn oracle(model: &Model, params: &[f64], input: &[f32]) -> Vec<f64> {
                     .map(|s| (s - offset).exp())
                     .collect::<Vec<_>>();
                 let total = e.iter().sum::<f64>();
+                // The independent oracle recomputes Q/K/V and scores from
+                // its own preceding hidden states, then explicitly changes
+                // the source address in the weighted sum for this regime.
+                let distance = match (regime, layer) {
+                    (RoutingRegime::TrueLayer1, 0)
+                    | (RoutingRegime::TrueLayer2, 1)
+                    | (RoutingRegime::TrueBoth, _)
+                    | (RoutingRegime::CompensatedBoth, _) => 1,
+                    (RoutingRegime::OffBoth, _) => 2,
+                    _ => 0,
+                };
+                let forward = (i + distance) % n;
+                let reverse = (i + n - distance) % n;
+                let transposed = |j| {
+                    if j == forward {
+                        reverse
+                    } else if j == reverse {
+                        forward
+                    } else {
+                        j
+                    }
+                };
                 for f in 0..dh {
-                    h[i * d + head * dh + f] =
-                        (0..n).map(|j| e[j] * v[j * d + head * dh + f]).sum::<f64>() / total;
+                    h[i * d + head * dh + f] = (0..n)
+                        .map(|j| {
+                            // For compensation, both arguments are permuted
+                            // and the sum is indexed by the original key.
+                            let (probability_key, value_key) =
+                                if regime == RoutingRegime::CompensatedBoth {
+                                    let slot = transposed(j);
+                                    (transposed(slot), transposed(slot))
+                                } else {
+                                    (transposed(j), j)
+                                };
+                            e[probability_key] * v[value_key * d + head * dh + f]
+                        })
+                        .sum::<f64>()
+                        / total;
                 }
             }
         }
@@ -689,4 +734,362 @@ fn signed_lag_cue_exact_mapping_equal_norm_and_selectivity() {
     close(base.grand_mean, 0.0, 1e-7);
     close(a.grand_mean, d, 2e-7);
     close(c.grand_mean, 4.5 * d / 8.0, 2e-7);
+}
+
+fn public_routing_fixture() -> (Model, Vec<f32>) {
+    let n = 8;
+    let mut model = Model::new(
+        Config {
+            sequence: n,
+            width: 4,
+            heads: 2,
+            layers: 2,
+            inner: 6,
+            relation: Relation::Ring,
+            position_values: PositionValues::Absolute,
+        },
+        320,
+    )
+    .unwrap();
+    model.initialize_signed_lag_cue(1, 1.5).unwrap();
+    let mut parameters = model.parameters().to_vec();
+    for tensor in model.tensors() {
+        // First layer probabilities have known analytic scores, but
+        // second-layer Q/K remain nonzero and depend on changed hidden states.
+        if tensor.name == "block/0/q" || tensor.name == "block/0/k" {
+            parameters[tensor.range.clone()].fill(0.0);
+        }
+        if tensor.name == "positions" {
+            for (i, parameter) in parameters[tensor.range.clone()].iter_mut().enumerate() {
+                *parameter = ((i * 3 % 17) as f32 - 8.0) * 0.03;
+            }
+        }
+    }
+    model.replace_parameters(parameters).unwrap();
+    (
+        model,
+        vec![
+            0.4, -0.8, 1.3, 0.2, -0.7, 0.9, 0.6, -1.2, -0.3, 1.1, 0.9, 0.8, -0.5, 0.1, 0.7, -0.6,
+        ],
+    )
+}
+
+fn same_f32_bits(left: &[f32], right: &[f32]) {
+    assert_eq!(left.len(), right.len());
+    assert!(
+        left.iter()
+            .zip(right)
+            .all(|(a, b)| a.to_bits() == b.to_bits())
+    );
+}
+
+#[test]
+fn routing_revision_002_local_contraction_and_full_forward_match_independent_reference() {
+    use crate::{evaluation::routing_layer_readout, model::RoutingRegime};
+    let (model, input) = public_routing_fixture();
+    let parameters = model.parameters().to_vec();
+    let params64 = parameters
+        .iter()
+        .copied()
+        .map(f64::from)
+        .collect::<Vec<_>>();
+    let runs = RoutingRegime::ALL.map(|regime| model.routing_prediction(&input, regime).unwrap());
+    let identity = &runs[0];
+    let true_layer1 = &runs[1];
+    let true_layer2 = &runs[2];
+    let true_both = &runs[3];
+    let off_both = &runs[4];
+    let compensated = &runs[5];
+    same_f32_bits(&identity.output, &model.predict(&input).unwrap());
+    same_f32_bits(&compensated.output, &identity.output);
+    same_f32_bits(&parameters, model.parameters());
+
+    let n = model.config().sequence;
+    let d = model.config().width;
+    let heads = model.config().heads;
+    let head_width = d / heads;
+    let exp = 1.5_f64.exp();
+    let normalizer = exp + (n - 1) as f64;
+    let p_forward = exp / normalizer;
+    let p_other = 1.0 / normalizer;
+    let delta_r = p_forward - p_other;
+    let first = &identity.layers[0];
+    let swapped = &true_both.layers[0];
+    same_f32_bits(&first.local_values, &swapped.local_values);
+    same_f32_bits(&first.probabilities_before, &swapped.probabilities_before);
+    same_f32_bits(&first.contraction_before, &swapped.contraction_before);
+
+    for query in 0..n {
+        let forward = (query + 1) % n;
+        let reverse = (query + n - 1) % n;
+        for head in 0..heads {
+            let offset = (head * n + query) * n;
+            for key in 0..n {
+                close(
+                    first.probabilities_before[offset + key] as f64,
+                    if key == forward { p_forward } else { p_other },
+                    2e-7,
+                );
+                let source = if key == forward {
+                    reverse
+                } else if key == reverse {
+                    forward
+                } else {
+                    key
+                };
+                assert_eq!(
+                    swapped.probabilities_after[offset + key].to_bits(),
+                    first.probabilities_before[offset + source].to_bits(),
+                );
+            }
+            // Independent analytic f64 contraction from the known softmax
+            // distribution: reverse key receives former forward mass.
+            for f in 0..head_width {
+                let expected = (0..n)
+                    .map(|key| {
+                        let p = if key == reverse { p_forward } else { p_other };
+                        p * f64::from(first.local_values[key * d + head * head_width + f])
+                    })
+                    .sum::<f64>();
+                let actual = swapped.contraction_after[query * d + head * head_width + f];
+                close(f64::from(actual), expected, 2e-6);
+            }
+        }
+    }
+
+    let readout =
+        routing_layer_readout(swapped, model.config(), RoutingRegime::TrueBoth, 0).unwrap();
+    close(readout.r_before, delta_r, 2e-7);
+    close(readout.r_after, -delta_r / (n - 2) as f64, 2e-7);
+    close(readout.l1, 2.0 * delta_r, 4e-7);
+    assert!(readout.contraction_mse > 1e-5);
+
+    // Every nonoperated row and value projection is bit-for-bit unchanged
+    // relative to its own locally computed baseline. Layer-2-only has an
+    // unchanged first hidden state. Layer-1-only and both have the same
+    // newly derived layer-2 local tensors before their distinct operation.
+    same_f32_bits(
+        &true_layer2.layers[0].probabilities_before,
+        &identity.layers[0].probabilities_before,
+    );
+    same_f32_bits(
+        &true_layer2.layers[0].contraction_after,
+        &identity.layers[0].contraction_after,
+    );
+    same_f32_bits(
+        &true_layer2.layers[1].local_values,
+        &identity.layers[1].local_values,
+    );
+    same_f32_bits(
+        &true_layer1.layers[1].local_values,
+        &true_both.layers[1].local_values,
+    );
+    same_f32_bits(
+        &true_layer1.layers[1].probabilities_before,
+        &true_both.layers[1].probabilities_before,
+    );
+    assert_ne!(
+        true_both.layers[1].local_values,
+        identity.layers[1].local_values
+    );
+    assert_ne!(
+        true_both.layers[1].probabilities_before,
+        identity.layers[1].probabilities_before
+    );
+
+    for (index, regime) in RoutingRegime::ALL.into_iter().enumerate() {
+        let run = &runs[index];
+        let reference = oracle_routed(&model, &params64, &input, regime);
+        for (&actual, expected) in run.output.iter().zip(reference) {
+            close(f64::from(actual), expected, 4e-5);
+        }
+        for layer in 0..2 {
+            routing_layer_readout(&run.layers[layer], model.config(), regime, layer).unwrap();
+        }
+    }
+    for layer in 0..2 {
+        let local = routing_layer_readout(
+            &off_both.layers[layer],
+            model.config(),
+            RoutingRegime::OffBoth,
+            layer,
+        )
+        .unwrap();
+        assert_eq!(local.r_before, local.r_after);
+        let sham = &compensated.layers[layer];
+        same_f32_bits(&sham.local_values, &identity.layers[layer].local_values);
+        same_f32_bits(&sham.contraction_before, &sham.contraction_after);
+        same_f32_bits(
+            &sham.contraction_after,
+            &identity.layers[layer].contraction_after,
+        );
+    }
+    // Here ±2 have equal mass in layer 1 (zero Q/K) but not necessarily
+    // in the actual second layer: equal operation size is not equal L1.
+    let small_off = routing_layer_readout(
+        &off_both.layers[0],
+        model.config(),
+        RoutingRegime::OffBoth,
+        0,
+    )
+    .unwrap();
+    assert_eq!(small_off.l1, 0.0);
+    assert_eq!(small_off.contraction_mse, 0.0);
+}
+
+#[test]
+fn routing_revision_002_independent_audit_rejects_malformed_operator_trace() {
+    use crate::{evaluation::routing_layer_readout, model::RoutingRegime};
+    let (model, input) = public_routing_fixture();
+    let true_run = model
+        .routing_prediction(&input, RoutingRegime::TrueBoth)
+        .unwrap();
+    let check_true =
+        |trace| routing_layer_readout(trace, model.config(), RoutingRegime::TrueBoth, 0);
+    let valid = &true_run.layers[0];
+    check_true(valid).unwrap();
+
+    let mut wrong = valid.clone();
+    wrong.probabilities_after.swap(1, 7);
+    assert!(check_true(&wrong).is_err()); // Same row mass/multiset, wrong operation.
+    let mut wrong = valid.clone();
+    wrong.probabilities_before[0] = f32::NAN;
+    assert!(check_true(&wrong).is_err());
+    let mut wrong = valid.clone();
+    wrong.local_values[0] += 1.0;
+    assert!(check_true(&wrong).is_err());
+    let mut wrong = valid.clone();
+    wrong.contraction_after[0] += 1.0;
+    assert!(check_true(&wrong).is_err());
+    let mut wrong = valid.clone();
+    wrong.probabilities_after.pop();
+    assert!(check_true(&wrong).is_err());
+    let mut wrong = valid.clone();
+    wrong.value_addresses.swap(1, 7);
+    assert!(check_true(&wrong).is_err());
+    let mut wrong = valid.clone();
+    wrong.accumulation_order.swap(1, 7);
+    assert!(check_true(&wrong).is_err());
+
+    let compensated = model
+        .routing_prediction(&input, RoutingRegime::CompensatedBoth)
+        .unwrap();
+    let mut wrong = compensated.layers[0].clone();
+    wrong.value_addresses.swap(1, 7);
+    assert!(
+        routing_layer_readout(&wrong, model.config(), RoutingRegime::CompensatedBoth, 0).is_err()
+    );
+}
+
+#[test]
+fn routing_revision_002_public_panel_matches_existing_score_and_independent_reverse_template() {
+    use crate::{
+        evaluation::{routing_panel, scoped},
+        model::RoutingRegime,
+    };
+    let (model, _) = public_routing_fixture();
+    // Public development fixture only. No private seeds or raw observations.
+    let mut data = Dataset::new(8, Partition::Development, 932).unwrap();
+    let panel = (0..4).map(|_| data.next().unwrap()).collect::<Vec<_>>();
+    let pure = Teacher {
+        power: [0.0, 1.0, 0.0],
+        lag: 1,
+    };
+    let scored = routing_panel(&model, pure, &panel, Partition::Development).unwrap();
+    let ordinary = scoped(&model, pure, &panel, Partition::Development).unwrap();
+    assert_eq!(
+        scored.operators.each_ref().map(|op| op.regime),
+        RoutingRegime::ALL
+    );
+    assert_eq!(scored.operators[0].mse, ordinary.mse);
+    assert_eq!(
+        scored.operators[0].cyclic_inner,
+        ordinary.mode_inner_products[1]
+    );
+    assert_eq!(scored.target_power, ordinary.target_power);
+    assert_eq!(scored.target_variance, ordinary.target_variance);
+    assert_eq!(scored.compensation_max_abs, 0.0);
+    assert_eq!(scored.compensation_max_rel, 0.0);
+    assert_eq!(scored.operators[0].mse, scored.operators[5].mse);
+    assert_eq!(
+        scored.operators[0].reverse_inner,
+        scored.operators[5].reverse_inner
+    );
+
+    // Independent coefficient expression for the reverse residual: fill
+    // all off-diagonal entries with a negative constant, then add a single
+    // neighbor coefficient in each direction and residualize.
+    let n = 8;
+    let root = ((n - 1) as f64 / (n - 2) as f64).sqrt();
+    let rho = -1.0 / (n - 2) as f64;
+    let norm = (1.0 - rho * rho).sqrt();
+    let mut gram = [0.0; 3];
+    let mut inner = 0.0;
+    for row in &panel {
+        let content = row
+            .codes()
+            .iter()
+            .map(|code| code.map(|v| (2.0 * v as f64 - 15.0) / 85.0_f64.sqrt()))
+            .collect::<Vec<_>>();
+        let output = model.predict(&row.values()).unwrap();
+        for i in 0..n {
+            let directed = |key| {
+                content[i][0]
+                    * root
+                    * (0..n)
+                        .filter(|&j| j != i)
+                        .map(|j| {
+                            ((if j == key { 1.0 } else { 0.0 }) - 1.0 / (n - 1) as f64)
+                                * content[j][1]
+                        })
+                        .sum::<f64>()
+            };
+            let plus = directed((i + 1) % n);
+            let reverse = (directed((i + n - 1) % n) - rho * plus) / norm;
+            gram[0] += plus * plus;
+            gram[1] += plus * reverse;
+            gram[2] += reverse * reverse;
+            inner += f64::from(output[i]) * reverse;
+        }
+    }
+    let count = (n * panel.len()) as f64;
+    for (actual, expected) in scored.reverse_gram.into_iter().zip(gram.map(|v| v / count)) {
+        close(actual, expected, 2e-12);
+    }
+    close(scored.operators[0].reverse_inner, inner / count, 2e-12);
+    for layer in 0..2 {
+        let off = scored.operators[4].layers[layer];
+        assert_eq!(off.r_before, off.r_after);
+        assert_eq!(scored.operators[5].layers[layer].contraction_mse, 0.0);
+    }
+
+    assert!(routing_panel(&model, pure, &panel, Partition::Train).is_err());
+    assert!(routing_panel(&model, pure, &panel, Partition::Discovery).is_err());
+    assert!(
+        routing_panel(
+            &model,
+            pure,
+            &[panel[0].clone(), panel[0].clone()],
+            Partition::Development
+        )
+        .is_err()
+    );
+    assert!(
+        routing_panel(
+            &model,
+            Teacher { lag: 2, ..pure },
+            &panel,
+            Partition::Development
+        )
+        .is_err()
+    );
+    let single_layer = Model::new(
+        Config {
+            layers: 1,
+            ..model.config().clone()
+        },
+        321,
+    )
+    .unwrap();
+    assert!(routing_panel(&single_layer, pure, &panel, Partition::Development).is_err());
 }

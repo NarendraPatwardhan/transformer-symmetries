@@ -292,3 +292,56 @@ neighbor minus the mean probability of the remaining nonself
 neighbors, averaged across examples, queries, heads and layers.
 This describes selectivity of actual attention, not necessarily
 transmission of useful value information or a causal mediator.
+
+## Frozen routing revision 002: intervene on execution, not learning
+
+The fixed `RoutingRegime::ALL` order is Identity, TrueLayer1, TrueLayer2,
+TrueBoth, OffBoth, CompensatedBoth. These operations have no access to the
+optimizer and do not modify model parameters or the input/label order.
+`Model::routing_prediction` requests the evaluation-only path through
+`forward_inner`; `loss_gradient` uses that same Transformer with no routing
+operation. The scope of the operator call is admitted by the separate
+controlled execution boundary, not by the model's Rust visibility.
+
+At each operated layer/head/query, `route_local_attention` transposes the
+two selected probability entries **after** ordinary softmax. For the true
+operation, the selected sites are ±1 modulo n; for the off-target operation
+they are ±2. No row renormalization is performed. The weighted value sum
+changed by this operation is the input to the actual output projection,
+residual and subsequent layers. Hence the second layer computes new Q, K,
+V and probabilities from the regime's own upstream state, when applicable.
+The local V tensor is not globally changed, even for the compensated
+operator. Compensation uses both the query-relative value permutation and
+the corresponding probability permutation, with traversal in original-key
+order. It must preserve every local contraction and the final output
+bit-for-bit under this numeric profile.
+
+The independent `routing_layer_readout` validates shapes, probabilities,
+the exact permitted row transpositions and actual value/loop addresses,
+then recomputes both local contractions in their declared f32 summation
+order. Its selectivity is a mean over heads and queries; the L1 perturbation
+is a mean of each row's L1 norm (not a mean of individual entries); local
+contraction MSE is averaged over joined query/feature coordinates before
+W_O. The independent reduction uses sorted alternative probabilities for
+selectivity, so an off-target permutation cannot perturb its sum through
+rounding order alone. These are local effects in each regime's own
+recomputed layer state, not the baseline's second-layer activations.
+
+`routing_panel` uses the independent f64 primary teacher and score for
+each of the six captured prediction vectors on the same panel. It reports
+the finite-panel Gram of the primary cyclic template and the separately
+normalized reverse residual template, rather than assuming exact
+orthogonality of finite draws. The relative compensation error normalizes
+each absolute discrepancy by max(|identity|, 1e-12); this profile rejects
+any bit-pattern discrepancy rather than interpreting it as an outcome.
+
+Public tests named `routing_revision_002_*` verify the analytic first-layer
+softmax and actual value contraction, compare every regime to the separate
+f64 full-Transformer reference, check unchanged local values, confirm
+changed second-layer inputs where expected, verify exact identity and
+compensation, reject corrupted operator traces, and check the independent
+panel-specific reverse template and existing identity score. They use
+fixed public development content and do not train a scientific model or
+read a protected outcome. This validates the operator implementation in
+the tested configurations, not the causal hypothesis that learned
+directional routing is necessary for performance.
