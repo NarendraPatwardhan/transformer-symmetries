@@ -52,14 +52,14 @@ All four mean arm readouts at the registered example counts:
 
 | Examples | Arm | Along | Off | Own-target MSE |
 |---:|---|---:|---:|---:|
-| 0 | A/O | -0.010595475 | 0.010875619 | 2.488227806 |
-| 0 | A/N | -0.010595475 | 0.010875619 | 2.477490534 |
-| 0 | S/O | -0.010595475 | 0.010875619 | 2.488227806 |
-| 0 | S/N | -0.010595475 | 0.010875619 | 2.477490534 |
-| 256 | A/O | 0.089895230 | 0.003030512 | 1.005256820 |
-| 256 | A/N | 0.034352853 | 0.003671813 | 1.063433030 |
-| 256 | S/O | 0.091525675 | 0.002762092 | 1.004190320 |
-| 256 | S/N | 0.034483230 | 0.003437502 | 1.063603870 |
+| 0 | A/O | -0.010595475 | -0.002503910 | 2.488227806 |
+| 0 | A/N | -0.010595475 | -0.002503910 | 2.477490534 |
+| 0 | S/O | -0.010595475 | -0.002503910 | 2.488227806 |
+| 0 | S/N | -0.010595475 | -0.002503910 | 2.477490534 |
+| 256 | A/O | 0.089895230 | 0.002388142 | 1.005256820 |
+| 256 | A/N | 0.034352853 | 0.002394685 | 1.063433030 |
+| 256 | S/O | 0.091525675 | 0.002278819 | 1.004190320 |
+| 256 | S/N | 0.034483230 | 0.002251213 | 1.063603870 |
 | 1024 | A/O | 0.232103007 | 0.011937261 | 0.828243872 |
 | 1024 | A/N | 0.031907492 | 0.002716482 | 0.987522017 |
 | 1024 | S/O | 0.241872243 | 0.012555529 | 0.823966163 |
@@ -88,11 +88,11 @@ All registered paired coefficient contrasts (sample SD over six independent bloc
 | 256 | along | E_O | 0.001630445 | 0.002839554 | 2/6 | 4/6 |
 | 256 | along | E_N | 0.000130377 | 0.001810436 | 2/6 | 4/6 |
 | 256 | along | I | -0.001500068 | 0.001429141 | 5/6 | 1/6 |
-| 256 | off | D_A | 0.000641301 | 0.001679410 | 3/6 | 3/6 |
-| 256 | off | D_S | 0.000675410 | 0.001507549 | 3/6 | 3/6 |
-| 256 | off | E_O | -0.000268420 | 0.000525290 | 3/6 | 3/6 |
-| 256 | off | E_N | -0.000234311 | 0.000415144 | 4/6 | 2/6 |
-| 256 | off | I | 0.000034109 | 0.000435672 | 2/6 | 4/6 |
+| 256 | off | D_A | 0.000006542 | 0.001820409 | 4/6 | 2/6 |
+| 256 | off | D_S | -0.000027607 | 0.001679049 | 4/6 | 2/6 |
+| 256 | off | E_O | -0.000109323 | 0.000589955 | 2/6 | 4/6 |
+| 256 | off | E_N | -0.000143472 | 0.000462088 | 3/6 | 3/6 |
+| 256 | off | I | -0.000034149 | 0.000435668 | 3/6 | 3/6 |
 | 1024 | along | D_A | -0.200195515 | 0.051715600 | 6/6 | 0/6 |
 | 1024 | along | D_S | -0.209291245 | 0.054477715 | 6/6 | 0/6 |
 | 1024 | along | E_O | 0.009769235 | 0.011525037 | 0/6 | 6/6 |
@@ -136,8 +136,6 @@ The global Model6 ontology and Model0–6 evidence remain intact. Newly supporte
 
 ## Independent sign audit against the archived forecast
 
-> **Public release scope:** These results are the independent aggregation and sign audit of the verified logical observations. The full parent repair-aware scorer remains pending at this source revision; the report does not claim that it has completed.
-
 The registered per-block regions are not probabilities. They apply only to strict signs of endpoint contrasts, with aggregate .05/.02 material thresholds applied separately. On the repair-completed six-block evidence:
 
 | Hypothesis | Registered sign coordinate | Consistent blocks |
@@ -153,3 +151,20 @@ The registered per-block regions are not probabilities. They apply only to stric
 | Open world | No numerical/sign prediction | Unsupported |
 
 Original first-pass, the registry leaves D_A, E_O and I without a six-block mean/variance/SEM (5/6 observed), while D_S and E_N are complete and equal the repair-completed values. The reported first-pass five-quad I is an explicitly incomplete subset descriptor, not a substitution for the frozen aggregate. The independent sign audit does not calculate likelihood, probability, a posterior, or significance after adaptive acquisition.
+
+## Append-only correction and exact frozen registry replay
+
+The first observed report independently extracted the scoped evaluator readout `mixed.plus.leakage` for off coefficients; this is the **magnitude** of the coefficient, not its signed value. The registered metric is `mixed.reverse.coefficient`; `mixed.forward.coefficient` is the along metric. Full exact parent replay detected the discrepancy before final verification. The zero-update and 256-example off trajectories and paired early contrasts above have been corrected to the signed registered metric. The earlier unsigned tables remain in Git history, not erased. Specifically, the initial mean signed off is −.002503910 rather than +.010875619, and the 256-example mean signed interaction is −.000034149 rather than +.000034109. At 1,024 and 4,096 examples the off signs were already positive, so all registered endpoint effects, block signs, MSE, guard results, scientific conclusions, graph annotations and forecast interpretations are unchanged. No new evaluation or training occurred.
+
+Both frozen parent CLI views completed independently. The original view retains five observable complete rows for each of the 36 contrast coordinates depending on the interrupted A/O assignment; accordingly its frozen six-block summary fields are absent. The other 52 coordinates are complete. The explicitly repair-completed original-forecast view covers all 88 contrast coordinates, each with six observations, and no unresolved readout. Independent signed extraction and arithmetic was rechecked against **all 176 summary records** (88 original and 88 repaired), not a selective subset. All complete means match within 4.45×10⁻¹⁶ and sample variances within 2.23×10⁻¹⁶; all original absent fields and observed/scheduled counts match exactly. The parent-checked repaired primary interaction is +.00209409263865304, SD .01626174259404966. The original parent view does not report a six-block interaction mean. The independent five-block descriptor is not a frozen full-sample estimate.
+
+Exact frozen parent qualitative scorer counts:
+
+| Hypothesis | Original consistent | Original inconsistent | Original unresolved | Original unsupported | Repaired consistent | Repaired inconsistent | Repaired unsupported |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Portable coupling | 11 | 0 | 1 | 516 | 12 | 0 | 516 |
+| Origin scaffold | 9 | 6 | 3 | 510 | 11 | 7 | 510 |
+| Origin nuisance | 11 | 5 | 2 | 510 | 13 | 5 | 510 |
+| Open world | 0 | 0 | 0 | 528 | 0 | 0 | 528 |
+
+All repaired predictions are either explicitly scored strict signs or unsupported, with no unresolved prediction. These 528 coordinate slots per hypothesis are not independent statistical units, not likelihood terms, and not posterior model masses. Aggregate threshold decisions remain as registered and described above. No owner-scoped raw measurement panel, executable artifact, receipt identity or private ledger identifier is published here.
