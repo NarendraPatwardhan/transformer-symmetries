@@ -513,3 +513,51 @@ byte specifications; independently compiled pre-edit golden
 digests are checked for each without a format change. There
 is no private panel access, optimizer update, or new acquisition
 in these fixtures.
+
+### Model8 candidate: public scheduled-mask training correctness
+
+The only newly admitted non-Dense training schedule is
+`TwoLayer([CircularWindow { radius: 2 }; 2])` at sequence eight,
+two layers, Ring relation, Shared position values and O/N mixed
+targets. Dense is the exact historical GG default; explicit
+global/global aliases, GL/LG, radius one, different relation or
+position parameters, and primary/radial target training remain
+unsupported in the new scheduled profile. Public forward-only
+mask witnesses remain available as before. This restriction is
+not an owner acquisition authorization. The native runtime also
+pins the +1 cue with beta=1.5 and permits only public-development
+mixed correctness evaluation for scheduled packets.
+
+Ordinary Q/K/V and optimizer parameter shapes remain identical,
+but forbidden score/value pairs and their backward vector
+contractions are actually skipped. Forbidden bias slots have
+zero derivative and unchanged AdamW parameters (bias is not
+decayed). The mask digest commits to the explicit admitted
+predicate, including sequence/layer/head cardinality, rather
+than an unchecked text radius. TSCP5 adds the fixed schedule
+tag and this digest; existing Dense TSCP1–4 bytes are unchanged.
+Resume checks the entire frozen independent specification, so
+rehashed mask substitutions and cross-schedule/target bytes fail.
+
+At width 32, depth two, FFN width 64, batch 32, 128 updates,
+4096 fresh base examples and 32768 tokens, leading forward MACs
+are 573571072 for GG and 560988160 for LL; backward counters are
+twice these. For n,d,m,L, batch b and total admitted pair count
+P across layers per head, per-update forward is
+b*n*(3*d+L*(4*d*d+2*d*m))+2*b*P*d. Scalar nonlinearities,
+normalization, optimizer, masking iteration and evaluation are
+not counted. Dense-shaped probability storage remains; no
+latency, memory or throughput advantage is asserted.
+Under all trainer limits (n<=64,d<=128,m<=256,L<=8,b<=64,
+updates<=4096) the dense forward upper bound is
+19797651750912, backward twice; under the tighter RunSpec
+limits it is 36557553664, backward twice. These fit u64.
+Replay recomputes counters from the bound schedule.
+
+Public synthetic fixtures separately check exact path structure,
+full finite-difference f64 gradients on the radius-two model,
+native row mass and exact forbidden zero probabilities/derivatives,
+first-layer original common raw logits and strict +1 probability
+restriction, cyclic equivariance with Shared positions, independent
+mask digest, checkpoint replay and optimizer resume. They check
+public correctness, not a directional scientific prediction.

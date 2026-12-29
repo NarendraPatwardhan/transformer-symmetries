@@ -131,7 +131,8 @@ impl AttentionSupport {
 }
 /// Layer schedule is distinct from pair-scoring relation and position values.
 /// Dense is the exact historical model. TwoLayer is presently a public
-/// correctness profile, not a serializable/admitted training workload.
+/// correctness profile; only the separately validated LL radius-two
+/// profile may become a serializable training workload.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum AttentionSchedule {
     Dense,
@@ -160,6 +161,30 @@ impl AttentionSchedule {
         (0..config.layers)
             .map(|layer| self.layer(layer).pairs(config.sequence))
             .sum()
+    }
+    /// Canonical external commitment to the actual Boolean predicate,
+    /// not merely to a radius label. Masks are identical across heads.
+    pub fn mask_identity(self, config: &Config) -> Result<[u8; 32], &'static str> {
+        use sha2::{Digest, Sha256};
+        config.validate()?;
+        self.validate(config)?;
+        let mut hash = Sha256::new();
+        hash.update(b"transformer-symmetry:attention-mask:v1\0");
+        for value in [config.sequence, config.layers, config.heads] {
+            hash.update((value as u64).to_le_bytes());
+        }
+        for layer in 0..config.layers {
+            for query in 0..config.sequence {
+                for key in 0..config.sequence {
+                    hash.update([u8::from(self.layer(layer).allows(
+                        config.sequence,
+                        query,
+                        key,
+                    ))]);
+                }
+            }
+        }
+        Ok(hash.finalize().into())
     }
 }
 /// Frozen, evaluation-only operator. The order is part of the revision-002
@@ -1372,6 +1397,24 @@ impl Model {
         ))
     }
 
+    /// Public correctness fixture only. Inspect the common first-layer raw
+    /// score terms over ALL slots, including absent slots; this auxiliary
+    /// computation is not part of the ordinary attention or Work counter.
+    #[cfg(test)]
+    pub(crate) fn first_layer_raw_scores(
+        &self,
+        input: &[f32],
+    ) -> Result<(Vec<f32>, Vec<f32>), &'static str> {
+        let tape = self.forward(input)?;
+        let block = &tape.blocks[0];
+        let score = content_scores(&self.config, &block.q, &block.k);
+        let bias = bias_rows(
+            &self.config,
+            self.values(&self.blocks[0].bias),
+            &self.config.relation_scales(),
+        );
+        Ok((score, bias))
+    }
     pub fn attention_probabilities(
         &self,
         input: &[f32],

@@ -21,6 +21,9 @@ pub fn scoped(
     panel: &[Content],
     partition: Partition,
 ) -> Result<PanelMetrics, &'static str> {
+    if model.attention_schedule() != crate::model::AttentionSchedule::Dense {
+        return Err("masked primary evaluator unsupported");
+    }
     if !matches!(
         partition,
         Partition::Development | Partition::Discovery | Partition::SealedVerification
@@ -128,6 +131,9 @@ pub fn directional_panel(
     panel: &[Content],
     partition: Partition,
 ) -> Result<DirectionalSelectivity, &'static str> {
+    if model.attention_schedule() != crate::model::AttentionSchedule::Dense {
+        return Err("masked standalone directional evaluator unsupported");
+    }
     if panel.is_empty()
         || !matches!(
             partition,
@@ -627,6 +633,16 @@ pub fn mixed_panel_target(
     partition: Partition,
 ) -> Result<MixedPanel, &'static str> {
     use crate::data::Target;
+    crate::optimizer::validate_training_schedule(
+        model.config(),
+        model.attention_schedule(),
+        target,
+    )?;
+    if model.attention_schedule() != crate::model::AttentionSchedule::Dense
+        && partition != Partition::Development
+    {
+        return Err("masked mixed evaluation is public development only");
+    }
     let profile = match target {
         Target::MixedForwardReverse => symmetry_oracle::MixedTargetProfile::Original,
         Target::MixedForwardReverseNovel => symmetry_oracle::MixedTargetProfile::Novel,

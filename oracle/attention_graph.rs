@@ -15,6 +15,7 @@ pub type Counts = [[u64; N]; N];
 pub enum LayerSupport {
     Global,
     Local,
+    LocalRadiusTwo,
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum Schedule {
@@ -22,6 +23,7 @@ pub enum Schedule {
     GL,
     LG,
     LL,
+    LLRadiusTwo,
 }
 impl Schedule {
     pub fn layers(self) -> [LayerSupport; 2] {
@@ -31,6 +33,7 @@ impl Schedule {
             Self::GL => [G, L],
             Self::LG => [L, G],
             Self::LL => [L, L],
+            Self::LLRadiusTwo => [LayerSupport::LocalRadiusTwo; 2],
         }
     }
 }
@@ -40,7 +43,11 @@ pub fn mask(support: LayerSupport) -> Mask {
     std::array::from_fn(|receiver| {
         std::array::from_fn(|source| {
             let lag = (source + N - receiver) % N;
-            support == LayerSupport::Global || matches!(lag, 0 | 1 | 7)
+            match support {
+                LayerSupport::Global => true,
+                LayerSupport::Local => matches!(lag, 0 | 1 | 7),
+                LayerSupport::LocalRadiusTwo => matches!(lag, 0 | 1 | 2 | 6 | 7),
+            }
         })
     })
 }
@@ -100,6 +107,33 @@ pub fn schedule_report(schedule: Schedule) -> ScheduleReport {
         residual_colored_paths,
         first_arrival,
     }
+}
+
+/// Independent canonical Boolean predicate bytes for the trainer mask
+/// digest: u64 little endian n, layer count, head count, then one byte per
+/// layer/query/key. No cryptographic library dependency here.
+pub fn mask_commitment_bytes(schedule: Schedule, heads: usize) -> Vec<u8> {
+    let mut bytes = Vec::new();
+    for x in [N, 2, heads] {
+        bytes.extend_from_slice(&(x as u64).to_le_bytes());
+    }
+    for support in schedule.layers() {
+        for row in mask(support) {
+            bytes.extend(row.map(u8::from));
+        }
+    }
+    bytes
+}
+
+/// One-layer population missing power, before the second hop.
+pub fn one_hop_information_floor(support: LayerSupport, profile: MixedTargetProfile) -> f64 {
+    let allowed = mask(support)[0];
+    mixed_lag_coefficients(profile)
+        .into_iter()
+        .zip(allowed)
+        .filter(|(_, ok)| !*ok)
+        .map(|(x, _)| x * x)
+        .sum()
 }
 
 /// Coefficients in y_i = u_i sum_s k_s v_(i+s), k_0 = 0.
@@ -412,5 +446,63 @@ mod tests {
         for i in 0..N {
             close(conjugated_pos_rotated[i], features[(i + N - rotation) % N]);
         }
+    }
+}
+
+#[cfg(test)]
+mod revision008_tests {
+    use super::*;
+    #[test]
+    fn revision008_radius_two_paths_and_floors_are_distinct_from_dense() {
+        let local = schedule_report(Schedule::LLRadiusTwo);
+        let dense = schedule_report(Schedule::GG);
+        assert_eq!(local.allowed_pairs_per_head, 80);
+        assert_eq!(dense.allowed_pairs_per_head, 128);
+        assert_eq!(local.reach, [[true; N]; N]);
+        assert_eq!(local.reach, dense.reach);
+        let path_counts = [5, 4, 3, 2, 2, 2, 3, 4];
+        let colored = [8, 6, 5, 2, 2, 2, 5, 6];
+        for i in 0..N {
+            for j in 0..N {
+                let lag = (j + N - i) % N;
+                assert_eq!(local.attention_paths[i][j], path_counts[lag]);
+                assert_eq!(local.residual_colored_paths[i][j], colored[lag]);
+                assert_eq!(dense.attention_paths[i][j], 8);
+                assert_eq!(
+                    local.first_arrival[i][j],
+                    match lag {
+                        0 => Some(0),
+                        1 | 2 | 6 | 7 => Some(1),
+                        _ => Some(2),
+                    }
+                );
+            }
+        }
+        for (profile, expected) in [
+            (MixedTargetProfile::Original, 0.170849094),
+            (MixedTargetProfile::Novel, 0.131980290),
+        ] {
+            assert_eq!(information_floor(Schedule::LLRadiusTwo, profile), 0.);
+            assert_eq!(information_floor(Schedule::GG, profile), 0.);
+            assert!(
+                (one_hop_information_floor(LayerSupport::LocalRadiusTwo, profile) - expected).abs()
+                    < 1e-9
+            );
+            assert_eq!(one_hop_information_floor(LayerSupport::Global, profile), 0.);
+        }
+        let beta = 1.5_f64;
+        let local_mass = flat_cue_mass(LayerSupport::LocalRadiusTwo, beta).unwrap();
+        let dense_mass = flat_cue_mass(LayerSupport::Global, beta).unwrap();
+        assert!((local_mass - beta.exp() / (beta.exp() + 4.)).abs() < 1e-12);
+        assert!((dense_mass - beta.exp() / (beta.exp() + 7.)).abs() < 1e-12);
+        assert!(local_mass > dense_mass);
+        assert_eq!(
+            mask_commitment_bytes(Schedule::LLRadiusTwo, 4).len(),
+            24 + 128
+        );
+        assert_ne!(
+            mask_commitment_bytes(Schedule::LLRadiusTwo, 4),
+            mask_commitment_bytes(Schedule::GG, 4)
+        );
     }
 }

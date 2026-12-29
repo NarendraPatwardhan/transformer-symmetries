@@ -403,3 +403,34 @@ finite panel containing only one representative, the risk reduction
 identity does not apply to a single unaveraged original prediction.
 The witness does not authorize or acquire extra rotations of a
 scientific panel, and no scientific rotation metric is invented.
+
+## Model8 candidate: two radius-two circular layers
+
+The independent fixed-eight-site oracle now supports
+`LayerSupport::LocalRadiusTwo` and `Schedule::LLRadiusTwo`.
+The historical r=1 masks and reports are unchanged. Both Dense GG
+and LL radius two reach every output/input pair in two layers.
+LL has 80 admitted pairs per head versus GG's 128, and its
+attention-only two-hop count by signed lag is (5,4,3,2,2,2,3,4).
+Counting the parallel residual identity wires separately gives
+(8,6,5,2,2,2,5,6). First arrival at offsets 3,4,5 takes two
+layers under LL but one under GG. Equal final reach does not
+imply equivalent computations, path multiplicity or learnability.
+
+Both original and novel mixed teachers have zero *two-hop*
+information floor under both schedules. Their *one-hop* r=2
+missing-power floors are .170849094 and .131980290 respectively.
+This follows from the existing lag coefficient law's nonzero
+background modes; the one-hop restriction is not a full-network
+risk lower bound. On a given allowed receiver row, the flat-logit
+cue probability is exp(beta)/(exp(beta)+4) locally versus
+exp(beta)/(exp(beta)+7) densely. At t=0 when common content logits
+are not flat, the exact identity is that the local softmax is the
+dense row restricted to its admitted keys and renormalized:
+p_LL(j)=p_GG(j)/sum_{k admitted} p_GG(k) for admitted j.
+Therefore the +1 cue probability strictly increases if the removed
+keys have positive dense mass. This is a mechanism-level
+normalization consequence, not evidence for a learning endpoint.
+The independent oracle emits exact predicate bytes (layer/query/key)
+for comparison with the native mask commitment; no training or
+protected acquisition is performed by this module.

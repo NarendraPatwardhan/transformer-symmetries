@@ -2,7 +2,7 @@
 //! external authorization and capture contract remains a separate obligation.
 use crate::{
     data::{Dataset, Partition, Target, Teacher},
-    model::{Config, Model},
+    model::{AttentionSchedule, AttentionSupport, Config, Model, PositionValues, Relation},
 };
 use sha2::{Digest, Sha256};
 
@@ -97,25 +97,79 @@ impl AdamW {
         Ok(())
     }
 }
+/// Deliberately narrow candidate profile. Dense is the exact historical
+/// workload; only two radius-two circular layers at n=8, Ring, Shared,
+/// and the original/novel mixed teachers are newly admitted. The native
+/// model's other public forward masks remain non-training fixtures.
+pub fn validate_training_schedule(
+    config: &Config,
+    schedule: AttentionSchedule,
+    target: Target,
+) -> Result<(), &'static str> {
+    schedule.validate(config)?;
+    if schedule == AttentionSchedule::Dense {
+        return Ok(());
+    }
+    let local = AttentionSupport::CircularWindow { radius: 2 };
+    if config.sequence != 8
+        || config.layers != 2
+        || config.relation != Relation::Ring
+        || config.position_values != PositionValues::Shared
+        || schedule != AttentionSchedule::TwoLayer([local, local])
+        || !matches!(
+            target,
+            Target::MixedForwardReverse | Target::MixedForwardReverseNovel
+        )
+    {
+        return Err("unsupported masked training profile");
+    }
+    Ok(())
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Work {
     pub updates: u64,
     pub unique_orbits: u64,
     pub processed_examples: u64,
     pub processed_tokens: u64,
-    /// Leading matrix and dense attention MACs, excluding scalar nonlinearities,
+    /// Leading matrix and admitted attention-pair MACs, excluding scalar nonlinearities,
     /// normalization, AdamW, target construction and evaluation. Not wall time.
     pub forward_macs: u64,
     pub backward_macs: u64,
 }
 impl Work {
-    fn add_batch(self, config: &Config, batch: usize) -> Result<Self, &'static str> {
+    /// Compute the same bounded operation counters without running a
+    /// model. Used by public resource/wire checks, not measured runtime.
+    pub fn expected(
+        config: &Config,
+        schedule: AttentionSchedule,
+        batch: usize,
+        updates: u32,
+    ) -> Result<Self, &'static str> {
+        config.validate()?;
+        schedule.validate(config)?;
+        if !(1..=64).contains(&batch) || updates > 4096 {
+            return Err("invalid work envelope");
+        }
+        let mut work = Self::default();
+        for _ in 0..updates {
+            work = work.add_batch(config, schedule, batch)?;
+        }
+        Ok(work)
+    }
+    fn add_batch(
+        self,
+        config: &Config,
+        schedule: AttentionSchedule,
+        batch: usize,
+    ) -> Result<Self, &'static str> {
         let n = config.sequence as u64;
         let d = config.width as u64;
         let inner = config.inner as u64;
         let l = config.layers as u64;
         let b = batch as u64;
-        let forward = b * n * (3 * d + l * (4 * d * d + 2 * d * inner)) + 2 * b * l * n * n * d;
+        let pairs = schedule.pair_count(config) as u64;
+        let forward = b * n * (3 * d + l * (4 * d * d + 2 * d * inner)) + 2 * b * pairs * d;
         // Score/value each have two backward contractions; embedding input
         // gradient calculated even though it is discarded.
         Ok(Self {
@@ -182,9 +236,7 @@ impl Training {
         batch: usize,
         maximum_updates: u32,
     ) -> Result<Self, &'static str> {
-        if model.attention_schedule() != crate::model::AttentionSchedule::Dense {
-            return Err("masked schedule has no admitted training checkpoint profile");
-        }
+        validate_training_schedule(model.config(), model.attention_schedule(), target)?;
         if !(1..=64).contains(&batch) || maximum_updates == 0 || maximum_updates > 4096 {
             return Err("invalid training envelope");
         }
@@ -239,7 +291,11 @@ impl Training {
         if !loss.is_finite() {
             return Err("nonfinite batch loss");
         }
-        let work = self.work.add_batch(&self.model.config, self.batch)?;
+        let work = self.work.add_batch(
+            &self.model.config,
+            self.model.attention_schedule(),
+            self.batch,
+        )?;
         self.optimizer.update(&mut self.model, &gradient)?;
         self.data = data;
         self.work = work;
@@ -275,11 +331,16 @@ impl Training {
     fn specification(&self) -> Vec<u8> {
         // Preserve the original TSCP1 prefix and every field for old
         // primary targets. MixedForwardReverse has its own typed format.
-        let mut bytes = match self.target {
-            Target::Primary(_) => b"TSCP1:f32-cpu\0",
-            Target::MixedForwardReverse => b"TSCP2:f32-cpu\0",
-            Target::MixedForwardReverseNovel => b"TSCP3:f32-cpu\0",
-            Target::MixedForwardReverseRadial => b"TSCP4:f32-cpu\0",
+        let masked = self.model.attention_schedule() != AttentionSchedule::Dense;
+        let mut bytes = if masked {
+            b"TSCP5:f32-cpu\0".as_slice()
+        } else {
+            match self.target {
+                Target::Primary(_) => b"TSCP1:f32-cpu\0",
+                Target::MixedForwardReverse => b"TSCP2:f32-cpu\0",
+                Target::MixedForwardReverseNovel => b"TSCP3:f32-cpu\0",
+                Target::MixedForwardReverseRadial => b"TSCP4:f32-cpu\0",
+            }
         }
         .to_vec();
         let c = &self.model.config;
@@ -307,6 +368,18 @@ impl Training {
             for &i in order {
                 bytes.extend_from_slice(&(i as u64).to_le_bytes());
             }
+        }
+        if masked {
+            // Fixed tag for exact LL radius2 plus a digest of every
+            // allowed predicate; old dense specs have no added bytes.
+            bytes.extend_from_slice(b"circular-ll-r2-008\0");
+            bytes.extend_from_slice(
+                &self
+                    .model
+                    .attention_schedule()
+                    .mask_identity(c)
+                    .expect("validated schedule"),
+            );
         }
         bytes.extend_from_slice(&self.model.initialization_seed().to_le_bytes());
         bytes.extend_from_slice(&self.initial_parameters);
@@ -460,7 +533,11 @@ impl Training {
         }
         let mut work = Work::default();
         for _ in 0..step {
-            work = work.add_batch(&result.model.config, result.batch)?;
+            work = work.add_batch(
+                &result.model.config,
+                result.model.attention_schedule(),
+                result.batch,
+            )?;
         }
         if observed
             != [

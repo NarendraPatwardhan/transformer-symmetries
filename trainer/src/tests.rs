@@ -2275,3 +2275,314 @@ fn revision007_matched_init_only_position_shape_and_checkpoint_compatibility() {
         }
     }
 }
+
+#[test]
+fn revision008_radius_two_forward_gradient_support_and_initial_softmax_restriction() {
+    use crate::data::Target;
+    use crate::model::{AttentionSchedule, AttentionSupport, RoutingRegime, ScoreRegime};
+    use symmetry_oracle::attention_graph::{LayerSupport, mask, masked_softmax};
+    let config = Config {
+        sequence: 8,
+        width: 4,
+        heads: 2,
+        layers: 2,
+        inner: 6,
+        relation: Relation::Ring,
+        position_values: PositionValues::Shared,
+    };
+    let local = AttentionSupport::CircularWindow { radius: 2 };
+    let schedule = AttentionSchedule::TwoLayer([local, local]);
+    let mut dense = Model::new(config.clone(), 819).unwrap();
+    let mut sparse = Model::new_with_schedule(config, 819, schedule).unwrap();
+    dense.initialize_signed_lag_cue(1, 1.5).unwrap();
+    sparse.initialize_signed_lag_cue(1, 1.5).unwrap();
+    same_f32_bits(dense.parameters(), sparse.parameters());
+    let row = Content::new(vec![
+        [0, 15],
+        [3, 12],
+        [4, 2],
+        [5, 11],
+        [8, 3],
+        [15, 7],
+        [9, 0],
+        [1, 14],
+    ])
+    .unwrap();
+    let input = row.values();
+    let (dscore, dbias) = dense.first_layer_raw_scores(&input).unwrap();
+    let (lscore, lbias) = sparse.first_layer_raw_scores(&input).unwrap();
+    same_f32_bits(&dscore, &lscore);
+    same_f32_bits(&dbias, &lbias);
+    let (_, dprob) = dense.predict_with_attention(&input).unwrap();
+    let (actual, lprob) = sparse.predict_with_attention(&input).unwrap();
+    let allowed = mask(LayerSupport::LocalRadiusTwo);
+    for layer in 0..2 {
+        for head in 0..2 {
+            for query in 0..8 {
+                let start = ((layer * 2 + head) * 8 + query) * 8;
+                let restricted = &lprob.probabilities[start..start + 8];
+                close(restricted.iter().map(|&x| f64::from(x)).sum(), 1., 1e-6);
+                for key in 0..8 {
+                    if !allowed[query][key] {
+                        assert_eq!(restricted[key].to_bits(), 0);
+                    }
+                }
+                if layer == 0 {
+                    let full = &dprob.probabilities[start..start + 8];
+                    let logits = std::array::from_fn(|j| {
+                        f64::from(dscore[start + j]) + f64::from(dbias[start + j])
+                    });
+                    let expected = masked_softmax(logits, allowed[query]).unwrap();
+                    let visible_mass = full
+                        .iter()
+                        .enumerate()
+                        .filter(|(j, _)| allowed[query][*j])
+                        .map(|(_, x)| f64::from(*x))
+                        .sum::<f64>();
+                    assert!(visible_mass > 0. && visible_mass < 1.);
+                    assert!(restricted[(query + 1) % 8] > full[(query + 1) % 8]);
+                    for j in 0..8 {
+                        close(f64::from(restricted[j]), expected[j], 2e-6);
+                        if allowed[query][j] {
+                            close(
+                                f64::from(restricted[j]),
+                                f64::from(full[j]) / visible_mass,
+                                2e-6,
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+    let params = sparse
+        .parameters()
+        .iter()
+        .map(|&x| f64::from(x))
+        .collect::<Vec<_>>();
+    for (&a, b) in actual.iter().zip(oracle(&sparse, &params, &input)) {
+        close(f64::from(a), b, 4e-5);
+    }
+    for g in 0..8 {
+        let rotated = row
+            .permute(&(0..8).map(|i| (i + 8 - g) % 8).collect::<Vec<_>>())
+            .unwrap();
+        let output = sparse.predict(&rotated.values()).unwrap();
+        for i in 0..8 {
+            close(
+                f64::from(output[i]),
+                f64::from(actual[(i + 8 - g) % 8]),
+                2e-5,
+            );
+        }
+    }
+    // The full two-hop graph is reachable; this check does NOT assert
+    // absent end-to-end remote-token influence. Only masked pair slots
+    // are invariant, and each denied bias gradient is exactly zero.
+    for target in [
+        Target::MixedForwardReverse,
+        Target::MixedForwardReverseNovel,
+    ] {
+        let labels = target.targets(&row).unwrap();
+        let (_, gradient) = sparse.loss_gradient(&input, &labels).unwrap();
+        let objective = |p: &[f64]| {
+            oracle(&sparse, p, &input)
+                .iter()
+                .zip(&labels)
+                .map(|(x, y)| (x - f64::from(*y)).powi(2))
+                .sum::<f64>()
+                / 8.
+        };
+        for idx in 0..params.len() {
+            let mut plus = params.clone();
+            let mut minus = params.clone();
+            plus[idx] += 1e-5;
+            minus[idx] -= 1e-5;
+            let expected = (objective(&plus) - objective(&minus)) / (2e-5);
+            close(
+                f64::from(gradient[idx]),
+                expected,
+                3e-4 + expected.abs() * 2e-4,
+            );
+        }
+        for layer in 0..2 {
+            let bias = sparse
+                .tensors()
+                .iter()
+                .find(|t| t.name == format!("block/{layer}/bias"))
+                .unwrap();
+            for head in 0..2 {
+                for lag in [3, 4, 5] {
+                    assert_eq!(gradient[bias.range.start + head * 8 + lag], 0.);
+                }
+            }
+        }
+    }
+    let mut changed = sparse.clone();
+    let mut w = changed.parameters().to_vec();
+    for t in changed
+        .tensors()
+        .iter()
+        .filter(|t| t.name.ends_with("/bias"))
+    {
+        for h in 0..2 {
+            for lag in [3, 4, 5] {
+                w[t.range.start + h * 8 + lag] = 1000.;
+            }
+        }
+    }
+    changed.replace_parameters(w).unwrap();
+    same_f32_bits(&actual, &changed.predict(&input).unwrap());
+    assert!(
+        sparse
+            .routing_prediction(&input, RoutingRegime::Identity)
+            .is_err()
+    );
+    assert!(
+        sparse
+            .score_prediction(&dense, &input, ScoreRegime::Identity)
+            .is_err()
+    );
+}
+
+#[test]
+fn revision008_mask_checkpoint_work_resume_and_denied_bias_unchanged() {
+    use crate::{
+        data::Target,
+        model::{AttentionSchedule, AttentionSupport},
+        optimizer::Work,
+    };
+    use sha2::{Digest, Sha256};
+    let config = Config {
+        sequence: 8,
+        width: 4,
+        heads: 2,
+        layers: 2,
+        inner: 6,
+        relation: Relation::Ring,
+        position_values: PositionValues::Shared,
+    };
+    let local = AttentionSupport::CircularWindow { radius: 2 };
+    let schedule = AttentionSchedule::TwoLayer([local, local]);
+    let mut dense = Model::new(config.clone(), 723).unwrap();
+    let mut sparse = Model::new_with_schedule(config.clone(), 723, schedule).unwrap();
+    dense.initialize_signed_lag_cue(1, 1.5).unwrap();
+    sparse.initialize_signed_lag_cue(1, 1.5).unwrap();
+    let mut mask_hash = Sha256::new();
+    mask_hash.update(b"transformer-symmetry:attention-mask:v1\0");
+    mask_hash.update(symmetry_oracle::attention_graph::mask_commitment_bytes(
+        symmetry_oracle::attention_graph::Schedule::LLRadiusTwo,
+        2,
+    ));
+    let expected_mask: [u8; 32] = mask_hash.finalize().into();
+    assert_eq!(schedule.mask_identity(&config).unwrap(), expected_mask);
+    let exact = Config {
+        width: 32,
+        heads: 4,
+        inner: 64,
+        ..config.clone()
+    };
+    let gg = Work::expected(&exact, AttentionSchedule::Dense, 32, 128).unwrap();
+    let ll = Work::expected(&exact, schedule, 32, 128).unwrap();
+    assert_eq!(gg.forward_macs, 573571072);
+    assert_eq!(ll.forward_macs, 560988160);
+    assert_eq!(gg.backward_macs, 2 * gg.forward_macs);
+    assert_eq!(ll.backward_macs, 2 * ll.forward_macs);
+    assert_eq!(ll.processed_examples, 4096);
+    assert_eq!(ll.unique_orbits, 4096);
+    assert!(Work::expected(&exact, schedule, 65, 128).is_err());
+    assert!(Work::expected(&exact, schedule, 32, 4097).is_err());
+    let mut states = Vec::new();
+    for target in [
+        Target::MixedForwardReverse,
+        Target::MixedForwardReverseNovel,
+    ] {
+        let old = Training::new_target(dense.clone(), optimizer(), target, 724, 2, 3).unwrap();
+        let initial = Training::new_target(sparse.clone(), optimizer(), target, 724, 2, 3).unwrap();
+        assert!(initial.encode_checkpoint().starts_with(b"TSCP5:f32-cpu\0"));
+        assert_ne!(initial.fingerprint(), old.fingerprint());
+        assert!(
+            Training::resume_bytes(&old, &initial.encode_checkpoint(), initial.fingerprint())
+                .is_err()
+        );
+        assert!(
+            Training::resume_bytes(&initial, &old.encode_checkpoint(), old.fingerprint()).is_err()
+        );
+        let mut forged = initial.encode_checkpoint();
+        forged.truncate(forged.len() - 32);
+        let tag = b"circular-ll-r2-008\0";
+        let offset = forged.windows(tag.len()).position(|v| v == tag).unwrap() + tag.len();
+        assert_eq!(&forged[offset..offset + 32], &expected_mask);
+        forged[offset] ^= 1;
+        let mut hash = Sha256::new();
+        hash.update(b"transformer-symmetry:training-state:v1\0");
+        hash.update(&forged);
+        let digest: [u8; 32] = hash.finalize().into();
+        forged.extend_from_slice(&digest);
+        assert!(Training::resume_bytes(&initial, &forged, digest).is_err());
+        // Tiny public synthetic correctness update, not scientific run.
+        let mut trained = initial.clone();
+        trained.update().unwrap();
+        assert_eq!(
+            trained.work(),
+            Work::expected(&config, schedule, 2, 1).unwrap()
+        );
+        for t in sparse
+            .tensors()
+            .iter()
+            .filter(|t| t.name.ends_with("/bias"))
+        {
+            for h in 0..2 {
+                for lag in [3, 4, 5] {
+                    let idx = t.range.start + h * 8 + lag;
+                    assert_eq!(
+                        sparse.parameters()[idx].to_bits(),
+                        trained.model().parameters()[idx].to_bits()
+                    );
+                }
+            }
+        }
+        let restored = Training::resume_bytes(
+            &initial,
+            &trained.encode_checkpoint(),
+            trained.fingerprint(),
+        )
+        .unwrap();
+        assert_eq!(restored.encode_checkpoint(), trained.encode_checkpoint());
+        let mut resumed = restored;
+        assert_eq!(
+            resumed.update().unwrap().to_bits(),
+            trained.update().unwrap().to_bits()
+        );
+        assert_eq!(resumed.encode_checkpoint(), trained.encode_checkpoint());
+        states.push(initial);
+    }
+    assert!(
+        Training::resume_bytes(
+            &states[0],
+            &states[1].encode_checkpoint(),
+            states[1].fingerprint()
+        )
+        .is_err()
+    );
+    let wrong = Model::new_with_schedule(
+        config.clone(),
+        723,
+        AttentionSchedule::TwoLayer([local, AttentionSupport::Global]),
+    )
+    .unwrap();
+    assert!(
+        Training::new_target(wrong, optimizer(), Target::MixedForwardReverse, 724, 2, 3).is_err()
+    );
+    assert!(
+        Training::new_target(
+            sparse,
+            optimizer(),
+            Target::MixedForwardReverseRadial,
+            724,
+            2,
+            3
+        )
+        .is_err()
+    );
+}
