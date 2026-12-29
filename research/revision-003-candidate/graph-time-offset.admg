@@ -3,7 +3,8 @@
 # W32=common trained checkpoint. S=assigned withdrawal/retain, C1=late offset.
 # P1=immediate post-switch routing; F1=post-switch prediction;
 # G=aggregate post-switch gradient dynamics, W128=final learned state.
-vertices C0 W0 T B P0 R0 W32 S C1 X P1 V1 H1 F1 G W128 P128 V128 H128 F128 R128 M Y
+# Xe is owner evaluation input; Xt is training stream. F1 never feeds G.
+vertices C0 W0 T B P0 R0 W32 S C1 Xe Xt P1 V1 H1 F1 G W128 P128 V128 H128 F128 R128 M Y
 arrow C0 P0
 arrow W0 P0
 arrow P0 R0
@@ -15,35 +16,35 @@ arrow C0 C1
 arrow S C1
 arrow C1 P1
 arrow W32 P1
-arrow X P1
+arrow Xe P1
 arrow W32 V1
-arrow X V1
+arrow Xe V1
 arrow P1 H1
 arrow V1 H1
 arrow W32 H1
-arrow X H1
+arrow Xe H1
 arrow H1 F1
 arrow W32 F1
-arrow F1 G
 arrow T G
+arrow Xt G
 arrow C1 G
 arrow W32 G
 arrow G W128
 arrow W32 W128
 arrow C1 P128
 arrow W128 P128
-arrow X P128
+arrow Xe P128
 arrow W128 V128
-arrow X V128
+arrow Xe V128
 arrow P128 H128
 arrow V128 H128
 arrow W128 H128
-arrow X H128
+arrow Xe H128
 arrow H128 F128
 arrow W128 F128
 arrow P128 R128
 arrow F128 M
 arrow F128 Y
 arrow T Y
-arrow X M
-arrow X Y
+arrow Xe M
+arrow Xe Y

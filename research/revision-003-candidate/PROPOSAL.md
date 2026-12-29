@@ -194,3 +194,89 @@ Qualitative expected regions and conditional numerical projection
 predictions are appropriate until a reviewed prior-predictive law
 exists. Model portfolio and open alternatives keep their historical
 identities; unquantified uncertainty remains unquantified.
+
+## D. Exact candidate refinement for review (still no acquisition)
+
+The proposed treatment regimes are (K=1,D=+1), (K=1,D=−1), and
+(K=0,D=neutral). D is undefined at K=0; the graph's joint intervention
+does not authorize unsupported Cartesian combinations. Both primed
+models have identical ring orbit basis and beta1.5 initial norm;
+signed lag is slot1 or slot7 in n8. Same content, absolute-value weight,
+teacher and optimizer seeds within each block. Proposed fresh train
+init/data seeds 3301/3302, 3311/3312, 3321/3322 and 3331/3332;
+distinct panel commitments per block, shared across the three arms,
+512 independent fresh development/discovery orbits chosen by owner
+after review. Model receives only input token vectors during training
+and inference; target enters supervised loss, never hidden input,
+position encoding, cue assignment, head conditioning or eval decoder.
+Independent scorer generates its labels from the specified teacher
+and token content only. Holdout verification remains sealed, not used
+as discovery training. Exact teacher formula and cue orientation fixed
+across seeds before outcomes. The shift from a previous pure C teacher
+requires a new typed teacher packet and independent oracle, not mutating
+prior data/metric meanings.
+
+For finite panel, report historical raw M=<f,h+>, new N=<f,h_perp>,
+their (positive definite) 2×2 empirical Gram G and least-squares
+coefficient vector c=G^−1 (M,N). The exact target coefficient is a=(.6,.8)
+even if finite-panel inner products G a differ from a. A numerical
+condition gate (candidate lambda_min(G)≥.5, lambda_max(G)≤1.5)
+protects the coefficient readout; unresolved if failed, no panel
+redraw. Do not equate G with population identity. Use c for the new
+component contrast and retain raw M,N for ontology correspondence.
+The conditional one-direction law is
+c_d(t)=g_t [d^T G a/(d^T G d)] d + leakage_t, independent of actual
+target-label leakage, and its exact finite-panel projection error is
+a^T G a−(d^T G a)^2/(d^T G d). Population numbers in section A are
+special case G=I. These are one-dimensional model predictions, not
+Transformer expressibility/error floors. No empirical G is known to
+proposer before evaluation, so a conditional formula is a prior
+theoretical relation and forecasts are registered before outcomes.
+
+At early checkpoint 1024 fresh examples, primary signed contrasts
+C_plus=c_forward(plus-cue)−c_forward(minus-cue) and
+C_perp=c_reverse_residual(minus-cue)−c_reverse_residual(plus-cue).
+Meaningful direction-specific response: both >.10. Near-null: each
+in [−.10,+.10]. At endpoint 4096, define off-direction coefficient
+L_plus=|c_perp(plus)| and
+L_minus=|sqrt(1−rho²)c_forward(minus)−rho c_perp(minus)|,
+along-direction coefficients Q_plus=c_forward(plus) and
+Q_minus=rho c_forward(minus)+sqrt(1−rho²)c_perp(minus).
+Prospective persistent single-route condition L_plus,L_minus≤.20,
+Q_plus,Q_minus≥.30, and C_plus,C_perp>.10 at endpoint. This is
+deliberately falsifiable and not a hard statement that nonlinear
+models must obey a single route. Joint near-target competence:
+each coefficient within .15 of its corresponding target coefficient
+(.6,.8), and MSE≤.35 on that actual panel. For direction-dependent
+versatile candidate, early C_plus,C_perp>.10 but endpoint each
+within ±.10 and both cue arms jointly competent. For generic
+warm-start candidate, early and endpoint C near-null and simple
+positive loss improvement >.05 relative to zero cue in both primed
+arms at endpoint (otherwise generic warm-start gain is unresolved).
+Add a no-material-learning or open rival for absent competence,
+sign reversal, unexpected mixture, or heterogeneous effects. These
+are heuristic practical regions, not a calibrated probabilistic prior;
+one hypothesis can be consistent on some and discrepant on others.
+Separate learning from manipulation: verify fixed cue initial
+direction mapping and measured oriented selectivity (plus relative
+toward forward, minus toward reverse) before interpreting null;
+candidate directional R0 cue-minus-zero >.10 each. Also verify equal
+weight norm and exact zero-unprimed content initialization. Endpoint
+R trajectories measured same actual profile, not conditioned on for
+treatment effect. No posthoc head, target or checkpoint selection.
+
+Three arms × four blocks = 12 workers, maximum 120s each and 30s
+evaluator each, 16MiB per worker/evaluator stage, ≤64KiB diagnostics;
+proposed aggregate 1440s worker, 360s evaluator, 384MiB output. This
+exceeds current eight-plan native cap deliberately; an exact reviewed
+native epoch scope amendment and tests would be necessary before
+admission, not an implicit change in authority. Candidate only until
+root review and no heavy competing CPU tests. No observed results.
+
+The generic graph allows latent shared initialization P0↔W without
+a direct P0→W route; no need to assert no shared seed variation.
+In the temporal graph Xe is independently held evaluation input
+and Xt the training stream. The immediate evaluation F1 never
+feeds gradient dynamics G. Only W32,C1,T,Xt may drive training
+gradients after the switch; this is intentionally a coarse aggregate
+of subsequent update steps, not an attempt to infer private labels.
