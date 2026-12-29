@@ -162,6 +162,65 @@ impl Teacher {
             .collect())
     }
 }
+/// Typed task identity. Historical Teacher literals, their power-simplex
+/// semantics and their checkpoint encoding stay unchanged. Revision 003
+/// authorizes one fixed, distinct two-template directional mixture at n=8.
+#[derive(Clone, Copy, Debug)]
+pub enum Target {
+    Primary(Teacher),
+    MixedForwardReverse,
+}
+impl Target {
+    pub const MIXED_COEFFICIENTS: [f64; 2] = [3.0 / 5.0, 4.0 / 5.0];
+
+    pub fn validate(self, n: usize) -> Result<(), &'static str> {
+        match self {
+            Self::Primary(teacher) => teacher.validate(n),
+            Self::MixedForwardReverse if n == 8 => Ok(()),
+            Self::MixedForwardReverse => Err("unsupported fixed mixed target sequence length"),
+        }
+    }
+
+    /// The mixed teacher depends only on the content. Neither model,
+    /// initialization cue, routing direction nor predictions are inputs.
+    pub fn targets(self, content: &Content) -> Result<Vec<f32>, &'static str> {
+        self.validate(content.len())?;
+        match self {
+            Self::Primary(teacher) => teacher.targets(content),
+            Self::MixedForwardReverse => {
+                let n = content.len();
+                // Reuse the training-side historical normalized neighbor
+                // mode at ±1. The scorer independently constructs the
+                // ordered-pair coefficient sum rather than calling this.
+                let plus = Teacher {
+                    power: [0.0, 1.0, 0.0],
+                    lag: 1,
+                }
+                .components(content)?;
+                let minus = Teacher {
+                    power: [0.0, 1.0, 0.0],
+                    lag: n - 1,
+                }
+                .components(content)?;
+                let rho = -1.0 / (n - 2) as f64;
+                let scale = (1.0 - rho * rho).sqrt().recip();
+                let [a, b] = Self::MIXED_COEFFICIENTS;
+                let mut target = Vec::with_capacity(n);
+                for (p, m) in plus.into_iter().zip(minus) {
+                    let h_plus = p[1];
+                    let h_perp = (m[1] - rho * h_plus) * scale;
+                    let label = (a * h_plus + b * h_perp) as f32;
+                    if !label.is_finite() {
+                        return Err("nonfinite mixed target");
+                    }
+                    target.push(label);
+                }
+                Ok(target)
+            }
+        }
+    }
+}
+
 /// Reject duplicates of full permutation orbits, not just identical sequences.
 /// Bounded rejection is explicit; no hidden retry after exhaustion.
 #[derive(Clone, Debug)]

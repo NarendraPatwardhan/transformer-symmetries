@@ -991,6 +991,29 @@ impl Model {
         let scales = self.config.relation_scales();
         Ok(self.values(&self.blocks[layer].bias)[head * self.config.slots() + slot] * scales[slot])
     }
+    /// Read the prediction and actual attention probabilities from one
+    /// frozen forward execution, without a second model pass. No target or
+    /// cue identity is supplied to the inference path.
+    pub fn predict_with_attention(
+        &self,
+        input: &[f32],
+    ) -> Result<(Vec<f32>, AttentionProbabilities), &'static str> {
+        let tape = self.forward(input)?;
+        Ok((
+            tape.output,
+            AttentionProbabilities {
+                layers: self.config.layers,
+                heads: self.config.heads,
+                sequence: self.config.sequence,
+                probabilities: tape
+                    .blocks
+                    .into_iter()
+                    .flat_map(|block| block.attention.probability)
+                    .collect(),
+            },
+        ))
+    }
+
     pub fn attention_probabilities(
         &self,
         input: &[f32],

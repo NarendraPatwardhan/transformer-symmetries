@@ -345,3 +345,59 @@ fixed public development content and do not train a scientific model or
 read a protected outcome. This validates the operator implementation in
 the tested configurations, not the causal hypothesis that learned
 directional routing is necessary for performance.
+
+## Revision 003: typed supervised target and actual directional readouts
+
+`Target::MixedForwardReverse` is a distinct, fixed n=8 profile from the
+historical `Teacher` power simplex. The target is .6 times the normalized
+forward centered neighbor mode plus .8 times the independently
+residualized unit reverse mode. `Target::targets` computes those labels
+from content alone, using the training-side historical ±1 teacher
+components. The model input, positional route, hidden states and head
+never receive a target or cue-direction argument. The only use of labels
+is the existing supervised loss and gradient. The independent f64 oracle
+constructs the ordered-pair coefficient sums separately.
+
+`Training::new` remains the historical primary constructor and maps
+directly to `Training::new_target(..., Target::Primary(teacher), ...)`.
+For primary profiles, the TSCP1 specification, target bytes, state
+bytes and digest domain are unchanged. The new mixed profile has a
+TSCP2 prefix and an explicit fixed target tag plus both coefficient
+bit patterns. Resuming requires the same independently frozen typed
+initial state; a mixed checkpoint cannot resume as primary or vice
+versa, and a rehashed coefficient change does not match that state.
+The public zero-update legacy fingerprint was captured before the
+change and checked afterward. A single tiny public supervised optimizer
+fixture compares the actual mixed update to an explicit manual update
+and checks its typed checkpoint replay. This is correctness work, not
+a scientific learning curve.
+
+The two primed arms alter only the existing normalized ring lag
+coordinates, at slot 1 or slot n-1; the third starts with the original
+zero biases. Reflection permutes these coordinates and preserves the
+squared coefficient norm $n\beta^2(1-1/n)$ with $\beta=1.5$. The public
+equal-norm fixture checks the reflected bit patterns, equal total norm,
+zero initialization of the unprimed bias, and bit-identical nonbias
+parameters. In a separate zero-Q/K analytic witness, positive forward
+and reverse selectivity follow the expected directions without changing
+the supervision.
+
+`mixed_panel` emits a **different** typed report rather than relabeling
+historical S/C/A scores. Each frozen input is evaluated once through
+`predict_with_attention`, with prediction and actual forward and reverse
+attention probabilities from that pass. The previous R(+1) implementation
+is retained unchanged; R(-1) uses the reverse neighbor and the same mean
+of remaining nonself neighbors, with per-layer/head and pooled results.
+The independent oracle supplies raw $M,N$, actual finite $2\times2$ Gram,
+its spectrum, and only when the [.5,1.5] gate passes, the least-squares
+coefficients and both template projection error and residual. A finite
+bad Gram is a typed unresolved report retaining all raw observations,
+never a substituted identity Gram or hidden retry.
+
+The mixed-task public tests named `revision003_*` verify the registered
+teacher against the independent reference, checkpoint type and replay,
+the two actual cue directions and common nonbias initialization, the
+independent frozen mixed-panel score, both directional readouts, and
+wrong-scope/duplicate-panel rejection. Runtime capture, reviewed resource
+admission, owner-held panel generation, comparative seed-block evidence
+and prospective prediction evaluation are separate obligations.

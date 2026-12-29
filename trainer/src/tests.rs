@@ -1093,3 +1093,280 @@ fn routing_revision_002_public_panel_matches_existing_score_and_independent_reve
     .unwrap();
     assert!(routing_panel(&single_layer, pure, &panel, Partition::Development).is_err());
 }
+
+#[test]
+fn revision003_fixed_mixed_teacher_matches_independent_content_oracle() {
+    use crate::data::Target;
+    let row = Content::new(vec![
+        [0, 15],
+        [3, 12],
+        [4, 2],
+        [5, 11],
+        [8, 3],
+        [15, 7],
+        [9, 0],
+        [1, 14],
+    ])
+    .unwrap();
+    let target = Target::MixedForwardReverse;
+    let values = row
+        .codes()
+        .iter()
+        .map(|code| code.map(|v| (2.0 * v as f64 - 15.0) / 85.0_f64.sqrt()))
+        .collect::<Vec<_>>();
+    let expected = symmetry_oracle::reference_mixed_target(&values).unwrap();
+    let actual = target.targets(&row).unwrap();
+    for (&a, b) in actual.iter().zip(expected) {
+        close(f64::from(a), b, 3e-7);
+    }
+    let reflected = row.permute(&[0, 7, 6, 5, 4, 3, 2, 1]).unwrap();
+    let reflected_values = reflected
+        .codes()
+        .iter()
+        .map(|code| code.map(|v| (2.0 * v as f64 - 15.0) / 85.0_f64.sqrt()))
+        .collect::<Vec<_>>();
+    let expected = symmetry_oracle::reference_mixed_target(&reflected_values).unwrap();
+    for (&a, b) in target.targets(&reflected).unwrap().iter().zip(expected) {
+        close(f64::from(a), b, 3e-7);
+    }
+    let mut incorrectly_reflected = actual.clone();
+    incorrectly_reflected[1..].reverse();
+    assert_ne!(target.targets(&reflected).unwrap(), incorrectly_reflected);
+    assert!(target.validate(6).is_err());
+    let short = Content::new(vec![[0, 0]; 6]).unwrap();
+    assert!(target.targets(&short).is_err());
+}
+
+#[test]
+fn revision003_legacy_checkpoint_unchanged_and_mixed_replay_is_typed() {
+    use crate::data::Target;
+    use sha2::{Digest, Sha256};
+    let model = Model::new(
+        Config {
+            sequence: 8,
+            width: 4,
+            heads: 2,
+            layers: 2,
+            inner: 6,
+            relation: Relation::Ring,
+            position_values: PositionValues::Absolute,
+        },
+        723,
+    )
+    .unwrap();
+    let primary = Teacher {
+        power: [0.0, 1.0, 0.0],
+        lag: 1,
+    };
+    let opt = optimizer();
+    let old = Training::new(model.clone(), opt, primary, 724, 2, 3).unwrap();
+    assert_eq!(old.encode_checkpoint().len(), 4348);
+    let digest = old
+        .fingerprint()
+        .iter()
+        .map(|b| format!("{b:02x}"))
+        .collect::<String>();
+    // Witness independently captured before editing from the original TSCP1
+    // compiled library, not from this new compatibility branch.
+    assert_eq!(
+        digest,
+        "2ef97a0ffff01d20396bfb43b28acef502204e96330d04645e675c67931281f1"
+    );
+    assert_eq!(
+        old.encode_checkpoint(),
+        Training::new_target(model.clone(), opt, Target::Primary(primary), 724, 2, 3)
+            .unwrap()
+            .encode_checkpoint()
+    );
+
+    let initial =
+        Training::new_target(model.clone(), opt, Target::MixedForwardReverse, 724, 2, 3).unwrap();
+    assert!(initial.encode_checkpoint().starts_with(b"TSCP2:f32-cpu\0"));
+    assert_ne!(initial.fingerprint(), old.fingerprint());
+    assert!(Training::resume_bytes(&initial, &old.encode_checkpoint(), old.fingerprint()).is_err());
+    assert!(
+        Training::resume_bytes(&old, &initial.encode_checkpoint(), initial.fingerprint()).is_err()
+    );
+    // An attacker may recompute the integrity hash; the independently fixed
+    // target specification still rejects a changed coefficient.
+    let mut forged = initial.encode_checkpoint();
+    forged.truncate(forged.len() - 32);
+    let tag = b"directional-mixture-003\0";
+    let offset = forged.windows(tag.len()).position(|v| v == tag).unwrap() + tag.len();
+    forged[offset..offset + 8].copy_from_slice(&0.5_f64.to_bits().to_le_bytes());
+    let mut hash = Sha256::new();
+    hash.update(b"transformer-symmetry:training-state:v1\0");
+    hash.update(&forged);
+    let forged_digest: [u8; 32] = hash.finalize().into();
+    forged.extend_from_slice(&forged_digest);
+    assert!(Training::resume_bytes(&initial, &forged, forged_digest).is_err());
+
+    // One small deterministic public optimizer correctness update, not a
+    // scientific training run. Compare an explicit manual supervised update.
+    let mut direct_model = model;
+    let mut direct_adam = AdamW::new(&direct_model, opt).unwrap();
+    let mut dataset = Dataset::new(8, Partition::Train, 724).unwrap();
+    let mut gradient = vec![0.0; direct_model.active_parameters()];
+    let mut direct_loss = 0.0;
+    for _ in 0..2 {
+        let row = dataset.next().unwrap();
+        let label = Target::MixedForwardReverse.targets(&row).unwrap();
+        let (loss, g) = direct_model.loss_gradient(&row.values(), &label).unwrap();
+        direct_loss += loss / 2.0;
+        for (sum, value) in gradient.iter_mut().zip(g) {
+            *sum += value / 2.0;
+        }
+    }
+    direct_adam.update(&mut direct_model, &gradient).unwrap();
+    let mut trained = initial.clone();
+    assert_eq!(trained.update().unwrap().to_bits(), direct_loss.to_bits());
+    same_f32_bits(trained.model().parameters(), direct_model.parameters());
+    assert!(matches!(trained.target(), Target::MixedForwardReverse));
+    let bytes = trained.encode_checkpoint();
+    let resumed = Training::resume_bytes(&initial, &bytes, trained.fingerprint()).unwrap();
+    assert_eq!(resumed.encode_checkpoint(), bytes);
+    assert!(matches!(resumed.target(), Target::MixedForwardReverse));
+}
+
+#[test]
+fn revision003_signed_cues_equal_norm_and_actual_both_direction_selectivity() {
+    use crate::evaluation::directional_two_way_trace;
+    let n = 8;
+    let mut zero = Model::new(
+        Config {
+            sequence: n,
+            width: 4,
+            heads: 2,
+            layers: 2,
+            inner: 6,
+            relation: Relation::Ring,
+            position_values: PositionValues::Absolute,
+        },
+        726,
+    )
+    .unwrap();
+    let mut plus = zero.clone();
+    let mut minus = zero.clone();
+    plus.initialize_signed_lag_cue(1, 1.5).unwrap();
+    minus.initialize_signed_lag_cue(n - 1, 1.5).unwrap();
+    for tensor in zero.tensors() {
+        let z = &zero.parameters()[tensor.range.clone()];
+        let p = &plus.parameters()[tensor.range.clone()];
+        let m = &minus.parameters()[tensor.range.clone()];
+        if tensor.name.ends_with("/bias") {
+            assert!(z.iter().all(|v| *v == 0.0));
+            for (p, m) in p.chunks_exact(n).zip(m.chunks_exact(n)) {
+                for slot in 0..n {
+                    assert_eq!(p[slot].to_bits(), m[(n - slot) % n].to_bits());
+                }
+                let pn = p.iter().map(|&v| f64::from(v).powi(2)).sum::<f64>();
+                let mn = m.iter().map(|&v| f64::from(v).powi(2)).sum::<f64>();
+                close(pn, mn, 1e-10);
+                close(pn, n as f64 * 1.5 * 1.5 * (1.0 - 1.0 / n as f64), 2e-6);
+            }
+        } else {
+            same_f32_bits(z, p);
+            same_f32_bits(z, m);
+        }
+    }
+
+    // Analytic probability witness from zero score content, in both layers.
+    for model in [&mut zero, &mut plus, &mut minus] {
+        let mut params = model.parameters().to_vec();
+        for tensor in model.tensors() {
+            if tensor.name.ends_with("/q") || tensor.name.ends_with("/k") {
+                params[tensor.range.clone()].fill(0.0);
+            }
+        }
+        model.replace_parameters(params).unwrap();
+    }
+    let input = vec![0.2; n * 2];
+    let (z_f, z_r) =
+        directional_two_way_trace(&zero.attention_probabilities(&input).unwrap()).unwrap();
+    let (p_f, p_r) =
+        directional_two_way_trace(&plus.attention_probabilities(&input).unwrap()).unwrap();
+    let (m_f, m_r) =
+        directional_two_way_trace(&minus.attention_probabilities(&input).unwrap()).unwrap();
+    let exp = 1.5_f64.exp();
+    let delta = (exp - 1.0) / (exp + 7.0);
+    for value in z_f.per_layer_head.into_iter().chain(z_r.per_layer_head) {
+        close(value, 0.0, 1e-7);
+    }
+    for value in p_f.per_layer_head.into_iter().chain(m_r.per_layer_head) {
+        close(value, delta, 2e-7);
+    }
+    for value in p_r.per_layer_head.into_iter().chain(m_f.per_layer_head) {
+        close(value, -delta / (n - 2) as f64, 2e-7);
+    }
+}
+
+#[test]
+fn revision003_mixed_panel_public_scope_and_distinct_readouts() {
+    use crate::evaluation::{directional_two_way_trace, mixed_panel};
+    use symmetry_oracle::{PanelExample, score_mixed_panel};
+    let (model, _) = public_routing_fixture();
+    let mut data = Dataset::new(8, Partition::Development, 728).unwrap();
+    let panel = (0..12).map(|_| data.next().unwrap()).collect::<Vec<_>>();
+    let actual = mixed_panel(&model, &panel, Partition::Development).unwrap();
+    let tokens = panel
+        .iter()
+        .map(|row| {
+            row.codes()
+                .iter()
+                .map(|code| code.map(|v| (2.0 * v as f64 - 15.0) / 85.0_f64.sqrt()))
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let mut predictions = Vec::new();
+    let mut forward = 0.0;
+    let mut reverse = 0.0;
+    for row in &panel {
+        let input = row.values();
+        let (prediction, trace) = model.predict_with_attention(&input).unwrap();
+        same_f32_bits(&prediction, &model.predict(&input).unwrap());
+        same_f32_bits(
+            &trace.probabilities,
+            &model.attention_probabilities(&input).unwrap().probabilities,
+        );
+        let (p, m) = directional_two_way_trace(&trace).unwrap();
+        forward += p.grand_mean;
+        reverse += m.grand_mean;
+        predictions.push(prediction.into_iter().map(f64::from).collect::<Vec<_>>());
+    }
+    let inputs = tokens
+        .iter()
+        .zip(&predictions)
+        .map(|(tokens, predictions)| PanelExample {
+            tokens,
+            predictions,
+        })
+        .collect::<Vec<_>>();
+    let expected = score_mixed_panel(&inputs).unwrap();
+    assert_eq!(actual.metrics.mse, expected.mse);
+    assert_eq!(actual.metrics.raw_inner, expected.raw_inner);
+    assert_eq!(actual.metrics.gram, expected.gram);
+    assert_eq!(actual.metrics.gram_eigenvalues, expected.gram_eigenvalues);
+    assert_eq!(actual.metrics.coefficients, expected.coefficients);
+    assert_eq!(actual.metrics.template_error, expected.template_error);
+    assert_eq!(actual.metrics.template_residual, expected.template_residual);
+    close(
+        actual.selectivity_forward.grand_mean,
+        forward / panel.len() as f64,
+        1e-12,
+    );
+    close(
+        actual.selectivity_reverse.grand_mean,
+        reverse / panel.len() as f64,
+        1e-12,
+    );
+    assert!(mixed_panel(&model, &panel, Partition::Train).is_err());
+    assert!(mixed_panel(&model, &panel, Partition::Discovery).is_err());
+    assert!(
+        mixed_panel(
+            &model,
+            &[panel[0].clone(), panel[0].clone()],
+            Partition::Development
+        )
+        .is_err()
+    );
+}

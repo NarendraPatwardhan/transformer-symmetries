@@ -555,3 +555,223 @@ mod validation {
         );
     }
 }
+
+/// Revision-003's **fixed** two-dimensional target profile. This is separate
+/// from the historical three-mode power simplex: the second component is
+/// the orthogonal reverse residual and is not h_A.
+pub const MIXED_FORWARD_REVERSE_COEFFICIENTS: [f64; 2] = [3.0 / 5.0, 4.0 / 5.0];
+
+/// Independently form [h_plus, h_perp] by explicit coefficient sums.
+/// h_minus uses the reverse neighbor; h_perp removes its population
+/// overlap rho = -1/(n-2) with h_plus and normalizes the residual.
+pub fn reference_mixed_modes(tokens: &[[f64; 2]]) -> Result<Vec<[f64; 2]>, OracleError> {
+    let n = tokens.len();
+    check_sequence_len(n)?;
+    if tokens.iter().flatten().any(|value| !value.is_finite()) {
+        return Err(OracleError::NonFiniteInput);
+    }
+    let off = -(1.0 / (n - 1) as f64);
+    let scale = ((n - 1) as f64 / (n - 2) as f64).sqrt();
+    let rho = -1.0 / (n - 2) as f64;
+    let residual_scale = (1.0 - rho * rho).sqrt().recip();
+
+    let mut modes = Vec::with_capacity(n);
+    for (i, &[u_i, _]) in tokens.iter().enumerate() {
+        let oriented = |neighbor: usize| {
+            let weighted_sum = tokens
+                .iter()
+                .enumerate()
+                .filter(|(j, _)| *j != i)
+                .map(|(j, row)| {
+                    let coefficient = if j == neighbor { 1.0 + off } else { off };
+                    coefficient * row[1]
+                })
+                .sum::<f64>();
+            u_i * weighted_sum * scale
+        };
+        let plus = oriented((i + 1) % n);
+        let minus = oriented((i + n - 1) % n);
+        modes.push([plus, (minus - rho * plus) * residual_scale]);
+    }
+    require_finite(modes.iter().flatten().copied())?;
+    Ok(modes)
+}
+
+/// Fixed novel labels, determined only by the input content and the typed
+/// target. There is no cue-direction, architecture or fitted model input.
+pub fn reference_mixed_target(tokens: &[[f64; 2]]) -> Result<Vec<f64>, OracleError> {
+    let labels: Vec<_> = reference_mixed_modes(tokens)?
+        .into_iter()
+        .map(mixed_target_from_modes)
+        .collect();
+    require_finite(labels.iter().copied())?;
+    Ok(labels)
+}
+
+fn mixed_target_from_modes(mode: [f64; 2]) -> f64 {
+    mode[0] * MIXED_FORWARD_REVERSE_COEFFICIENTS[0]
+        + mode[1] * MIXED_FORWARD_REVERSE_COEFFICIENTS[1]
+}
+
+/// A distinct report for the fixed revision-003 two-template task. The raw
+/// inner products are M,N; c = G^-1 (M,N) is reported only when the actual
+/// panel satisfies the predeclared spectrum gate.
+#[derive(Clone, Debug)]
+pub struct MixedPanelMetrics {
+    pub examples: usize,
+    pub token_count: usize,
+    pub mse: f64,
+    pub target_mean: f64,
+    pub target_power: f64,
+    pub target_variance: f64,
+    pub prediction_mean: f64,
+    pub prediction_power: f64,
+    pub prediction_variance: f64,
+    pub raw_inner: [f64; 2],
+    pub gram: [[f64; 2]; 2],
+    /// In increasing order.
+    pub gram_eigenvalues: [f64; 2],
+    /// Undefined when either eigenvalue violates [.5, 1.5]. Raw metrics
+    /// above remain available so failure is an unresolved observation,
+    /// not a reason to redraw the panel or fabricate a coefficient.
+    pub coefficients: Option<[f64; 2]>,
+    /// Direct mean square of f - H c (H = the two evaluated templates).
+    pub template_residual: Option<f64>,
+    /// Direct mean square of H c - y = H(c-a), on this actual panel.
+    pub template_error: Option<f64>,
+}
+
+// Symmetric 2x2 spectrum and inverse applied to the observed inner vector.
+// Use midpoint + hypot for the eigenvalues and the closed-form inverse only
+// after the condition gate. No regularized/pseudoinverse fallback.
+fn mixed_gram_coefficients(
+    gram: [[f64; 2]; 2],
+    inner: [f64; 2],
+) -> Result<([f64; 2], Option<[f64; 2]>), OracleError> {
+    require_finite(gram.into_iter().flatten())?;
+    require_finite(inner)?;
+    let midpoint = 0.5 * (gram[0][0] + gram[1][1]);
+    let spread = (0.5 * (gram[0][0] - gram[1][1])).hypot(gram[0][1]);
+    let eigenvalues = [midpoint - spread, midpoint + spread];
+    require_finite(eigenvalues)?;
+    if eigenvalues[0] < 0.5 || eigenvalues[1] > 1.5 {
+        return Ok((eigenvalues, None));
+    }
+
+    let determinant = gram[0][0] * gram[1][1] - gram[0][1] * gram[1][0];
+    let coefficients = [
+        (gram[1][1] * inner[0] - gram[0][1] * inner[1]) / determinant,
+        (gram[0][0] * inner[1] - gram[1][0] * inner[0]) / determinant,
+    ];
+    require_finite(coefficients)?;
+    Ok((eigenvalues, Some(coefficients)))
+}
+
+/// Independently evaluate captured predictions on the same labels, and
+/// retain actual finite-panel Gram rather than assuming population identity.
+/// The panel scorer does not accept supplied labels, coefficients or fitted
+/// teacher statistics from the trainer. Empty, malformed or nonfinite data
+/// remain errors; a finite but ill-conditioned Gram is explicitly unresolved.
+pub fn score_mixed_panel(panel: &[PanelExample<'_>]) -> Result<MixedPanelMetrics, OracleError> {
+    let n = panel.first().ok_or(OracleError::EmptyPanel)?.tokens.len();
+    check_sequence_len(n)?;
+    let token_count = panel
+        .len()
+        .checked_mul(n)
+        .ok_or(OracleError::NonFiniteMetric)?;
+    let mut rows = Vec::with_capacity(token_count);
+    let mut target_sum = 0.0;
+    let mut target_power = 0.0;
+    let mut prediction_sum = 0.0;
+    let mut prediction_power = 0.0;
+    let mut mse = 0.0;
+    let mut inner = [0.0; 2];
+    let mut gram_diagonal = [0.0; 2];
+    let mut gram_cross = 0.0;
+    for example in panel {
+        if example.tokens.len() != n {
+            return Err(OracleError::MixedSequenceLengths);
+        }
+        if example.predictions.len() != n {
+            return Err(OracleError::PredictionShape);
+        }
+        require_finite(example.predictions.iter().copied())
+            .map_err(|_| OracleError::NonFinitePrediction)?;
+        for (&prediction, mode) in example
+            .predictions
+            .iter()
+            .zip(reference_mixed_modes(example.tokens)?)
+        {
+            let target = mixed_target_from_modes(mode);
+            require_finite([target])?;
+            target_sum += target;
+            target_power += target * target;
+            prediction_sum += prediction;
+            prediction_power += prediction * prediction;
+            mse += (prediction - target).powi(2);
+            for j in 0..2 {
+                inner[j] += prediction * mode[j];
+                gram_diagonal[j] += mode[j] * mode[j];
+            }
+            gram_cross += mode[0] * mode[1];
+            rows.push((prediction, target, mode));
+        }
+    }
+
+    let scale = (token_count as f64).recip();
+    let target_mean = target_sum * scale;
+    let prediction_mean = prediction_sum * scale;
+    let raw_inner = inner.map(|value| value * scale);
+    let gram = [
+        [gram_diagonal[0] * scale, gram_cross * scale],
+        [gram_cross * scale, gram_diagonal[1] * scale],
+    ];
+    let (gram_eigenvalues, coefficients) = mixed_gram_coefficients(gram, raw_inner)?;
+    let mut target_variance = 0.0;
+    let mut prediction_variance = 0.0;
+    let mut residual = 0.0;
+    let mut template_error = 0.0;
+    for (prediction, target, mode) in rows {
+        target_variance += (target - target_mean).powi(2);
+        prediction_variance += (prediction - prediction_mean).powi(2);
+        if let Some(c) = coefficients {
+            let projected = c[0] * mode[0] + c[1] * mode[1];
+            residual += (prediction - projected).powi(2);
+            template_error += (projected - target).powi(2);
+        }
+    }
+
+    let report = MixedPanelMetrics {
+        examples: panel.len(),
+        token_count,
+        mse: mse * scale,
+        target_mean,
+        target_power: target_power * scale,
+        target_variance: target_variance * scale,
+        prediction_mean,
+        prediction_power: prediction_power * scale,
+        prediction_variance: prediction_variance * scale,
+        raw_inner,
+        gram,
+        gram_eigenvalues,
+        coefficients,
+        template_residual: coefficients.map(|_| residual * scale),
+        template_error: coefficients.map(|_| template_error * scale),
+    };
+    require_finite([
+        report.mse,
+        report.target_mean,
+        report.target_power,
+        report.target_variance,
+        report.prediction_mean,
+        report.prediction_power,
+        report.prediction_variance,
+    ])?;
+    require_finite(
+        report
+            .template_residual
+            .into_iter()
+            .chain(report.template_error),
+    )?;
+    Ok(report)
+}

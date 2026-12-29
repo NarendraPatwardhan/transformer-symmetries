@@ -156,3 +156,63 @@ rustc --edition=2024 --test -D warnings oracle/lib.rs -o /tmp/symmetry_oracle_te
 ```
 
 No scientific training is performed by either test entry point.
+
+## 6. Revision 003: fixed directional mixture and an observed Gram
+
+Revision 003 does not extend the historical power simplex. It introduces
+the separately typed fixed target
+
+$$y=\tfrac35 h_+ + \tfrac45 h_\perp,\qquad
+h_\perp=(h_- - \rho h_+)/\sqrt{1-\rho^2},\quad
+\rho=-1/(n-2).$$
+
+Here $h_+$ is the existing normalized centered forward-neighbor mode;
+$h_-$ reverses only the neighbor. The independent
+`reference_mixed_modes` uses explicit ordered-pair coefficient sums.
+`reference_mixed_target` uses the fixed coefficients; it receives content
+only, no cue, architecture, trainer labels, or predictions.
+
+`revision003_exact_reverse_residual_and_population_reflection` computes
+the raw rational centered forward and reverse matrices, exhaustively
+enumerates all 4096 Rademacher inputs at n=6, and checks their population
+overlap and residual orthogonality using actual outputs. It then
+independently normalizes these exact matrices and compares their
+components with the f64 reference for every input. Under reflection,
+the two-mode coordinate action is
+
+$$ (h_+,h_\perp)\mapsto
+(\rho h_+ + \sqrt{1-\rho^2}h_\perp,\
+ \sqrt{1-\rho^2}h_+ -\rho h_\perp) $$
+
+together with the spatial row permutation. This is a transform of the
+**basis**, not permission to reflect labels of an incompatible fixed
+mixture.
+
+A captured prediction on an actual finite panel supplies inner products
+$z=(M,N)$ and the symmetric empirical Gram $G$. In
+`score_mixed_panel` the eigenvalues use the closed 2x2 expression
+$(G_{00}+G_{11})/2 \pm \mathrm{hypot}((G_{00}-G_{11})/2,G_{01})$.
+Only when both eigenvalues lie in the closed interval [0.5, 1.5] is
+$c=G^{-1}z$ evaluated. No ridge/pseudoinverse, renormalized label or panel
+redraw silently changes the task. A finite failed gate retains loss,
+means, powers, variances, raw inners and Gram, with coefficients and
+projection metrics explicitly absent.
+
+Let $H$ be the two already evaluated template columns. The implementation
+measures the two squared terms directly,
+
+$$\|f-y\|^2=\|f-Hc\|^2+\|H(c-a)\|^2,\quad a=(.6,.8),$$
+
+where equality holds for least-squares coordinates on the actual panel.
+The reweighted public finite fixture in
+`revision003_finite_nonidentity_gram_recovers_coordinates_and_projection_residual`
+has a nonzero Gram cross-term and a known off-template constant residual.
+It recovers the known coefficients, distinguishes raw inner products
+from coordinates, and checks both squared terms. It also checks the
+one-direction candidate projection formula against direct scored
+predictions. This is a conditional mathematical relation, not evidence
+that the trained Transformer is restricted to that circuit.
+`revision003_gram_gate_reports_finite_raw_data_without_invalid_coordinates`
+checks inclusive spectrum boundaries, out-of-range and singular Gram,
+and malformed/nonfinite prediction rejection. These are public numeric
+and exact finite witnesses, not scientific outcomes.

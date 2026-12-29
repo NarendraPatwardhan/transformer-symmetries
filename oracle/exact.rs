@@ -702,3 +702,232 @@ fn ts_sym_07_candidate_integer_grid_has_the_declared_exact_moments() {
         .sum();
     assert_eq!(Q::new(pair_products, 16 * 16), ZERO);
 }
+
+#[test]
+fn revision003_exact_reverse_residual_and_population_reflection() {
+    use super::{MIXED_FORWARD_REVERSE_COEFFICIENTS, reference_mixed_modes, score_mixed_panel};
+    let centered = |distance| {
+        matrix(|i, j| {
+            if i == j {
+                ZERO
+            } else {
+                (if j == (i + distance) % N { ONE } else { ZERO }) - Q::new(1, (N - 1) as i128)
+            }
+        })
+    };
+    let plus = centered(1);
+    let minus = centered(N - 1);
+    let raw = exact_population_gram(&[plus, minus]);
+    assert_eq!(raw[0][0], Q::new(4, 5));
+    assert_eq!(raw[1][1], raw[0][0]);
+    assert_eq!(raw[0][1], Q::new(-1, 5));
+    let rho = raw[0][1] / raw[0][0];
+    assert_eq!(rho, Q::new(-1, 4));
+    let perpendicular = difference(&minus, &scale(rho, &plus));
+    let norm = exact_population_gram(&[plus, perpendicular]);
+    assert_eq!(norm[0][1], ZERO);
+    assert_eq!(norm[1][1], raw[0][0] * (ONE - rho * rho));
+    assert_eq!(transpose_action(Permutation::reflection(0), &plus), minus);
+
+    let scale_plus = norm[0][0].float().sqrt().recip();
+    let scale_perp = norm[1][1].float().sqrt().recip();
+    let r = rho.float();
+    let t = (1.0 - r * r).sqrt();
+    let [a, b] = MIXED_FORWARD_REVERSE_COEFFICIENTS;
+    let mut inputs = Vec::new();
+    let mut labels = Vec::new();
+    for bits in 0..ASSIGNMENTS {
+        let (u, v) = rademacher_input(bits);
+        let tokens: [[f64; 2]; N] = std::array::from_fn(|i| [u[i] as f64, v[i] as f64]);
+        let raw_plus = evaluate(&plus, u, v);
+        let raw_perp = evaluate(&perpendicular, u, v);
+        let exact_modes: [[f64; 2]; N] = std::array::from_fn(|i| {
+            [
+                raw_plus[i].float() * scale_plus,
+                raw_perp[i].float() * scale_perp,
+            ]
+        });
+        let actual = reference_mixed_modes(&tokens).unwrap();
+        let reflected = reference_mixed_modes(&Permutation::reflection(0).act(tokens)).unwrap();
+        for i in 0..N {
+            near(actual[i][0], exact_modes[i][0]);
+            near(actual[i][1], exact_modes[i][1]);
+            let [p, q] = exact_modes[(N - i) % N];
+            near(reflected[i][0], r * p + t * q);
+            near(reflected[i][1], t * p - r * q);
+        }
+        let target: [f64; N] = exact_modes.map(|[p, q]| a * p + b * q);
+        inputs.push(tokens);
+        labels.push(target);
+    }
+    let panel: Vec<_> = inputs
+        .iter()
+        .zip(&labels)
+        .map(|(tokens, predictions)| PanelExample {
+            tokens,
+            predictions,
+        })
+        .collect();
+    let score = score_mixed_panel(&panel).unwrap();
+    near(score.mse, 0.0);
+    near(score.target_mean, 0.0);
+    near(score.target_power, 1.0);
+    near(score.target_variance, 1.0);
+    let c = score.coefficients.unwrap();
+    near(c[0], a);
+    near(c[1], b);
+    near(score.raw_inner[0], a);
+    near(score.raw_inner[1], b);
+    near(score.gram[0][0], 1.0);
+    near(score.gram[0][1], 0.0);
+    near(score.gram[1][1], 1.0);
+    near(score.template_residual.unwrap(), 0.0);
+    near(score.template_error.unwrap(), 0.0);
+}
+
+#[test]
+fn revision003_finite_nonidentity_gram_recovers_coordinates_and_projection_residual() {
+    use super::{reference_mixed_modes, score_mixed_panel};
+    // Deliberately nonuniform public fixture, not a held-out set: reweight
+    // v0=v1 while preserving all u sign patterns. A constant is orthogonal.
+    let mut inputs = Vec::new();
+    let mut outputs = Vec::new();
+    let expected_coefficients = [0.2, -0.4];
+    for bits in 0..ASSIGNMENTS {
+        let (u, v) = rademacher_input(bits);
+        let tokens: [[f64; 2]; N] = std::array::from_fn(|i| [u[i] as f64, v[i] as f64]);
+        let modes = reference_mixed_modes(&tokens).unwrap();
+        let prediction: [f64; N] = std::array::from_fn(|i| {
+            expected_coefficients[0] * modes[i][0] + expected_coefficients[1] * modes[i][1] + 0.3
+        });
+        for _ in 0..if v[0] == v[1] { 2 } else { 1 } {
+            inputs.push(tokens);
+            outputs.push(prediction);
+        }
+    }
+    let panel: Vec<_> = inputs
+        .iter()
+        .zip(&outputs)
+        .map(|(tokens, predictions)| PanelExample {
+            tokens,
+            predictions,
+        })
+        .collect();
+    let score = score_mixed_panel(&panel).unwrap();
+    assert!(score.gram[0][1].abs() > 1e-4);
+    let c = score.coefficients.unwrap();
+    near(c[0], expected_coefficients[0]);
+    near(c[1], expected_coefficients[1]);
+    assert!((score.raw_inner[0] - c[0]).abs() > 1e-4);
+    for i in 0..2 {
+        near(
+            score.raw_inner[i],
+            score.gram[i][0] * c[0] + score.gram[i][1] * c[1],
+        );
+    }
+    near(score.template_residual.unwrap(), 0.09);
+    let delta = [c[0] - 0.6, c[1] - 0.8];
+    let expected_template_error = (0..2)
+        .map(|i| {
+            (0..2)
+                .map(|j| delta[i] * score.gram[i][j] * delta[j])
+                .sum::<f64>()
+        })
+        .sum::<f64>();
+    near(score.template_error.unwrap(), expected_template_error);
+    near(
+        score.mse,
+        score.template_error.unwrap() + score.template_residual.unwrap(),
+    );
+
+    // Verify finite-panel candidate one-direction projection prediction,
+    // not a Transformer expressibility floor.
+    let rho = -1.0 / (N - 2) as f64;
+    let direction = [rho, (1.0 - rho * rho).sqrt()];
+    let a = [0.6, 0.8];
+    let dot_g = |x: [f64; 2], y: [f64; 2]| {
+        (0..2)
+            .map(|i| (0..2).map(|j| x[i] * score.gram[i][j] * y[j]).sum::<f64>())
+            .sum::<f64>()
+    };
+    let gain = dot_g(direction, a) / dot_g(direction, direction);
+    let expected_loss = dot_g(a, a) - dot_g(direction, a).powi(2) / dot_g(direction, direction);
+    let prediction = inputs
+        .iter()
+        .map(|tokens| {
+            reference_mixed_modes(tokens)
+                .unwrap()
+                .into_iter()
+                .map(|[p, q]| gain * (direction[0] * p + direction[1] * q))
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let projection_panel = inputs
+        .iter()
+        .zip(&prediction)
+        .map(|(tokens, predictions)| PanelExample {
+            tokens,
+            predictions,
+        })
+        .collect::<Vec<_>>();
+    let projected = score_mixed_panel(&projection_panel).unwrap();
+    near(projected.mse, expected_loss);
+    near(projected.coefficients.unwrap()[0], gain * direction[0]);
+    near(projected.coefficients.unwrap()[1], gain * direction[1]);
+}
+
+#[test]
+fn revision003_gram_gate_reports_finite_raw_data_without_invalid_coordinates() {
+    use super::{mixed_gram_coefficients, score_mixed_panel};
+    let (e, c) = mixed_gram_coefficients([[0.5, 0.0], [0.0, 1.5]], [0.3, 1.2]).unwrap();
+    assert_eq!(e, [0.5, 1.5]);
+    let c = c.unwrap();
+    near(c[0], 0.6);
+    near(c[1], 0.8);
+    assert!(
+        mixed_gram_coefficients([[0.499, 0.0], [0.0, 1.0]], [0.0, 0.0])
+            .unwrap()
+            .1
+            .is_none()
+    );
+    assert!(
+        mixed_gram_coefficients([[1.0, 0.0], [0.0, 1.501]], [0.0, 0.0])
+            .unwrap()
+            .1
+            .is_none()
+    );
+    assert!(mixed_gram_coefficients([[f64::NAN, 0.0], [0.0, 1.0]], [0.0, 0.0]).is_err());
+    let tokens = [[1.0, 1.0]; N];
+    let predictions = [1.0; N];
+    let report = score_mixed_panel(&[PanelExample {
+        tokens: &tokens,
+        predictions: &predictions,
+    }])
+    .unwrap();
+    near(report.mse, 1.0);
+    near(report.target_power, 0.0);
+    near(report.prediction_power, 1.0);
+    for v in report.gram.into_iter().flatten() {
+        near(v, 0.0);
+    }
+    assert!(report.coefficients.is_none());
+    assert!(report.template_error.is_none());
+    assert!(report.template_residual.is_none());
+    assert_eq!(
+        score_mixed_panel(&[PanelExample {
+            tokens: &tokens,
+            predictions: &predictions[..N - 1]
+        }])
+        .unwrap_err(),
+        super::OracleError::PredictionShape
+    );
+    let nonfinite = [f64::INFINITY; N];
+    assert_eq!(
+        score_mixed_panel(&[PanelExample {
+            tokens: &tokens,
+            predictions: &nonfinite
+        }])
+        .unwrap_err(),
+        super::OracleError::NonFinitePrediction
+    );
+}

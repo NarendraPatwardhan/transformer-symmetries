@@ -557,3 +557,122 @@ pub fn routing_panel(
         compensation_max_rel,
     })
 }
+
+/// Measured R(+1), R(-1) on the same actual frozen attention tensors.
+/// The existing forward metric is deliberately reused unchanged. The reverse
+/// measure substitutes only the reverse neighbor in the same definition.
+pub fn directional_two_way_trace(
+    trace: &crate::model::AttentionProbabilities,
+) -> Result<(DirectionalSelectivity, DirectionalSelectivity), &'static str> {
+    let forward = directional_trace(trace)?;
+    // directional_trace already verifies the full tensor shape and all rows.
+    let n = trace.sequence;
+    let mut reverse_means = Vec::with_capacity(trace.layers * trace.heads);
+    for head in trace.probabilities.chunks_exact(n * n) {
+        let mut sum = 0.0;
+        for (i, row) in head.chunks_exact(n).enumerate() {
+            let neighbor = (i + n - 1) % n;
+            let alternatives = row
+                .iter()
+                .enumerate()
+                .filter(|(j, _)| *j != i && *j != neighbor)
+                .map(|(_, &v)| f64::from(v))
+                .sum::<f64>()
+                / (n - 2) as f64;
+            sum += f64::from(row[neighbor]) - alternatives;
+        }
+        reverse_means.push(sum / n as f64);
+    }
+    let grand_mean = reverse_means.iter().sum::<f64>() / reverse_means.len() as f64;
+    let reverse = DirectionalSelectivity {
+        grand_mean,
+        per_layer_head: reverse_means,
+    };
+    Ok((forward, reverse))
+}
+
+/// Distinct revision-003 evaluation profile. Never re-use a historical
+/// three-mode PanelMetrics row for these component measurements.
+#[derive(Clone, Debug)]
+pub struct MixedPanel {
+    pub metrics: symmetry_oracle::MixedPanelMetrics,
+    pub selectivity_forward: DirectionalSelectivity,
+    pub selectivity_reverse: DirectionalSelectivity,
+}
+
+/// Score fixed mixed-task predictions from independent content labels and
+/// actual finite Gram. If the spectrum gate fails, raw metrics and both
+/// actual selectivities remain meaningful, but coefficient/template
+/// projection fields are None. No panel redraw is hidden in this function.
+pub fn mixed_panel(
+    model: &Model,
+    panel: &[Content],
+    partition: Partition,
+) -> Result<MixedPanel, &'static str> {
+    use crate::data::Target;
+    if panel.is_empty()
+        || !matches!(
+            partition,
+            Partition::Development | Partition::Discovery | Partition::SealedVerification
+        )
+    {
+        return Err("invalid mixed-panel scope");
+    }
+    let n = model.config().sequence;
+    Target::MixedForwardReverse.validate(n)?;
+    let mut keys = BTreeSet::new();
+    let mut tokens = Vec::with_capacity(panel.len());
+    let mut predictions = Vec::with_capacity(panel.len());
+    let head_count = model.config().layers * model.config().heads;
+    let mut forward_sums = vec![0.0; head_count];
+    let mut reverse_sums = vec![0.0; head_count];
+
+    for row in panel {
+        if row.len() != n || !row.belongs_to(partition) || !keys.insert(row.orbit_key()) {
+            return Err("invalid mixed-panel orbit");
+        }
+        tokens.push(
+            row.codes()
+                .iter()
+                .map(|code| code.map(|v| (2.0 * v as f64 - 15.0) / 85.0_f64.sqrt()))
+                .collect::<Vec<_>>(),
+        );
+
+        // One deterministic frozen forward per row supplies predictions
+        // and both directional traces from the same calculation.
+        let (prediction, attention) = model.predict_with_attention(&row.values())?;
+        let (forward, reverse) = directional_two_way_trace(&attention)?;
+        predictions.push(prediction.into_iter().map(f64::from).collect::<Vec<_>>());
+        for (sum, value) in forward_sums.iter_mut().zip(forward.per_layer_head) {
+            *sum += value;
+        }
+        for (sum, value) in reverse_sums.iter_mut().zip(reverse.per_layer_head) {
+            *sum += value;
+        }
+    }
+
+    let inputs = tokens
+        .iter()
+        .zip(&predictions)
+        .map(|(tokens, predictions)| PanelExample {
+            tokens,
+            predictions,
+        })
+        .collect::<Vec<_>>();
+    let metrics = symmetry_oracle::score_mixed_panel(&inputs)
+        .map_err(|_| "independent mixed-panel score rejected")?;
+    let reduce = |mut sums: Vec<f64>| {
+        for value in &mut sums {
+            *value /= panel.len() as f64;
+        }
+        DirectionalSelectivity {
+            grand_mean: sums.iter().sum::<f64>() / sums.len() as f64,
+            per_layer_head: sums,
+        }
+    };
+    Ok(MixedPanel {
+        metrics,
+        selectivity_forward: reduce(forward_sums),
+        selectivity_reverse: reduce(reverse_sums),
+    })
+}

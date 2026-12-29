@@ -1,7 +1,7 @@
 //! AdamW reference and atomic in-memory/serialized checkpoint state. The independent
 //! external authorization and capture contract remains a separate obligation.
 use crate::{
-    data::{Dataset, Partition, Teacher},
+    data::{Dataset, Partition, Target, Teacher},
     model::{Config, Model},
 };
 use sha2::{Digest, Sha256};
@@ -150,7 +150,7 @@ pub struct Training {
     data_seed: u64,
     optimizer: AdamW,
     data: Dataset,
-    teacher: Teacher,
+    target: Target,
     work: Work,
     batch: usize,
     maximum_updates: u32,
@@ -164,10 +164,28 @@ impl Training {
         batch: usize,
         maximum_updates: u32,
     ) -> Result<Self, &'static str> {
+        Self::new_target(
+            model,
+            optimizer,
+            Target::Primary(teacher),
+            data_seed,
+            batch,
+            maximum_updates,
+        )
+    }
+
+    pub fn new_target(
+        model: Model,
+        optimizer: AdamWConfig,
+        target: Target,
+        data_seed: u64,
+        batch: usize,
+        maximum_updates: u32,
+    ) -> Result<Self, &'static str> {
         if !(1..=64).contains(&batch) || maximum_updates == 0 || maximum_updates > 4096 {
             return Err("invalid training envelope");
         }
-        teacher.validate(model.config.sequence)?;
+        target.validate(model.config.sequence)?;
         let data = Dataset::new(model.config.sequence, Partition::Train, data_seed)?;
         let optimizer = AdamW::new(&model, optimizer)?;
         let mut initial = Sha256::new();
@@ -181,7 +199,7 @@ impl Training {
             data_seed,
             optimizer,
             data,
-            teacher,
+            target,
             work: Work::default(),
             batch,
             maximum_updates,
@@ -189,6 +207,9 @@ impl Training {
     }
     pub fn model(&self) -> &Model {
         &self.model
+    }
+    pub fn target(&self) -> Target {
+        self.target
     }
     pub fn work(&self) -> Work {
         self.work
@@ -206,7 +227,7 @@ impl Training {
             let content = data.next()?;
             let (value, g) = self
                 .model
-                .loss_gradient(&content.values(), &self.teacher.targets(&content)?)?;
+                .loss_gradient(&content.values(), &self.target.targets(&content)?)?;
             loss += value / self.batch as f32;
             for (dst, src) in gradient.iter_mut().zip(g) {
                 *dst += src / self.batch as f32;
@@ -249,7 +270,13 @@ impl Training {
     /// Canonical little-endian wire; no Debug formatting, host endianness or
     /// hash-map order. Resume requires the independent frozen initial spec.
     fn specification(&self) -> Vec<u8> {
-        let mut bytes = b"TSCP1:f32-cpu\0".to_vec();
+        // Preserve the original TSCP1 prefix and every field for old
+        // primary targets. MixedForwardReverse has its own typed format.
+        let mut bytes = match self.target {
+            Target::Primary(_) => b"TSCP1:f32-cpu\0",
+            Target::MixedForwardReverse => b"TSCP2:f32-cpu\0",
+        }
+        .to_vec();
         let c = &self.model.config;
         for value in [c.sequence, c.width, c.heads, c.layers, c.inner, self.batch] {
             bytes.extend_from_slice(&(value as u64).to_le_bytes());
@@ -279,10 +306,20 @@ impl Training {
         bytes.extend_from_slice(&self.model.initialization_seed().to_le_bytes());
         bytes.extend_from_slice(&self.initial_parameters);
         bytes.extend_from_slice(&self.data_seed.to_le_bytes());
-        for value in self.teacher.power {
-            bytes.extend_from_slice(&value.to_bits().to_le_bytes());
+        match self.target {
+            Target::Primary(teacher) => {
+                for value in teacher.power {
+                    bytes.extend_from_slice(&value.to_bits().to_le_bytes());
+                }
+                bytes.extend_from_slice(&(teacher.lag as u64).to_le_bytes());
+            }
+            Target::MixedForwardReverse => {
+                bytes.extend_from_slice(b"directional-mixture-003\0");
+                for value in Target::MIXED_COEFFICIENTS {
+                    bytes.extend_from_slice(&value.to_bits().to_le_bytes());
+                }
+            }
         }
-        bytes.extend_from_slice(&(self.teacher.lag as u64).to_le_bytes());
         let opt = self.optimizer.config;
         for value in [opt.rate, opt.beta1, opt.beta2, opt.epsilon, opt.decay] {
             bytes.extend_from_slice(&value.to_bits().to_le_bytes());
