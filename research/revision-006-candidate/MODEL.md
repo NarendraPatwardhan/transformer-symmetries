@@ -1,4 +1,4 @@
-# Model 6: architectural communication, feature preparation and learned address composition
+# Model 6: a global causal model of Transformer learning
 
 This is a candidate revision, not an acquired result, a selected experiment
 outcome or a graph learned as truth. It extends the existing atomic model,
@@ -7,6 +7,24 @@ labels. Read the independent design review
 [ATTENTION_PATHS_AND_CAUSAL_LEARNING.md](ATTENTION_PATHS_AND_CAUSAL_LEARNING.md)
 for mathematical derivations, literature and transport limitations.
 The Model 5 observed secondary-response discrepancy remains immutable.
+
+## Reading the integrated model
+
+The full canonical conceptual contract is
+[GLOBAL_TRANSFORMER_CAUSAL_MODEL.md](GLOBAL_TRANSFORMER_CAUSAL_MODEL.md),
+the independent comprehensive synthesis of this inquiry after Model5.
+It defines a dependent family of valid world/task/data/architecture/
+initialization/objective/optimizer/numerical/resource/evaluation variants,
+all sharing exact native recurrent state and immutable evidence. This
+MODEL.md relates those contracts to the implemented public support
+instance and its scoped graph projections. The historical
+[EVIDENCE_ALIGNMENT.md](EVIDENCE_ALIGNMENT.md) gives the exact 0–5
+identity and observation map; [QUERY_OPTIONS.md](QUERY_OPTIONS.md)
+records prioritized but unselected questions. Nothing in either
+document selects a new acquisition. The earlier attention review
+is included for its mathematical derivations, not as the inquiry
+charter or an instruction to switch topics.
+
 The public-only implementation in this revision deliberately cannot
 serialize or admit masked Training states yet.
 
@@ -15,8 +33,8 @@ serialize or admit masked Training states yet.
 | Representation | Type and semantics | This revision |
 |---|---|---|
 | Communication graph | Boolean static resource-independent admitted-token relation by layer/head; optional explicitly colored paths | Global and circular window; T_l includes residual/other cross-token dependencies; not a posterior |
-| Physical learning SCM | Typed, ordered program mechanisms and exogenous draws, with state_t → state_(t+1) | Architecture order, task address rule, and exact same initialization/data/optimizer schedule for paired interventions |
-| Explanatory model portfolio | Falsifiable compressed prediction laws | Reach-only, local address preparation, collect-both-then-decode, unknown; not exhaustive and no numerical posterior |
+| Physical learning SCM | Typed, ordered program mechanisms and exogenous draws, with state_t → state_(t+1) | Common native state and declared modules; schedule and optional task queries are scoped views only |
+| Explanatory model portfolio | Falsifiable compressed prediction laws | Previous teacher-response laws, proposed architecture/optimizer/task laws and unknown; not exhaustive, no numerical posterior |
 
 The deterministic reach and information-floor views constrain possible
 functions. They do not cause the gradient of the native code. Effective
@@ -144,3 +162,58 @@ allowed-pair arithmetic, immutable checkpoint identity, parent execution
 receipt, held-out partition and evaluator semantics. No prior history
 is mutated and no next experiment sequence is predetermined.
 
+
+## 6. Canonical macro interfaces and global interpretation
+
+The comprehensive model's dependent-sum structure is essential: a valid
+ArchSpec has actual operator implementations, parameter schemas and
+shape constraints, not every possible architectural mechanism active
+at once. Normalize, FFN, MoE, head sharing, residual, readout, memory,
+initialization, precision, optimizer and learning-policy variants are
+conceptually typed even where the present native code only supports the
+historical dense CPU configuration. No categorical aggregate variable
+is treated as an unconstrained treatment.
+
+Two additional graph files show the integration contract:
+
+- `graph-global-native-step.admg` (36 nodes/63 arrows) shows the
+  macro interfaces of a valid native step, with exact t/next distinct
+  state, cursor and resource counters, assigned resource policy and
+  recorded evidence, and separate frozen evaluation. Arrows at this
+  level also denote type/configuration dependencies, not all claimed
+  empirical effects. It is an orientation view; actual causal queries
+  instantiate relevant atomic mechanisms and compatible domains, as in
+  the scoped graph files. Derived StructuralViews have no outgoing
+  causal edge into the optimizer. ExogenousDraw is a joint law whose
+  named training/evaluation streams are independently scoped under the
+  actual matched design, not an asserted hidden confounder.
+- `graph-research-revision.admg` (15/27) shows the separate research
+  clock: candidate laws, formal deduction, valid feasible interventions,
+  prospective forecasts, reviewed actual acquisition, discrepancy,
+  identity mapping and the next model/query. No later readout causes an
+  earlier optimizer update. A missing measurement or unsupported query
+  remains distinct from an outcome that disproves a candidate.
+
+All seven public graph declarations were checked for unique vertices,
+known endpoints, duplicate-free arrows and acyclicity. The six actual
+symbolic identification outputs in PUBLIC_WITNESS.md are the finite
+scoped graph-only cases, not a proof over these two macro views.
+The canonical global document gives the proper intervention semantics,
+mathematical structural restrictions, formal identification/transport
+cases, and full query catalog. Its response hypothesis is a whole
+model with graph, mechanism, parameters, joint exogenous law and domain;
+posterior edge inclusion, where justified, is a derived summary of that
+whole-model uncertainty. The existing qualitative forecasts do not
+provide such a calibrated posterior.
+
+There is one Transformer-symmetries inquiry. Model6 expands it globally
+while retaining the actual Model5 discrepancy as an especially useful
+next causal-question candidate. The fixed-secondary-demand,
+off-unit-sphere query is prioritized for review because Model5 could
+not isolate component partial effects. Other questions, including
+SWA/global, focal span, layer ordering, width/depth, head topology,
+normalization, FFN, optimizer family, data/curricula, precision,
+objective and matched compute, are now explicit in the same model.
+Neither the prioritized query nor the optional address example is a
+scheduled acquisition. No new scientific run or owner preparation
+has occurred and none is selected by this revision.

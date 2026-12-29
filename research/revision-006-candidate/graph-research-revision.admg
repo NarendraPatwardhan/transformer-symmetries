@@ -1,0 +1,31 @@
+# Distinct research-revision time, not SGD time. This is a declared process
+# interface graph; no empirical scientific law or posterior is implied.
+vertices Model_r Query_r PriorEvidence_r CandidateLaws_r ValidInterventionSet Feasibility Forecast_r ReviewedProtocol_r AcquiredEvidence_r FormalDeduction_r Discrepancy_r AlignmentMap_rplus1 CandidateLaws_rplus1 Model_rplus1 Query_rplus1
+arrow Model_r Query_r
+arrow Model_r CandidateLaws_r
+arrow PriorEvidence_r CandidateLaws_r
+arrow Model_r ValidInterventionSet
+arrow Query_r ValidInterventionSet
+arrow ValidInterventionSet Feasibility
+arrow CandidateLaws_r Forecast_r
+arrow Query_r Forecast_r
+arrow Feasibility Forecast_r
+arrow Forecast_r ReviewedProtocol_r
+arrow ValidInterventionSet ReviewedProtocol_r
+arrow ReviewedProtocol_r AcquiredEvidence_r
+arrow Model_r FormalDeduction_r
+arrow Query_r FormalDeduction_r
+arrow AcquiredEvidence_r Discrepancy_r
+arrow FormalDeduction_r Discrepancy_r
+arrow Forecast_r Discrepancy_r
+arrow Model_r AlignmentMap_rplus1
+arrow Discrepancy_r AlignmentMap_rplus1
+arrow CandidateLaws_r CandidateLaws_rplus1
+arrow Discrepancy_r CandidateLaws_rplus1
+arrow AlignmentMap_rplus1 Model_rplus1
+arrow CandidateLaws_rplus1 Model_rplus1
+arrow PriorEvidence_r Model_rplus1
+arrow AcquiredEvidence_r Model_rplus1
+arrow FormalDeduction_r Model_rplus1
+arrow Model_rplus1 Query_rplus1
+
