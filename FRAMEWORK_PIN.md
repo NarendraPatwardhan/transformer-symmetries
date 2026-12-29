@@ -60,3 +60,17 @@ The reviewed adaptive admission and graph-only identification
 source was subsequently synchronized to canonical framework
 main [owner provenance withheld], identical tree
 [owner provenance withheld].
+
+## Model 9 frozen-native derived extension (prospective)
+
+The Model 9 source-only compiled-derived adapter binds reviewed framework
+local commit `[owner provenance withheld]`, exact Git tree
+`[owner provenance withheld]`, and exact compiled CLI SHA-256
+`[owner provenance withheld]`.
+All 16 exact parent gates passed; a fresh build reproduced the same CLI
+bytes. The old Model 8 source Plans retain their original approved framework
+pin for replay. This extends typed evaluator-only ancestry and paired
+operator arithmetic; FrozenNative remains outside the observational
+identification profile. The source pin is not authority for an evaluation
+or acquisition. The exact complete public synthetic interoperability and
+source correctness gates are required before protected use.
