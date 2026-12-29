@@ -86,3 +86,20 @@ The unchanged pinned finite-symbolic engine emitted UncheckedEstimand and deriva
 - Y: UncheckedEstimand
 
 Raw machine graph outputs and hash identifiers are withheld in this public release. The reported conditional statuses are retained, not private receipts or observed values. These are not Lean certificates, and the continuous model and empirical protocol retain their independent validation obligations.
+
+### Prospective correction (no outcomes)
+
+The initial source checkpoint added a CommonShift node to the three rival response graphs but accidentally produced the malformed four-token line `arrow CommonShift SeedBlock PredictedOff`. The joint assigned-effect graph and its three ID outputs above were valid; the original owner graph-validation code checked only that graph and allowed the other graph bytes to pass through as opaque forecast contents. Publication audit caught the syntax defect **before admission or actual execution**. The prior prepared zero-outcome records remain superseded, untouched and not eligible for execution.
+
+The exact correction restores `arrow SeedBlock PredictedOff` in each rival and keeps the separate intended arrows PositionalTying→CommonShift and CommonShift→PredictedOff. No intervention, hypothesis sign, practical threshold, causal effect query, independent unit or resource cap changes. All five graph files now pass the native asserted ADMG parser (including exact arity, valid endpoints and acyclicity) and graph identification. The owner boundary now independently executes and archives checks for **all** graph files on both preparation and restoration; invalid graph bytes fail before any new plan can proceed. The training graph uses a compact parameter-count query for this repeated validation, not a purported proof of learned numerical effects.
+
+The additional native graph checks passed; raw stdout and its SHA256 identifiers are withheld in this public release. The declared checks are:
+
+| Graph | Query | Status |
+|---|---|---|
+| Training (64 nodes / 98 arrows) | ActiveParameterCount, do(PositionalTying) | Native graph check passed |
+| Portable (7 / 6) | PredictedOff, do(PositionalTying,TeacherChart) | Native graph check passed |
+| Origin scaffold (9 / 10) | PredictedOff, do(PositionalTying,TeacherChart) | Native graph check passed |
+| Origin nuisance (9 / 10) | PredictedOff, do(PositionalTying,TeacherChart) | Native graph check passed |
+
+The full training graph also returned an unchecked symbolic OffCoeff estimand under the joint assignment with its raw output hash withheld. The previous assigned-effect graph’s three unchecked query statuses are unchanged. These checks are structural and establish neither the truth of rival response functions nor any measured effect.

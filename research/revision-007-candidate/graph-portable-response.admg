@@ -3,6 +3,6 @@ vertices PositionalTying TeacherChart TargetCoefficients PortableCoupling Common
 arrow TeacherChart TargetCoefficients
 arrow TargetCoefficients PortableCoupling
 arrow PortableCoupling PredictedOff
-arrow CommonShift SeedBlock PredictedOff
+arrow SeedBlock PredictedOff
 arrow PositionalTying CommonShift
 arrow CommonShift PredictedOff
