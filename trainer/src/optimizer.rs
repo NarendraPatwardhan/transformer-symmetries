@@ -634,3 +634,118 @@ mod checkpoint_adversaries {
         assert!(Training::resume_bytes(&initial, &bytes, digest).is_err());
     }
 }
+
+/// Exact frozen-state diagnostic. Digest includes named shape/decay metadata
+/// and every raw parameter and Adam first/second-moment bit in native order.
+#[derive(Clone, Debug, PartialEq)]
+pub struct FrozenSupportStateWitness {
+    pub source: crate::model::FrozenSupport,
+    pub step: u32,
+    pub checkpoint: [u8; 32],
+    pub named_state_digest: [u8; 32],
+    /// Layer-major/head-major active-lag mean change, in effective logits.
+    /// This is a relative-bias gauge diagnostic, not a gauge correction.
+    pub active_bias_mean_shift: Vec<f64>,
+    /// LL2-only dormant lag3/4/5 raw values in layer/head/lag order.
+    /// Moment bits checked against exact zero; no decoupled bias decay.
+    pub dormant_raw_bits: Vec<u32>,
+}
+impl Training {
+    pub fn frozen_support_state_witness(
+        &self,
+        initial: &Training,
+    ) -> Result<FrozenSupportStateWitness, &'static str> {
+        use crate::model::FrozenSupport;
+        let source = FrozenSupport::from_schedule(self.model.attention_schedule())?;
+        source.validate(self.model.config())?;
+        if initial.optimizer.step != 0
+            || initial.specification() != self.specification()
+            || !matches!(
+                self.target,
+                Target::MixedForwardReverse | Target::MixedForwardReverseNovel
+            )
+        {
+            return Err("frozen support exact source specification mismatch");
+        }
+        let mut hash = Sha256::new();
+        hash.update(b"transformer-symmetry:frozen-named-state:v1\0");
+        for tensor in self.model.tensors() {
+            hash.update((tensor.name.len() as u64).to_le_bytes());
+            hash.update(tensor.name.as_bytes());
+            for n in [
+                tensor.rows,
+                tensor.columns,
+                tensor.range.start,
+                tensor.range.end,
+            ] {
+                hash.update((n as u64).to_le_bytes());
+            }
+            hash.update([u8::from(tensor.decay)]);
+            for i in tensor.range.clone() {
+                for value in [
+                    self.model.parameters()[i],
+                    self.optimizer.first[i],
+                    self.optimizer.second[i],
+                ] {
+                    hash.update(value.to_bits().to_le_bytes());
+                }
+            }
+        }
+        let mut active_bias_mean_shift = Vec::new();
+        let mut dormant_raw_bits = Vec::new();
+        // Native cue: beta=1.5, lag+1, 8 relative slots, raw coordinate
+        // multiplies sqrt(8); bias tensors are not decayed by AdamW.
+        let initial_dormant = (-0.1875_f32 * 8.0_f32.sqrt()).to_bits();
+        let scale = 1.0 / 8.0_f32.sqrt();
+        for layer in 0..self.model.config().layers {
+            let name = format!("block/{layer}/bias");
+            let tensor = self
+                .model
+                .tensors()
+                .iter()
+                .find(|t| t.name == name)
+                .ok_or("missing frozen bias tensor")?;
+            if tensor.decay || tensor.columns != 8 || tensor.rows != self.model.config().heads {
+                return Err("wrong frozen bias schema");
+            }
+            for head in 0..tensor.rows {
+                let start = tensor.range.start + head * 8;
+                let active = [0, 1, 2, 6, 7];
+                let mean = |state: &Training| {
+                    active
+                        .into_iter()
+                        .map(|lag| f64::from(state.model.parameters()[start + lag] * scale))
+                        .sum::<f64>()
+                        / 5.0
+                };
+                active_bias_mean_shift.push(mean(self) - mean(initial));
+                for lag in [3, 4, 5] {
+                    let i = start + lag;
+                    if initial.model.parameters()[i].to_bits() != initial_dormant
+                        || (initial.model.parameters()[i] * scale).to_bits()
+                            != (-0.1875_f32).to_bits()
+                    {
+                        return Err("frozen support initial dormant cue mismatch");
+                    }
+                    if source == FrozenSupport::Ll2 {
+                        if self.model.parameters()[i].to_bits() != initial_dormant
+                            || self.optimizer.first[i].to_bits() != 0
+                            || self.optimizer.second[i].to_bits() != 0
+                        {
+                            return Err("LL2 dormant raw bits/moments changed");
+                        }
+                        dormant_raw_bits.push(self.model.parameters()[i].to_bits());
+                    }
+                }
+            }
+        }
+        Ok(FrozenSupportStateWitness {
+            source,
+            step: self.optimizer.step,
+            checkpoint: self.fingerprint(),
+            named_state_digest: hash.finalize().into(),
+            active_bias_mean_shift,
+            dormant_raw_bits,
+        })
+    }
+}

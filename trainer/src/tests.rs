@@ -2586,3 +2586,141 @@ fn revision008_mask_checkpoint_work_resume_and_denied_bias_unchanged() {
         .is_err()
     );
 }
+
+#[test]
+fn revision009_frozen_cross_support_preserves_exact_source_and_matches_independent_math() {
+    use crate::{data::Target, evaluation::frozen_support_panel, model::FrozenSupport};
+    let config = Config {
+        sequence: 8,
+        width: 4,
+        heads: 2,
+        layers: 2,
+        inner: 6,
+        relation: Relation::Ring,
+        position_values: PositionValues::Shared,
+    };
+    let mut trained = Vec::new();
+    let mut panel = Dataset::new(8, Partition::Development, 17000).unwrap();
+    let panel = (0..128).map(|_| panel.next().unwrap()).collect::<Vec<_>>();
+    let input = panel[0].values();
+    for source in FrozenSupport::ALL {
+        let mut model = Model::new_with_schedule(config.clone(), 17001, source.schedule()).unwrap();
+        model.initialize_signed_lag_cue(1, 1.5).unwrap();
+        for target in [
+            Target::MixedForwardReverse,
+            Target::MixedForwardReverseNovel,
+        ] {
+            let initial =
+                Training::new_target(model.clone(), optimizer(), target, 17002, 2, 3).unwrap();
+            let witness = initial.frozen_support_state_witness(&initial).unwrap();
+            assert!(
+                witness
+                    .active_bias_mean_shift
+                    .iter()
+                    .all(|v| v.to_bits() == 0)
+            );
+            let mut state = initial.clone();
+            for _ in 0..3 {
+                state.update().unwrap();
+            }
+            let before = state.encode_checkpoint();
+            let before_digest = state.fingerprint();
+            let witness_after = state.frozen_support_state_witness(&initial).unwrap();
+            assert_ne!(witness.named_state_digest, witness_after.named_state_digest);
+            assert_eq!(witness_after.checkpoint, before_digest);
+            assert_eq!(witness_after.dormant_raw_bits, witness.dormant_raw_bits);
+            assert_eq!(
+                witness.dormant_raw_bits.len(),
+                if source == FrozenSupport::Ll2 { 12 } else { 0 }
+            );
+            for operator in FrozenSupport::ALL {
+                let (actual, attention) = state
+                    .model()
+                    .predict_with_frozen_support(&input, operator)
+                    .unwrap();
+                // Test-only independently constructed model: reference receives
+                // the same raw coordinates, not a rescaled/retargeted fit.
+                let mut reference =
+                    Model::new_with_schedule(config.clone(), 17001, operator.schedule()).unwrap();
+                reference
+                    .replace_parameters(state.model().parameters().to_vec())
+                    .unwrap();
+                let (expected, probs) = reference.predict_with_attention(&input).unwrap();
+                same_f32_bits(&actual, &expected);
+                same_f32_bits(&attention.probabilities, &probs.probabilities);
+                let params = state
+                    .model()
+                    .parameters()
+                    .iter()
+                    .map(|&v| f64::from(v))
+                    .collect::<Vec<_>>();
+                for (&a, b) in actual.iter().zip(oracle(&reference, &params, &input)) {
+                    close(f64::from(a), b, 4e-5);
+                }
+                if operator == source {
+                    let (ordinary, ordinary_attention) =
+                        state.model().predict_with_attention(&input).unwrap();
+                    same_f32_bits(&actual, &ordinary);
+                    same_f32_bits(&attention.probabilities, &ordinary_attention.probabilities);
+                    let ordinary_panel = crate::evaluation::mixed_panel_target(
+                        state.model(),
+                        target,
+                        &panel,
+                        Partition::Development,
+                    )
+                    .unwrap();
+                    let actual_panel = frozen_support_panel(
+                        state.model(),
+                        target,
+                        &panel,
+                        Partition::Development,
+                        operator,
+                    )
+                    .unwrap();
+                    assert_eq!(
+                        ordinary_panel.metrics.mse.to_bits(),
+                        actual_panel.metrics.mse.to_bits()
+                    );
+                    assert_eq!(
+                        ordinary_panel.metrics.raw_inner,
+                        actual_panel.metrics.raw_inner
+                    );
+                }
+                assert!(
+                    frozen_support_panel(
+                        state.model(),
+                        target,
+                        &panel,
+                        Partition::Discovery,
+                        operator
+                    )
+                    .is_err()
+                );
+                assert_eq!(state.encode_checkpoint(), before);
+                assert_eq!(state.fingerprint(), before_digest);
+                assert_eq!(state.model().attention_schedule(), source.schedule());
+                assert_eq!(
+                    state.frozen_support_state_witness(&initial).unwrap(),
+                    witness_after
+                );
+            }
+            trained.push(initial);
+        }
+    }
+    // Common t0 same operator predicts identically across training identity
+    // and chart. Chart targets do not enter inference.
+    for op in FrozenSupport::ALL {
+        let reference = trained[0]
+            .model()
+            .predict_with_frozen_support(&input, op)
+            .unwrap();
+        for source in &trained[1..] {
+            let actual = source
+                .model()
+                .predict_with_frozen_support(&input, op)
+                .unwrap();
+            same_f32_bits(&reference.0, &actual.0);
+            same_f32_bits(&reference.1.probabilities, &actual.1.probabilities);
+        }
+    }
+}

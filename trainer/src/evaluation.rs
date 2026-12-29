@@ -632,6 +632,41 @@ pub fn mixed_panel_target(
     panel: &[Content],
     partition: Partition,
 ) -> Result<MixedPanel, &'static str> {
+    mixed_panel_target_inner(model, target, panel, partition, None)
+}
+
+/// Public-development-only immutable support readout. Source schedule
+/// remains the original training identity; the operator is passed solely
+/// to the forward evaluator. No training/checkpoint API accepts it.
+pub fn frozen_support_panel(
+    model: &Model,
+    target: crate::data::Target,
+    panel: &[Content],
+    partition: Partition,
+    operator: crate::model::FrozenSupport,
+) -> Result<MixedPanel, &'static str> {
+    use crate::data::Target;
+    if partition != Partition::Development
+        || !matches!(
+            target,
+            Target::MixedForwardReverse | Target::MixedForwardReverseNovel
+        )
+    {
+        return Err("frozen support requires public development O/N");
+    }
+    operator.validate(model.config())?;
+    crate::model::FrozenSupport::from_schedule(model.attention_schedule())?
+        .validate(model.config())?;
+    mixed_panel_target_inner(model, target, panel, partition, Some(operator))
+}
+
+fn mixed_panel_target_inner(
+    model: &Model,
+    target: crate::data::Target,
+    panel: &[Content],
+    partition: Partition,
+    operator: Option<crate::model::FrozenSupport>,
+) -> Result<MixedPanel, &'static str> {
     use crate::data::Target;
     crate::optimizer::validate_training_schedule(
         model.config(),
@@ -679,7 +714,10 @@ pub fn mixed_panel_target(
 
         // One deterministic frozen forward per row supplies predictions
         // and both directional traces from the same calculation.
-        let (prediction, attention) = model.predict_with_attention(&row.values())?;
+        let (prediction, attention) = match operator {
+            Some(operator) => model.predict_with_frozen_support(&row.values(), operator)?,
+            None => model.predict_with_attention(&row.values())?,
+        };
         let (forward, reverse) = directional_two_way_trace(&attention)?;
         predictions.push(prediction.into_iter().map(f64::from).collect::<Vec<_>>());
         for (sum, value) in forward_sums.iter_mut().zip(forward.per_layer_head) {

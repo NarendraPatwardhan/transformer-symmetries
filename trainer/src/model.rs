@@ -187,6 +187,41 @@ impl AttentionSchedule {
         Ok(hash.finalize().into())
     }
 }
+/// Frozen support intervention for the two exact Model8 schedule operators.
+/// This is an evaluation parameter, not a mutable model/training schedule.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FrozenSupport {
+    Gg,
+    Ll2,
+}
+impl FrozenSupport {
+    pub const ALL: [Self; 2] = [Self::Gg, Self::Ll2];
+    pub fn schedule(self) -> AttentionSchedule {
+        match self {
+            Self::Gg => AttentionSchedule::Dense,
+            Self::Ll2 => {
+                AttentionSchedule::TwoLayer([AttentionSupport::CircularWindow { radius: 2 }; 2])
+            }
+        }
+    }
+    pub fn from_schedule(schedule: AttentionSchedule) -> Result<Self, &'static str> {
+        Self::ALL
+            .into_iter()
+            .find(|operator| operator.schedule() == schedule)
+            .ok_or("unsupported frozen source schedule")
+    }
+    pub fn validate(self, config: &Config) -> Result<(), &'static str> {
+        if config.sequence != 8
+            || config.layers != 2
+            || config.relation != Relation::Ring
+            || config.position_values != PositionValues::Shared
+        {
+            return Err("unsupported frozen support shape");
+        }
+        self.schedule().validate(config)
+    }
+}
+
 /// Frozen, evaluation-only operator. The order is part of the revision-002
 /// result profile; none of these regimes trains or changes model parameters.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -507,7 +542,7 @@ impl Model {
         Ok((loss, gradient))
     }
     fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
-        Ok(self.forward_inner(input, None, None)?.0)
+        Ok(self.forward_inner(input, None, None, None)?.0)
     }
 
     /// The ordinary forward path and the intervention run the same blocks.
@@ -525,7 +560,7 @@ impl Model {
         {
             return Err("unsupported two-layer routing profile");
         }
-        let (tape, trace, _) = self.forward_inner(input, Some(regime), None)?;
+        let (tape, trace, _) = self.forward_inner(input, Some(regime), None, None)?;
         Ok(RoutingPrediction {
             output: tape.output,
             layers: trace.try_into().map_err(|_| "routing trace layer shape")?,
@@ -556,7 +591,7 @@ impl Model {
         } else {
             self
         };
-        let (tape, _, layers) = base.forward_inner(input, None, Some((early, regime)))?;
+        let (tape, _, layers) = base.forward_inner(input, None, Some((early, regime)), None)?;
         Ok(ScorePrediction {
             output: tape.output,
             layers: layers.try_into().map_err(|_| "score trace layer shape")?,
@@ -568,6 +603,7 @@ impl Model {
         input: &[f32],
         routing: Option<RoutingRegime>,
         scoring: Option<(&Model, ScoreRegime)>,
+        support: Option<FrozenSupport>,
     ) -> Result<(Tape, Vec<RoutingLayerTrace>, Vec<ScoreLayerTrace>), &'static str> {
         let n = self.config.sequence;
         let d = self.config.width;
@@ -605,7 +641,9 @@ impl Model {
             let v = linear(&first.output, self.values(&block.v), n, d, d);
             let mut attention = attention(
                 &self.config,
-                self.schedule.layer(layer),
+                support
+                    .map_or(self.schedule, FrozenSupport::schedule)
+                    .layer(layer),
                 &q,
                 &k,
                 &v,
@@ -1382,6 +1420,32 @@ impl Model {
         input: &[f32],
     ) -> Result<(Vec<f32>, AttentionProbabilities), &'static str> {
         let tape = self.forward(input)?;
+        Ok((
+            tape.output,
+            AttentionProbabilities {
+                layers: self.config.layers,
+                heads: self.config.heads,
+                sequence: self.config.sequence,
+                probabilities: tape
+                    .blocks
+                    .into_iter()
+                    .flat_map(|block| block.attention.probability)
+                    .collect(),
+            },
+        ))
+    }
+
+    /// Execute only the selected Boolean support on the frozen model.
+    /// No replacement Model or mutable schedule exists here: all named
+    /// tensor slices and every other operation are the original source.
+    pub fn predict_with_frozen_support(
+        &self,
+        input: &[f32],
+        operator: FrozenSupport,
+    ) -> Result<(Vec<f32>, AttentionProbabilities), &'static str> {
+        FrozenSupport::from_schedule(self.schedule)?.validate(&self.config)?;
+        operator.validate(&self.config)?;
+        let tape = self.forward_inner(input, None, None, Some(operator))?.0;
         Ok((
             tape.output,
             AttentionProbabilities {
