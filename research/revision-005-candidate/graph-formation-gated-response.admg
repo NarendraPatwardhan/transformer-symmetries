@@ -1,0 +1,38 @@
+# Candidate along-progress-gated response law, NOT physical latent mediation.
+# All development mean fits fixed before novel intervention.
+vertices TeacherChart CoeffParallel CoeffOff DevelopmentMean0Parallel DevelopmentMean0Off DevelopmentEndpointParallel DevelopmentEndpointOff DevelopmentTargetParallel DevelopmentTargetOff Budget GainParallel GainOff AlongDemand OffDemand PredictedAlong DevelopmentAlongDemand PredictedAlongProgress DevelopmentAlongProgress FormationFactor EffectiveOffGain PredictedOff
+arrow TeacherChart CoeffParallel
+arrow TeacherChart CoeffOff
+arrow CoeffParallel AlongDemand
+arrow DevelopmentMean0Parallel AlongDemand
+arrow CoeffOff OffDemand
+arrow DevelopmentMean0Off OffDemand
+arrow Budget DevelopmentEndpointParallel
+arrow Budget DevelopmentEndpointOff
+arrow DevelopmentEndpointParallel GainParallel
+arrow DevelopmentMean0Parallel GainParallel
+arrow DevelopmentTargetParallel GainParallel
+arrow DevelopmentEndpointOff GainOff
+arrow DevelopmentMean0Off GainOff
+arrow DevelopmentTargetOff GainOff
+arrow AlongDemand PredictedAlong
+arrow GainParallel PredictedAlong
+arrow DevelopmentMean0Parallel PredictedAlong
+arrow OffDemand PredictedOff
+arrow DevelopmentTargetParallel DevelopmentAlongDemand
+arrow DevelopmentMean0Parallel DevelopmentAlongDemand
+arrow AlongDemand PredictedAlongProgress
+arrow GainParallel PredictedAlongProgress
+arrow DevelopmentAlongDemand DevelopmentAlongProgress
+arrow GainParallel DevelopmentAlongProgress
+arrow PredictedAlongProgress FormationFactor
+arrow DevelopmentAlongProgress FormationFactor
+arrow AlongDemand FormationFactor
+arrow DevelopmentAlongDemand FormationFactor
+# FormationFactor = ratio of absolute predicted progress for nonzero gain;
+# analytic abs(AlongDemand)/abs(DevelopmentAlongDemand) fallback at zero.
+# Progress nodes are declared predicted summaries, not measured.
+arrow GainOff EffectiveOffGain
+arrow FormationFactor EffectiveOffGain
+arrow EffectiveOffGain PredictedOff
+arrow DevelopmentMean0Off PredictedOff

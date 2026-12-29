@@ -1,0 +1,23 @@
+# Candidate response-law graph, NOT physical latent mediation.
+# All development mean fits fixed before novel intervention.
+vertices TeacherChart CoeffParallel CoeffOff DevelopmentMean0Parallel DevelopmentMean0Off DevelopmentEndpointParallel DevelopmentEndpointOff DevelopmentTargetParallel DevelopmentTargetOff Budget GainParallel GainOff AlongDemand OffDemand PredictedAlong PredictedOff
+arrow TeacherChart CoeffParallel
+arrow TeacherChart CoeffOff
+arrow CoeffParallel AlongDemand
+arrow DevelopmentMean0Parallel AlongDemand
+arrow CoeffOff OffDemand
+arrow DevelopmentMean0Off OffDemand
+arrow Budget DevelopmentEndpointParallel
+arrow Budget DevelopmentEndpointOff
+arrow DevelopmentEndpointParallel GainParallel
+arrow DevelopmentMean0Parallel GainParallel
+arrow DevelopmentTargetParallel GainParallel
+arrow DevelopmentEndpointOff GainOff
+arrow DevelopmentMean0Off GainOff
+arrow DevelopmentTargetOff GainOff
+arrow AlongDemand PredictedAlong
+arrow GainParallel PredictedAlong
+arrow DevelopmentMean0Parallel PredictedAlong
+arrow OffDemand PredictedOff
+arrow GainOff PredictedOff
+arrow DevelopmentMean0Off PredictedOff
