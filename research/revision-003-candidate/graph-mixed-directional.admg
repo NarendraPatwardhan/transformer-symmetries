@@ -1,0 +1,31 @@
+# Candidate: fixed cue direction changes accessible modes during learning.
+# K=cue presence, D=direction, T=teacher coefficient vector, B=budget.
+# P0=initial routing; W=trained state, F=prediction, P=actual final routing.
+# R0,R are descriptive paired directional selectivity measurements.
+vertices K D T B P0 R0 W X P V H F R M N Y
+arrow K P0
+arrow D P0
+arrow P0 R0
+arrow P0 W
+arrow K W
+arrow T W
+arrow B W
+arc P0 W
+arrow W P
+arrow X P
+arrow W V
+arrow X V
+arrow P H
+arrow V H
+arrow W H
+arrow X H
+arrow H F
+arrow W F
+arrow P R
+arrow F M
+arrow F N
+arrow F Y
+arrow T Y
+arrow X M
+arrow X N
+arrow X Y

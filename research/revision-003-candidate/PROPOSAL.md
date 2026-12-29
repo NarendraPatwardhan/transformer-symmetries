@@ -1,0 +1,196 @@
+# Revision candidate 003: explain learning and test transfer
+
+**Discussion candidates only. Neither design selected nor authorized;
+no new private panels, workers, training, or numerical outcomes.**
+Revision002 source/evidence backups are durable; see its OBSERVED.md.
+The four independent blocks showed actual frozen routing dependence:
+mean D_Y=1.945, D_M=.947, O_Y=.025. More discriminating, swapping true
+forward/reverse softmax addresses caused a large reverse-residual inner
+product (.797–.888) while the forward inner collapsed, and algebraic
+compensation exactly restored the prediction. Perturbation L1 and
+contraction magnitude were not matched to off-target swaps, so generic
+disruption scaled by magnitude remains possible. Crucially this reflects
+an effect of actual post-softmax routing in a *trained* model; it does
+not establish continued reliance on the original initialization cue,
+or determine how an initially biased route is used or replaced while
+training. The previous all-capable model's learned path is not a hard
+architectural symmetry floor.
+
+Two prospective next questions are distinct. One is transfer of a
+directional response law to novel target components, the other is
+transient versus continued offset dependence during training.
+
+## A. Novel target mixture: a mechanism model makes predictions
+
+Let h+ and h− be the normalized centered neighbor-minus-nonself-average
+teachers in forward and reverse directions, with the same independent
+standardized input channels as previous inquiry. Population overlap
+rho=<h+,h−>=−1/(n−2) (for n=8, −1/6). This follows by covariance of the
+indicator of the selected neighbor after removing its uniform nonself
+projection. Define the orthogonal unit reverse residual
+h_perp=(h−−rho h+)/sqrt(1−rho²). The exact existing diagnostic in revision002
+used this residual, not the raw reverse target.
+
+Novel teacher y=(3/5)h+ +(4/5)h_perp. The coefficients are fixed and
+normalize population power to 1. This mixture has not been trained.
+Its finite-panel Gram/variance must be independently measured, not
+assumed exact after orbit partition. All models use the same unrestricted
+Absolute value route, two blocks, width32, heads4, inner64, n8, 4096
+fresh base orbits and optimizer. Candidate treatment is fixed cue
+direction d=+1 or d=−1 at equal norm beta1.5, or zero cue. The target
+is exactly the same in all arms. Neither nonzero cue tailored to the
+joint target mixture; the cue merely directs one route. No additional
+features/parameter/compute differences. Four fresh independent paired
+blocks × three arms is one possible bounded acquisition (12 workers,
+a distinct future approval); shared private orbit panel per block,
+independent fresh seeds and complete readouts at 0/256/1024/4096
+fresh examples. No held-out verification until later.
+
+### Competing laws and ontology
+
+Introduce K (cue presence/strength), D (cue direction), T (vector target
+coefficient), B (budget), P0 (actual initial routing, R0 is the measured
+two-direction summary), W (trained state), X, P,V,H,F from prior graph,
+R final routing measurement, M=<F,h+>, N=<F,h_perp>, Y loss. The
+directional candidate connects K,D→P0→W, retains K→W, T,B→W and
+possible latent P0↔W; final actual routing and other W/X paths compose
+into F, with M/N/Y as co-readouts. Generic warm-start candidate
+retains K→W and D→P0 but removes P0→W and P0↔W in this coarse ideal
+model: cue presence can help optimization but direction itself does
+not systematically change learned response. More flexible multi-route
+learning can share the directional graph but have a different nonlinear
+law, including compensation over time. Unknowns unrestricted.
+These diagrams are asserted candidates; past evidence does not
+identify omitted edges. Real graph-only P(M/N/Y|do(D,K,T,B)) is
+archived as exact unchecked finite-symbolic output; the generic graph
+eliminates D under its structural assumptions. This is not a numerical
+continuous effect or Lean certificate. The randomized regime contrast
+can be computed directly over the four independent seed blocks.
+
+A useful deliberately approximate directional single-circuit law:
+let a=(.6,.8) and unit accessible template vector dplus=(1,0),
+dminus=(rho,sqrt(1−rho²)). If only that template is effectively
+learnt before later route redistribution, the population component
+prediction is m(t)=g(t)(d·a)d, with shrinkage gain g(t) and leakage
+vector not assumed zero in an actual finite net. Hence plus predicts
+m=(.6g,0), minus predicts m≈(−.11480g,.67918g). At g=1 the
+ideal one-dimensional approximation losses are .64 and approximately
+.52554, respectively. **Not floors of the unrestricted Transformer**;
+alternative routes may achieve lower loss. These are non-tautological
+prospective numerical component predictions because both neural models
+are free to learn both modes. Initial pure C forward learning previously
+gave M~.515–.678 at 1024 examples (two blocks under a different teacher).
+A broad g∈[.35,.85] at 1024 is an elicited transfer envelope only:
+plus forward [.21,.51], reverse near zero; minus forward
+[−.098,−.040], reverse [.238,.577], before unknown leakage/panel
+variation. These are not empirical confidence/credible intervals.
+Independent primary oracle must compute exact new target & Gram and
+verify deterministic coefficient identities, shape, partition and
+reflective direction semantics before any worker acquisition.
+
+Prospective practical discrimination at 1024 examples can use
+C_plus=M(plus)−M(minus), C_perp=N(minus)−N(plus), with candidate
+thresholds >.10 on both for directional specialization; generic
+warm-start expects both practically small ≤.10 absolute while both
+primed arms might learn better than zero. A versatile multi-route
+law predicts early directional difference may disappear and both
+components become jointly competent by endpoint; declare final
+component tolerance and empirical Gram handling explicitly in
+any actual prospective review. A pure single-route law predicts
+limited off-route component learning, which may be contradicted
+even if early specialization is supported. Histories and R at both
+actual directions retained. No subtracting observed M as inferred
+causal mediator; measurement of actual P and F under separately
+controlled regimes is necessary. A zero arm that fails to learn is
+not itself evidence of symmetry limitation. New target performance
+does not demonstrate domain transfer beyond this task family.
+The proposed acquisition asks whether a learned mechanistic theory
+predicts new component trajectories, not whether target-informed
+routing gets easier examples.
+
+## B. Explicit temporal offset intervention (alternative)
+
+Represent known external cue offset c_t separately from the learned
+trainable residual b_t, with effective theta_t=b_t+c_t in the
+orthonormal relative-bias coordinate. Prior experiments initialized
+the trainable bias at beta1.5; its subsequent learned value is not
+the same as an identifiable fixed remaining cue. Simply deleting
+the learned parameter would remove both initial and acquired signal,
+and is not withdrawal of the original cue.
+
+Define optimizer state on the effective coordinate theta with unchanged
+AdamW moment arithmetic and decay. In a constant-offset arm compute
+forward using theta, evolve theta by the old optimizer, then store
+b=theta−c. Independent constant-c replay must match previous path
+exactly or within a predeclared floating arithmetic tolerance, including
+effective weight decay and named parameters. Prefer storing effective
+theta exactly and computing a residual only on the explicit switch to
+avoid needless subtract-add rounding; the c bookkeeping is then exact
+declared protocol, not an asserted natural decomposition. At a fixed
+common checkpoint (candidate step32/1024 examples from previously
+observed substantial learning), randomized retain vs withdraw switches
+c to zero, shifting effective theta by the *known original offset*
+while preserving learned residual and optimizer moments. Resume both
+at the same horizon/budget. Shared checkpoint histories count one
+training seed block; charge shared computation and both continuations
+explicitly. No optimizer state reset, no posthoc selection among
+checkpoints. Immediate frozen post-switch prediction and routing
+diagnostics and later actual training outcomes are distinct.
+Need replay and independent exact parameter-shift/checkpoint tests,
+plus explicit protocol/receipt support; not performed or approved.
+
+The time graph introduces C0,W0,P0,R0,W32, randomized S (retain or
+withdraw), C1, immediate P1,V1,H1,F1, post-switch gradient dynamics G,
+W128,P128,V128,H128,F128,R128,M,Y. There is a time-respecting path
+S→C1→P1→H1→F1→G→W128 and C1→P128→H128→F128. W32 affects both
+intermediate compute and learning; V recomputes when downstream hidden
+state changes. Actual graph-only P(Y|do(S)) archived, unchecked finite
+symbolic. The scientific total effect is randomized at common
+checkpoint; do not condition on post-treatment route or performance.
+Basin/transient hypothesis: immediate degradation possible, but final
+withdraw-minus-retain loss returns within practical threshold at same
+budget; routing may recover or alternative routes compensate. Continued
+explicit-offset dependence: persisting degradation and reduced relevant
+routing after withdrawal. Optimization-shock model allows transient or
+persistent impairment due to abrupt bias/gradient distribution change;
+an equal-norm nonoriginal slot shift may be a later specified control,
+but not equated with measuring or removing a natural mediator. A
+failed manipulation or initially unlearned checkpoint leaves hole.
+The frozen revision002 strongly suggests actual routing dependence
+at execution but is compatible with either transient or persistent
+offset dependence while training. This candidate directly separates
+that distinction; it is still within the original pure C task.
+
+## C. Recommendation and statistical scope
+
+I recommend discussing the novel mixed-task acquisition first: it
+tests whether the learned directional model transports to a new
+combination of target components in equally expressive models,
+instead of only perturbing the already successful h+ circuit.
+Temporal offset is a useful separate next question if the new
+directional law generalizes or leaves continued dependence unresolved.
+No decision or grant is issued by this document.
+
+A genuinely quantitative Bayesian comparison could ultimately model
+a correlated per-seed block vector z=(C_plus,C_perp,other derived
+and raw metrics), or a nonredundant subset with exact derived
+relationships, not independent per-arm or checkpoint likelihoods.
+For directional single-circuit candidate, mean function
+mu(t)=g(t)(d·a)d with shared/arm-specific gain, leakage, empirical
+Gram and seed-level variation. Generic warm start and multi-route
+laws have different mean constraints and explicit nuisance parameters.
+A robust multivariate Student-t or hierarchical model with shared
+block covariance could specify p(z_s|H,lambda), conditional on
+shared context. Predeclare proper prior distributions on gain,
+leakage and positive-definite covariance with independent motivation,
+prior predictive checks and sensitivity; record source evidence IDs
+and no double use of earlier pure-task results. The g envelope above
+is not itself a likelihood or model mass. The present finite CIR
+and scalar numerical GP profile do not automatically implement this
+joint continuous likelihood; an independently checked generalized
+adapter and prospective calibration would be needed. No invented
+posterior or EIG, nor edge inclusion from arbitrary prior scores.
+Qualitative expected regions and conditional numerical projection
+predictions are appropriate until a reviewed prior-predictive law
+exists. Model portfolio and open alternatives keep their historical
+identities; unquantified uncertainty remains unquantified.
