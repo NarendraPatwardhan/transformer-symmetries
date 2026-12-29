@@ -1,0 +1,31 @@
+# Typed projection; semantic scope is defined in MODEL.md.
+# Declared support and readout summaries are distinct, not fitted edge probabilities.
+vertices SiteGeometry Boundary ConditionedInputLaw LagOffsets BasisChart TeacherChart LabelNoise LayerOrder LocalRadius GlobalQuerySites GlobalKeySites Dilation BlockShift StaticSupport DynamicSelectionRule Resolution PoolOperator OtherCrossSiteRoutes ReadoutScope Reach FirstArrival AttentionPathCounts ResidualColoredCounts AdmittedPairs ConditionalInformation InformationFloor
+arrow SiteGeometry StaticSupport
+arrow Boundary StaticSupport
+arrow LayerOrder StaticSupport
+arrow LocalRadius StaticSupport
+arrow GlobalQuerySites StaticSupport
+arrow GlobalKeySites StaticSupport
+arrow Dilation StaticSupport
+arrow BlockShift StaticSupport
+arrow StaticSupport Reach
+arrow OtherCrossSiteRoutes Reach
+arrow ReadoutScope Reach
+arrow StaticSupport FirstArrival
+arrow OtherCrossSiteRoutes FirstArrival
+arrow StaticSupport AttentionPathCounts
+arrow StaticSupport ResidualColoredCounts
+arrow OtherCrossSiteRoutes ResidualColoredCounts
+arrow StaticSupport AdmittedPairs
+arrow Reach ConditionalInformation
+arrow Resolution ConditionalInformation
+arrow PoolOperator ConditionalInformation
+arrow DynamicSelectionRule ConditionalInformation
+arrow ConditionedInputLaw ConditionalInformation
+arrow LagOffsets BasisChart
+arrow ConditionedInputLaw BasisChart
+arrow BasisChart InformationFloor
+arrow TeacherChart InformationFloor
+arrow LabelNoise InformationFloor
+arrow ConditionalInformation InformationFloor

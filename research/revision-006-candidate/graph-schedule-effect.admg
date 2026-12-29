@@ -1,0 +1,34 @@
+# Typed projection; semantic scope is defined in MODEL.md.
+# Declared support and readout summaries are distinct, not fitted edge probabilities.
+vertices AssignedOrder RingGeometry Radius ScorePositionRule CueAmplitude TeacherMap SeedBlock InitState BatchStream FixedBudget Optimizer LayerMask1 LayerMask2 NativeTrainHistory LearnedState EvalPanel Prediction Gram OffCoeff AlongCoeff Risk
+arrow AssignedOrder LayerMask1
+arrow AssignedOrder LayerMask2
+arrow RingGeometry LayerMask1
+arrow RingGeometry LayerMask2
+arrow Radius LayerMask1
+arrow Radius LayerMask2
+arrow SeedBlock InitState
+arrow SeedBlock BatchStream
+arrow CueAmplitude InitState
+arrow ScorePositionRule NativeTrainHistory
+arrow InitState NativeTrainHistory
+arrow BatchStream NativeTrainHistory
+arrow FixedBudget NativeTrainHistory
+arrow Optimizer NativeTrainHistory
+arrow TeacherMap NativeTrainHistory
+arrow LayerMask1 NativeTrainHistory
+arrow LayerMask2 NativeTrainHistory
+arrow NativeTrainHistory LearnedState
+arrow LearnedState Prediction
+arrow ScorePositionRule Prediction
+arrow LayerMask1 Prediction
+arrow LayerMask2 Prediction
+arrow EvalPanel Prediction
+arrow EvalPanel Gram
+arrow Gram OffCoeff
+arrow Gram AlongCoeff
+arrow Prediction OffCoeff
+arrow Prediction AlongCoeff
+arrow Prediction Risk
+arrow TeacherMap Risk
+arrow EvalPanel Risk

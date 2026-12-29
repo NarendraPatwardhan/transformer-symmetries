@@ -1,0 +1,44 @@
+# Typed projection; semantic scope is defined in MODEL.md.
+# Declared support and readout summaries are distinct, not fitted edge probabilities.
+vertices Schedule Mask1 Mask2 InitParameters ActualTrainBatch TeacherChart LabelBasis TrainingForward PredictionAtT LossGradient Moment1 Moment2 Rate AdamEpsilon Decay ProposedDelta FixedEvaluationPanel EvaBasis EvaGram EvalJacobian CoordinateGradient TangentPrediction ActualNextState NextEval ActualCoefficientChange FiniteStepRemainder
+arrow Schedule Mask1
+arrow Schedule Mask2
+arrow Mask1 TrainingForward
+arrow Mask2 TrainingForward
+arrow InitParameters TrainingForward
+arrow ActualTrainBatch TrainingForward
+arrow TrainingForward PredictionAtT
+arrow TrainingForward LossGradient
+arrow PredictionAtT LossGradient
+arrow TeacherChart LossGradient
+arrow LabelBasis LossGradient
+arrow LossGradient ProposedDelta
+arrow Moment1 ProposedDelta
+arrow Moment2 ProposedDelta
+arrow Rate ProposedDelta
+arrow AdamEpsilon ProposedDelta
+arrow Decay ProposedDelta
+arrow InitParameters ProposedDelta
+arrow FixedEvaluationPanel EvaBasis
+arrow EvaBasis EvaGram
+arrow FixedEvaluationPanel EvalJacobian
+arrow Mask1 EvalJacobian
+arrow Mask2 EvalJacobian
+arrow InitParameters EvalJacobian
+arrow EvalJacobian CoordinateGradient
+arrow EvaBasis CoordinateGradient
+arrow EvaGram CoordinateGradient
+arrow CoordinateGradient TangentPrediction
+arrow ProposedDelta TangentPrediction
+arrow ProposedDelta ActualNextState
+arrow InitParameters ActualNextState
+arrow ActualNextState NextEval
+arrow Mask1 NextEval
+arrow Mask2 NextEval
+arrow FixedEvaluationPanel NextEval
+arrow NextEval ActualCoefficientChange
+arrow InitParameters ActualCoefficientChange
+arrow EvaGram ActualCoefficientChange
+arrow EvaBasis ActualCoefficientChange
+arrow TangentPrediction FiniteStepRemainder
+arrow ActualCoefficientChange FiniteStepRemainder

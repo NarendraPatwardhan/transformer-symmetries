@@ -182,6 +182,9 @@ impl Training {
         batch: usize,
         maximum_updates: u32,
     ) -> Result<Self, &'static str> {
+        if model.attention_schedule() != crate::model::AttentionSchedule::Dense {
+            return Err("masked schedule has no admitted training checkpoint profile");
+        }
         if !(1..=64).contains(&batch) || maximum_updates == 0 || maximum_updates > 4096 {
             return Err("invalid training envelope");
         }

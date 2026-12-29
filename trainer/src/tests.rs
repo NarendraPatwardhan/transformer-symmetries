@@ -126,6 +126,14 @@ fn oracle_routed(
             for i in 0..n {
                 let scores = (0..n)
                     .map(|j| {
+                        if let crate::model::AttentionSupport::CircularWindow { radius } =
+                            model.attention_schedule().layer(layer)
+                        {
+                            let lag = i.abs_diff(j);
+                            if lag.min(n - lag) > radius {
+                                return f64::NEG_INFINITY;
+                            }
+                        }
                         let mut score = (0..dh)
                             .map(|f| q[i * d + head * dh + f] * k[j * d + head * dh + f])
                             .sum::<f64>()
@@ -1626,4 +1634,199 @@ fn revision005_checkpoint_profiles_isolated_and_historical_bytes_unchanged() {
     let digest: [u8; 32] = hash.finalize().into();
     forged.extend_from_slice(&digest);
     assert!(Training::resume_bytes(&new, &forged, digest).is_err());
+}
+
+#[test]
+fn revision006_static_supports_match_independent_f64_and_forbidden_gradients() {
+    use crate::model::{AttentionSchedule, AttentionSupport};
+    use AttentionSupport::{CircularWindow, Global};
+    let c = Config {
+        sequence: 8,
+        width: 4,
+        heads: 2,
+        layers: 2,
+        inner: 6,
+        relation: Relation::Ring,
+        position_values: PositionValues::None,
+    };
+    let local = CircularWindow { radius: 1 };
+    let input = (0..16)
+        .map(|i| ((i * 7 % 23) as f32 - 11.) / 9.)
+        .collect::<Vec<_>>();
+    let labels = [0.1, -0.2, 0.3, 0.4, -0.5, 0.6, 0.7, -0.8];
+    let mut dense = Model::new(c.clone(), 6173).unwrap();
+    dense.initialize_signed_lag_cue(1, 1.5).unwrap();
+    let mut explicit = Model::new_with_schedule(
+        c.clone(),
+        6173,
+        AttentionSchedule::TwoLayer([Global, Global]),
+    )
+    .unwrap();
+    explicit.initialize_signed_lag_cue(1, 1.5).unwrap();
+    assert_eq!(
+        dense.predict(&input).unwrap(),
+        explicit.predict(&input).unwrap()
+    );
+    assert_eq!(
+        dense.loss_gradient(&input, &labels).unwrap(),
+        explicit.loss_gradient(&input, &labels).unwrap()
+    );
+    for supports in [[Global, local], [local, Global], [local, local]] {
+        let mut model =
+            Model::new_with_schedule(c.clone(), 6173, AttentionSchedule::TwoLayer(supports))
+                .unwrap();
+        model.initialize_signed_lag_cue(1, 1.5).unwrap();
+        assert_eq!(model.parameters(), dense.parameters());
+        assert_eq!(
+            model.attention_schedule().pair_count(&c),
+            if supports == [local, local] { 48 } else { 88 }
+        );
+        let (actual, trace) = model.predict_with_attention(&input).unwrap();
+        let parameters = model
+            .parameters()
+            .iter()
+            .map(|&x| x as f64)
+            .collect::<Vec<_>>();
+        let reference = oracle(&model, &parameters, &input);
+        for (&x, y) in actual.iter().zip(reference) {
+            close(x as f64, y, 4e-5);
+        }
+        let (_, gradient) = model.loss_gradient(&input, &labels).unwrap();
+        for layer in 0..2 {
+            for head in 0..2 {
+                for query in 0..8 {
+                    let row = &trace.probabilities[((layer * 2 + head) * 8 + query) * 8
+                        ..((layer * 2 + head) * 8 + query + 1) * 8];
+                    close(row.iter().map(|&x| x as f64).sum(), 1., 1e-6);
+                    for (key, &p) in row.iter().enumerate() {
+                        let j = query.abs_diff(key);
+                        if supports[layer] == local && j.min(8 - j) > 1 {
+                            assert_eq!(p.to_bits(), 0);
+                        }
+                    }
+                }
+            }
+            if supports[layer] == local {
+                let bias = model
+                    .tensors()
+                    .iter()
+                    .find(|t| t.name == format!("block/{layer}/bias"))
+                    .unwrap();
+                for head in 0..2 {
+                    for lag in 2..7 {
+                        assert_eq!(gradient[bias.range.start + head * 8 + lag], 0.);
+                    }
+                }
+                // A forbidden slot has no effect even under a huge finite bias.
+                let mut changed = model.clone();
+                let mut w = changed.parameters().to_vec();
+                w[bias.range.start + 3] = 1000.;
+                changed.replace_parameters(w).unwrap();
+                assert_eq!(actual, changed.predict(&input).unwrap());
+                // Finite differences of one allowed bias and Q/V parameter.
+                let q = model
+                    .tensors()
+                    .iter()
+                    .find(|t| t.name == format!("block/{layer}/q"))
+                    .unwrap();
+                let v = model
+                    .tensors()
+                    .iter()
+                    .find(|t| t.name == format!("block/{layer}/v"))
+                    .unwrap();
+                for idx in [bias.range.start + 1, q.range.start + 3, v.range.start + 3] {
+                    let mut above = parameters.clone();
+                    let mut below = parameters.clone();
+                    let delta = 1e-5;
+                    above[idx] += delta;
+                    below[idx] -= delta;
+                    let loss = |p: &[f64]| {
+                        oracle(&model, p, &input)
+                            .iter()
+                            .zip(labels)
+                            .map(|(x, y)| (x - y as f64).powi(2))
+                            .sum::<f64>()
+                            / 8.
+                    };
+                    let expected = (loss(&above) - loss(&below)) / (2. * delta);
+                    close(gradient[idx] as f64, expected, 1e-4 + expected.abs() * 5e-4);
+                }
+            }
+        }
+        assert!(
+            Training::new_target(
+                model.clone(),
+                optimizer(),
+                crate::data::Target::MixedForwardReverse,
+                6174,
+                2,
+                1
+            )
+            .is_err()
+        );
+    }
+}
+
+#[test]
+fn revision006_two_local_forbidden_source_and_ring_translation_witness() {
+    use crate::model::{AttentionSchedule, AttentionSupport};
+    let local = AttentionSupport::CircularWindow { radius: 1 };
+    let c = Config {
+        sequence: 8,
+        width: 4,
+        heads: 2,
+        layers: 2,
+        inner: 6,
+        relation: Relation::Ring,
+        position_values: PositionValues::None,
+    };
+    let mut model =
+        Model::new_with_schedule(c.clone(), 6175, AttentionSchedule::TwoLayer([local, local]))
+            .unwrap();
+    model.initialize_signed_lag_cue(1, 1.5).unwrap();
+    let input = (0..16)
+        .map(|i| ((i * 3 % 17) as f32 - 8.) / 6.)
+        .collect::<Vec<_>>();
+    let prediction = model.predict(&input).unwrap();
+    let mut changed = input.clone();
+    for site in [3, 4, 5] {
+        changed[2 * site] += 2.3;
+        changed[2 * site + 1] -= 1.1;
+    }
+    assert_eq!(
+        prediction[0].to_bits(),
+        model.predict(&changed).unwrap()[0].to_bits()
+    );
+    let rotate = |x: &[f32]| {
+        (0..8)
+            .flat_map(|i| [x[2 * ((i + 7) % 8)], x[2 * ((i + 7) % 8) + 1]])
+            .collect::<Vec<_>>()
+    };
+    let rotated = model.predict(&rotate(&input)).unwrap();
+    for i in 0..8 {
+        close(rotated[i] as f64, prediction[(i + 7) % 8] as f64, 2e-5);
+    }
+    // The mask itself remains circulant even if absolute coordinate values
+    // are free. The network class then has no forced rotation equivariance.
+    let mut absolute = Model::new_with_schedule(
+        Config {
+            position_values: PositionValues::Absolute,
+            ..c
+        },
+        6175,
+        AttentionSchedule::TwoLayer([local, local]),
+    )
+    .unwrap();
+    absolute.initialize_signed_lag_cue(1, 1.5).unwrap();
+    let mut weights = absolute.parameters().to_vec();
+    let pos = absolute
+        .tensors()
+        .iter()
+        .find(|t| t.name == "positions")
+        .unwrap();
+    weights[pos.range.start] = 2.;
+    absolute.replace_parameters(weights).unwrap();
+    let p = absolute.predict(&input).unwrap();
+    let q = absolute.predict(&rotate(&input)).unwrap();
+    assert!((0..8).any(|i| (q[i] - p[(i + 7) % 8]).abs() > 1e-3));
 }

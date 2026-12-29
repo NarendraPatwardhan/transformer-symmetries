@@ -1,4 +1,4 @@
-//! Shared per-token Transformer; full visibility, pre-LayerNorm, GELU.
+//! Shared per-token Transformer; explicit static attention support, pre-LayerNorm, GELU.
 //! All trainable tensors are explicitly named and shaped; the tape below
 //! records intermediate values, not an automatic differentiation graph.
 use crate::data::Stream;
@@ -96,6 +96,70 @@ impl Config {
             .iter()
             .map(|&count| 1.0 / (count as f32).sqrt())
             .collect()
+    }
+}
+/// A query's exact static admissible key set. Ring radius counts positions
+/// in both directions, including self. This is not a soft distance penalty.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum AttentionSupport {
+    Global,
+    CircularWindow { radius: usize },
+}
+impl AttentionSupport {
+    pub fn allows(self, n: usize, query: usize, key: usize) -> bool {
+        match self {
+            Self::Global => true,
+            Self::CircularWindow { radius } => {
+                let lag = (key + n - query) % n;
+                lag.min(n - lag) <= radius
+            }
+        }
+    }
+    pub fn validate(self, n: usize) -> Result<(), &'static str> {
+        match self {
+            Self::Global => Ok(()),
+            Self::CircularWindow { radius } if radius > 0 && radius < n / 2 => Ok(()),
+            _ => Err("unsupported circular radius"),
+        }
+    }
+    pub fn pairs(self, n: usize) -> usize {
+        match self {
+            Self::Global => n * n,
+            Self::CircularWindow { radius } => n * (2 * radius + 1),
+        }
+    }
+}
+/// Layer schedule is distinct from pair-scoring relation and position values.
+/// Dense is the exact historical model. TwoLayer is presently a public
+/// correctness profile, not a serializable/admitted training workload.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum AttentionSchedule {
+    Dense,
+    TwoLayer([AttentionSupport; 2]),
+}
+impl AttentionSchedule {
+    pub fn validate(self, config: &Config) -> Result<(), &'static str> {
+        match self {
+            Self::Dense => Ok(()),
+            Self::TwoLayer(supports) if config.layers == 2 => {
+                for support in supports {
+                    support.validate(config.sequence)?;
+                }
+                Ok(())
+            }
+            _ => Err("two-layer support schedule requires two layers"),
+        }
+    }
+    pub fn layer(self, layer: usize) -> AttentionSupport {
+        match self {
+            Self::Dense => AttentionSupport::Global,
+            Self::TwoLayer(supports) => supports[layer],
+        }
+    }
+    pub fn pair_count(self, config: &Config) -> usize {
+        (0..config.layers)
+            .map(|layer| self.layer(layer).pairs(config.sequence))
+            .sum()
     }
 }
 /// Frozen, evaluation-only operator. The order is part of the revision-002
@@ -250,6 +314,7 @@ struct Block {
 #[derive(Clone, Debug)]
 pub struct Model {
     pub(crate) config: Config,
+    schedule: AttentionSchedule,
     initialization_seed: u64,
     pub(crate) parameters: Vec<f32>,
     pub(crate) tensors: Vec<Tensor>,
@@ -279,7 +344,15 @@ fn tensor(
 }
 impl Model {
     pub fn new(config: Config, seed: u64) -> Result<Self, &'static str> {
+        Self::new_with_schedule(config, seed, AttentionSchedule::Dense)
+    }
+    pub fn new_with_schedule(
+        config: Config,
+        seed: u64,
+        schedule: AttentionSchedule,
+    ) -> Result<Self, &'static str> {
         config.validate()?;
+        schedule.validate(&config)?;
         let mut tensors = Vec::new();
         let d = config.width;
         let embedding = tensor(&mut tensors, "embedding".into(), 2, d, true);
@@ -330,6 +403,7 @@ impl Model {
         }
         Ok(Self {
             config,
+            schedule,
             initialization_seed: seed,
             parameters,
             tensors,
@@ -345,6 +419,9 @@ impl Model {
     }
     pub fn config(&self) -> &Config {
         &self.config
+    }
+    pub fn attention_schedule(&self) -> AttentionSchedule {
+        self.schedule
     }
     pub fn parameters(&self) -> &[f32] {
         &self.parameters
@@ -417,7 +494,10 @@ impl Model {
         input: &[f32],
         regime: RoutingRegime,
     ) -> Result<RoutingPrediction, &'static str> {
-        if self.config.layers != 2 || self.config.sequence < 5 {
+        if self.schedule != AttentionSchedule::Dense
+            || self.config.layers != 2
+            || self.config.sequence < 5
+        {
             return Err("unsupported two-layer routing profile");
         }
         let (tape, trace, _) = self.forward_inner(input, Some(regime), None)?;
@@ -435,7 +515,9 @@ impl Model {
         input: &[f32],
         regime: ScoreRegime,
     ) -> Result<ScorePrediction, &'static str> {
-        if self.config != early.config
+        if self.schedule != AttentionSchedule::Dense
+            || early.schedule != AttentionSchedule::Dense
+            || self.config != early.config
             || self.initialization_seed != early.initialization_seed
             || self.config.sequence != 8
             || self.config.layers != 2
@@ -496,8 +578,15 @@ impl Model {
             let q = linear(&first.output, self.values(&block.q), n, d, d);
             let k = linear(&first.output, self.values(&block.k), n, d, d);
             let v = linear(&first.output, self.values(&block.v), n, d, d);
-            let mut attention =
-                attention(&self.config, &q, &k, &v, self.values(&block.bias), &scales)?;
+            let mut attention = attention(
+                &self.config,
+                self.schedule.layer(layer),
+                &q,
+                &k,
+                &v,
+                self.values(&block.bias),
+                &scales,
+            )?;
             if let Some(regime) = routing {
                 let routed =
                     route_local_attention(&self.config, &attention, &v, regime.operation(layer))?;
@@ -630,7 +719,7 @@ impl Model {
             d,
         );
         let scales = self.config.relation_scales();
-        for (block, cache) in self.blocks.iter().zip(&tape.blocks).rev() {
+        for (layer, (block, cache)) in self.blocks.iter().zip(&tape.blocks).enumerate().rev() {
             let activation_gradient = linear_backward(
                 &cache.activated,
                 self.values(&block.down),
@@ -676,6 +765,7 @@ impl Model {
             );
             let (qg, kg, vg) = attention_backward(
                 &self.config,
+                self.schedule.layer(layer),
                 cache,
                 &joined_gradient,
                 &mut gradients[block.bias.range.clone()],
@@ -855,6 +945,7 @@ struct AttentionTape {
 }
 fn attention(
     config: &Config,
+    support: AttentionSupport,
     q: &[f32],
     k: &[f32],
     v: &[f32],
@@ -875,6 +966,10 @@ fn attention(
         for i in 0..n {
             let row = &mut probability[(head * n + i) * n..(head * n + i + 1) * n];
             for j in 0..n {
+                if !support.allows(n, i, j) {
+                    row[j] = f32::NEG_INFINITY;
+                    continue;
+                }
                 let score = (0..width)
                     .map(|f| q[i * d + head * width + f] * k[j * d + head * width + f])
                     .sum::<f32>()
@@ -887,16 +982,27 @@ fn attention(
                         0.0
                     };
             }
-            if row.iter().any(|value| !value.is_finite()) {
+            if row
+                .iter()
+                .enumerate()
+                .any(|(j, value)| support.allows(n, i, j) && !value.is_finite())
+            {
                 return Err("nonfinite attention score");
             }
             let max = row.iter().copied().fold(f32::NEG_INFINITY, f32::max);
             let mut sum = 0.0;
-            for value in row.iter_mut() {
-                *value = (*value - max).exp();
-                sum += *value;
+            for (j, value) in row.iter_mut().enumerate() {
+                if support.allows(n, i, j) {
+                    *value = (*value - max).exp();
+                    sum += *value;
+                } else {
+                    *value = 0.0;
+                }
             }
             for (j, p) in row.iter_mut().enumerate() {
+                if !support.allows(n, i, j) {
+                    continue;
+                }
                 *p /= sum;
                 for f in 0..width {
                     output[i * d + head * width + f] += *p * v[j * d + head * width + f];
@@ -1107,6 +1213,7 @@ fn route_local_attention(
 // the orthonormal pair-orbit basis, not an arbitrary orbit average.
 fn attention_backward(
     config: &Config,
+    support: AttentionSupport,
     cache: &BlockTape,
     upstream: &[f32],
     bias_gradient: &mut [f32],
@@ -1126,6 +1233,9 @@ fn attention_backward(
             let row = &cache.attention.probability[(head * n + i) * n..(head * n + i + 1) * n];
             for j in 0..n {
                 dp[j] = 0.0;
+                if !support.allows(n, i, j) {
+                    continue;
+                }
                 for f in 0..width {
                     let a = i * d + head * width + f;
                     let b = j * d + head * width + f;
@@ -1135,6 +1245,9 @@ fn attention_backward(
             }
             let dot = row.iter().zip(&dp).map(|(p, g)| p * g).sum::<f32>();
             for j in 0..n {
+                if !support.allows(n, i, j) {
+                    continue;
+                }
                 let ds = row[j] * (dp[j] - dot);
                 if config.slots() > 0 {
                     let slot = config.slot(i, j);

@@ -4,6 +4,8 @@ rust_library(
     name = "oracle",
     srcs = [
         "exact.rs",
+        "attention_graph.rs",
+        "address.rs",
         "lib.rs",
     ],
     crate_name = "symmetry_oracle",

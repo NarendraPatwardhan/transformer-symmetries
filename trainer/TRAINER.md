@@ -422,3 +422,39 @@ the TSCP1 witness. TSCP3 has a distinct fixed directional-mixture-005
 tag with the exact two coefficient bits; resume requires an independently
 fixed matching spec and rejects cross-chart or valid-rehashed coefficient
 substitution. These tests use only public synthetic states and panels.
+
+## Model6 static support correctness profile
+
+A model's score relation is not its attention support. `AttentionSupport`
+specifies the admissible query/key pairs; `AttentionSchedule` assigns the
+per-layer support. Current public support variants are all-global and
+ordered two-layer global/circular windows. A circular radius is measured
+in sites, includes self, and wraps; label symmetry and absolute-position
+values remain separate mechanisms. The same tensor shapes, named draws,
+and ring-relative score category scaling are preserved. No new parameter
+or learned route is silently added by a mask.
+
+For a permitted set S_i, the actual probability is exp(logit_ij−max_S)
+divided by the sum over S_i. Keys outside S_i have exact +0 probability
+and their dot product/value contraction is skipped. Backward propagation
+uses the same support; forbidden score derivatives and contributions to
+Q/K/V and relative score coordinates vanish. The implementation retains a
+dense probability trace layout even when some operations are skipped, so
+the number of allowed pairs is not a measured memory or latency result.
+Explicit all-global support retains the historical computation order.
+
+The independent oracle verifies Boolean reach, first arrival and ordinary
+versus residual-colored path counts. A separate scalar f64 expression and
+finite-difference checks verify masked model forward and backward.
+Changing an unreachable source or a forbidden lag-bias coordinate is a
+public invariance witness, not a learned causal effect.
+
+At this checkpoint, masked models are intentionally rejected by
+`Training::new_target`. The current checkpoint/worker formats account
+only for the historical all-global workload. A future admitted mask
+training profile must version both the schedule and work accounting,
+validate exact input/target identity, and retain scientific provenance
+before actual training. The public frozen first-step derivative
+diagnostic constructs no Training object or optimizer update, and
+measures no learning trajectory. It serves the global causal model's
+query selection, not a new experiment or a new inquiry.

@@ -269,3 +269,80 @@ Rademacher quadrature checks normalized power, shared Gram and
 chart-dependent error, including singular-Gram unresolved logic.
 These are mathematical correctness witnesses; not scientific training
 or evidence of finite Transformer learnability.
+
+## Model6: independent structural and information oracle
+
+The eight-position ring and radius-one local mask are fixed here.
+The receiver is the matrix row, the source is the matrix column.
+Writing J for all ones and W for the circular local support, the
+two mixed schedules have integer attention-path counts WJ=JW=3J.
+Adding each residual identity edge as a distinct color gives
+(I+W)(I+J)=(I+J)(I+W)=4J+W+I, not an extra attention-score cost.
+Boolean reach is full in both cases, but first arrival is different:
+GL reaches every foreign site after layer one, LG reaches only its two
+neighbors then and all remaining sites after layer two. LL reaches
+{0,±1,±2}; GG reaches every site after layer one. Pair counts per
+head are respectively GG=128, GL=88, LG=88, LL=48. These counts do
+not establish actual nonzero dependence, learned communication,
+physical FLOPs or equal runtime.
+
+Let k_s be the lag coefficient of the mixed target established in
+revision005. Because the input coordinates are independent, centered,
+and unit variance, the conditional expectation given the accessible
+sites is u_i times the sum over their k_s v_(i+s); the population
+conditional variance averaged over inputs is the sum of k_s² for
+inaccessible lags. This relies on self being accessible, pointwise
+processing outside attention, tokenwise readout, and no global input
+side channel. The LL floor for the original chart is approximately
+.170849, and for the novel chart .131980; both hybrid and dense floors
+are zero. Note the five background lags of this centered teacher have
+equal *nonzero* weights. The uncentered raw lag probe has a different
+floor (zero or one depending on reach). The tests reconstruct the
+coefficient vector from the preexisting target oracle and enumerate
+the conditional Rademacher completions of the missing coordinates,
+holding reachable values fixed. This is a population-information
+statement, not an assertion about a trained model's empirical MSE
+or the attainable risk of a finite network.
+
+For flat content logits and a +1 relative bias increment beta, the
+probability of that key is exp(beta)/(exp(beta)+K-1). At beta=1.5
+the dense K=8 and local K=3 masks give different probabilities, even
+before training. Their odds ratio is 7/2. Tests independently compute
+stable masked softmax, exactly zero excluded contributions, and
+invariance to adding a common row shift. Equalizing the cue mass
+would require a different bias intervention; actual content logits
+are not assumed flat. Translation preserves the circular support and
+teacher, but fixed nonconstant absolute position inputs can violate
+rotation equivariance at the embedding itself. Jointly translating
+the absolute-position tensor would be a different relabeling control.
+
+### Candidate local response-law discriminator (not executed)
+
+For fixed evaluator content, matrix H of the two target modes,
+N evaluated scalar positions, G=H^T H/N, and supported finite Gram,
+c_k=(G^-1 H^T f/N)_k. Define w_k=H G^-1 e_k. At fixed parameters,
+the derivative of this coefficient is J_E^T w_k/N, where J_E is
+the prediction Jacobian. This can be obtained from the handwritten
+mean-square-loss gradient by using two fixed artificial labels
++w_k and -w_k: (g(-w_k)-g(+w_k))/4, with appropriate weighting
+if individual sequences are averaged. It needs no autodiff graph.
+If labels are cast to f32, the actual cast vectors and tolerance
+must be accounted for. The labels here are derivative probes,
+not a new training task.
+
+A frozen exploratory local predictor for a proposed actual AdamW
+update delta is this derivative dotted with delta. Compare to the
+actual one-step coefficient change and retain the finite-step
+remainder. At initialization the old-versus-novel training-gradient
+difference is exactly affine in their label coefficients
+(-2 J_T^T H_T (a_new-a_old)/N_T), with the same model and batch.
+The optimizer update itself is not affine: Adam's moments,
+denominator and epsilon change with the gradient. For matched GL/LG
+states, a nonzero predicted off-coordinate contrast of the two local
+updates is a discrimination against an exactly zero reach-only
+one-step predictor; near-zero forecasts do not discriminate. Such
+a prediction must be frozen before its observed paired outcome and
+scored across every planned block, not selected for sign. It cannot
+determine a 128-update endpoint without a further validated
+trajectory law. No numerical sign or scientific acquisition is
+asserted by this oracle.

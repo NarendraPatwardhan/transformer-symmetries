@@ -1,0 +1,32 @@
+# Typed projection; semantic scope is defined in MODEL.md.
+# Declared support and readout summaries are distinct, not fitted edge probabilities.
+vertices InputHidden NormParameters NormalizedHidden QParameters KParameters VParameters OParameters BiasParameters PositionRule Temperature SoftFocalLength LayerMask ContentScore RelativeBias AdmittedLogits SoftmaxWeights Values DeliveredMessage NearFarResolution RowMass EffectiveFocus AttentionResidual FFNNorm FFNParameters PointwiseFFN OutputHidden
+arrow InputHidden NormalizedHidden
+arrow NormParameters NormalizedHidden
+arrow NormalizedHidden ContentScore
+arrow QParameters ContentScore
+arrow KParameters ContentScore
+arrow BiasParameters RelativeBias
+arrow PositionRule RelativeBias
+arrow ContentScore AdmittedLogits
+arrow RelativeBias AdmittedLogits
+arrow Temperature AdmittedLogits
+arrow SoftFocalLength AdmittedLogits
+arrow LayerMask AdmittedLogits
+arrow LayerMask SoftmaxWeights
+arrow AdmittedLogits SoftmaxWeights
+arrow NormalizedHidden Values
+arrow VParameters Values
+arrow Values DeliveredMessage
+arrow SoftmaxWeights DeliveredMessage
+arrow NearFarResolution DeliveredMessage
+arrow SoftmaxWeights RowMass
+arrow SoftmaxWeights EffectiveFocus
+arrow InputHidden AttentionResidual
+arrow DeliveredMessage AttentionResidual
+arrow OParameters AttentionResidual
+arrow AttentionResidual PointwiseFFN
+arrow FFNNorm PointwiseFFN
+arrow FFNParameters PointwiseFFN
+arrow AttentionResidual OutputHidden
+arrow PointwiseFFN OutputHidden

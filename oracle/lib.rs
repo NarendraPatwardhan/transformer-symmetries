@@ -6,6 +6,8 @@
 //! implements the charter's formula directly, not the trainer's generation path.
 
 use std::{collections::BTreeMap, fmt};
+pub mod address;
+pub mod attention_graph;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum DataSplit {
@@ -19,6 +21,8 @@ pub enum OracleError {
     SequenceTooShort,
     MixedSequenceLengths,
     UnsupportedMixedTargetSequence,
+    UnsupportedAddressSequence,
+    InvalidAddressSign,
     InvalidPowerSimplex,
     EmptyPanel,
     PredictionShape,

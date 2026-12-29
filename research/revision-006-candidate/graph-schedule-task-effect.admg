@@ -1,0 +1,46 @@
+# Assigned schedule × address-composition effect, scoped to common paired seed blocks.
+# No observed post-treatment routing statistic is conditioned on.
+vertices AssignedOrder AddressRule RingGeometry Radius PayloadLag InputLaw CueRecipe InitState SeedBlock BatchStream Optimizer FixedBudget Mask1 Mask2 TeacherMap TrainingHistory FrozenState EvalPanel TaskBasis EvalGram Prediction RouteCoeff AverageCoeff Risk
+arrow AssignedOrder Mask1
+arrow AssignedOrder Mask2
+arrow RingGeometry Mask1
+arrow RingGeometry Mask2
+arrow Radius Mask1
+arrow Radius Mask2
+arrow AddressRule TeacherMap
+arrow PayloadLag TeacherMap
+arrow InputLaw TeacherMap
+arrow RingGeometry TeacherMap
+arrow SeedBlock InitState
+arrow SeedBlock BatchStream
+arrow InputLaw BatchStream
+arrow CueRecipe InitState
+arrow InitState TrainingHistory
+arrow BatchStream TrainingHistory
+arrow TeacherMap TrainingHistory
+arrow Mask1 TrainingHistory
+arrow Mask2 TrainingHistory
+arrow Optimizer TrainingHistory
+arrow FixedBudget TrainingHistory
+arrow TrainingHistory FrozenState
+arrow FrozenState Prediction
+arrow Mask1 Prediction
+arrow Mask2 Prediction
+arrow EvalPanel Prediction
+arrow InputLaw EvalPanel
+arrow AddressRule TaskBasis
+arrow PayloadLag TaskBasis
+arrow EvalPanel TaskBasis
+arrow InputLaw TaskBasis
+arrow TaskBasis EvalGram
+arrow EvalPanel EvalGram
+arrow EvalGram RouteCoeff
+arrow EvalGram AverageCoeff
+arrow TaskBasis RouteCoeff
+arrow TaskBasis AverageCoeff
+arrow Prediction RouteCoeff
+arrow Prediction AverageCoeff
+arrow Prediction Risk
+arrow TeacherMap Risk
+arrow EvalPanel Risk
+

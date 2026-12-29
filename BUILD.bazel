@@ -2,7 +2,7 @@ load("@rules_rust//rust:defs.bzl", "rustfmt_test")
 
 rustfmt_test(
     name = "format_test",
-    targets = ["//trainer:trainer", "//oracle:oracle", "//trainer:development_smoke"],
+    targets = ["//trainer:trainer", "//oracle:oracle", "//trainer:development_smoke", "//trainer:attention_witness"],
 )
 
 test_suite(
