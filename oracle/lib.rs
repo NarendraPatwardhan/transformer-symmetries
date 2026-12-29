@@ -1090,3 +1090,129 @@ mod revision004b_tests {
         }
     }
 }
+
+/// Exact finite cyclic-orbit Reynolds witness (registered n=8). A row g
+/// contains f(P_g x) in transformed coordinates, where
+/// (P_g x)_i = x_{i-g mod 8}. The inverse output action aligns rows before
+/// averaging. This is a public algebraic witness, not an instruction to
+/// evaluate additional scientific rotations.
+#[derive(Clone, Debug)]
+pub struct CyclicReynoldsReport {
+    pub projected: [f64; 8],
+    /// Mean raw MSE over the full orbit, using transported original label.
+    pub orbit_mse: f64,
+    pub projected_mse: f64,
+    /// Mean squared deviation of aligned predictions from their mean.
+    pub orbit_variance: f64,
+    /// Mean squared difference over all 8×8 ordered aligned-row pairs,
+    /// including zero self-pairs; equals twice orbit_variance.
+    pub mean_pairwise_defect: f64,
+}
+pub fn cyclic_reynolds(
+    orbit_predictions: &[[f64; 8]; 8],
+    target: &[f64; 8],
+) -> Result<CyclicReynoldsReport, OracleError> {
+    require_finite(orbit_predictions.iter().flatten().copied())?;
+    require_finite(target.iter().copied())?;
+    let aligned = std::array::from_fn::<_, 8, _>(|g| {
+        std::array::from_fn::<_, 8, _>(|i| orbit_predictions[g][(i + g) % 8])
+    });
+    let projected = std::array::from_fn(|i| aligned.iter().map(|row| row[i]).sum::<f64>() / 8.);
+    let orbit_mse = aligned
+        .iter()
+        .map(|row| {
+            row.iter()
+                .zip(target)
+                .map(|(a, y)| (a - y).powi(2))
+                .sum::<f64>()
+        })
+        .sum::<f64>()
+        / 64.;
+    let projected_mse = projected
+        .iter()
+        .zip(target)
+        .map(|(a, y)| (a - y).powi(2))
+        .sum::<f64>()
+        / 8.;
+    let orbit_variance = aligned
+        .iter()
+        .map(|row| {
+            row.iter()
+                .zip(projected)
+                .map(|(a, m)| (a - m).powi(2))
+                .sum::<f64>()
+        })
+        .sum::<f64>()
+        / 64.;
+    let mean_pairwise_defect = aligned
+        .iter()
+        .map(|a| {
+            aligned
+                .iter()
+                .map(|b| a.iter().zip(b).map(|(x, y)| (x - y).powi(2)).sum::<f64>())
+                .sum::<f64>()
+        })
+        .sum::<f64>()
+        / 512.;
+    require_finite(projected)?;
+    require_finite([
+        orbit_mse,
+        projected_mse,
+        orbit_variance,
+        mean_pairwise_defect,
+    ])?;
+    Ok(CyclicReynoldsReport {
+        projected,
+        orbit_mse,
+        projected_mse,
+        orbit_variance,
+        mean_pairwise_defect,
+    })
+}
+
+#[cfg(test)]
+mod revision007_reynolds_tests {
+    use super::*;
+    #[test]
+    fn revision007_reynolds_exact_orbit_decomposition_and_equivariant_projection() {
+        let target = std::array::from_fn(|i| i as f64 - 3.);
+        // Construct a deliberately non-equivariant orbit with known mean
+        // and variance in aligned coordinates. Offsets sum to zero.
+        let orbit = std::array::from_fn(|g| {
+            std::array::from_fn(|i| {
+                let source = (i + 8 - g) % 8;
+                target[source] + 2. + (g as f64 - 3.5) * 0.5
+            })
+        });
+        let report = cyclic_reynolds(&orbit, &target).unwrap();
+        assert_eq!(report.projected, target.map(|v| v + 2.));
+        assert_eq!(report.projected_mse, 4.);
+        assert_eq!(report.orbit_variance, 21. / 16.);
+        assert_eq!(report.mean_pairwise_defect, 2. * report.orbit_variance);
+        assert_eq!(
+            report.orbit_mse,
+            report.projected_mse + report.orbit_variance
+        );
+        let already =
+            std::array::from_fn(|g| std::array::from_fn(|i| report.projected[(i + 8 - g) % 8]));
+        let fixed = cyclic_reynolds(&already, &target).unwrap();
+        assert_eq!(fixed.orbit_variance, 0.);
+        assert_eq!(fixed.projected, report.projected);
+        // Change the representative x to P_h x. Rotating the input orbit
+        // changes row indices; the projected output rotates accordingly.
+        for h in 0..8 {
+            let shifted = std::array::from_fn(|g| orbit[(g + h) % 8]);
+            let shifted_target = std::array::from_fn(|i| target[(i + 8 - h) % 8]);
+            let result = cyclic_reynolds(&shifted, &shifted_target).unwrap();
+            assert_eq!(
+                result.projected,
+                std::array::from_fn(|i| report.projected[(i + 8 - h) % 8])
+            );
+            assert_eq!(result.orbit_mse, report.orbit_mse);
+            assert_eq!(result.orbit_variance, report.orbit_variance);
+        }
+        let mut malformed = orbit;
+        malformed[2][4] = f64::NAN;
+        assert!(cyclic_reynolds(&malformed, &target).is_err());
+    }
+}

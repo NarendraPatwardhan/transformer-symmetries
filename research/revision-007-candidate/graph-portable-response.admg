@@ -1,0 +1,6 @@
+# Hypothetical off-coordinate mean law; no tying interaction, not a native causal certificate.
+vertices PositionalTying TeacherChart TargetCoefficients PortableCoupling SeedBlock PredictedOff
+arrow TeacherChart TargetCoefficients
+arrow TargetCoefficients PortableCoupling
+arrow PortableCoupling PredictedOff
+arrow SeedBlock PredictedOff

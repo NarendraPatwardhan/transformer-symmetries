@@ -1,0 +1,50 @@
+# Model7 assigned joint effect; same global model and inherited Model6 task/evaluation nodes.
+# Assigned tying is categorical; its parameterization and function constraint are definitional.
+vertices PositionalTying PositionParameterMap PositionFreedom InitialPositionState UpdateGeometry EquivarianceConstraint TeacherChart Amplitude Angle TargetPower CoeffParallel CoeffOff BasisFunctions TargetMap OriginalSeedBlock OrderedTrainContent InitialState OptimizerBudget LearnedState InputLaw EvalPanel Predictions RawInner Gram GramGate AlongCoeff OffCoeff EvalTarget Y
+arrow TeacherChart Amplitude
+arrow TeacherChart Angle
+arrow Amplitude CoeffParallel
+arrow Angle CoeffParallel
+arrow Amplitude CoeffOff
+arrow Angle CoeffOff
+arrow CoeffParallel TargetPower
+arrow CoeffOff TargetPower
+arrow CoeffParallel TargetMap
+arrow CoeffOff TargetMap
+arrow BasisFunctions TargetMap
+arrow OriginalSeedBlock OrderedTrainContent
+arrow OriginalSeedBlock InitialState
+arrow InputLaw OrderedTrainContent
+arrow TargetMap LearnedState
+arrow OrderedTrainContent LearnedState
+arrow InitialState LearnedState
+arrow OptimizerBudget LearnedState
+arrow InputLaw EvalPanel
+arrow EvalPanel Predictions
+arrow LearnedState Predictions
+arrow EvalPanel RawInner
+arrow Predictions RawInner
+arrow BasisFunctions RawInner
+arrow EvalPanel Gram
+arrow BasisFunctions Gram
+arrow Gram GramGate
+arrow RawInner AlongCoeff
+arrow RawInner OffCoeff
+arrow Gram AlongCoeff
+arrow Gram OffCoeff
+arrow GramGate AlongCoeff
+arrow GramGate OffCoeff
+arrow EvalPanel EvalTarget
+arrow TargetMap EvalTarget
+arrow EvalTarget Y
+arrow Predictions Y
+
+arrow PositionalTying PositionParameterMap
+arrow PositionParameterMap PositionFreedom
+arrow PositionParameterMap InitialPositionState
+arrow PositionParameterMap UpdateGeometry
+arrow PositionParameterMap EquivarianceConstraint
+arrow PositionFreedom LearnedState
+arrow InitialPositionState InitialState
+arrow UpdateGeometry LearnedState
+arrow PositionParameterMap Predictions

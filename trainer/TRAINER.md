@@ -477,3 +477,39 @@ this change. Cross-profile resume and valid-rehashed coefficient
 substitution are rejected. Only the registered dense training
 profile is admitted; optional masked model fixtures are not
 serialized or promoted into this target acquisition.
+
+### Model7: native Shared positional subspace
+
+With the existing ring relative-bias operator and tokenwise
+normalization, FFN, residual and readout, Shared position values
+preserve the cyclic action: the same nonzero vector p/sqrt(n)
+is added to each position. The embedding operation commutes with
+every rotation; a ring bias depends only on signed circular lag,
+and row softmax and attention contraction commute with common
+row/key permutation. Induction over both blocks establishes
+equivariance in exact arithmetic. Floating summation order may
+cause small numerical differences; the public fixture checks
+native f32 against an independent f64 implementation over all
+eight rotations and both O/N teacher charts.
+
+The map p -> (p,...,p)/sqrt(n) is an isometry into the tied
+Absolute subspace. The public fixture verifies bit-identical
+predictions at that nonzero tied parameter state, and the
+ordinary gradient pullback sums Absolute gradient rows with
+1/sqrt(n). A free nonconstant Absolute position vector can
+violate cyclic equivariance; a concrete untied fixture verifies
+this, not that every Absolute model is non-equivariant.
+Restricting to Shared also changes active parameter count and
+the optimizer's coordinate space. AdamW on Shared is not
+generally a projection of the unconstrained Absolute trajectory.
+
+Zero-step named initial tensors outside the position tensor
+match bitwise across Shared and Absolute for the same seed
+and signed cue. The positions are both zero, so the four
+architecture/target combinations have identical initial
+predictions; label-dependent MSE can differ. The existing
+TSCP2 and TSCP3 position/target tags already isolate all four
+byte specifications; independently compiled pre-edit golden
+digests are checked for each without a format change. There
+is no private panel access, optimizer update, or new acquisition
+in these fixtures.

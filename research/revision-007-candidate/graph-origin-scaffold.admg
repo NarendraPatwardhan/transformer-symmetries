@@ -1,0 +1,10 @@
+# Hypothetical selective origin scaffold benefit in the O chart, not an observed mediator.
+vertices PositionalTying TeacherChart TargetCoefficients PortableCoupling OriginFreedom ScaffoldBenefit SeedBlock PredictedOff
+arrow TeacherChart TargetCoefficients
+arrow TargetCoefficients PortableCoupling
+arrow PortableCoupling PredictedOff
+arrow SeedBlock PredictedOff
+arrow PositionalTying OriginFreedom
+arrow OriginFreedom ScaffoldBenefit
+arrow TargetCoefficients ScaffoldBenefit
+arrow ScaffoldBenefit PredictedOff

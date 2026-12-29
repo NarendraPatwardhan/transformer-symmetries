@@ -1973,3 +1973,305 @@ fn revision006_checkpoint_profiles_distinct_and_tscp3_golden_unchanged() {
     forged.extend_from_slice(&digest);
     assert!(Training::resume_bytes(radial, &forged, digest).is_err());
 }
+
+#[test]
+fn revision007_shared_nonzero_native_rotation_and_reynolds_orbit_witness() {
+    use crate::data::Target;
+    use symmetry_oracle::{MixedTargetProfile, cyclic_reynolds, reference_mixed_target_for};
+    let c = Config {
+        sequence: 8,
+        width: 4,
+        heads: 2,
+        layers: 2,
+        inner: 6,
+        relation: Relation::Ring,
+        position_values: PositionValues::Shared,
+    };
+    let mut shared = Model::new(c.clone(), 723).unwrap();
+    let mut absolute = Model::new(
+        Config {
+            position_values: PositionValues::Absolute,
+            ..c
+        },
+        723,
+    )
+    .unwrap();
+    shared.initialize_signed_lag_cue(1, 1.5).unwrap();
+    absolute.initialize_signed_lag_cue(1, 1.5).unwrap();
+    let shared_pos = shared
+        .tensors()
+        .iter()
+        .find(|t| t.name == "positions")
+        .unwrap()
+        .range
+        .clone();
+    let absolute_pos = absolute
+        .tensors()
+        .iter()
+        .find(|t| t.name == "positions")
+        .unwrap()
+        .range
+        .clone();
+    let values = [0.6_f32, -0.4, 0.3, -0.2];
+    let mut shared_weights = shared.parameters().to_vec();
+    shared_weights[shared_pos].copy_from_slice(&values);
+    shared.replace_parameters(shared_weights).unwrap();
+    let mut tied_weights = absolute.parameters().to_vec();
+    let position_scale = 1.0 / (8_f32).sqrt();
+    for row in tied_weights[absolute_pos.clone()].chunks_exact_mut(4) {
+        for (v, w) in row.iter_mut().zip(values) {
+            *v = position_scale * w;
+        }
+    }
+    absolute.replace_parameters(tied_weights.clone()).unwrap();
+    let row = Content::new(vec![
+        [0, 15],
+        [3, 12],
+        [4, 2],
+        [5, 11],
+        [8, 3],
+        [15, 7],
+        [9, 0],
+        [1, 14],
+    ])
+    .unwrap();
+    let input = row.values();
+    // Shared = tied absolute subspace under the orthonormal scale;
+    // a nonzero shared parameter does not introduce a fixed site marker.
+    same_f32_bits(
+        &shared.predict(&input).unwrap(),
+        &absolute.predict(&input).unwrap(),
+    );
+    // The map from the shared coordinate to the tied absolute subspace
+    // is an isometry. Its ordinary gradient pullback sums absolute rows
+    // with 1/sqrt(n); this is not a claim that AdamW projects trajectories.
+    let target = Target::MixedForwardReverse.targets(&row).unwrap();
+    let (shared_loss, shared_gradient) = shared.loss_gradient(&input, &target).unwrap();
+    let (absolute_loss, absolute_gradient) = absolute.loss_gradient(&input, &target).unwrap();
+    assert_eq!(shared_loss.to_bits(), absolute_loss.to_bits());
+    let shared_position = shared
+        .tensors()
+        .iter()
+        .find(|t| t.name == "positions")
+        .unwrap();
+    let abs_position = absolute
+        .tensors()
+        .iter()
+        .find(|t| t.name == "positions")
+        .unwrap();
+    for feature in 0..4 {
+        let expected = (0..8)
+            .map(|i| f64::from(absolute_gradient[abs_position.range.start + i * 4 + feature]))
+            .sum::<f64>()
+            * f64::from(position_scale);
+        close(
+            f64::from(shared_gradient[shared_position.range.start + feature]),
+            expected,
+            2e-5,
+        );
+    }
+    // Untying a single absolute position creates a concrete counterexample
+    // to forced equivariance of that model family, rather than a theorem
+    // that every Absolute model must be non-equivariant.
+    tied_weights[absolute_pos.start] += 2.;
+    absolute.replace_parameters(tied_weights).unwrap();
+    let sp = shared
+        .parameters()
+        .iter()
+        .map(|&v| f64::from(v))
+        .collect::<Vec<_>>();
+    let ap = absolute
+        .parameters()
+        .iter()
+        .map(|&v| f64::from(v))
+        .collect::<Vec<_>>();
+    let mut shared_orbit = [[0.; 8]; 8];
+    let mut abs_orbit = [[0.; 8]; 8];
+    let mut shared_native = [[0.; 8]; 8];
+    for g in 0..8 {
+        let rotated = row
+            .permute(&(0..8).map(|i| (i + 8 - g) % 8).collect::<Vec<_>>())
+            .unwrap();
+        let x = rotated.values();
+        let native = shared.predict(&x).unwrap();
+        let native_abs = absolute.predict(&x).unwrap();
+        let reference = oracle(&shared, &sp, &x);
+        let reference_abs = oracle(&absolute, &ap, &x);
+        for i in 0..8 {
+            close(f64::from(native[i]), reference[i], 2e-5);
+            close(f64::from(native_abs[i]), reference_abs[i], 2e-5);
+            shared_orbit[g][i] = reference[i];
+            shared_native[g][i] = f64::from(native[i]);
+            abs_orbit[g][i] = reference_abs[i];
+        }
+    }
+    let tokens = row
+        .codes()
+        .iter()
+        .map(|c| c.map(|v| (2. * v as f64 - 15.) / 85_f64.sqrt()))
+        .collect::<Vec<_>>();
+    for (profile, training_target) in [
+        (MixedTargetProfile::Original, Target::MixedForwardReverse),
+        (MixedTargetProfile::Novel, Target::MixedForwardReverseNovel),
+    ] {
+        let label: [f64; 8] = reference_mixed_target_for(&tokens, profile)
+            .unwrap()
+            .try_into()
+            .unwrap();
+        let train = training_target.targets(&row).unwrap();
+        for (a, b) in train.iter().zip(label) {
+            close(f64::from(*a), b, 3e-7);
+        }
+        for g in 0..8 {
+            let rotate = (0..8).map(|i| (i + 8 - g) % 8).collect::<Vec<_>>();
+            let rotated = row.permute(&rotate).unwrap();
+            let rotated_tokens = rotate.iter().map(|&i| tokens[i]).collect::<Vec<_>>();
+            let y = reference_mixed_target_for(&rotated_tokens, profile).unwrap();
+            let y_train = training_target.targets(&rotated).unwrap();
+            for i in 0..8 {
+                close(y[i], label[rotate[i]], 2e-12);
+                close(f64::from(y_train[i]), label[rotate[i]], 3e-7);
+                close(shared_orbit[g][i], shared_orbit[0][rotate[i]], 2e-12);
+                close(shared_native[g][i], shared_native[0][rotate[i]], 2e-5);
+            }
+        }
+        let sr = cyclic_reynolds(&shared_orbit, &label).unwrap();
+        let native = cyclic_reynolds(&shared_native, &label).unwrap();
+        let unequal = cyclic_reynolds(&abs_orbit, &label).unwrap();
+        assert!(sr.orbit_variance < 1e-24);
+        assert!(native.orbit_variance < 1e-10);
+        assert!(unequal.orbit_variance > 1e-5);
+        close(
+            unequal.orbit_mse,
+            unequal.projected_mse + unequal.orbit_variance,
+            2e-12,
+        );
+        close(
+            unequal.mean_pairwise_defect,
+            2. * unequal.orbit_variance,
+            2e-12,
+        );
+    }
+}
+
+#[test]
+fn revision007_matched_init_only_position_shape_and_checkpoint_compatibility() {
+    use crate::data::Target;
+    let c = Config {
+        sequence: 8,
+        width: 4,
+        heads: 2,
+        layers: 2,
+        inner: 6,
+        relation: Relation::Ring,
+        position_values: PositionValues::Shared,
+    };
+    let mut shared = Model::new(c.clone(), 723).unwrap();
+    let mut absolute = Model::new(
+        Config {
+            position_values: PositionValues::Absolute,
+            ..c
+        },
+        723,
+    )
+    .unwrap();
+    shared.initialize_signed_lag_cue(1, 1.5).unwrap();
+    absolute.initialize_signed_lag_cue(1, 1.5).unwrap();
+    // Named streams do not consume parameters by flat array order.
+    // The intervention changes only the native position parameterization.
+    for (a, b) in shared.tensors().iter().zip(absolute.tensors()) {
+        assert_eq!(a.name, b.name);
+        assert_eq!(a.decay, b.decay);
+        if a.name == "positions" {
+            assert_eq!((a.rows, a.columns), (1, 4));
+            assert_eq!((b.rows, b.columns), (8, 4));
+            assert!(
+                shared.parameters()[a.range.clone()]
+                    .iter()
+                    .all(|&x| x == 0.)
+            );
+            assert!(
+                absolute.parameters()[b.range.clone()]
+                    .iter()
+                    .all(|&x| x == 0.)
+            );
+        } else {
+            assert_eq!((a.rows, a.columns), (b.rows, b.columns));
+            same_f32_bits(
+                &shared.parameters()[a.range.clone()],
+                &absolute.parameters()[b.range.clone()],
+            );
+        }
+    }
+    assert_eq!(
+        absolute.active_parameters() - shared.active_parameters(),
+        7 * 4
+    );
+    let opt = optimizer();
+    let states = [
+        Training::new_target(shared.clone(), opt, Target::MixedForwardReverse, 724, 2, 3).unwrap(),
+        Training::new_target(shared, opt, Target::MixedForwardReverseNovel, 724, 2, 3).unwrap(),
+        Training::new_target(
+            absolute.clone(),
+            opt,
+            Target::MixedForwardReverse,
+            724,
+            2,
+            3,
+        )
+        .unwrap(),
+        Training::new_target(absolute, opt, Target::MixedForwardReverseNovel, 724, 2, 3).unwrap(),
+    ];
+    // These are independently captured from the pre-edit executable, not
+    // hashes invented by the new encoding. The existing position tag and
+    // target tag distinguish all four pairs without a protocol rewrite.
+    let golden = [
+        (
+            4020,
+            "46b69c532b60fc61a1088d5ce9aacccddee291ee90401e4518d2ff05de2eb18d",
+        ),
+        (
+            4020,
+            "164f47bc104ea2616d1aaaf068d572608df272fd194b8bdcd0f2521a62ce9ee6",
+        ),
+        (
+            4356,
+            "38ce7db5d599be6c611cba462aa922a23b4d4fd0bba5cf1c919c74b53eca077f",
+        ),
+        (
+            4356,
+            "4c70774bf29789541233e3dcf29b6cfcb6b90060b3027538460085f936f22367",
+        ),
+    ];
+    let mut dataset = Dataset::new(8, Partition::Development, 8181).unwrap();
+    for state in &states[1..] {
+        let row = dataset.next().unwrap();
+        same_f32_bits(
+            &states[0].model().predict(&row.values()).unwrap(),
+            &state.model().predict(&row.values()).unwrap(),
+        );
+    }
+    for (index, state) in states.iter().enumerate() {
+        assert_eq!(state.encode_checkpoint().len(), golden[index].0);
+        assert_eq!(
+            state
+                .fingerprint()
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>(),
+            golden[index].1
+        );
+        assert!(state.encode_checkpoint().starts_with(if index % 2 == 0 {
+            b"TSCP2:f32-cpu\0"
+        } else {
+            b"TSCP3:f32-cpu\0"
+        }));
+        for (j, other) in states.iter().enumerate() {
+            assert_eq!(
+                Training::resume_bytes(state, &other.encode_checkpoint(), other.fingerprint())
+                    .is_ok(),
+                index == j
+            );
+        }
+    }
+}

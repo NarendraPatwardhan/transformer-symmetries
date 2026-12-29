@@ -379,3 +379,27 @@ the empirical Gram by the population identity; the unsupported
 spectrum remains unresolved. Complete public Rademacher
 quadrature independently verifies F's 2/3 power, no rescaling.
 No training response or scientific observation is claimed.
+
+## Model7: finite cyclic Reynolds witness
+
+The registered rotation action is (P_g x)_i=x_(i-g mod 8).
+Given exactly eight predictions f(P_g x) on a *public fixture*,
+the independent `cyclic_reynolds` aligns each prediction with
+P_g^-1 and computes their average Rf(x). For any teacher with
+y(P_g x)=P_g y(x), the uniform finite-orbit MSE decomposes exactly:
+
+  mean_g ||P_g^-1 f(P_g x)-y(x)||²
+  = ||Rf(x)-y(x)||² + mean_g ||P_g^-1 f(P_g x)-Rf(x)||².
+
+The mean pairwise squared discrepancy of aligned rows equals
+twice the last term (ordered pairs including self-pairs).
+The projection commutes with changing the representative and is
+idempotent on equivariant output orbits. These identities follow
+from the variance decomposition and group closure, not any
+training response law. The synthetic integer/half-integer fixture
+checks the decomposition, exact projection and changed representative
+as well as rejection of nonfinite predictions. On an arbitrary
+finite panel containing only one representative, the risk reduction
+identity does not apply to a single unaveraged original prediction.
+The witness does not authorize or acquire extra rotations of a
+scientific panel, and no scientific rotation metric is invented.
