@@ -346,3 +346,36 @@ scored across every planned block, not selected for sign. It cannot
 determine a 128-update endpoint without a further validated
 trajectory law. No numerical sign or scientific acquisition is
 asserted by this oracle.
+
+## Model6 radial triangle (distinct prospective chart)
+
+The additional `MixedTargetProfile::Radial` fixes
+F=(sqrt(2/3)*(1/5),4/5). It is deliberately **not normalized**.
+In exact arithmetic F=sqrt(2/3)N, where N=(1/5,sqrt(24)/5);
+its second coordinate also exactly equals O=(3/5,4/5).
+In the canonical floating profile use the fixed expression for
+the first coordinate and exact 4/5 bits for the second, rather
+than computing the second by floating multiplication. The oracle
+does not accept an arbitrary caller-supplied coefficient vector.
+
+For F, population power is 2/3, the same basis and both directed
+neighbor weights remain positive and unequal; the off-neighbor
+weight is negative. The directed colored-cycle stabilizer is
+still exactly the eight circular rotations. This is verified by
+independent basis probes and all 8! token permutations. F and N
+have the same normalized direction, but different target power.
+F and O share their off-coordinate demand but differ in their
+forward-coordinate demand. This triangle provides two distinct
+finite interventions, not a local partial derivative or a complete
+response-surface identification. AdamW does not make rescaling
+the teacher exactly equivalent to rescaling the learned model.
+
+On identical model predictions and input content, all three
+charts retain the same raw inner vector, Gram and supported
+fitted coefficient vector. MSE, target power and projected
+target error use the corresponding actual labels. The finite
+test checks a^T G a and (c-a)^T G(c-a) geometry without replacing
+the empirical Gram by the population identity; the unsupported
+spectrum remains unresolved. Complete public Rademacher
+quadrature independently verifies F's 2/3 power, no rescaling.
+No training response or scientific observation is claimed.

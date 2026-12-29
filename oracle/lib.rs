@@ -602,18 +602,20 @@ pub fn reference_mixed_modes(tokens: &[[f64; 2]]) -> Result<Vec<[f64; 2]>, Oracl
     Ok(modes)
 }
 
-/// Independent oracle chart identity. Only these two registered points
-/// are admitted; the trainer never supplies fitted coefficients or labels.
+/// Independent oracle chart identity. Only registered points are admitted;
+/// the trainer never supplies fitted coefficients or labels.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum MixedTargetProfile {
     Original,
     Novel,
+    Radial,
 }
 impl MixedTargetProfile {
     pub fn coefficients(self) -> [f64; 2] {
         match self {
             Self::Original => MIXED_FORWARD_REVERSE_COEFFICIENTS,
             Self::Novel => [1.0 / 5.0, 24.0_f64.sqrt() / 5.0],
+            Self::Radial => [(2.0_f64 / 3.0).sqrt() * (1.0 / 5.0), 4.0 / 5.0],
         }
     }
 }
@@ -629,7 +631,7 @@ pub fn reference_mixed_target_for(
     tokens: &[[f64; 2]],
     profile: MixedTargetProfile,
 ) -> Result<Vec<f64>, OracleError> {
-    if profile == MixedTargetProfile::Novel && tokens.len() != 8 {
+    if profile != MixedTargetProfile::Original && tokens.len() != 8 {
         return Err(OracleError::UnsupportedMixedTargetSequence);
     }
     let labels: Vec<_> = reference_mixed_modes(tokens)?
@@ -716,7 +718,7 @@ pub fn score_mixed_panel_for(
 ) -> Result<MixedPanelMetrics, OracleError> {
     let n = panel.first().ok_or(OracleError::EmptyPanel)?.tokens.len();
     check_sequence_len(n)?;
-    if profile == MixedTargetProfile::Novel && n != 8 {
+    if profile != MixedTargetProfile::Original && n != 8 {
         return Err(OracleError::UnsupportedMixedTargetSequence);
     }
     let token_count = panel

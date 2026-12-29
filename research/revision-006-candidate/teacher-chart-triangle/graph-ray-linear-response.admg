@@ -1,0 +1,16 @@
+# Hypothesized degree-one radial scaling of off-coordinate learned progress.
+# This is a deterministic response-law forecast, not an asserted native cause.
+vertices ChartAssigned Amplitude Angle PriorOldMean PriorNovelMean PairedInitialOff PredictedRayIncrement PredictedRadialIncrement PredictedOff ActualOff Discrepancy
+arrow ChartAssigned Amplitude
+arrow ChartAssigned Angle
+arrow PriorOldMean PredictedRayIncrement
+arrow PriorNovelMean PredictedRayIncrement
+arrow Angle PredictedRayIncrement
+arrow PairedInitialOff PredictedRayIncrement
+arrow PredictedRayIncrement PredictedRadialIncrement
+arrow Amplitude PredictedRadialIncrement
+arrow PairedInitialOff PredictedOff
+arrow PredictedRadialIncrement PredictedOff
+arrow PredictedOff Discrepancy
+arrow ActualOff Discrepancy
+

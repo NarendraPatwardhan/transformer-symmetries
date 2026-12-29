@@ -617,7 +617,7 @@ pub fn mixed_panel(
     )
 }
 
-/// Evaluate one of the two registered directional target charts with the
+/// Evaluate a registered directional target chart with the
 /// same model predictions and independently computed Gram. Historical
 /// mixed_panel remains the original .6/.8 target.
 pub fn mixed_panel_target(
@@ -630,6 +630,7 @@ pub fn mixed_panel_target(
     let profile = match target {
         Target::MixedForwardReverse => symmetry_oracle::MixedTargetProfile::Original,
         Target::MixedForwardReverseNovel => symmetry_oracle::MixedTargetProfile::Novel,
+        Target::MixedForwardReverseRadial => symmetry_oracle::MixedTargetProfile::Radial,
         Target::Primary(_) => return Err("not a mixed target"),
     };
     if panel.is_empty()

@@ -279,6 +279,7 @@ impl Training {
             Target::Primary(_) => b"TSCP1:f32-cpu\0",
             Target::MixedForwardReverse => b"TSCP2:f32-cpu\0",
             Target::MixedForwardReverseNovel => b"TSCP3:f32-cpu\0",
+            Target::MixedForwardReverseRadial => b"TSCP4:f32-cpu\0",
         }
         .to_vec();
         let c = &self.model.config;
@@ -328,6 +329,14 @@ impl Training {
                 // The exact approved coefficient expression is repeated
                 // here to pin the canonical target format.
                 for value in [1.0 / 5.0, 24.0_f64.sqrt() / 5.0] {
+                    bytes.extend_from_slice(&value.to_bits().to_le_bytes());
+                }
+            }
+            Target::MixedForwardReverseRadial => {
+                bytes.extend_from_slice(b"directional-mixture-006\0");
+                // Match .8 exactly; scaling the novel off coordinate in
+                // floating arithmetic would not necessarily give these bits.
+                for value in [(2.0_f64 / 3.0).sqrt() * (1.0 / 5.0), 4.0 / 5.0] {
                     bytes.extend_from_slice(&value.to_bits().to_le_bytes());
                 }
             }

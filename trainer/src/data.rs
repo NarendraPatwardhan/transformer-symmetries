@@ -170,25 +170,37 @@ pub enum Target {
     Primary(Teacher),
     MixedForwardReverse,
     MixedForwardReverseNovel,
+    MixedForwardReverseRadial,
 }
 impl Target {
     pub const MIXED_COEFFICIENTS: [f64; 2] = [3.0 / 5.0, 4.0 / 5.0];
 
-    /// The fixed normalized chart, never a caller-selected continuous
-    /// coefficient. The two profiles share content and basis only.
+    /// The registered chart, never a caller-selected continuous coefficient.
+    /// The radial point is deliberately off the unit sphere: do not normalize it.
     pub fn mixed_coefficients(self) -> Option<[f64; 2]> {
         match self {
             Self::Primary(_) => None,
             Self::MixedForwardReverse => Some(Self::MIXED_COEFFICIENTS),
             Self::MixedForwardReverseNovel => Some([1.0 / 5.0, 24.0_f64.sqrt() / 5.0]),
+            Self::MixedForwardReverseRadial => {
+                Some([(2.0_f64 / 3.0).sqrt() * (1.0 / 5.0), 4.0 / 5.0])
+            }
         }
     }
 
     pub fn validate(self, n: usize) -> Result<(), &'static str> {
         match self {
             Self::Primary(teacher) => teacher.validate(n),
-            Self::MixedForwardReverse | Self::MixedForwardReverseNovel if n == 8 => Ok(()),
-            Self::MixedForwardReverse | Self::MixedForwardReverseNovel => {
+            Self::MixedForwardReverse
+            | Self::MixedForwardReverseNovel
+            | Self::MixedForwardReverseRadial
+                if n == 8 =>
+            {
+                Ok(())
+            }
+            Self::MixedForwardReverse
+            | Self::MixedForwardReverseNovel
+            | Self::MixedForwardReverseRadial => {
                 Err("unsupported fixed mixed target sequence length")
             }
         }
@@ -200,7 +212,9 @@ impl Target {
         self.validate(content.len())?;
         match self {
             Self::Primary(teacher) => teacher.targets(content),
-            Self::MixedForwardReverse | Self::MixedForwardReverseNovel => {
+            Self::MixedForwardReverse
+            | Self::MixedForwardReverseNovel
+            | Self::MixedForwardReverseRadial => {
                 let n = content.len();
                 // Reuse the training-side historical normalized neighbor
                 // mode at ±1. The scorer independently constructs the

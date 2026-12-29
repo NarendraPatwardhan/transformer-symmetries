@@ -1067,3 +1067,159 @@ fn revision005_common_gram_and_chart_specific_error_on_same_panel() {
         assert!(report.mse.is_finite());
     }
 }
+
+#[test]
+fn revision006_radial_triangle_power_coefficients_and_cyclic_stabilizer() {
+    use super::{MixedTargetProfile, reference_mixed_target_for};
+    const N: usize = 8;
+    let [a, b] = MixedTargetProfile::Radial.coefficients();
+    let original = MixedTargetProfile::Original.coefficients();
+    let novel = MixedTargetProfile::Novel.coefficients();
+    let scale = (2_f64 / 3.).sqrt();
+    assert_eq!(b.to_bits(), original[1].to_bits());
+    near(a, scale * novel[0]);
+    near(b, scale * novel[1]);
+    near(a * a + b * b, 2. / 3.);
+    let rho = -1. / 6.;
+    let reverse = b / (1_f64 - rho * rho).sqrt();
+    let forward = a - rho * reverse;
+    let q = (6_f64 / 7.).sqrt();
+    let off = -(forward + reverse) / (7. * q);
+    let plus = off + forward / q;
+    let minus = off + reverse / q;
+    assert!(plus > 0. && minus > 0. && off < 0. && (plus - minus).abs() > 1e-3);
+    let mut matrix = [[0.; N]; N];
+    for j in 0..N {
+        let tokens = std::array::from_fn::<_, N, _>(|k| [1., if j == k { 1. } else { 0. }]);
+        let labels = reference_mixed_target_for(&tokens, MixedTargetProfile::Radial).unwrap();
+        let labels_novel = reference_mixed_target_for(&tokens, MixedTargetProfile::Novel).unwrap();
+        for i in 0..N {
+            matrix[i][j] = labels[i];
+            near(labels[i], scale * labels_novel[i]);
+            near(
+                matrix[i][j],
+                match (j + N - i) % N {
+                    0 => 0.,
+                    1 => plus,
+                    7 => minus,
+                    _ => off,
+                },
+            );
+        }
+    }
+    // Under independent standardized channels, E[y_i²]=sum_j A_ij².
+    near(
+        matrix.iter().flatten().map(|x| x * x).sum::<f64>() / N as f64,
+        2. / 3.,
+    );
+    fn visit(order: &mut [usize; N], start: usize, apply: &mut impl FnMut(&[usize; N])) {
+        if start == N {
+            apply(order);
+            return;
+        }
+        for j in start..N {
+            order.swap(start, j);
+            visit(order, start + 1, apply);
+            order.swap(start, j);
+        }
+    }
+    let mut count = 0;
+    let mut order = std::array::from_fn(|i| i);
+    visit(&mut order, 0, &mut |p| {
+        let preserves =
+            (0..N).all(|i| (0..N).all(|j| (matrix[i][j] - matrix[p[i]][p[j]]).abs() < 1e-12));
+        let rotation = (0..N).all(|i| p[i] == (i + p[0]) % N);
+        assert_eq!(preserves, rotation);
+        count += usize::from(preserves);
+    });
+    assert_eq!(count, N);
+}
+
+#[test]
+fn revision006_radial_finite_gram_and_chart_specific_mse() {
+    use super::{
+        MixedTargetProfile, reference_mixed_modes, reference_mixed_target_for,
+        score_mixed_panel_for,
+    };
+    const N: usize = 8;
+    // A public complete Rademacher product quadrature. Its exact law gives
+    // identity population Gram, not an assumption about a training panel.
+    let inputs = (0..1usize << (2 * N))
+        .map(|bits| {
+            std::array::from_fn::<_, N, _>(|i| {
+                [
+                    if bits & (1 << i) == 0 { -1. } else { 1. },
+                    if bits & (1 << (N + i)) == 0 { -1. } else { 1. },
+                ]
+            })
+        })
+        .collect::<Vec<_>>();
+    let predictions = inputs
+        .iter()
+        .map(|tokens| {
+            reference_mixed_modes(tokens)
+                .unwrap()
+                .iter()
+                .map(|[a, b]| 0.3 * a + 0.4 * b)
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let panel = inputs
+        .iter()
+        .zip(&predictions)
+        .map(|(tokens, predictions)| PanelExample {
+            tokens,
+            predictions,
+        })
+        .collect::<Vec<_>>();
+    let old = score_mixed_panel_for(&panel, MixedTargetProfile::Original).unwrap();
+    let novel = score_mixed_panel_for(&panel, MixedTargetProfile::Novel).unwrap();
+    let radial = score_mixed_panel_for(&panel, MixedTargetProfile::Radial).unwrap();
+    for report in [&old, &novel] {
+        assert_eq!(report.gram, radial.gram);
+        assert_eq!(report.raw_inner, radial.raw_inner);
+        assert_eq!(report.coefficients, radial.coefficients);
+        assert_eq!(report.template_residual, radial.template_residual);
+    }
+    assert!((radial.target_power - 2. / 3.).abs() < 1e-10);
+    assert!((radial.target_variance - 2. / 3.).abs() < 1e-10);
+    let [a, b] = MixedTargetProfile::Radial.coefficients();
+    let expected = (0.3 - a).powi(2) + (0.4 - b).powi(2);
+    assert!((radial.mse - expected).abs() < 1e-10);
+    assert_ne!(radial.mse, old.mse);
+    assert_ne!(radial.mse, novel.mse);
+    // Nonidentity finite Gram must remain actual. A deterministic subset
+    // with mildly unbalanced moments suffices for the algebraic identity.
+    let finite = &panel[..panel.len() - 2048];
+    let actual = score_mixed_panel_for(finite, MixedTargetProfile::Radial).unwrap();
+    let c = actual.coefficients.expect("public supported Gram");
+    // The >500k token scalar sums accumulate roundoff at about 1e-12;
+    // use a separate 1e-10 numerical tolerance for this quadrature.
+    assert!((c[0] - 0.3).abs() < 1e-10);
+    assert!((c[1] - 0.4).abs() < 1e-10);
+    assert!(actual.gram != [[1., 0.], [0., 1.]]);
+    let quadratic = |v: [f64; 2]| {
+        (0..2)
+            .map(|i| (0..2).map(|j| v[i] * actual.gram[i][j] * v[j]).sum::<f64>())
+            .sum::<f64>()
+    };
+    assert!((actual.target_power - quadratic([a, b])).abs() < 1e-10);
+    assert!((actual.template_error.unwrap() - quadratic([c[0] - a, c[1] - b])).abs() < 1e-10);
+    assert!(
+        (actual.mse - actual.template_error.unwrap() - actual.template_residual.unwrap()).abs()
+            < 1e-10
+    );
+    let zero = [[1., 1.]; N];
+    let pred = [0.; N];
+    let unresolved = score_mixed_panel_for(
+        &[PanelExample {
+            tokens: &zero,
+            predictions: &pred,
+        }],
+        MixedTargetProfile::Radial,
+    )
+    .unwrap();
+    assert!(unresolved.coefficients.is_none());
+    assert!(unresolved.template_error.is_none());
+    assert!(reference_mixed_target_for(&[[1., 1.]; 6], MixedTargetProfile::Radial).is_err());
+}

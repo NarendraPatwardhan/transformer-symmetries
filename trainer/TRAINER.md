@@ -458,3 +458,22 @@ before actual training. The public frozen first-step derivative
 diagnostic constructs no Training object or optimizer update, and
 measures no learning trajectory. It serves the global causal model's
 query selection, not a new experiment or a new inquiry.
+
+### Model6 radial triangle profile
+
+`Target::MixedForwardReverseRadial` is the fixed off-sphere F chart
+at n=8: `[(2.0_f64 / 3.0).sqrt() * (1.0 / 5.0), 4.0 / 5.0]`.
+The second coefficient is fixed to 4/5 rather than a floating
+product of the old novel coefficient. No automatic normalization
+of the label vector is applied. The existing model, optimizer and
+input streams remain unchanged. Paired zero-step predictions
+and basis projections are exact across O, N, and F, but their
+label-dependent loss and target power need not agree.
+
+TSCP4 uses a separate fixed `directional-mixture-006\0` tag
+and both exact f64 coefficient bits. TSCP1/2/3 encodings remain
+unchanged; the TSCP3 digest was recorded independently before
+this change. Cross-profile resume and valid-rehashed coefficient
+substitution are rejected. Only the registered dense training
+profile is admitted; optional masked model fixtures are not
+serialized or promoted into this target acquisition.

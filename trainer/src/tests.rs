@@ -1830,3 +1830,146 @@ fn revision006_two_local_forbidden_source_and_ring_translation_witness() {
     let q = absolute.predict(&rotate(&input)).unwrap();
     assert!((0..8).any(|i| (q[i] - p[(i + 7) % 8]).abs() > 1e-3));
 }
+
+#[test]
+fn revision006_radial_label_parity_and_three_arm_initial_prediction_identity() {
+    use crate::{data::Target, evaluation::mixed_panel_target};
+    use symmetry_oracle::{MixedTargetProfile, reference_mixed_target_for};
+    let (model, _) = public_routing_fixture();
+    let profiles = [
+        (Target::MixedForwardReverse, MixedTargetProfile::Original),
+        (Target::MixedForwardReverseNovel, MixedTargetProfile::Novel),
+        (
+            Target::MixedForwardReverseRadial,
+            MixedTargetProfile::Radial,
+        ),
+    ];
+    let mut dataset = Dataset::new(8, Partition::Development, 919).unwrap();
+    let panel = (0..16).map(|_| dataset.next().unwrap()).collect::<Vec<_>>();
+    let states = profiles.map(|(target, _)| {
+        Training::new_target(model.clone(), optimizer(), target, 919, 2, 3).unwrap()
+    });
+    for row in &panel {
+        let tokens = row
+            .codes()
+            .iter()
+            .map(|code| code.map(|v| (2. * v as f64 - 15.) / 85_f64.sqrt()))
+            .collect::<Vec<_>>();
+        let mut labels = Vec::new();
+        for ((target, profile), state) in profiles.iter().zip(&states) {
+            assert_eq!(target.mixed_coefficients().unwrap(), profile.coefficients());
+            let expected = reference_mixed_target_for(&tokens, *profile).unwrap();
+            let actual = target.targets(row).unwrap();
+            for (&a, b) in actual.iter().zip(expected) {
+                close(f64::from(a), b, 3e-7);
+            }
+            labels.push(actual);
+            same_f32_bits(states[0].model().parameters(), state.model().parameters());
+            same_f32_bits(
+                &states[0].model().predict(&row.values()).unwrap(),
+                &state.model().predict(&row.values()).unwrap(),
+            );
+        }
+        let scale = (2_f64 / 3.).sqrt();
+        for (&radial, &novel) in labels[2].iter().zip(&labels[1]) {
+            close(f64::from(radial), scale * f64::from(novel), 3e-7);
+        }
+    }
+    let metrics = profiles
+        .iter()
+        .zip(&states)
+        .map(|((target, _), state)| {
+            mixed_panel_target(state.model(), *target, &panel, Partition::Development).unwrap()
+        })
+        .collect::<Vec<_>>();
+    for report in &metrics[1..] {
+        assert_eq!(report.metrics.gram, metrics[0].metrics.gram);
+        assert_eq!(report.metrics.raw_inner, metrics[0].metrics.raw_inner);
+        assert_eq!(report.metrics.coefficients, metrics[0].metrics.coefficients);
+        assert_eq!(
+            report.metrics.prediction_power,
+            metrics[0].metrics.prediction_power
+        );
+    }
+    assert_ne!(metrics[0].metrics.mse, metrics[2].metrics.mse);
+    assert_ne!(metrics[1].metrics.mse, metrics[2].metrics.mse);
+    let scale = (2_f64 / 3.).sqrt();
+    close(
+        metrics[2].metrics.target_power,
+        scale * scale * metrics[1].metrics.target_power,
+        1e-12,
+    );
+    assert!(Target::MixedForwardReverseRadial.validate(6).is_err());
+}
+
+#[test]
+fn revision006_checkpoint_profiles_distinct_and_tscp3_golden_unchanged() {
+    use crate::data::Target;
+    use sha2::{Digest, Sha256};
+    let model = Model::new(
+        Config {
+            sequence: 8,
+            width: 4,
+            heads: 2,
+            layers: 2,
+            inner: 6,
+            relation: Relation::Ring,
+            position_values: PositionValues::Absolute,
+        },
+        723,
+    )
+    .unwrap();
+    let opt = optimizer();
+    let states = [
+        Target::Primary(Teacher {
+            power: [0., 1., 0.],
+            lag: 1,
+        }),
+        Target::MixedForwardReverse,
+        Target::MixedForwardReverseNovel,
+        Target::MixedForwardReverseRadial,
+    ]
+    .map(|target| Training::new_target(model.clone(), opt, target, 724, 2, 3).unwrap());
+    assert_eq!(states[2].encode_checkpoint().len(), 4356);
+    // Independent pre-edit TSCP3 golden bytes.
+    assert_eq!(
+        states[2]
+            .fingerprint()
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect::<String>(),
+        "b263dde89ce7a0d53c59ac3b35ca91e778ac17adb0ab0e20cbe5d080873e99ad"
+    );
+    assert!(
+        states[3]
+            .encode_checkpoint()
+            .starts_with(b"TSCP4:f32-cpu\0")
+    );
+    for (i, a) in states.iter().enumerate() {
+        for (j, b) in states.iter().enumerate() {
+            let resumed = Training::resume_bytes(a, &b.encode_checkpoint(), b.fingerprint());
+            assert_eq!(resumed.is_ok(), i == j);
+        }
+    }
+    let radial = &states[3];
+    let mut forged = radial.encode_checkpoint();
+    forged.truncate(forged.len() - 32);
+    let tag = b"directional-mixture-006\0";
+    let offset = forged.windows(tag.len()).position(|v| v == tag).unwrap() + tag.len();
+    let coefficients = Target::MixedForwardReverseRadial
+        .mixed_coefficients()
+        .unwrap();
+    for (i, c) in coefficients.iter().enumerate() {
+        assert_eq!(
+            &forged[offset + 8 * i..offset + 8 * (i + 1)],
+            &c.to_bits().to_le_bytes()
+        );
+    }
+    forged[offset..offset + 8].copy_from_slice(&0.2_f64.to_bits().to_le_bytes());
+    let mut hash = Sha256::new();
+    hash.update(b"transformer-symmetry:training-state:v1\0");
+    hash.update(&forged);
+    let digest: [u8; 32] = hash.finalize().into();
+    forged.extend_from_slice(&digest);
+    assert!(Training::resume_bytes(radial, &forged, digest).is_err());
+}

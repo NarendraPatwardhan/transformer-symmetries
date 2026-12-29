@@ -1,0 +1,15 @@
+# Hypothesized ray invariance of off-coordinate learned progress.
+# Historical mean anchors are developmental fit inputs; initial coordinate is
+# measured only at t=0 and is not an endpoint at zero target amplitude.
+vertices ChartAssigned Amplitude Angle PriorOldMean PriorNovelMean PairedInitialOff PredictedRayIncrement PredictedOff ActualOff Discrepancy
+arrow ChartAssigned Amplitude
+arrow ChartAssigned Angle
+arrow PriorOldMean PredictedRayIncrement
+arrow PriorNovelMean PredictedRayIncrement
+arrow Angle PredictedRayIncrement
+arrow PairedInitialOff PredictedRayIncrement
+arrow PairedInitialOff PredictedOff
+arrow PredictedRayIncrement PredictedOff
+arrow PredictedOff Discrepancy
+arrow ActualOff Discrepancy
+
