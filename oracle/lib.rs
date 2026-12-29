@@ -1,0 +1,557 @@
+#![forbid(unsafe_code)]
+
+//! Independent numerical references for the mathematical teacher in INQUIRY.md §3.
+//! This crate has no dependency on the training implementation. The exact finite
+//! coefficient oracle is in `exact.rs`; the public f64 evaluator deliberately
+//! implements the charter's formula directly, not the trainer's generation path.
+
+use std::{collections::BTreeMap, fmt};
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum DataSplit {
+    Train,
+    Validation,
+    Test,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum OracleError {
+    SequenceTooShort,
+    MixedSequenceLengths,
+    InvalidPowerSimplex,
+    EmptyPanel,
+    PredictionShape,
+    NonFiniteInput,
+    NonFinitePrediction,
+    NonFiniteMetric,
+    InvalidPermutation,
+    NegativeMetric,
+    OrbitOverlap {
+        previous: DataSplit,
+        next: DataSplit,
+    },
+}
+
+impl fmt::Display for OracleError {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(out, "{self:?}")
+    }
+}
+
+impl std::error::Error for OracleError {}
+
+fn check_sequence_len(n: usize) -> Result<(), OracleError> {
+    if n < 5 {
+        return Err(OracleError::SequenceTooShort);
+    }
+    Ok(())
+}
+
+fn mixture_amplitudes(powers: [f64; 3]) -> Result<[f64; 3], OracleError> {
+    if powers.iter().any(|a| !a.is_finite() || *a < 0.0)
+        || (powers.iter().sum::<f64>() - 1.0).abs() > 1e-12
+    {
+        return Err(OracleError::InvalidPowerSimplex);
+    }
+    Ok(powers.map(f64::sqrt))
+}
+
+/// Primary teacher modes [h_S, h_C, h_A], **not** the diagnostic dihedral
+/// increments and **not** the raw single-anchor residual.
+///
+/// h_S(i) = u_i Σ_{j≠i} v_j / sqrt(n-1).
+/// h_C(i) = u_i sqrt((n-1)/(n-2)) (v_{i+1} - Σ_{j≠i} v_j/(n-1)).
+/// h_A(i) = sqrt(12/(n²-1)) (i-(n-1)/2) u_i v_{i+1}.
+pub fn reference_modes(tokens: &[[f64; 2]]) -> Result<Vec<[f64; 3]>, OracleError> {
+    let n = tokens.len();
+    check_sequence_len(n)?;
+    if tokens.iter().flatten().any(|x| !x.is_finite()) {
+        return Err(OracleError::NonFiniteInput);
+    }
+
+    let n_f = n as f64;
+    let symmetric_scale = (n_f - 1.0).sqrt().recip();
+    let cyclic_scale = ((n_f - 1.0) / (n_f - 2.0)).sqrt();
+    let absolute_scale = (12.0 / (n_f * n_f - 1.0)).sqrt();
+    let mut modes = Vec::with_capacity(n);
+    for (i, &[u_i, _]) in tokens.iter().enumerate() {
+        // Sum the actual complement directly, avoiding a shared trainer
+        // optimization through a full sum and subtraction.
+        let complement = tokens
+            .iter()
+            .enumerate()
+            .filter(|(j, _)| *j != i)
+            .map(|(_, row)| row[1])
+            .sum::<f64>();
+        let next = tokens[(i + 1) % n][1];
+        let mode = [
+            u_i * complement * symmetric_scale,
+            u_i * (next - complement / (n_f - 1.0)) * cyclic_scale,
+            u_i * next * (i as f64 - (n_f - 1.0) / 2.0) * absolute_scale,
+        ];
+        if mode.iter().any(|value| !value.is_finite()) {
+            return Err(OracleError::NonFiniteMetric);
+        }
+        modes.push(mode);
+    }
+    Ok(modes)
+}
+
+fn mix(mode: [f64; 3], amplitudes: [f64; 3]) -> Result<f64, OracleError> {
+    let target: f64 = mode
+        .into_iter()
+        .zip(amplitudes)
+        .map(|(h, coefficient)| h * coefficient)
+        .sum();
+    if !target.is_finite() {
+        return Err(OracleError::NonFiniteMetric);
+    }
+    Ok(target)
+}
+
+/// Powers are checked, not silently normalized. A tolerance of 1e-12 admits
+/// ordinary f64 representations of an exact simplex without changing the label.
+pub fn reference_target(tokens: &[[f64; 2]], powers: [f64; 3]) -> Result<Vec<f64>, OracleError> {
+    let amplitudes = mixture_amplitudes(powers)?;
+    reference_modes(tokens)?
+        .into_iter()
+        .map(|mode| mix(mode, amplitudes))
+        .collect()
+}
+
+/// Exact full S_n orbit identity over raw paired integer codes. Sorting each
+/// channel separately would conflate distinct multisets of token pairs.
+pub fn canonical_orbit_key(rows: &[[i16; 2]]) -> Vec<[i16; 2]> {
+    let mut key = rows.to_vec();
+    key.sort_unstable();
+    key
+}
+
+/// An independent content audit for already assigned panels, not a split/hash
+/// sampler. Repeated views within a split are allowed; overlap across splits
+/// is rejected before any score is used. It does not assert provenance or
+/// process isolation, which are separate workload obligations.
+pub fn verify_disjoint_orbits(
+    train: &[Vec<[i16; 2]>],
+    validation: &[Vec<[i16; 2]>],
+    test: &[Vec<[i16; 2]>],
+) -> Result<(), OracleError> {
+    let mut seen: BTreeMap<Vec<[i16; 2]>, DataSplit> = BTreeMap::new();
+    let mut sequence_length = None;
+    for (split, rows) in [
+        (DataSplit::Train, train),
+        (DataSplit::Validation, validation),
+        (DataSplit::Test, test),
+    ] {
+        for sequence in rows {
+            check_sequence_len(sequence.len())?;
+            if sequence_length.is_some_and(|n| n != sequence.len()) {
+                return Err(OracleError::MixedSequenceLengths);
+            }
+            sequence_length = Some(sequence.len());
+            let key = canonical_orbit_key(sequence);
+            if let Some(previous) = seen.get(&key) {
+                if *previous != split {
+                    return Err(OracleError::OrbitOverlap {
+                        previous: *previous,
+                        next: split,
+                    });
+                }
+            } else {
+                seen.insert(key, split);
+            }
+        }
+    }
+    Ok(())
+}
+
+/// One captured prediction vector, in token-site order, for one independent
+/// evaluation input. Labels are intentionally absent from this interface.
+#[derive(Clone, Copy, Debug)]
+pub struct PanelExample<'a> {
+    pub tokens: &'a [[f64; 2]],
+    pub predictions: &'a [f64],
+}
+
+#[derive(Clone, Debug)]
+pub struct PanelMetrics {
+    pub examples: usize,
+    pub token_count: usize,
+    pub mse: f64,
+    pub prediction_mean: f64,
+    pub prediction_power: f64,
+    pub prediction_variance: f64,
+    pub target_mean: f64,
+    pub target_power: f64,
+    pub target_variance: f64,
+    /// Empirical inner products b_j=<f,h_j>, not coefficients obtained by
+    /// inverting a finite-panel Gram matrix.
+    pub mode_inner_products: [f64; 3],
+    pub gram: [[f64; 3]; 3],
+    /// Direct empirical squared distances (b_j - sqrt(a_j))², useful
+    /// template diagnostics. Their sum need not equal finite-panel MSE.
+    pub mode_errors: [f64; 3],
+    /// Direct empirical mean squared residual f - Σ_j b_j h_j. It is an
+    /// orthogonal residual only under the population reference Gram=I.
+    pub template_residual: f64,
+}
+
+fn require_finite(values: impl IntoIterator<Item = f64>) -> Result<(), OracleError> {
+    if values.into_iter().any(|value| !value.is_finite()) {
+        return Err(OracleError::NonFiniteMetric);
+    }
+    Ok(())
+}
+
+/// Independent finite-panel loss, target power, variance, Gram and readouts.
+/// Every example must have the same n so token averaging equals average
+/// sequence-site risk. Missing/invalid outputs fail the panel rather than
+/// being silently dropped. A finite zero prediction is valid, not missing.
+pub fn score_panel(
+    panel: &[PanelExample<'_>],
+    powers: [f64; 3],
+) -> Result<PanelMetrics, OracleError> {
+    let amplitudes = mixture_amplitudes(powers)?;
+    let n = panel.first().ok_or(OracleError::EmptyPanel)?.tokens.len();
+    check_sequence_len(n)?;
+    let token_count = panel
+        .len()
+        .checked_mul(n)
+        .ok_or(OracleError::NonFiniteMetric)?;
+    let mut all_rows = Vec::with_capacity(token_count);
+    let mut prediction_sum = 0.0;
+    let mut target_sum = 0.0;
+    let mut prediction_power = 0.0;
+    let mut target_power = 0.0;
+    let mut mse = 0.0;
+    let mut inner_products = [0.0; 3];
+    let mut gram = [[0.0; 3]; 3];
+
+    for example in panel {
+        if example.tokens.len() != n {
+            return Err(OracleError::MixedSequenceLengths);
+        }
+        if example.predictions.len() != n {
+            return Err(OracleError::PredictionShape);
+        }
+        if example.predictions.iter().any(|value| !value.is_finite()) {
+            return Err(OracleError::NonFinitePrediction);
+        }
+        for (&prediction, mode) in example
+            .predictions
+            .iter()
+            .zip(reference_modes(example.tokens)?)
+        {
+            let target = mix(mode, amplitudes)?;
+            prediction_sum += prediction;
+            target_sum += target;
+            prediction_power += prediction * prediction;
+            target_power += target * target;
+            mse += (prediction - target).powi(2);
+            for j in 0..3 {
+                inner_products[j] += prediction * mode[j];
+                for k in 0..3 {
+                    gram[j][k] += mode[j] * mode[k];
+                }
+            }
+            all_rows.push((prediction, target, mode));
+        }
+    }
+
+    let inverse_count = (token_count as f64).recip();
+    let prediction_mean = prediction_sum * inverse_count;
+    let target_mean = target_sum * inverse_count;
+    let mode_inner_products = inner_products.map(|v| v * inverse_count);
+    let gram = gram.map(|row| row.map(|v| v * inverse_count));
+    let mode_errors = std::array::from_fn(|j| (mode_inner_products[j] - amplitudes[j]).powi(2));
+    let mut prediction_variance = 0.0;
+    let mut target_variance = 0.0;
+    let mut residual = 0.0;
+    // A centered second pass avoids interpreting cancellation in E[x²]-E[x]²
+    // as a negative variance and measures the residual directly for this panel.
+    for (prediction, target, mode) in all_rows {
+        prediction_variance += (prediction - prediction_mean).powi(2);
+        target_variance += (target - target_mean).powi(2);
+        residual += (prediction - mix(mode, mode_inner_products)?).powi(2);
+    }
+
+    let metrics = PanelMetrics {
+        examples: panel.len(),
+        token_count,
+        mse: mse * inverse_count,
+        prediction_mean,
+        prediction_power: prediction_power * inverse_count,
+        prediction_variance: prediction_variance * inverse_count,
+        target_mean,
+        target_power: target_power * inverse_count,
+        target_variance: target_variance * inverse_count,
+        mode_inner_products,
+        gram,
+        mode_errors,
+        template_residual: residual * inverse_count,
+    };
+    require_finite([
+        metrics.mse,
+        metrics.prediction_mean,
+        metrics.prediction_power,
+        metrics.prediction_variance,
+        metrics.target_mean,
+        metrics.target_power,
+        metrics.target_variance,
+        metrics.template_residual,
+    ])?;
+    require_finite(metrics.mode_inner_products)?;
+    require_finite(metrics.mode_errors)?;
+    require_finite(metrics.gram.into_iter().flatten())?;
+    Ok(metrics)
+}
+
+/// Absolute single-pair defect between f(P_g x) and P_g f(x). The permutation
+/// maps old sites to new sites. A population group defect still requires
+/// averaging these observations under the agreed input and group laws.
+pub fn equivariance_pair_mse(
+    original: &[f64],
+    transformed: &[f64],
+    old_to_new: &[usize],
+) -> Result<f64, OracleError> {
+    let n = original.len();
+    if n == 0 || transformed.len() != n || old_to_new.len() != n {
+        return Err(OracleError::PredictionShape);
+    }
+    if original
+        .iter()
+        .chain(transformed)
+        .any(|value| !value.is_finite())
+    {
+        return Err(OracleError::NonFinitePrediction);
+    }
+    let mut seen = vec![false; n];
+    let mut loss = 0.0;
+    for (old, &new) in old_to_new.iter().enumerate() {
+        if new >= n || seen[new] {
+            return Err(OracleError::InvalidPermutation);
+        }
+        seen[new] = true;
+        loss += (transformed[new] - original[old]).powi(2);
+    }
+    let result = loss / n as f64;
+    require_finite([result])?;
+    Ok(result)
+}
+
+/// Relative population defect D_G/(2 E||f||²). A zero prediction-power
+/// denominator makes the ratio undefined rather than a successful score.
+/// On finite Monte Carlo samples the result need not lie below one.
+pub fn normalized_defect(
+    absolute_defect: f64,
+    prediction_power: f64,
+) -> Result<Option<f64>, OracleError> {
+    require_finite([absolute_defect, prediction_power])?;
+    if absolute_defect < 0.0 || prediction_power < 0.0 {
+        return Err(OracleError::NegativeMetric);
+    }
+    if prediction_power == 0.0 {
+        return Ok(None);
+    }
+    let ratio = (0.5 * absolute_defect) / prediction_power;
+    require_finite([ratio])?;
+    Ok(Some(ratio))
+}
+
+#[cfg(test)]
+mod exact;
+
+#[cfg(test)]
+mod validation {
+    use super::*;
+
+    fn close(actual: f64, expected: f64) {
+        assert!((actual - expected).abs() < 1e-12, "{actual} != {expected}");
+    }
+
+    #[test]
+    fn ts_sym_07_orbit_audit_uses_paired_codes_and_rejects_all_cross_split_overlap() {
+        let base = vec![[-15, 13], [1, 3], [3, 5], [7, 9], [11, -7], [1, 3]];
+        let mut rotated = base.clone();
+        rotated.rotate_right(2);
+        assert_eq!(canonical_orbit_key(&base), canonical_orbit_key(&rotated));
+
+        // Same per-channel marginal multisets, different pairing.
+        let mut different = base.clone();
+        let other_v = different[1][1];
+        different[1][1] = different[0][1];
+        different[0][1] = other_v;
+        assert_ne!(canonical_orbit_key(&base), canonical_orbit_key(&different));
+
+        verify_disjoint_orbits(&[base.clone(), rotated.clone()], &[different.clone()], &[])
+            .unwrap();
+        assert_eq!(
+            verify_disjoint_orbits(&[base.clone()], &[rotated.clone()], &[]),
+            Err(OracleError::OrbitOverlap {
+                previous: DataSplit::Train,
+                next: DataSplit::Validation
+            })
+        );
+        assert_eq!(
+            verify_disjoint_orbits(&[base.clone()], &[], &[rotated.clone()]),
+            Err(OracleError::OrbitOverlap {
+                previous: DataSplit::Train,
+                next: DataSplit::Test
+            })
+        );
+        assert_eq!(
+            verify_disjoint_orbits(&[], &[base], &[rotated]),
+            Err(OracleError::OrbitOverlap {
+                previous: DataSplit::Validation,
+                next: DataSplit::Test
+            })
+        );
+    }
+
+    #[test]
+    fn ts_sym_07_augmentation_requires_true_teacher_not_permuted_incompatible_labels() {
+        // Rotating homogeneous content leaves it unchanged. The dense origin
+        // teacher still varies by fixed site, so blindly rotating labels
+        // produces an impossible duplicate with contradictory labels.
+        let tokens = [[1.0, 1.0]; 6];
+        let powers = [0.0, 0.0, 1.0];
+        let original = reference_target(&tokens, powers).unwrap();
+        let mut rotated_tokens = tokens;
+        rotated_tokens.rotate_right(1);
+        let true_rotated = reference_target(&rotated_tokens, powers).unwrap();
+        assert_eq!(original, true_rotated);
+        let mut incorrect_labels = original.clone();
+        incorrect_labels.rotate_right(1);
+        assert_ne!(true_rotated, incorrect_labels);
+        assert!(
+            equivariance_pair_mse(&original, &true_rotated, &[1, 2, 3, 4, 5, 0]).unwrap() > 0.0
+        );
+
+        // On the cyclic component alone the same rule is valid. Use a
+        // nonhomogeneous input to make this a meaningful positive witness.
+        let tokens = [
+            [1.0, 2.0],
+            [-1.0, 1.0],
+            [0.5, -2.0],
+            [1.5, 3.0],
+            [2.0, -0.5],
+            [-3.0, 0.0],
+        ];
+        let first = reference_target(&tokens, [0.5, 0.5, 0.0]).unwrap();
+        let mut rotated_tokens = tokens;
+        rotated_tokens.rotate_right(1);
+        let second = reference_target(&rotated_tokens, [0.5, 0.5, 0.0]).unwrap();
+        close(
+            equivariance_pair_mse(&first, &second, &[1, 2, 3, 4, 5, 0]).unwrap(),
+            0.0,
+        );
+    }
+
+    #[test]
+    fn ts_sym_07_evaluator_reports_zero_and_rejects_missing_nonfinite_invalid_inputs() {
+        let tokens = [[1.0, 1.0]; 6];
+        let zero = [0.0; 6];
+        let powers = [0.0, 0.0, 1.0];
+        let example = PanelExample {
+            tokens: &tokens,
+            predictions: &zero,
+        };
+        let report = score_panel(&[example], powers).unwrap();
+        assert_eq!(report.examples, 1);
+        assert_eq!(report.token_count, 6);
+        close(report.mse, 1.0);
+        close(report.target_mean, 0.0);
+        close(report.target_power, 1.0);
+        close(report.target_variance, 1.0);
+        close(report.prediction_power, 0.0);
+        close(report.prediction_variance, 0.0);
+        close(report.template_residual, 0.0);
+        // The empirical Gram is NOT identity for this single orbit: h_S is
+        // constant sqrt(5), h_C is zero, h_A has unit token variance.
+        close(report.gram[0][0], 5.0);
+        close(report.gram[1][1], 0.0);
+        close(report.gram[2][2], 1.0);
+        let symmetric_predictions = reference_target(&tokens, [1.0, 0.0, 0.0]).unwrap();
+        let empirical = score_panel(
+            &[PanelExample {
+                tokens: &tokens,
+                predictions: &symmetric_predictions,
+            }],
+            [1.0, 0.0, 0.0],
+        )
+        .unwrap();
+        close(empirical.mse, 0.0);
+        close(empirical.mode_inner_products[0], 5.0);
+        close(empirical.mode_errors[0], 16.0);
+        close(empirical.template_residual, 80.0);
+        assert_eq!(normalized_defect(0.0, 0.0), Ok(None));
+        assert_eq!(normalized_defect(2.0, 1.0), Ok(Some(1.0)));
+
+        assert_eq!(
+            score_panel(&[], powers).unwrap_err(),
+            OracleError::EmptyPanel
+        );
+        assert_eq!(
+            score_panel(
+                &[PanelExample {
+                    predictions: &zero[..5],
+                    ..example
+                }],
+                powers
+            )
+            .unwrap_err(),
+            OracleError::PredictionShape
+        );
+        for bad in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            let mut prediction = zero;
+            prediction[0] = bad;
+            assert_eq!(
+                score_panel(
+                    &[PanelExample {
+                        predictions: &prediction,
+                        ..example
+                    }],
+                    powers
+                )
+                .unwrap_err(),
+                OracleError::NonFinitePrediction
+            );
+        }
+        let mut invalid_tokens = tokens;
+        invalid_tokens[0][0] = f64::NAN;
+        assert_eq!(
+            reference_modes(&invalid_tokens),
+            Err(OracleError::NonFiniteInput)
+        );
+        assert_eq!(
+            reference_modes(&tokens[..4]),
+            Err(OracleError::SequenceTooShort)
+        );
+        for bad in [[0.5, 0.5, 0.5], [-0.1, 0.5, 0.6], [f64::NAN, 1.0, 0.0]] {
+            assert_eq!(
+                reference_target(&tokens, bad),
+                Err(OracleError::InvalidPowerSimplex)
+            );
+        }
+        let huge = [f64::MAX; 6];
+        assert_eq!(
+            score_panel(
+                &[PanelExample {
+                    predictions: &huge,
+                    ..example
+                }],
+                powers
+            )
+            .unwrap_err(),
+            OracleError::NonFiniteMetric
+        );
+        assert_eq!(
+            equivariance_pair_mse(&zero, &zero, &[1, 1, 2, 3, 4, 5]),
+            Err(OracleError::InvalidPermutation)
+        );
+        assert_eq!(
+            equivariance_pair_mse(&zero, &zero, &[0, 1, 2, 3, 4, 6]),
+            Err(OracleError::InvalidPermutation)
+        );
+    }
+}

@@ -1,0 +1,18 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_library", "rust_test")
+rust_library(
+    name = "trainer",
+    srcs = glob(["src/*.rs"]),
+    crate_root = "src/lib.rs",
+    edition = "2024",
+    deps = ["@crates//:sha2", "//oracle:oracle"],
+    visibility = ["//visibility:public"],
+)
+rust_test(name = "unit_test", crate = ":trainer")
+
+rust_binary(
+    name = "development_smoke",
+    srcs = ["tools/development_smoke.rs"],
+    edition = "2024",
+    deps = [":trainer"],
+    visibility = ["//visibility:public"],
+)

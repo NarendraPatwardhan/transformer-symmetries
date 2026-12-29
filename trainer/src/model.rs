@@ -1,0 +1,715 @@
+//! Shared per-token Transformer; full visibility, pre-LayerNorm, GELU.
+//! All trainable tensors are explicitly named and shaped; the tape below
+//! records intermediate values, not an automatic differentiation graph.
+use crate::data::Stream;
+use std::ops::Range;
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum Relation {
+    None,
+    Set,
+    Ring,
+    Conjugate(Vec<usize>),
+    Unrestricted,
+    Dihedral,
+}
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PositionValues {
+    None,
+    Shared,
+    Absolute,
+}
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Config {
+    pub sequence: usize,
+    pub width: usize,
+    pub heads: usize,
+    pub layers: usize,
+    pub inner: usize,
+    pub relation: Relation,
+    pub position_values: PositionValues,
+}
+impl Config {
+    pub fn validate(&self) -> Result<(), &'static str> {
+        if !(5..=64).contains(&self.sequence)
+            || !(2..=128).contains(&self.width)
+            || self.heads == 0
+            || !self.width.is_multiple_of(self.heads)
+            || !(1..=8).contains(&self.layers)
+            || !(1..=256).contains(&self.inner)
+        {
+            return Err("unsupported model shape");
+        }
+        if let Relation::Conjugate(order) = &self.relation {
+            let n = self.sequence;
+            let mut sorted = order.clone();
+            sorted.sort_unstable();
+            if sorted != (0..n).collect::<Vec<_>>() {
+                return Err("not a permutation");
+            }
+            // Normalizer of the cyclic regular action consists of affine maps.
+            let step = (order[1] + n - order[0]) % n;
+            if (0..n).all(|i| order[i] == (order[0] + i * step) % n) {
+                return Err("conjugation belongs to ring normalizer");
+            }
+        }
+        Ok(())
+    }
+    pub fn slots(&self) -> usize {
+        match self.relation {
+            Relation::None => 0,
+            Relation::Set => 2,
+            Relation::Ring | Relation::Conjugate(_) => self.sequence,
+            Relation::Unrestricted => self.sequence * self.sequence,
+            Relation::Dihedral => self.sequence / 2 + 1,
+        }
+    }
+    pub fn slot(&self, query: usize, key: usize) -> usize {
+        let n = self.sequence;
+        let delta = (key + n - query) % n;
+        match &self.relation {
+            Relation::None => 0,
+            Relation::Set => usize::from(query != key),
+            Relation::Ring => delta,
+            Relation::Conjugate(order) => (order[key] + n - order[query]) % n,
+            Relation::Unrestricted => query * n + key,
+            Relation::Dihedral => delta.min(n - delta),
+        }
+    }
+    fn position_rows(&self) -> usize {
+        match self.position_values {
+            PositionValues::None => 0,
+            PositionValues::Shared => 1,
+            PositionValues::Absolute => self.sequence,
+        }
+    }
+    fn relation_scales(&self) -> Vec<f32> {
+        let mut counts = vec![0; self.slots()];
+        if self.slots() > 0 {
+            for i in 0..self.sequence {
+                for j in 0..self.sequence {
+                    counts[self.slot(i, j)] += 1;
+                }
+            }
+        }
+        counts
+            .iter()
+            .map(|&count| 1.0 / (count as f32).sqrt())
+            .collect()
+    }
+}
+#[derive(Clone, Debug)]
+pub struct Tensor {
+    pub name: String,
+    pub rows: usize,
+    pub columns: usize,
+    pub range: Range<usize>,
+    pub decay: bool,
+}
+#[derive(Clone, Debug)]
+struct Block {
+    norm1: Tensor,
+    q: Tensor,
+    k: Tensor,
+    v: Tensor,
+    o: Tensor,
+    bias: Tensor,
+    norm2: Tensor,
+    up: Tensor,
+    down: Tensor,
+}
+#[derive(Clone, Debug)]
+pub struct Model {
+    pub(crate) config: Config,
+    initialization_seed: u64,
+    pub(crate) parameters: Vec<f32>,
+    pub(crate) tensors: Vec<Tensor>,
+    embedding: Tensor,
+    positions: Tensor,
+    blocks: Vec<Block>,
+    final_norm: Tensor,
+    readout: Tensor,
+}
+fn tensor(
+    tensors: &mut Vec<Tensor>,
+    name: String,
+    rows: usize,
+    columns: usize,
+    decay: bool,
+) -> Tensor {
+    let start = tensors.last().map_or(0, |t| t.range.end);
+    let value = Tensor {
+        name,
+        rows,
+        columns,
+        range: start..start + rows * columns,
+        decay,
+    };
+    tensors.push(value.clone());
+    value
+}
+impl Model {
+    pub fn new(config: Config, seed: u64) -> Result<Self, &'static str> {
+        config.validate()?;
+        let mut tensors = Vec::new();
+        let d = config.width;
+        let embedding = tensor(&mut tensors, "embedding".into(), 2, d, true);
+        let positions = tensor(
+            &mut tensors,
+            "positions".into(),
+            config.position_rows(),
+            d,
+            false,
+        );
+        let mut blocks = Vec::new();
+        for index in 0..config.layers {
+            let mut add = |name: &str, rows, columns, decay| {
+                tensor(
+                    &mut tensors,
+                    format!("block/{index}/{name}"),
+                    rows,
+                    columns,
+                    decay,
+                )
+            };
+            blocks.push(Block {
+                norm1: add("norm1", 2, d, false),
+                q: add("q", d, d, true),
+                k: add("k", d, d, true),
+                v: add("v", d, d, true),
+                o: add("o", d, d, true),
+                bias: add("bias", config.heads, config.slots(), false),
+                norm2: add("norm2", 2, d, false),
+                up: add("up", d, config.inner, true),
+                down: add("down", config.inner, d, true),
+            });
+        }
+        let final_norm = tensor(&mut tensors, "final_norm".into(), 2, d, false);
+        let readout = tensor(&mut tensors, "readout".into(), d, 1, true);
+        let mut parameters = vec![0.0; readout.range.end];
+        for t in &tensors {
+            let slice = &mut parameters[t.range.clone()];
+            if t.name.contains("norm") {
+                slice[..d].fill(1.0);
+            } else if t.decay {
+                let mut stream = Stream::named(seed, &format!("parameter/{}", t.name));
+                let bound = (6.0 / (t.rows + t.columns) as f32).sqrt();
+                for value in slice {
+                    *value = (2.0 * stream.unit() - 1.0) * bound;
+                }
+            }
+        }
+        Ok(Self {
+            config,
+            initialization_seed: seed,
+            parameters,
+            tensors,
+            embedding,
+            positions,
+            blocks,
+            final_norm,
+            readout,
+        })
+    }
+    pub fn initialization_seed(&self) -> u64 {
+        self.initialization_seed
+    }
+    pub fn config(&self) -> &Config {
+        &self.config
+    }
+    pub fn parameters(&self) -> &[f32] {
+        &self.parameters
+    }
+    pub fn tensors(&self) -> &[Tensor] {
+        &self.tensors
+    }
+    pub fn replace_parameters(&mut self, values: Vec<f32>) -> Result<(), &'static str> {
+        if values.len() != self.parameters.len() || values.iter().any(|v| !v.is_finite()) {
+            return Err("invalid parameters");
+        }
+        self.parameters = values;
+        Ok(())
+    }
+    pub fn active_parameters(&self) -> usize {
+        self.parameters.len()
+    }
+    pub fn raw_ambient_parameters(&self) -> usize {
+        let n = self.config.sequence;
+        self.active_parameters()
+            + if self.config.slots() > 0 {
+                self.config.layers * self.config.heads * (n * n - self.config.slots())
+            } else {
+                0
+            }
+            + if self.config.position_rows() > 0 {
+                (n - self.config.position_rows()) * self.config.width
+            } else {
+                0
+            }
+    }
+    fn values(&self, tensor: &Tensor) -> &[f32] {
+        &self.parameters[tensor.range.clone()]
+    }
+    pub fn predict(&self, input: &[f32]) -> Result<Vec<f32>, &'static str> {
+        Ok(self.forward(input)?.output)
+    }
+    pub fn loss_gradient(
+        &self,
+        input: &[f32],
+        target: &[f32],
+    ) -> Result<(f32, Vec<f32>), &'static str> {
+        let tape = self.forward(input)?;
+        let n = self.config.sequence;
+        if target.len() != n || !target.iter().all(|v| v.is_finite()) {
+            return Err("invalid target");
+        }
+        let residual: Vec<_> = tape.output.iter().zip(target).map(|(p, y)| p - y).collect();
+        let loss = residual.iter().map(|v| v * v).sum::<f32>() / n as f32;
+        let output_gradient = residual
+            .iter()
+            .map(|v| 2.0 * v / n as f32)
+            .collect::<Vec<_>>();
+        let gradient = self.backward(input, &tape, &output_gradient);
+        if !loss.is_finite() || gradient.iter().any(|v| !v.is_finite()) {
+            return Err("nonfinite loss/gradient");
+        }
+        Ok((loss, gradient))
+    }
+    fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
+        let n = self.config.sequence;
+        let d = self.config.width;
+        let m = self.config.inner;
+        if input.len() != n * 2 || input.iter().chain(&self.parameters).any(|v| !v.is_finite()) {
+            return Err("invalid model/input");
+        }
+        let mut hidden = linear(input, self.values(&self.embedding), n, 2, d);
+        let position_scale = if self.config.position_rows() == 1 {
+            1.0 / (n as f32).sqrt()
+        } else {
+            1.0
+        };
+        if self.config.position_rows() > 0 {
+            for i in 0..n {
+                for f in 0..d {
+                    hidden[i * d + f] += position_scale
+                        * self.values(&self.positions)[(if self.config.position_rows() == 1 {
+                            0
+                        } else {
+                            i
+                        }) * d
+                            + f];
+                }
+            }
+        }
+        let mut blocks = Vec::new();
+        let scales = self.config.relation_scales();
+        for block in &self.blocks {
+            let first = normalize(&hidden, self.values(&block.norm1), n, d)?;
+            let q = linear(&first.output, self.values(&block.q), n, d, d);
+            let k = linear(&first.output, self.values(&block.k), n, d, d);
+            let v = linear(&first.output, self.values(&block.v), n, d, d);
+            let attention = attention(&self.config, &q, &k, &v, self.values(&block.bias), &scales)?;
+            let projected = linear(&attention.output, self.values(&block.o), n, d, d);
+            let residual = add(&hidden, &projected);
+            let second = normalize(&residual, self.values(&block.norm2), n, d)?;
+            let preactivation = linear(&second.output, self.values(&block.up), n, d, m);
+            if preactivation
+                .iter()
+                .any(|value| !value.is_finite() || !(value * value * value).is_finite())
+            {
+                return Err("nonfinite GELU input/intermediate");
+            }
+            let activated = preactivation.iter().map(|&x| gelu(x).0).collect::<Vec<_>>();
+            let feedforward = linear(&activated, self.values(&block.down), n, m, d);
+            hidden = add(&residual, &feedforward);
+            blocks.push(BlockTape {
+                first,
+                q,
+                k,
+                v,
+                attention,
+                second,
+                preactivation,
+                activated,
+            });
+        }
+        let final_norm = normalize(&hidden, self.values(&self.final_norm), n, d)?;
+        let output = linear(&final_norm.output, self.values(&self.readout), n, d, 1);
+        if output.iter().any(|v| !v.is_finite()) {
+            return Err("nonfinite prediction");
+        }
+        Ok(Tape {
+            blocks,
+            final_norm,
+            output,
+        })
+    }
+    fn backward(&self, input: &[f32], tape: &Tape, output_gradient: &[f32]) -> Vec<f32> {
+        let n = self.config.sequence;
+        let d = self.config.width;
+        let m = self.config.inner;
+        let mut gradients = vec![0.0; self.parameters.len()];
+        let norm_gradient = linear_backward(
+            &tape.final_norm.output,
+            self.values(&self.readout),
+            output_gradient,
+            &mut gradients[self.readout.range.clone()],
+            n,
+            d,
+            1,
+        );
+        let mut hidden_gradient = normalize_backward(
+            &tape.final_norm,
+            self.values(&self.final_norm),
+            &norm_gradient,
+            &mut gradients[self.final_norm.range.clone()],
+            n,
+            d,
+        );
+        let scales = self.config.relation_scales();
+        for (block, cache) in self.blocks.iter().zip(&tape.blocks).rev() {
+            let activation_gradient = linear_backward(
+                &cache.activated,
+                self.values(&block.down),
+                &hidden_gradient,
+                &mut gradients[block.down.range.clone()],
+                n,
+                m,
+                d,
+            );
+            let preactivation_gradient = activation_gradient
+                .iter()
+                .zip(&cache.preactivation)
+                .map(|(g, x)| g * gelu(*x).1)
+                .collect::<Vec<_>>();
+            let second_gradient = linear_backward(
+                &cache.second.output,
+                self.values(&block.up),
+                &preactivation_gradient,
+                &mut gradients[block.up.range.clone()],
+                n,
+                d,
+                m,
+            );
+            let residual_gradient = add(
+                &hidden_gradient,
+                &normalize_backward(
+                    &cache.second,
+                    self.values(&block.norm2),
+                    &second_gradient,
+                    &mut gradients[block.norm2.range.clone()],
+                    n,
+                    d,
+                ),
+            );
+            let joined_gradient = linear_backward(
+                &cache.attention.output,
+                self.values(&block.o),
+                &residual_gradient,
+                &mut gradients[block.o.range.clone()],
+                n,
+                d,
+                d,
+            );
+            let (qg, kg, vg) = attention_backward(
+                &self.config,
+                cache,
+                &joined_gradient,
+                &mut gradients[block.bias.range.clone()],
+                &scales,
+            );
+            let mut first_gradient = vec![0.0; n * d];
+            for (tensor, gradient) in [(&block.q, qg), (&block.k, kg), (&block.v, vg)] {
+                first_gradient = add(
+                    &first_gradient,
+                    &linear_backward(
+                        &cache.first.output,
+                        self.values(tensor),
+                        &gradient,
+                        &mut gradients[tensor.range.clone()],
+                        n,
+                        d,
+                        d,
+                    ),
+                );
+            }
+            hidden_gradient = add(
+                &residual_gradient,
+                &normalize_backward(
+                    &cache.first,
+                    self.values(&block.norm1),
+                    &first_gradient,
+                    &mut gradients[block.norm1.range.clone()],
+                    n,
+                    d,
+                ),
+            );
+        }
+        let position_rows = self.config.position_rows();
+        if position_rows > 0 {
+            let scale = if position_rows == 1 {
+                1.0 / (n as f32).sqrt()
+            } else {
+                1.0
+            };
+            for i in 0..n {
+                for f in 0..d {
+                    gradients[self.positions.range.start
+                        + (if position_rows == 1 { 0 } else { i }) * d
+                        + f] += scale * hidden_gradient[i * d + f];
+                }
+            }
+        }
+        linear_backward(
+            input,
+            self.values(&self.embedding),
+            &hidden_gradient,
+            &mut gradients[self.embedding.range.clone()],
+            n,
+            2,
+            d,
+        );
+        gradients
+    }
+}
+fn add(a: &[f32], b: &[f32]) -> Vec<f32> {
+    a.iter().zip(b).map(|(a, b)| a + b).collect()
+}
+fn linear(input: &[f32], weight: &[f32], rows: usize, features: usize, outputs: usize) -> Vec<f32> {
+    let mut result = vec![0.0; rows * outputs];
+    for i in 0..rows {
+        for k in 0..features {
+            let value = input[i * features + k];
+            for j in 0..outputs {
+                result[i * outputs + j] += value * weight[k * outputs + j];
+            }
+        }
+    }
+    result
+}
+fn linear_backward(
+    input: &[f32],
+    weight: &[f32],
+    upstream: &[f32],
+    gradient: &mut [f32],
+    rows: usize,
+    features: usize,
+    outputs: usize,
+) -> Vec<f32> {
+    let mut result = vec![0.0; rows * features];
+    for i in 0..rows {
+        for k in 0..features {
+            for j in 0..outputs {
+                let delta = upstream[i * outputs + j];
+                gradient[k * outputs + j] += input[i * features + k] * delta;
+                result[i * features + k] += weight[k * outputs + j] * delta;
+            }
+        }
+    }
+    result
+}
+struct NormTape {
+    standardized: Vec<f32>,
+    inverse_std: Vec<f32>,
+    output: Vec<f32>,
+}
+const EPSILON: f32 = 1e-5;
+fn normalize(
+    input: &[f32],
+    weight: &[f32],
+    rows: usize,
+    d: usize,
+) -> Result<NormTape, &'static str> {
+    let mut standardized = vec![0.0; rows * d];
+    let mut inverse_std = vec![0.0; rows];
+    let mut output = vec![0.0; rows * d];
+    for i in 0..rows {
+        let row = &input[i * d..(i + 1) * d];
+        let mean = row.iter().sum::<f32>() / d as f32;
+        let variance = row.iter().map(|v| (v - mean) * (v - mean)).sum::<f32>() / d as f32;
+        if !mean.is_finite() || !variance.is_finite() {
+            return Err("nonfinite normalization statistics");
+        }
+        inverse_std[i] = 1.0 / (variance + EPSILON).sqrt();
+        for f in 0..d {
+            let value = (row[f] - mean) * inverse_std[i];
+            standardized[i * d + f] = value;
+            output[i * d + f] = value * weight[f] + weight[d + f];
+        }
+    }
+    if output.iter().any(|value| !value.is_finite()) {
+        return Err("nonfinite normalization output");
+    }
+    Ok(NormTape {
+        standardized,
+        inverse_std,
+        output,
+    })
+}
+// For z=(x-mean)/sigma and q=dy*gamma,
+// dx=(q - mean(q) - z*mean(q*z))/sigma.
+fn normalize_backward(
+    cache: &NormTape,
+    weight: &[f32],
+    upstream: &[f32],
+    gradient: &mut [f32],
+    rows: usize,
+    d: usize,
+) -> Vec<f32> {
+    let mut result = vec![0.0; rows * d];
+    for i in 0..rows {
+        let mut mean = 0.0;
+        let mut correlation = 0.0;
+        for f in 0..d {
+            let idx = i * d + f;
+            let q = upstream[idx] * weight[f];
+            mean += q;
+            correlation += q * cache.standardized[idx];
+            gradient[f] += upstream[idx] * cache.standardized[idx];
+            gradient[d + f] += upstream[idx];
+        }
+        for f in 0..d {
+            let idx = i * d + f;
+            result[idx] = cache.inverse_std[i]
+                * (upstream[idx] * weight[f]
+                    - (mean + cache.standardized[idx] * correlation) / d as f32);
+        }
+    }
+    result
+}
+fn gelu(x: f32) -> (f32, f32) {
+    let a = 0.7978845608_f32;
+    let b = 0.044715_f32;
+    let tanh = (a * (x + b * x * x * x)).tanh();
+    (
+        0.5 * x * (1.0 + tanh),
+        0.5 * (1.0 + tanh) + 0.5 * x * (1.0 - tanh * tanh) * a * (1.0 + 3.0 * b * x * x),
+    )
+}
+struct AttentionTape {
+    probability: Vec<f32>,
+    output: Vec<f32>,
+}
+fn attention(
+    config: &Config,
+    q: &[f32],
+    k: &[f32],
+    v: &[f32],
+    bias: &[f32],
+    scales: &[f32],
+) -> Result<AttentionTape, &'static str> {
+    if q.iter().chain(k).chain(v).any(|value| !value.is_finite()) {
+        return Err("nonfinite attention projection");
+    }
+    let n = config.sequence;
+    let d = config.width;
+    let h = config.heads;
+    let width = d / h;
+    let scale = 1.0 / (width as f32).sqrt();
+    let mut probability = vec![0.0; h * n * n];
+    let mut output = vec![0.0; n * d];
+    for head in 0..h {
+        for i in 0..n {
+            let row = &mut probability[(head * n + i) * n..(head * n + i + 1) * n];
+            for j in 0..n {
+                let score = (0..width)
+                    .map(|f| q[i * d + head * width + f] * k[j * d + head * width + f])
+                    .sum::<f32>()
+                    * scale;
+                row[j] = score
+                    + if config.slots() > 0 {
+                        let slot = config.slot(i, j);
+                        bias[head * config.slots() + slot] * scales[slot]
+                    } else {
+                        0.0
+                    };
+            }
+            if row.iter().any(|value| !value.is_finite()) {
+                return Err("nonfinite attention score");
+            }
+            let max = row.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+            let mut sum = 0.0;
+            for value in row.iter_mut() {
+                *value = (*value - max).exp();
+                sum += *value;
+            }
+            for (j, p) in row.iter_mut().enumerate() {
+                *p /= sum;
+                for f in 0..width {
+                    output[i * d + head * width + f] += *p * v[j * d + head * width + f];
+                }
+            }
+        }
+    }
+    if output.iter().any(|value| !value.is_finite()) {
+        return Err("nonfinite attention output");
+    }
+    Ok(AttentionTape {
+        probability,
+        output,
+    })
+}
+// dP=dH V^T; dS=P*(dP-<P,dP>); dQ=dS K/sqrt(dh),
+// dK=dS^T Q/sqrt(dh), dV=P^T dH. Bias gradients sum through
+// the orthonormal pair-orbit basis, not an arbitrary orbit average.
+fn attention_backward(
+    config: &Config,
+    cache: &BlockTape,
+    upstream: &[f32],
+    bias_gradient: &mut [f32],
+    scales: &[f32],
+) -> (Vec<f32>, Vec<f32>, Vec<f32>) {
+    let n = config.sequence;
+    let d = config.width;
+    let h = config.heads;
+    let width = d / h;
+    let scale = 1.0 / (width as f32).sqrt();
+    let mut q = vec![0.0; n * d];
+    let mut k = q.clone();
+    let mut v = q.clone();
+    let mut dp = vec![0.0; n];
+    for head in 0..h {
+        for i in 0..n {
+            let row = &cache.attention.probability[(head * n + i) * n..(head * n + i + 1) * n];
+            for j in 0..n {
+                dp[j] = 0.0;
+                for f in 0..width {
+                    let a = i * d + head * width + f;
+                    let b = j * d + head * width + f;
+                    dp[j] += upstream[a] * cache.v[b];
+                    v[b] += row[j] * upstream[a];
+                }
+            }
+            let dot = row.iter().zip(&dp).map(|(p, g)| p * g).sum::<f32>();
+            for j in 0..n {
+                let ds = row[j] * (dp[j] - dot);
+                if config.slots() > 0 {
+                    let slot = config.slot(i, j);
+                    bias_gradient[head * config.slots() + slot] += ds * scales[slot];
+                }
+                for f in 0..width {
+                    let a = i * d + head * width + f;
+                    let b = j * d + head * width + f;
+                    q[a] += ds * scale * cache.k[b];
+                    k[b] += ds * scale * cache.q[a];
+                }
+            }
+        }
+    }
+    (q, k, v)
+}
+struct BlockTape {
+    first: NormTape,
+    q: Vec<f32>,
+    k: Vec<f32>,
+    v: Vec<f32>,
+    attention: AttentionTape,
+    second: NormTape,
+    preactivation: Vec<f32>,
+    activated: Vec<f32>,
+}
+struct Tape {
+    blocks: Vec<BlockTape>,
+    final_norm: NormTape,
+    output: Vec<f32>,
+}

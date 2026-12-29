@@ -1,0 +1,11 @@
+load("@rules_rust//rust:defs.bzl", "rustfmt_test")
+
+rustfmt_test(
+    name = "format_test",
+    targets = ["//trainer:trainer", "//oracle:oracle", "//trainer:development_smoke"],
+)
+
+test_suite(
+    name = "public_checks",
+    tests = [":format_test", "//trainer:unit_test", "//oracle:unit_test"],
+)
