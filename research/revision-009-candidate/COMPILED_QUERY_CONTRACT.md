@@ -59,10 +59,10 @@ choosing the better operator. Off uses the signed Gram-resolved coefficient.
 Four paired-clock compilations each declare nine real endpoint coordinates
 mapped to 54 contrasts, and the two-clock compilation declares one Q
 coordinate mapped to two contrasts: 218 registered contrasts across each
-of six original units. The paired graph is 119 vertices after explicit
-scalar/guard refinement; the two-clock graph is 111. Neither replaces the
-146-vertex native stencil. In preliminary public-only testing the existing
-verified compiler produced five exact canonical reports of total size
+of six original units. The paired graph is 121 vertices after explicit
+scalar/guard refinement; the two-clock graph is 115. Neither replaces the
+146-vertex native stencil. Before the pointwise/denied-slot guard amendment, preliminary public-only testing of the
+existing verified compiler produced five exact canonical reports of total size
 27,616,260 bytes within the bounded packet profile; final source and
 compiler identity must be bound and regenerated at actual review.
 
@@ -92,3 +92,13 @@ to the fixed pair and both branch vertices; three typed response pairs and
 identities form the forecast basis. The forecast protocol bytes must match
 the proposal bound in the study. These are source-level interfaces pending
 actual corrected-parent interoperability and protected custody validation.
+
+The independently reviewed pointwise guard amendment measures actual denied
+LL2-slot positive-zero checks and the count of checked slots in each native
+forward, not merely static mask shape. Per-operator canonical prediction
+digests are retained within the native evaluation packet and matched at t0
+across all four source states for each fixed operator. No additional forward
+or independent sample is authorized. The operator identity is versioned to
+exclude pre-amendment receipts. The compiled projection adds measured
+`guard.ll_denied_zero` and resource `work.ll_denied_slots_checked`, without
+turning these guards into causal outcome endpoints.
