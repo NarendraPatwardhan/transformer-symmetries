@@ -4,6 +4,8 @@
 
 - [INQUIRY.md](INQUIRY.md) is the human-owned scientific charter.
 - [RESEARCHER.md](RESEARCHER.md) is the provider-neutral researcher contract.
+- [FRAMEWORK_PIN.md](FRAMEWORK_PIN.md) records the explicit prospective compatibility pin amendment.
+- [CALIBRATION.md](CALIBRATION.md) records the bounded public CPU calibration envelope.
 - [oracle/ORACLE.md](oracle/ORACLE.md) explains the independent mathematical and metric oracle.
 - [trainer/TRAINER.md](trainer/TRAINER.md) explains the actual f32 CPU reference,
   handwritten backward pass, deterministic data, optimizer and checkpoint wire.
