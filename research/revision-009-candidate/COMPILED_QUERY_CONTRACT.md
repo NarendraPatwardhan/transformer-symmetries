@@ -59,11 +59,11 @@ choosing the better operator. Off uses the signed Gram-resolved coefficient.
 Four paired-clock compilations each declare nine real endpoint coordinates
 mapped to 54 contrasts, and the two-clock compilation declares one Q
 coordinate mapped to two contrasts: 218 registered contrasts across each
-of six original units. The paired graph is 118 vertices after explicit
+of six original units. The paired graph is 119 vertices after explicit
 scalar/guard refinement; the two-clock graph is 111. Neither replaces the
-144-vertex native stencil. In preliminary public-only testing the existing
+146-vertex native stencil. In preliminary public-only testing the existing
 verified compiler produced five exact canonical reports of total size
-27,382,490 bytes within the bounded packet profile; final source and
+27,616,260 bytes within the bounded packet profile; final source and
 compiler identity must be bound and regenerated at actual review.
 
 ## Prospective signs only
@@ -82,3 +82,13 @@ Typed source binding and parent compiled-derived wrapper, actual native
 evaluator and one-use protected authority require separate implementation
 and review before any acquisition. This contract, its pure graph tests,
 and preliminary public compiler outputs are not observations or authority.
+
+The source-only encoder candidate also binds the exact original native plan,
+ordinary compiled study and plan artifacts, complete source outcome packet,
+original evaluation payload and four checkpoint digests, with an explicit
+same-source-evaluation relation. Its five-field operator declaration points
+to the fixed pair and both branch vertices; three typed response pairs and
+14 exact arithmetic rules are registered. All 24 original outcome packet
+identities form the forecast basis. The forecast protocol bytes must match
+the proposal bound in the study. These are source-level interfaces pending
+actual corrected-parent interoperability and protected custody validation.

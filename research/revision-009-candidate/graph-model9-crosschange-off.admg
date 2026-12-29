@@ -139,6 +139,10 @@ arrow SelectedCrossOff0 CrossChangeOff
 arrow SelectedCrossOff128 CrossChangeOff
 arrow ShapeProfile EvalForwardWorkGG
 arrow ShapeProfile EvalForwardWorkLL
+arrow ShapeProfile ForwardEvalGG0
+arrow ShapeProfile ForwardEvalGG128
+arrow ShapeProfile ForwardEvalLL0
+arrow ShapeProfile ForwardEvalLL128
 arrow ShapeProfile NamedInitialTensors
 arrow ShapeProfile TrainingTrajectory128
 arrow SourceCheckpointBinding0 DerivedRecordBinding
@@ -147,6 +151,7 @@ arrow SourceClock128 TrainingTrajectory128
 arrow SourceEligibilityWitness DerivedRecordBinding
 arrow SourceMaskBinding SourceCheckpointBinding0
 arrow SourceMaskBinding SourceCheckpointBinding128
+arrow SourceWorkWitness DerivedRecordBinding
 arrow T0ParityWitness DerivedCaptureStatus
 arrow TargetMap EvalTarget
 arrow TargetMap TrainingLabels
