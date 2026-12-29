@@ -31,3 +31,7 @@ A fixed public development correctness smoke can be run separately:
     bazel run //trainer:development_smoke --lockfile_mode=error
 
 Do not use it as discovery/confirmation evidence.
+
+## Public release scope
+
+See [PUBLIC_RELEASE.md](PUBLIC_RELEASE.md) for what was disclosed, what remains private, and how the historical commits were mirrored.
