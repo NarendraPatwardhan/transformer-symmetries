@@ -1370,3 +1370,145 @@ fn revision003_mixed_panel_public_scope_and_distinct_readouts() {
         .is_err()
     );
 }
+
+#[test]
+fn revision004b_score_interventions_restore_only_named_layer_one_tensors() {
+    use crate::model::ScoreRegime;
+    let (early, input) = public_routing_fixture();
+    let mut late = early.clone();
+    let mut parameters = early.parameters().to_vec();
+    for tensor in early.tensors() {
+        for (index, value) in parameters[tensor.range.clone()].iter_mut().enumerate() {
+            *value += 0.13 * ((index % 7) as f32 - 3.);
+        }
+    }
+    late.replace_parameters(parameters).unwrap();
+
+    let id = late
+        .score_prediction(&early, &input, ScoreRegime::Identity)
+        .unwrap();
+    same_f32_bits(&id.output, &late.predict(&input).unwrap());
+    let old = late
+        .score_prediction(&early, &input, ScoreRegime::EarlyIdentity)
+        .unwrap();
+    same_f32_bits(&old.output, &early.predict(&input).unwrap());
+    let mut actuals = Vec::new();
+    for regime in ScoreRegime::ALL {
+        let actual = late.score_prediction(&early, &input, regime).unwrap();
+        if regime != ScoreRegime::EarlyIdentity {
+            same_f32_bits(&actual.layers[0].hidden, &id.layers[0].hidden);
+            same_f32_bits(&actual.layers[0].local_values, &id.layers[0].local_values);
+            same_f32_bits(&actual.layers[0].normalized, &id.layers[0].normalized);
+        }
+        assert!(actual.layers[1].delta.iter().all(|&x| x == 0.));
+        same_f32_bits(
+            &actual.layers[1].probabilities_before,
+            &actual.layers[1].probabilities_after,
+        );
+        actuals.push(actual);
+    }
+    for (index, names) in [
+        (1, vec!["block/0/bias"]),
+        (2, vec!["block/0/q", "block/0/k"]),
+        (3, vec!["block/0/q", "block/0/k", "block/0/bias"]),
+    ] {
+        let mut direct = late.clone();
+        let mut parameters = late.parameters().to_vec();
+        for tensor in late
+            .tensors()
+            .iter()
+            .filter(|t| names.contains(&t.name.as_str()))
+        {
+            parameters[tensor.range.clone()]
+                .copy_from_slice(&early.parameters()[tensor.range.clone()]);
+        }
+        direct.replace_parameters(parameters).unwrap();
+        let expected = direct.predict(&input).unwrap();
+        for (&actual, &expected) in actuals[index].output.iter().zip(&expected) {
+            close(f64::from(actual), f64::from(expected), 2e-5);
+        }
+    }
+    assert!(actuals[3].layers[1].hidden != id.layers[1].hidden);
+    for (back, control) in [(1, 4), (2, 5), (3, 6)] {
+        for (row_index, (a, b)) in actuals[back].layers[0]
+            .delta
+            .chunks_exact(8)
+            .zip(actuals[control].layers[0].delta.chunks_exact(8))
+            .enumerate()
+        {
+            let query = row_index % 8;
+            let mut expected = a.to_vec();
+            expected.swap((query + 1) % 8, (query + 2) % 8);
+            expected.swap((query + 7) % 8, (query + 6) % 8);
+            same_f32_bits(&expected, b);
+            let mut x = a.to_vec();
+            let mut y = b.to_vec();
+            x.sort_by(f32::total_cmp);
+            y.sort_by(f32::total_cmp);
+            same_f32_bits(&x, &y);
+        }
+    }
+    for regime in ScoreRegime::ALL {
+        let zero = early.score_prediction(&early, &input, regime).unwrap();
+        same_f32_bits(&zero.output, &early.predict(&input).unwrap());
+    }
+}
+
+#[test]
+fn revision004b_public_score_panel_matches_ordinary_metrics_and_rejects_bad_scope() {
+    use crate::evaluation::{mixed_panel, score_panel};
+    use crate::model::ScoreRegime;
+    let (early, _) = public_routing_fixture();
+    let mut late = early.clone();
+    let mut params = late.parameters().to_vec();
+    for tensor in late
+        .tensors()
+        .iter()
+        .filter(|t| t.name == "block/0/q" || t.name == "block/0/bias")
+    {
+        for (j, p) in params[tensor.range.clone()].iter_mut().enumerate() {
+            *p += 0.1 * (j % 5) as f32;
+        }
+    }
+    late.replace_parameters(params).unwrap();
+    let mut dataset = Dataset::new(8, Partition::Development, 736).unwrap();
+    let panel = (0..12).map(|_| dataset.next().unwrap()).collect::<Vec<_>>();
+    let result = score_panel(&early, &late, &panel, Partition::Development).unwrap();
+    let ordinary = mixed_panel(&late, &panel, Partition::Development).unwrap();
+    let old = mixed_panel(&early, &panel, Partition::Development).unwrap();
+    assert_eq!(result.operators[0].mixed.metrics.mse, ordinary.metrics.mse);
+    assert_eq!(
+        result.operators[7].mixed.metrics.raw_inner,
+        old.metrics.raw_inner
+    );
+    for (operator, regime) in result.operators.iter().zip(ScoreRegime::ALL) {
+        assert_eq!(operator.regime, regime);
+        assert_eq!(operator.mixed.metrics.gram, ordinary.metrics.gram);
+        assert_eq!(operator.heads.len(), 4);
+        for head in &operator.heads[2..] {
+            assert_eq!(head.delta_rms, 0.);
+            assert_eq!(head.row_tv, 0.);
+            assert_eq!(head.contraction_mse, 0.);
+        }
+    }
+    for (back, control) in [(1, 4), (2, 5), (3, 6)] {
+        for (a, b) in result.operators[back]
+            .heads
+            .iter()
+            .zip(&result.operators[control].heads)
+        {
+            close(a.delta_rms, b.delta_rms, 1e-12);
+        }
+    }
+    assert!(result.operators[1].heads[0].delta_rms > 0.);
+    assert!(score_panel(&early, &late, &panel, Partition::Train).is_err());
+    assert!(
+        score_panel(
+            &early,
+            &late,
+            &[panel[0].clone(), panel[0].clone()],
+            Partition::Development
+        )
+        .is_err()
+    );
+}

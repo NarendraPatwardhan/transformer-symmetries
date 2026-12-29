@@ -216,3 +216,28 @@ that the trained Transformer is restricted to that circuit.
 checks inclusive spectrum boundaries, out-of-range and singular Gram,
 and malformed/nonfinite prediction rejection. These are public numeric
 and exact finite witnesses, not scientific outcomes.
+
+## Revision 004b: independent local score intervention reference
+
+`reference_score_layer` accepts actual incoming hidden rows and explicit
+weight slices, not trainer-generated attention probabilities or scores.
+It independently computes f64 row LayerNorm, both Q/K products on the
+*same* late normalized input, effective ring biases (including the
+orthonormal slot scale), centered score differences, registered signed-lag
+permutation, stable row softmax and per-head value contraction. The
+reference uses the late V tensor for both contractions. The trainer checks
+every local trace against this reference, including recomputed second-layer
+inputs and all probabilities. The reference does not independently model
+the entire two-block network or prove empirical effects.
+
+For each query the control uses the same permutation on the **sum** of
+the selected terms, preserving cancellation and the entire multiset of
+centered displacements. The public fixture compares joint restoration
+to direct early score replacement (up to row shift), checks norm/self
+preservation for the control, and checks invariance of the probability
+to a uniform bias shift. The paired trainer fixture independently
+substitutes just the designated first-layer tensors in otherwise late
+weights and compares final predictions; it also checks bit-exact ordinary
+and zero-displacement inference. These are deterministic public correctness
+tests and not scientific acquisitions. The evaluator's numerical f64
+tolerance is distinct from the bit-exact no-op and permutation checks.

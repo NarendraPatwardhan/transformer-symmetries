@@ -166,6 +166,67 @@ pub struct RoutingPrediction {
     pub layers: [RoutingLayerTrace; 2],
 }
 
+/// Revision 004b: frozen layer-one score interventions in canonical order.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum ScoreRegime {
+    Identity,
+    BBack,
+    SBack,
+    BSBack,
+    BControl,
+    SControl,
+    BSControl,
+    EarlyIdentity,
+}
+impl ScoreRegime {
+    pub const ALL: [Self; 8] = [
+        Self::Identity,
+        Self::BBack,
+        Self::SBack,
+        Self::BSBack,
+        Self::BControl,
+        Self::SControl,
+        Self::BSControl,
+        Self::EarlyIdentity,
+    ];
+    pub(crate) fn components(self) -> (bool, bool, bool) {
+        (
+            matches!(
+                self,
+                Self::BBack | Self::BSBack | Self::BControl | Self::BSControl
+            ),
+            matches!(
+                self,
+                Self::SBack | Self::BSBack | Self::SControl | Self::BSControl
+            ),
+            matches!(self, Self::BControl | Self::SControl | Self::BSControl),
+        )
+    }
+}
+
+/// Actual local input, score terms, centred candidate displacements and
+/// selected displacement. All scores/probabilities use head/query/key order.
+#[derive(Clone, Debug)]
+pub struct ScoreLayerTrace {
+    pub hidden: Vec<f32>,
+    pub normalized: Vec<f32>,
+    pub b: Vec<f32>,
+    pub s: Vec<f32>,
+    pub delta_b: Vec<f32>,
+    pub delta_s: Vec<f32>,
+    pub delta: Vec<f32>,
+    pub probabilities_before: Vec<f32>,
+    pub probabilities_after: Vec<f32>,
+    pub local_values: Vec<f32>,
+    pub contraction_before: Vec<f32>,
+    pub contraction_after: Vec<f32>,
+}
+#[derive(Clone, Debug)]
+pub struct ScorePrediction {
+    pub output: Vec<f32>,
+    pub layers: [ScoreLayerTrace; 2],
+}
+
 #[derive(Clone, Debug)]
 pub struct Tensor {
     pub name: String,
@@ -344,7 +405,7 @@ impl Model {
         Ok((loss, gradient))
     }
     fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
-        Ok(self.forward_inner(input, None)?.0)
+        Ok(self.forward_inner(input, None, None)?.0)
     }
 
     /// The ordinary forward path and the intervention run the same blocks.
@@ -359,10 +420,39 @@ impl Model {
         if self.config.layers != 2 || self.config.sequence < 5 {
             return Err("unsupported two-layer routing profile");
         }
-        let (tape, trace) = self.forward_inner(input, Some(regime))?;
+        let (tape, trace, _) = self.forward_inner(input, Some(regime), None)?;
         Ok(RoutingPrediction {
             output: tape.output,
             layers: trace.try_into().map_err(|_| "routing trace layer shape")?,
+        })
+    }
+
+    /// Only layer 0 may receive the early score tensors; every other
+    /// tensor and downstream computation belongs to the late state.
+    pub fn score_prediction(
+        &self,
+        early: &Model,
+        input: &[f32],
+        regime: ScoreRegime,
+    ) -> Result<ScorePrediction, &'static str> {
+        if self.config != early.config
+            || self.initialization_seed != early.initialization_seed
+            || self.config.sequence != 8
+            || self.config.layers != 2
+            || self.config.relation != Relation::Ring
+            || early.parameters.iter().any(|v| !v.is_finite())
+        {
+            return Err("invalid score-state profile");
+        }
+        let base = if regime == ScoreRegime::EarlyIdentity {
+            early
+        } else {
+            self
+        };
+        let (tape, _, layers) = base.forward_inner(input, None, Some((early, regime)))?;
+        Ok(ScorePrediction {
+            output: tape.output,
+            layers: layers.try_into().map_err(|_| "score trace layer shape")?,
         })
     }
 
@@ -370,7 +460,8 @@ impl Model {
         &self,
         input: &[f32],
         routing: Option<RoutingRegime>,
-    ) -> Result<(Tape, Vec<RoutingLayerTrace>), &'static str> {
+        scoring: Option<(&Model, ScoreRegime)>,
+    ) -> Result<(Tape, Vec<RoutingLayerTrace>, Vec<ScoreLayerTrace>), &'static str> {
         let n = self.config.sequence;
         let d = self.config.width;
         let m = self.config.inner;
@@ -398,6 +489,7 @@ impl Model {
         }
         let mut blocks = Vec::new();
         let mut trace = Vec::new();
+        let mut score_trace = Vec::new();
         let scales = self.config.relation_scales();
         for (layer, block) in self.blocks.iter().enumerate() {
             let first = normalize(&hidden, self.values(&block.norm1), n, d)?;
@@ -418,6 +510,63 @@ impl Model {
                     .clone_from(&routed.probabilities_after);
                 attention.output.clone_from(&routed.contraction_after);
                 trace.push(routed);
+            }
+            if let Some((early, regime)) = scoring {
+                let b = bias_rows(&self.config, self.values(&block.bias), &scales);
+                let s = content_scores(&self.config, &q, &k);
+                let (delta_b, delta_s) = if layer == 0 && regime != ScoreRegime::EarlyIdentity {
+                    let old = &early.blocks[0];
+                    let old_q = linear(&first.output, early.values(&old.q), n, d, d);
+                    let old_k = linear(&first.output, early.values(&old.k), n, d, d);
+                    (
+                        centered_difference(
+                            &bias_rows(&self.config, early.values(&old.bias), &scales),
+                            &b,
+                            n,
+                        ),
+                        centered_difference(&content_scores(&self.config, &old_q, &old_k), &s, n),
+                    )
+                } else {
+                    (vec![0.0; b.len()], vec![0.0; s.len()])
+                };
+                let (use_b, use_s, permute) = regime.components();
+                let mut delta: Vec<f32> = delta_b
+                    .iter()
+                    .zip(&delta_s)
+                    .map(|(&db, &ds)| {
+                        (if use_b { db } else { 0.0 }) + (if use_s { ds } else { 0.0 })
+                    })
+                    .collect();
+                if permute {
+                    for (row_index, row) in delta.chunks_exact_mut(n).enumerate() {
+                        let query = row_index % n;
+                        row.swap((query + 1) % n, (query + 2) % n);
+                        row.swap((query + n - 1) % n, (query + n - 2) % n);
+                    }
+                }
+                let after = if delta.iter().all(|&x| x == 0.0) {
+                    AttentionTape {
+                        probability: attention.probability.clone(),
+                        output: attention.output.clone(),
+                    }
+                } else {
+                    displaced_attention(&self.config, &s, &b, &delta, &v)?
+                };
+                score_trace.push(ScoreLayerTrace {
+                    hidden: hidden.clone(),
+                    normalized: first.output.clone(),
+                    b,
+                    s,
+                    delta_b,
+                    delta_s,
+                    delta,
+                    probabilities_before: attention.probability.clone(),
+                    probabilities_after: after.probability.clone(),
+                    local_values: v.clone(),
+                    contraction_before: attention.output.clone(),
+                    contraction_after: after.output.clone(),
+                });
+                attention = after;
             }
             let projected = linear(&attention.output, self.values(&block.o), n, d, d);
             let residual = add(&hidden, &projected);
@@ -455,6 +604,7 @@ impl Model {
                 output,
             },
             trace,
+            score_trace,
         ))
     }
     fn backward(&self, input: &[f32], tape: &Tape, output_gradient: &[f32]) -> Vec<f32> {
@@ -762,6 +912,101 @@ fn attention(
         output,
     })
 }
+/// Identical numerical conventions to ordinary attention, but retain
+/// the two additive score terms instead of overwriting them in softmax.
+fn content_scores(config: &Config, q: &[f32], k: &[f32]) -> Vec<f32> {
+    let n = config.sequence;
+    let d = config.width;
+    let width = d / config.heads;
+    let scale = 1.0 / (width as f32).sqrt();
+    let mut scores = Vec::with_capacity(config.heads * n * n);
+    for head in 0..config.heads {
+        for i in 0..n {
+            for j in 0..n {
+                scores.push(
+                    (0..width)
+                        .map(|f| q[i * d + head * width + f] * k[j * d + head * width + f])
+                        .sum::<f32>()
+                        * scale,
+                );
+            }
+        }
+    }
+    scores
+}
+fn bias_rows(config: &Config, bias: &[f32], scales: &[f32]) -> Vec<f32> {
+    let n = config.sequence;
+    let mut rows = Vec::with_capacity(config.heads * n * n);
+    for head in 0..config.heads {
+        for i in 0..n {
+            for j in 0..n {
+                let slot = config.slot(i, j);
+                rows.push(bias[head * config.slots() + slot] * scales[slot]);
+            }
+        }
+    }
+    rows
+}
+fn centered_difference(early: &[f32], late: &[f32], n: usize) -> Vec<f32> {
+    let mut result = early
+        .iter()
+        .zip(late)
+        .map(|(a, b)| a - b)
+        .collect::<Vec<_>>();
+    for row in result.chunks_exact_mut(n) {
+        let mean = row.iter().sum::<f32>() / n as f32;
+        for value in row {
+            *value -= mean;
+        }
+    }
+    result
+}
+fn displaced_attention(
+    config: &Config,
+    s: &[f32],
+    b: &[f32],
+    delta: &[f32],
+    v: &[f32],
+) -> Result<AttentionTape, &'static str> {
+    let n = config.sequence;
+    let d = config.width;
+    let width = d / config.heads;
+    let mut probability = s
+        .iter()
+        .zip(b)
+        .zip(delta)
+        .map(|((&s, &b), &delta)| (s + b) + delta)
+        .collect::<Vec<_>>();
+    let mut output = vec![0.0; n * d];
+    for (row_index, row) in probability.chunks_exact_mut(n).enumerate() {
+        let head = row_index / n;
+        let query = row_index % n;
+        if row.iter().any(|v| !v.is_finite()) {
+            return Err("nonfinite displaced score");
+        }
+        let max = row.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        let mut sum = 0.0;
+        for value in row.iter_mut() {
+            *value = (*value - max).exp();
+            sum += *value;
+        }
+        for (key, p) in row.iter_mut().enumerate() {
+            *p /= sum;
+            for feature in 0..width {
+                output[query * d + head * width + feature] +=
+                    *p * v[key * d + head * width + feature];
+            }
+        }
+    }
+    if output.iter().any(|v| !v.is_finite()) {
+        return Err("nonfinite displaced contraction");
+    }
+    Ok(AttentionTape {
+        probability,
+        output,
+    })
+}
+
 /// Operate on a locally computed, normalized probability row. The same
 /// original V tensor is used by both contractions. The off-target operation
 /// changes only the ±2 slots; compensation transposes both p and the lookup

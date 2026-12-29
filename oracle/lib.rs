@@ -775,3 +775,272 @@ pub fn score_mixed_panel(panel: &[PanelExample<'_>]) -> Result<MixedPanelMetrics
     )?;
     Ok(report)
 }
+
+/// Independent f64 reference for one local eight-position ring score
+/// computation. No trainer dependency; early Q/K are evaluated on the
+/// supplied *late* hidden row and late normalization.
+pub struct ScoreWeights<'a> {
+    pub norm: &'a [f32],
+    pub q: &'a [f32],
+    pub k: &'a [f32],
+    pub v: &'a [f32],
+    pub bias: &'a [f32],
+}
+pub struct LocalScoreReference {
+    pub normalized: Vec<f64>,
+    pub b: Vec<f64>,
+    pub s: Vec<f64>,
+    pub delta_b: Vec<f64>,
+    pub delta_s: Vec<f64>,
+    pub delta: Vec<f64>,
+    pub before: Vec<f64>,
+    pub after: Vec<f64>,
+    pub values: Vec<f64>,
+    pub contraction_before: Vec<f64>,
+    pub contraction_after: Vec<f64>,
+}
+
+/// The controls transport signed lag coordinates, not global token indices.
+/// The exact mathematical invariant is a row permutation, including the
+/// joint displacement's cancellation before permutation.
+pub fn reference_score_layer(
+    hidden: &[f32],
+    width: usize,
+    heads: usize,
+    late: ScoreWeights<'_>,
+    early: ScoreWeights<'_>,
+    restore_b: bool,
+    restore_s: bool,
+    control: bool,
+) -> Result<LocalScoreReference, OracleError> {
+    const N: usize = 8;
+    if width == 0
+        || heads == 0
+        || width % heads != 0
+        || hidden.len() != N * width
+        || [late.norm, early.norm].iter().any(|a| a.len() != 2 * width)
+        || [late.q, late.k, late.v, early.q, early.k, early.v]
+            .iter()
+            .any(|a| a.len() != width * width)
+        || [late.bias, early.bias].iter().any(|a| a.len() != heads * N)
+    {
+        return Err(OracleError::PredictionShape);
+    }
+    let dh = width / heads;
+    let normalized = hidden
+        .chunks_exact(width)
+        .flat_map(|row| {
+            let mean = row.iter().map(|&x| f64::from(x)).sum::<f64>() / width as f64;
+            let var = row
+                .iter()
+                .map(|&x| (f64::from(x) - mean).powi(2))
+                .sum::<f64>()
+                / width as f64;
+            row.iter().enumerate().map(move |(j, &x)| {
+                (f64::from(x) - mean) / (var + 1e-5).sqrt() * f64::from(late.norm[j])
+                    + f64::from(late.norm[width + j])
+            })
+        })
+        .collect::<Vec<_>>();
+    let multiply = |weights: &[f32]| {
+        (0..N * width)
+            .map(|p| {
+                let (row, col) = (p / width, p % width);
+                (0..width)
+                    .map(|k| normalized[row * width + k] * f64::from(weights[k * width + col]))
+                    .sum::<f64>()
+            })
+            .collect::<Vec<_>>()
+    };
+    let q = multiply(late.q);
+    let k = multiply(late.k);
+    let v = multiply(late.v);
+    let eq = multiply(early.q);
+    let ek = multiply(early.k);
+    let mut b = vec![0.; heads * N * N];
+    let mut s = b.clone();
+    let mut delta_b = b.clone();
+    let mut delta_s = b.clone();
+    let mut delta = b.clone();
+    let mut before = b.clone();
+    let mut after = b.clone();
+    let mut cb = vec![0.; N * width];
+    let mut ca = cb.clone();
+    for h in 0..heads {
+        for i in 0..N {
+            let p = (h * N + i) * N;
+            let mut eb = [0.; N];
+            let mut es = [0.; N];
+            for j in 0..N {
+                let slot = (j + N - i) % N;
+                b[p + j] = f64::from(late.bias[h * N + slot]) / (N as f64).sqrt();
+                eb[j] = f64::from(early.bias[h * N + slot]) / (N as f64).sqrt() - b[p + j];
+                s[p + j] = (0..dh)
+                    .map(|f| q[i * width + h * dh + f] * k[j * width + h * dh + f])
+                    .sum::<f64>()
+                    / (dh as f64).sqrt();
+                es[j] = (0..dh)
+                    .map(|f| eq[i * width + h * dh + f] * ek[j * width + h * dh + f])
+                    .sum::<f64>()
+                    / (dh as f64).sqrt()
+                    - s[p + j];
+            }
+            let mean_b = eb.iter().sum::<f64>() / N as f64;
+            let mean_s = es.iter().sum::<f64>() / N as f64;
+            let mut chosen = [0.; N];
+            for j in 0..N {
+                delta_b[p + j] = eb[j] - mean_b;
+                delta_s[p + j] = es[j] - mean_s;
+                chosen[j] = (if restore_b { delta_b[p + j] } else { 0. })
+                    + (if restore_s { delta_s[p + j] } else { 0. });
+            }
+            for j in 0..N {
+                // Involution in signed circular lag space.
+                let lag = (j + N - i) % N;
+                let source = if control {
+                    match lag {
+                        1 => 2,
+                        2 => 1,
+                        6 => 7,
+                        7 => 6,
+                        _ => lag,
+                    }
+                } else {
+                    lag
+                };
+                delta[p + j] = chosen[(i + source) % N];
+            }
+            let base: Vec<f64> = (0..N).map(|j| s[p + j] + b[p + j]).collect();
+            let moved: Vec<f64> = (0..N).map(|j| base[j] + delta[p + j]).collect();
+            let softmax = |logits: &[f64]| {
+                let max = logits.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+                let exps: Vec<f64> = logits.iter().map(|x| (x - max).exp()).collect();
+                let sum = exps.iter().sum::<f64>();
+                exps.into_iter().map(|a| a / sum).collect::<Vec<_>>()
+            };
+            let bp = softmax(&base);
+            let ap = softmax(&moved);
+            before[p..p + N].copy_from_slice(&bp);
+            after[p..p + N].copy_from_slice(&ap);
+            for f in 0..dh {
+                cb[i * width + h * dh + f] =
+                    (0..N).map(|j| bp[j] * v[j * width + h * dh + f]).sum();
+                ca[i * width + h * dh + f] =
+                    (0..N).map(|j| ap[j] * v[j * width + h * dh + f]).sum();
+            }
+        }
+    }
+    if [
+        &normalized,
+        &b,
+        &s,
+        &delta_b,
+        &delta_s,
+        &delta,
+        &before,
+        &after,
+        &v,
+        &cb,
+        &ca,
+    ]
+    .iter()
+    .any(|a| a.iter().any(|v| !v.is_finite()))
+    {
+        return Err(OracleError::NonFiniteMetric);
+    }
+    Ok(LocalScoreReference {
+        normalized,
+        b,
+        s,
+        delta_b,
+        delta_s,
+        delta,
+        before,
+        after,
+        values: v,
+        contraction_before: cb,
+        contraction_after: ca,
+    })
+}
+
+#[cfg(test)]
+mod revision004b_tests {
+    use super::*;
+    #[test]
+    fn revision004b_independent_f64_reference_center_shift_and_joint_control() {
+        let width = 2;
+        let heads = 1;
+        let hidden = (0..16).map(|i| (i % 5) as f32 - 2.).collect::<Vec<_>>();
+        let norm = [1., 1., 0., 0.];
+        let q = [1., 0., 0., 1.];
+        let k = [0.1, 0.2, 0.3, 0.4];
+        let old_q = [0.2, -0.5, 0.6, 0.1];
+        let old_k = [0.8, 0.1, -0.1, 0.9];
+        let value = [0.3, 0.2, 0.8, 0.9];
+        let b = [0., 0.1, 0.2, 0., 0., 0., 0.3, 0.4];
+        let eb = [0., -0.2, 0.3, 0., 0., 0., 0.4, -0.3];
+        let weights = || ScoreWeights {
+            norm: &norm,
+            q: &q,
+            k: &k,
+            v: &value,
+            bias: &b,
+        };
+        let early = || ScoreWeights {
+            norm: &norm,
+            q: &old_q,
+            k: &old_k,
+            v: &value,
+            bias: &eb,
+        };
+        let back =
+            reference_score_layer(&hidden, width, heads, weights(), early(), true, true, false)
+                .unwrap();
+        let control =
+            reference_score_layer(&hidden, width, heads, weights(), early(), true, true, true)
+                .unwrap();
+        let expected =
+            reference_score_layer(&hidden, width, heads, early(), early(), false, false, false)
+                .unwrap();
+        for (a, e) in back.after.iter().zip(expected.before) {
+            assert!((a - e).abs() < 1e-14);
+        }
+        for (r, (a, c)) in back
+            .delta
+            .chunks_exact(8)
+            .zip(control.delta.chunks_exact(8))
+            .enumerate()
+        {
+            assert!(a.iter().sum::<f64>().abs() < 1e-14);
+            assert!(
+                (a.iter().map(|x| x * x).sum::<f64>() - c.iter().map(|x| x * x).sum::<f64>()).abs()
+                    < 1e-14
+            );
+            assert_eq!(a[r], c[r]);
+            assert_eq!(a[(r + 1) % 8], c[(r + 2) % 8]);
+            assert_eq!(a[(r + 7) % 8], c[(r + 6) % 8]);
+        }
+        let shifted = eb.map(|x| x + 2.);
+        let shifted_early = ScoreWeights {
+            norm: &norm,
+            q: &old_q,
+            k: &old_k,
+            v: &value,
+            bias: &shifted,
+        };
+        let shifted = reference_score_layer(
+            &hidden,
+            width,
+            heads,
+            weights(),
+            shifted_early,
+            true,
+            true,
+            false,
+        )
+        .unwrap();
+        for (a, e) in shifted.after.iter().zip(back.after) {
+            assert!((a - e).abs() < 1e-7);
+        }
+    }
+}

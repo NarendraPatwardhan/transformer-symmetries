@@ -6,7 +6,7 @@ use crate::{
     model::Model,
 };
 use std::collections::BTreeSet;
-use symmetry_oracle::{PanelExample, PanelMetrics, score_panel};
+use symmetry_oracle::{PanelExample, PanelMetrics, score_panel as oracle_score_panel};
 
 pub fn development(
     model: &Model,
@@ -66,7 +66,7 @@ pub fn scoped(
             predictions,
         })
         .collect::<Vec<_>>();
-    score_panel(&inputs, teacher.power).map_err(|_| "independent development score rejected")
+    oracle_score_panel(&inputs, teacher.power).map_err(|_| "independent development score rejected")
 }
 
 /// Independent f64 reduction of the actual attention trace. It measures
@@ -510,7 +510,7 @@ pub fn routing_panel(
                 predictions,
             })
             .collect::<Vec<_>>();
-        let score = score_panel(&inputs, teacher.power)
+        let score = oracle_score_panel(&inputs, teacher.power)
             .map_err(|_| "independent routing score rejected")?;
         let stats = (score.target_power, score.target_variance);
         if let Some(expected) = target_stats {
@@ -675,4 +675,374 @@ pub fn mixed_panel(
         selectivity_forward: reduce(forward_sums),
         selectivity_reverse: reduce(reverse_sums),
     })
+}
+
+use crate::model::{ScoreLayerTrace, ScoreRegime};
+
+/// Per-head summaries (layer-major). Scores are signed lag-neighbor minus
+/// mean of the six other nonself keys. Delta RMS divides by all eight key
+/// slots per row; TV = half L1; contraction MSE divides by head width.
+/// Each field is averaged across query rows and examples, except RMS,
+/// which is the square root after pooling squared displacement.
+#[derive(Clone, Debug, Default)]
+pub struct ScoreHeadReadout {
+    pub b_forward: f64,
+    pub b_reverse: f64,
+    pub s_forward: f64,
+    pub s_reverse: f64,
+    pub delta_b_rms: f64,
+    pub delta_s_rms: f64,
+    pub delta_rms: f64,
+    pub row_tv: f64,
+    pub contraction_mse: f64,
+    pub r_forward_before: f64,
+    pub r_reverse_before: f64,
+    pub r_forward_after: f64,
+    pub r_reverse_after: f64,
+}
+impl ScoreHeadReadout {
+    fn accumulate(&mut self, other: Self) {
+        self.b_forward += other.b_forward;
+        self.b_reverse += other.b_reverse;
+        self.s_forward += other.s_forward;
+        self.s_reverse += other.s_reverse;
+        self.delta_b_rms += other.delta_b_rms;
+        self.delta_s_rms += other.delta_s_rms;
+        self.delta_rms += other.delta_rms;
+        self.row_tv += other.row_tv;
+        self.contraction_mse += other.contraction_mse;
+        self.r_forward_before += other.r_forward_before;
+        self.r_reverse_before += other.r_reverse_before;
+        self.r_forward_after += other.r_forward_after;
+        self.r_reverse_after += other.r_reverse_after;
+    }
+    fn finish(&mut self, denominator: f64) {
+        self.b_forward /= denominator;
+        self.b_reverse /= denominator;
+        self.s_forward /= denominator;
+        self.s_reverse /= denominator;
+        self.delta_b_rms = (self.delta_b_rms / denominator).sqrt();
+        self.delta_s_rms = (self.delta_s_rms / denominator).sqrt();
+        self.delta_rms = (self.delta_rms / denominator).sqrt();
+        self.row_tv /= denominator;
+        self.contraction_mse /= denominator;
+        self.r_forward_before /= denominator;
+        self.r_reverse_before /= denominator;
+        self.r_forward_after /= denominator;
+        self.r_reverse_after /= denominator;
+    }
+}
+#[derive(Clone, Debug)]
+pub struct ScoreOperatorReadout {
+    pub regime: ScoreRegime,
+    pub mixed: MixedPanel,
+    pub heads: Vec<ScoreHeadReadout>,
+}
+#[derive(Clone, Debug)]
+pub struct ScorePanel {
+    pub operators: [ScoreOperatorReadout; 8],
+}
+
+fn score_weights(
+    model: &Model,
+    layer: usize,
+) -> Result<symmetry_oracle::ScoreWeights<'_>, &'static str> {
+    let get = |name| {
+        let path = format!("block/{layer}/{name}");
+        model
+            .tensors()
+            .iter()
+            .find(|t| t.name == path)
+            .map(|t| &model.parameters()[t.range.clone()])
+            .ok_or("missing score tensor")
+    };
+    Ok(symmetry_oracle::ScoreWeights {
+        norm: get("norm1")?,
+        q: get("q")?,
+        k: get("k")?,
+        v: get("v")?,
+        bias: get("bias")?,
+    })
+}
+fn exact_bits(a: &[f32], b: &[f32]) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| a.to_bits() == b.to_bits())
+}
+fn check_score_trace(
+    base: &Model,
+    early: &Model,
+    layer: usize,
+    regime: ScoreRegime,
+    trace: &ScoreLayerTrace,
+) -> Result<Vec<ScoreHeadReadout>, &'static str> {
+    let n = base.config().sequence;
+    let width = base.config().width;
+    let heads = base.config().heads;
+    let dh = width / heads;
+    let use_early = layer == 0 && regime != ScoreRegime::EarlyIdentity;
+    let (b, s, control) = if use_early {
+        regime.components()
+    } else {
+        (false, false, false)
+    };
+    let reference = symmetry_oracle::reference_score_layer(
+        &trace.hidden,
+        width,
+        heads,
+        score_weights(base, layer)?,
+        score_weights(if use_early { early } else { base }, layer)?,
+        b,
+        s,
+        control,
+    )
+    .map_err(|_| "independent local score oracle rejected")?;
+    // f64 oracle intentionally differs in summation and epsilon rounding;
+    // a numerical check is not a bit-identity assertion. Identity and
+    // zero-displacement gates below separately require exact f32 bits.
+    let check = |actual: &[f32], expected: &[f64]| {
+        actual.len() == expected.len()
+            && actual.iter().zip(expected).all(|(&a, &e)| {
+                a.is_finite() && e.is_finite() && (f64::from(a) - e).abs() <= 2e-4 * (1.0 + e.abs())
+            })
+    };
+    for (a, e) in [
+        (&trace.normalized, &reference.normalized),
+        (&trace.s, &reference.s),
+        (&trace.b, &reference.b),
+        (&trace.delta_b, &reference.delta_b),
+        (&trace.delta_s, &reference.delta_s),
+        (&trace.delta, &reference.delta),
+        (&trace.probabilities_before, &reference.before),
+        (&trace.probabilities_after, &reference.after),
+        (&trace.local_values, &reference.values),
+        (&trace.contraction_before, &reference.contraction_before),
+        (&trace.contraction_after, &reference.contraction_after),
+    ] {
+        if !check(a, e) {
+            return Err("independent local score trace mismatch");
+        }
+    }
+    if trace.delta.iter().all(|&x| x == 0.)
+        && (!exact_bits(&trace.probabilities_before, &trace.probabilities_after)
+            || !exact_bits(&trace.contraction_before, &trace.contraction_after))
+    {
+        return Err("zero score displacement changed attention");
+    }
+    let mut result = vec![ScoreHeadReadout::default(); heads];
+    for head in 0..heads {
+        for query in 0..n {
+            let start = (head * n + query) * n;
+            let row = |x: &[f32]| {
+                x[start..start + n]
+                    .iter()
+                    .map(|&v| f64::from(v))
+                    .collect::<Vec<_>>()
+            };
+            let bias = row(&trace.b);
+            let score = row(&trace.s);
+            let db = row(&trace.delta_b);
+            let ds = row(&trace.delta_s);
+            let delta = row(&trace.delta);
+            let before = row(&trace.probabilities_before);
+            let after = row(&trace.probabilities_after);
+            let contrast = |r: &[f64], lag: usize| {
+                let key = (query + lag) % n;
+                r[key]
+                    - r.iter()
+                        .enumerate()
+                        .filter(|(j, _)| *j != query && *j != key)
+                        .map(|(_, x)| *x)
+                        .sum::<f64>()
+                        / (n - 2) as f64
+            };
+            // Exact selected displacement: same candidate f32 addition,
+            // then the fixed lag permutation. No normalization/tuning.
+            for key in 0..n {
+                let lag = (key + n - query) % n;
+                let source = if control {
+                    match lag {
+                        1 => 2,
+                        2 => 1,
+                        6 => 7,
+                        7 => 6,
+                        _ => lag,
+                    }
+                } else {
+                    lag
+                };
+                let index = start + (query + source) % n;
+                let expected = (if b { trace.delta_b[index] } else { 0. })
+                    + (if s { trace.delta_s[index] } else { 0. });
+                if expected.to_bits() != trace.delta[start + key].to_bits() {
+                    return Err("selected score displacement mismatch");
+                }
+            }
+            if before.iter().chain(&after).any(|&p| p < 0. || p > 1.)
+                || (before.iter().sum::<f64>() - 1.).abs() > 1e-5
+                || (after.iter().sum::<f64>() - 1.).abs() > 1e-5
+            {
+                return Err("invalid score probability");
+            }
+            let value_mse = (0..dh)
+                .map(|f| {
+                    let index = query * width + head * dh + f;
+                    (f64::from(trace.contraction_after[index])
+                        - f64::from(trace.contraction_before[index]))
+                    .powi(2)
+                })
+                .sum::<f64>()
+                / dh as f64;
+            result[head].accumulate(ScoreHeadReadout {
+                b_forward: contrast(&bias, 1),
+                b_reverse: contrast(&bias, n - 1),
+                s_forward: contrast(&score, 1),
+                s_reverse: contrast(&score, n - 1),
+                delta_b_rms: db.iter().map(|x| x * x).sum::<f64>() / n as f64,
+                delta_s_rms: ds.iter().map(|x| x * x).sum::<f64>() / n as f64,
+                delta_rms: delta.iter().map(|x| x * x).sum::<f64>() / n as f64,
+                row_tv: 0.5
+                    * before
+                        .iter()
+                        .zip(&after)
+                        .map(|(a, b)| (a - b).abs())
+                        .sum::<f64>(),
+                contraction_mse: value_mse,
+                r_forward_before: contrast(&before, 1),
+                r_reverse_before: contrast(&before, n - 1),
+                r_forward_after: contrast(&after, 1),
+                r_reverse_after: contrast(&after, n - 1),
+            });
+        }
+    }
+    Ok(result)
+}
+
+/// A fixed eight-regime panel with the independent mixed teacher and
+/// actual per-regime local traces. Caller owns checkpoint lineage, scope,
+/// budget and private panel commitments. No training or panel redraw.
+pub fn score_panel(
+    early: &Model,
+    late: &Model,
+    panel: &[Content],
+    partition: Partition,
+) -> Result<ScorePanel, &'static str> {
+    if panel.is_empty()
+        || early.config() != late.config()
+        || !matches!(
+            partition,
+            Partition::Development | Partition::Discovery | Partition::SealedVerification
+        )
+    {
+        return Err("invalid score panel scope");
+    }
+    let n = late.config().sequence;
+    let heads = late.config().heads;
+    let mut keys = BTreeSet::new();
+    let mut tokens = Vec::with_capacity(panel.len());
+    let mut predictions: [Vec<Vec<f64>>; 8] =
+        std::array::from_fn(|_| Vec::with_capacity(panel.len()));
+    let mut sums: [Vec<ScoreHeadReadout>; 8] =
+        std::array::from_fn(|_| vec![ScoreHeadReadout::default(); 2 * heads]);
+    for row in panel {
+        if row.len() != n || !row.belongs_to(partition) || !keys.insert(row.orbit_key()) {
+            return Err("invalid score-panel orbit");
+        }
+        tokens.push(
+            row.codes()
+                .iter()
+                .map(|code| code.map(|v| (2. * v as f64 - 15.) / 85_f64.sqrt()))
+                .collect::<Vec<_>>(),
+        );
+        let values = row.values();
+        let mut local_identity: Option<ScoreLayerTrace> = None;
+        for (index, regime) in ScoreRegime::ALL.into_iter().enumerate() {
+            let base = if regime == ScoreRegime::EarlyIdentity {
+                early
+            } else {
+                late
+            };
+            let result = late.score_prediction(early, &values, regime)?;
+            if regime == ScoreRegime::Identity {
+                // capture unchanged ordinary path (zero displacement,
+                // same forward function) and compare actual H/V across late arms.
+                local_identity = Some(result.layers[0].clone());
+            } else if regime != ScoreRegime::EarlyIdentity {
+                let identity = local_identity.as_ref().ok_or("missing score identity")?;
+                let local = &result.layers[0];
+                for (a, b) in [
+                    (&identity.hidden, &local.hidden),
+                    (&identity.normalized, &local.normalized),
+                    (&identity.local_values, &local.local_values),
+                    (&identity.b, &local.b),
+                    (&identity.s, &local.s),
+                    (&identity.delta_b, &local.delta_b),
+                    (&identity.delta_s, &local.delta_s),
+                    (&identity.probabilities_before, &local.probabilities_before),
+                    (&identity.contraction_before, &local.contraction_before),
+                ] {
+                    if !exact_bits(a, b) {
+                        return Err("layer-one context changed across score arms");
+                    }
+                }
+            }
+            for (layer, trace) in result.layers.iter().enumerate() {
+                let local = check_score_trace(base, early, layer, regime, trace)?;
+                for (sum, value) in sums[index][layer * heads..(layer + 1) * heads]
+                    .iter_mut()
+                    .zip(local)
+                {
+                    sum.accumulate(value);
+                }
+            }
+            predictions[index].push(result.output.into_iter().map(f64::from).collect());
+        }
+    }
+    let mut operators = Vec::new();
+    for (index, regime) in ScoreRegime::ALL.into_iter().enumerate() {
+        let examples = tokens
+            .iter()
+            .zip(&predictions[index])
+            .map(|(tokens, predictions)| PanelExample {
+                tokens,
+                predictions,
+            })
+            .collect::<Vec<_>>();
+        let metrics = symmetry_oracle::score_mixed_panel(&examples)
+            .map_err(|_| "independent score panel rejected")?;
+        for head in &mut sums[index] {
+            head.finish((panel.len() * n) as f64);
+        }
+        let directional = |forward: bool| {
+            let per_layer_head = sums[index]
+                .iter()
+                .map(|h| {
+                    if forward {
+                        h.r_forward_after
+                    } else {
+                        h.r_reverse_after
+                    }
+                })
+                .collect::<Vec<_>>();
+            DirectionalSelectivity {
+                grand_mean: per_layer_head.iter().sum::<f64>() / per_layer_head.len() as f64,
+                per_layer_head,
+            }
+        };
+        let mixed = MixedPanel {
+            metrics,
+            selectivity_forward: directional(true),
+            selectivity_reverse: directional(false),
+        };
+        operators.push(ScoreOperatorReadout {
+            regime,
+            mixed,
+            heads: sums[index].clone(),
+        });
+    }
+    let operators: [ScoreOperatorReadout; 8] =
+        operators.try_into().map_err(|_| "score regime shape")?;
+    let gram = operators[0].mixed.metrics.gram;
+    if operators.iter().any(|op| op.mixed.metrics.gram != gram) {
+        return Err("score panel Gram differs");
+    }
+    Ok(ScorePanel { operators })
 }
