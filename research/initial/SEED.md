@@ -188,3 +188,13 @@ verified source. This does not claim Narendra individually
 approved these seed numbers or qualitative forecast regions.
 Results of this one epoch must be returned for scientific
 review before a subsequent action is chosen.
+
+For the shared prospective forecast packet, the three qualitative
+population hypotheses are mapped to corresponding **heuristic
+expected regions for each block readout**, not strict support
+constraints or confidence/prediction intervals: a noisy block
+can be outside the expected region without logical contradiction.
+The open alternative explicitly has no asserted complete graph,
+probability law or identifying formula on an unknown new ontology.
+Its forecast remains unsupported rather than inheriting the
+effect candidate's graph merely for transport convenience.
