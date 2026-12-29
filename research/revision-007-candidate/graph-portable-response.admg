@@ -1,6 +1,8 @@
 # Hypothetical off-coordinate mean law; no tying interaction, not a native causal certificate.
-vertices PositionalTying TeacherChart TargetCoefficients PortableCoupling SeedBlock PredictedOff
+vertices PositionalTying TeacherChart TargetCoefficients PortableCoupling CommonShift SeedBlock PredictedOff
 arrow TeacherChart TargetCoefficients
 arrow TargetCoefficients PortableCoupling
 arrow PortableCoupling PredictedOff
-arrow SeedBlock PredictedOff
+arrow CommonShift SeedBlock PredictedOff
+arrow PositionalTying CommonShift
+arrow CommonShift PredictedOff
