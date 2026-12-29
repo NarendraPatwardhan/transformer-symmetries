@@ -1,0 +1,67 @@
+# Scoped frozen execution query on existing captured checkpoint pairs.
+# Only ScoreOperator is assigned in this diagnostic; no train update.
+# W32/W128 share historical training design and seed block; captured
+# state identity not newly observed scientific parameter statistics.
+vertices TrainingContext TrainingSeed EarlyState LateState EarlyBias EarlyQK LateBias LateQK LateEmbeddingPositionNorm LateVO LateFFN LateLayer2Readout InputLaw EvalPanelSeed EvalPanel BasisFunctions TargetCoefficients CueDirection Layer1Input EarlyContentScore LateContentScore BiasDelta ContentDelta BaseLogits ScoreOperator AppliedDelta Layer1Logits Layer1Probabilities Layer1Value Layer1Mix Layer1Output Prediction Target PanelGram GramGate RawInner AlongCoeff OffRouteCoeff Y
+arrow TrainingContext EarlyState
+arrow TrainingSeed EarlyState
+arrow TrainingContext LateState
+arrow TrainingSeed LateState
+arrow EarlyState LateState
+arrow EarlyState EarlyBias
+arrow EarlyState EarlyQK
+arrow LateState LateBias
+arrow LateState LateQK
+arrow LateState LateEmbeddingPositionNorm
+arrow LateState LateVO
+arrow LateState LateFFN
+arrow LateState LateLayer2Readout
+arrow InputLaw EvalPanel
+arrow EvalPanelSeed EvalPanel
+arrow EvalPanel Layer1Input
+arrow LateEmbeddingPositionNorm Layer1Input
+arrow EarlyQK EarlyContentScore
+arrow LateQK LateContentScore
+arrow Layer1Input EarlyContentScore
+arrow Layer1Input LateContentScore
+arrow EarlyBias BiasDelta
+arrow LateBias BiasDelta
+arrow EarlyContentScore ContentDelta
+arrow LateContentScore ContentDelta
+arrow LateBias BaseLogits
+arrow LateContentScore BaseLogits
+arrow ScoreOperator AppliedDelta
+arrow BiasDelta AppliedDelta
+arrow ContentDelta AppliedDelta
+arrow BaseLogits Layer1Logits
+arrow AppliedDelta Layer1Logits
+arrow Layer1Logits Layer1Probabilities
+arrow Layer1Input Layer1Value
+arrow LateVO Layer1Value
+arrow Layer1Probabilities Layer1Mix
+arrow Layer1Value Layer1Mix
+arrow Layer1Mix Layer1Output
+arrow Layer1Input Layer1Output
+arrow LateVO Layer1Output
+arrow LateFFN Layer1Output
+arrow Layer1Output Prediction
+arrow LateLayer2Readout Prediction
+arrow EvalPanel Target
+arrow BasisFunctions Target
+arrow TargetCoefficients Target
+arrow EvalPanel PanelGram
+arrow BasisFunctions PanelGram
+arrow PanelGram GramGate
+arrow Prediction RawInner
+arrow EvalPanel RawInner
+arrow BasisFunctions RawInner
+arrow RawInner AlongCoeff
+arrow RawInner OffRouteCoeff
+arrow PanelGram AlongCoeff
+arrow PanelGram OffRouteCoeff
+arrow GramGate AlongCoeff
+arrow GramGate OffRouteCoeff
+arrow CueDirection AlongCoeff
+arrow CueDirection OffRouteCoeff
+arrow Prediction Y
+arrow Target Y
