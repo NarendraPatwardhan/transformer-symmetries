@@ -632,7 +632,7 @@ pub fn mixed_panel_target(
     panel: &[Content],
     partition: Partition,
 ) -> Result<MixedPanel, &'static str> {
-    mixed_panel_target_inner(model, target, panel, partition, None)
+    Ok(mixed_panel_target_inner(model, target, panel, partition, None)?.0)
 }
 
 /// Public-development-only immutable support readout. Source schedule
@@ -645,6 +645,123 @@ pub fn frozen_support_panel(
     partition: Partition,
     operator: crate::model::FrozenSupport,
 ) -> Result<MixedPanel, &'static str> {
+    Ok(frozen_support_panel_checked(model, target, panel, partition, operator)?.measurements)
+}
+
+/// Exact pointwise and denied-slot evidence from the same actual forward
+/// passes used to compute metrics. It is not a third evaluation.
+#[derive(Clone, Debug)]
+pub struct CheckedFrozenSupportPanel {
+    pub measurements: MixedPanel,
+    pub witness: FrozenSupportForwardWitness,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct FrozenSupportForwardWitness {
+    pub operator: crate::model::FrozenSupport,
+    pub prediction_digest: [u8; 32],
+    pub denied_slots_checked: u64,
+    pub denied_slots_digest: Option<[u8; 32]>,
+}
+impl FrozenSupportForwardWitness {
+    /// Canonical consistency only. Authentic actual evaluation still
+    /// requires the separately bound evaluator executable/process receipt.
+    pub fn validate(
+        self,
+        config: &crate::model::Config,
+        examples: usize,
+    ) -> Result<(), &'static str> {
+        use crate::model::FrozenSupport;
+        use sha2::Digest;
+        self.operator.validate(config)?;
+        if self.prediction_digest == [0; 32] || examples == 0 || examples > 512 {
+            return Err("invalid actual prediction witness");
+        }
+        if self.operator == FrozenSupport::Gg {
+            if self.denied_slots_checked != 0 || self.denied_slots_digest.is_some() {
+                return Err("GG has no denied slots");
+            }
+            return Ok(());
+        }
+        let mut hash = denied_header(config, examples, self.operator)?;
+        // Canonical traversal in actual check emits one raw f32 bit word
+        // per denied coordinate. The mask digest and shape fix their order;
+        // every accepted word is +0. Reconstruct in chunks, no second forward.
+        let admitted = self.operator.schedule().pair_count(config);
+        let all = config.layers * config.sequence * config.sequence;
+        let count = ((all - admitted) * config.heads * examples) as u64;
+        let mut remaining = count * 4;
+        let zero = [0u8; 4096];
+        while remaining > 0 {
+            let bytes = remaining.min(zero.len() as u64) as usize;
+            hash.update(&zero[..bytes]);
+            remaining -= bytes as u64;
+        }
+        let expected: [u8; 32] = hash.finalize().into();
+        if self.denied_slots_checked != count || self.denied_slots_digest != Some(expected) {
+            return Err("frozen actual denied +0 witness mismatch");
+        }
+        Ok(())
+    }
+}
+fn denied_header(
+    config: &crate::model::Config,
+    examples: usize,
+    operator: crate::model::FrozenSupport,
+) -> Result<sha2::Sha256, &'static str> {
+    use sha2::{Digest, Sha256};
+    let mut hash = Sha256::new();
+    hash.update(b"transformer-symmetry:frozen-denied-slots:v1\0");
+    hash.update(operator.schedule().mask_identity(config)?);
+    for value in [examples, config.layers, config.heads, config.sequence] {
+        hash.update((value as u64).to_le_bytes());
+    }
+    Ok(hash)
+}
+/// Inspect actual probabilities, including signed-zero bit identity.
+fn check_denied_trace(
+    hash: &mut sha2::Sha256,
+    operator: crate::model::FrozenSupport,
+    trace: &crate::model::AttentionProbabilities,
+    config: &crate::model::Config,
+) -> Result<u64, &'static str> {
+    use sha2::Digest;
+    let n = config.sequence;
+    if trace.sequence != n
+        || trace.layers != config.layers
+        || trace.heads != config.heads
+        || trace.probabilities.len() != config.layers * config.heads * n * n
+    {
+        return Err("frozen actual attention trace shape");
+    }
+    let mut count = 0;
+    for layer in 0..config.layers {
+        for head in 0..config.heads {
+            for query in 0..n {
+                for key in 0..n {
+                    if !operator.schedule().layer(layer).allows(n, query, key) {
+                        let bits = trace.probabilities
+                            [((layer * config.heads + head) * n + query) * n + key]
+                            .to_bits();
+                        if bits != 0 {
+                            return Err("frozen actual denied probability is not +0");
+                        }
+                        hash.update(bits.to_le_bytes());
+                        count += 1;
+                    }
+                }
+            }
+        }
+    }
+    Ok(count)
+}
+pub fn frozen_support_panel_checked(
+    model: &Model,
+    target: crate::data::Target,
+    panel: &[Content],
+    partition: Partition,
+    operator: crate::model::FrozenSupport,
+) -> Result<CheckedFrozenSupportPanel, &'static str> {
     use crate::data::Target;
     if partition != Partition::Development
         || !matches!(
@@ -657,7 +774,12 @@ pub fn frozen_support_panel(
     operator.validate(model.config())?;
     crate::model::FrozenSupport::from_schedule(model.attention_schedule())?
         .validate(model.config())?;
-    mixed_panel_target_inner(model, target, panel, partition, Some(operator))
+    let (measurements, witness) =
+        mixed_panel_target_inner(model, target, panel, partition, Some(operator))?;
+    Ok(CheckedFrozenSupportPanel {
+        measurements,
+        witness: witness.ok_or("missing actual frozen witness")?,
+    })
 }
 
 fn mixed_panel_target_inner(
@@ -666,7 +788,7 @@ fn mixed_panel_target_inner(
     panel: &[Content],
     partition: Partition,
     operator: Option<crate::model::FrozenSupport>,
-) -> Result<MixedPanel, &'static str> {
+) -> Result<(MixedPanel, Option<FrozenSupportForwardWitness>), &'static str> {
     use crate::data::Target;
     crate::optimizer::validate_training_schedule(
         model.config(),
@@ -700,6 +822,25 @@ fn mixed_panel_target_inner(
     let head_count = model.config().layers * model.config().heads;
     let mut forward_sums = vec![0.0; head_count];
     let mut reverse_sums = vec![0.0; head_count];
+    use sha2::{Digest, Sha256};
+    let mut prediction_hash = if let Some(op) = operator {
+        let mut hash = Sha256::new();
+        hash.update(b"transformer-symmetry:frozen-pointwise-predictions:v1\0");
+        hash.update(op.schedule().mask_identity(model.config())?);
+        for value in [panel.len(), n] {
+            hash.update((value as u64).to_le_bytes());
+        }
+        Some(hash)
+    } else {
+        None
+    };
+    let mut denied_hash = match operator {
+        Some(op @ crate::model::FrozenSupport::Ll2) => {
+            Some(denied_header(model.config(), panel.len(), op)?)
+        }
+        _ => None,
+    };
+    let mut denied_slots_checked = 0u64;
 
     for row in panel {
         if row.len() != n || !row.belongs_to(partition) || !keys.insert(row.orbit_key()) {
@@ -718,6 +859,28 @@ fn mixed_panel_target_inner(
             Some(operator) => model.predict_with_frozen_support(&row.values(), operator)?,
             None => model.predict_with_attention(&row.values())?,
         };
+        if let Some(hash) = prediction_hash.as_mut() {
+            if prediction.len() != n || prediction.iter().any(|v| !v.is_finite()) {
+                return Err("invalid actual frozen predictions");
+            }
+            // Include original ordered content, never target or source spec:
+            // the same fixed operator must have matching pointwise digest at
+            // t0 across both source schedules and target charts.
+            for code in row.codes() {
+                hash.update(code);
+            }
+            for value in &prediction {
+                hash.update(value.to_bits().to_le_bytes());
+            }
+        }
+        if let Some(hash) = denied_hash.as_mut() {
+            denied_slots_checked += check_denied_trace(
+                hash,
+                crate::model::FrozenSupport::Ll2,
+                &attention,
+                model.config(),
+            )?;
+        }
         let (forward, reverse) = directional_two_way_trace(&attention)?;
         predictions.push(prediction.into_iter().map(f64::from).collect::<Vec<_>>());
         for (sum, value) in forward_sums.iter_mut().zip(forward.per_layer_head) {
@@ -747,11 +910,28 @@ fn mixed_panel_target_inner(
             per_layer_head: sums,
         }
     };
-    Ok(MixedPanel {
-        metrics,
-        selectivity_forward: reduce(forward_sums),
-        selectivity_reverse: reduce(reverse_sums),
-    })
+    let witness = match (operator, prediction_hash) {
+        (Some(operator), Some(hash)) => {
+            let value = FrozenSupportForwardWitness {
+                operator,
+                prediction_digest: hash.finalize().into(),
+                denied_slots_checked,
+                denied_slots_digest: denied_hash.map(|hash| hash.finalize().into()),
+            };
+            value.validate(model.config(), panel.len())?;
+            Some(value)
+        }
+        (None, None) => None,
+        _ => return Err("frozen witness accumulator mismatch"),
+    };
+    Ok((
+        MixedPanel {
+            metrics,
+            selectivity_forward: reduce(forward_sums),
+            selectivity_reverse: reduce(reverse_sums),
+        },
+        witness,
+    ))
 }
 
 use crate::model::{ScoreLayerTrace, ScoreRegime};
@@ -1122,4 +1302,48 @@ pub fn score_panel(
         return Err("score panel Gram differs");
     }
     Ok(ScorePanel { operators })
+}
+
+#[cfg(test)]
+mod frozen_witness_tests {
+    use super::*;
+    use crate::model::{Config, FrozenSupport, PositionValues, Relation};
+    #[test]
+    fn actual_denied_trace_refuses_nonzero_and_negative_zero() {
+        let config = Config {
+            sequence: 8,
+            width: 4,
+            heads: 2,
+            layers: 2,
+            inner: 6,
+            relation: Relation::Ring,
+            position_values: PositionValues::Shared,
+        };
+        let model = Model::new(config.clone(), 111).unwrap();
+        let row = Content::new(vec![
+            [0, 15],
+            [3, 12],
+            [4, 2],
+            [5, 11],
+            [8, 3],
+            [15, 7],
+            [9, 0],
+            [1, 14],
+        ])
+        .unwrap();
+        let (_, mut trace) = model
+            .predict_with_frozen_support(&row.values(), FrozenSupport::Ll2)
+            .unwrap();
+        let mut hash = denied_header(&config, 1, FrozenSupport::Ll2).unwrap();
+        assert_eq!(
+            check_denied_trace(&mut hash, FrozenSupport::Ll2, &trace, &config).unwrap(),
+            96
+        );
+        // Query0/key3 is denied. Corrupt the captured actual trace only.
+        trace.probabilities[3] = 0.001;
+        let mut hash = denied_header(&config, 1, FrozenSupport::Ll2).unwrap();
+        assert!(check_denied_trace(&mut hash, FrozenSupport::Ll2, &trace, &config).is_err());
+        trace.probabilities[3] = -0.0;
+        assert!(check_denied_trace(&mut hash, FrozenSupport::Ll2, &trace, &config).is_err());
+    }
 }
