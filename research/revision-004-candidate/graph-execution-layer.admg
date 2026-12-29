@@ -1,0 +1,39 @@
+# Stage B: one layer of the actual Transformer computation, one time t.
+# Instantiate for every layer/head. Input H is either embedding+position or preceding H_out.
+# E_p is a routing intervention; E_address used only in algebraic compensation sham.
+vertices Hin ThetaNorm1 Norm1 ThetaQ ThetaK ThetaV Queries Keys Values ContentScores ThetaRelativeBias RelationOrbitMap BiasMatrix AttentionMask Logits Psoftmax E_p Pused E_address ValueAddress AttentionMix ThetaO OutProjection Residual1 ThetaNorm2 Norm2 ThetaFFNUp PreActivation GELU ThetaFFNDown FFNOut Hout
+arrow Hin Norm1
+arrow ThetaNorm1 Norm1
+arrow Norm1 Queries
+arrow ThetaQ Queries
+arrow Norm1 Keys
+arrow ThetaK Keys
+arrow Norm1 Values
+arrow ThetaV Values
+arrow Queries ContentScores
+arrow Keys ContentScores
+arrow ThetaRelativeBias BiasMatrix
+arrow RelationOrbitMap BiasMatrix
+arrow ContentScores Logits
+arrow BiasMatrix Logits
+arrow AttentionMask Logits
+arrow Logits Psoftmax
+arrow Psoftmax Pused
+arrow E_p Pused
+arrow Values ValueAddress
+arrow E_address ValueAddress
+arrow Pused AttentionMix
+arrow ValueAddress AttentionMix
+arrow AttentionMix OutProjection
+arrow ThetaO OutProjection
+arrow Hin Residual1
+arrow OutProjection Residual1
+arrow Residual1 Norm2
+arrow ThetaNorm2 Norm2
+arrow Norm2 PreActivation
+arrow ThetaFFNUp PreActivation
+arrow PreActivation GELU
+arrow GELU FFNOut
+arrow ThetaFFNDown FFNOut
+arrow Residual1 Hout
+arrow FFNOut Hout

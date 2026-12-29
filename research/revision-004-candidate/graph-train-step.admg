@@ -1,0 +1,67 @@
+# Stage C: time-unrolled structural update, one gradient step t→t+1.
+# Theta group nodes are typed tensors/slices. ForwardTape is Stage B expanded
+# over L layers; not a claim that a scalar loss alone determines gradients.
+# Eval panel and its readouts are intentionally absent: no feedback to SGD.
+vertices BatchAtT TeacherMap LabelNoise LabelAtT StepIndex LearningRate AdamBeta1 AdamBeta2 AdamEpsilon WeightDecay OptimizerKind ThetaEmbed_t ThetaPosition_t ThetaQ_t ThetaK_t ThetaV_t ThetaO_t ThetaBias_t ThetaNorm_t ThetaFFNUp_t ThetaFFNDown_t ThetaReadout_t RelationOrbitMap MaskPolicy ForwardTape Prediction LossObjective TrainingLoss GradientBundle Moment1_t Moment2_t Moment1_next Moment2_next UpdateControl ThetaEmbed_next ThetaPosition_next ThetaQ_next ThetaK_next ThetaV_next ThetaO_next ThetaBias_next ThetaNorm_next ThetaFFNUp_next ThetaFFNDown_next ThetaReadout_next
+arrow BatchAtT LabelAtT
+arrow TeacherMap LabelAtT
+arrow LabelNoise LabelAtT
+arrow BatchAtT ForwardTape
+arrow ThetaEmbed_t ForwardTape
+arrow ThetaPosition_t ForwardTape
+arrow ThetaQ_t ForwardTape
+arrow ThetaK_t ForwardTape
+arrow ThetaV_t ForwardTape
+arrow ThetaO_t ForwardTape
+arrow ThetaBias_t ForwardTape
+arrow ThetaNorm_t ForwardTape
+arrow ThetaFFNUp_t ForwardTape
+arrow ThetaFFNDown_t ForwardTape
+arrow ThetaReadout_t ForwardTape
+arrow RelationOrbitMap ForwardTape
+arrow MaskPolicy ForwardTape
+arrow ForwardTape Prediction
+arrow Prediction TrainingLoss
+arrow LabelAtT TrainingLoss
+arrow ForwardTape GradientBundle
+arrow Prediction GradientBundle
+arrow LabelAtT GradientBundle
+arrow GradientBundle Moment1_next
+arrow GradientBundle Moment2_next
+arrow Moment1_t Moment1_next
+arrow Moment2_t Moment2_next
+arrow AdamBeta1 Moment1_next
+arrow AdamBeta2 Moment2_next
+arrow Moment1_next UpdateControl
+arrow Moment2_next UpdateControl
+arrow StepIndex UpdateControl
+arrow LearningRate UpdateControl
+arrow AdamBeta1 UpdateControl
+arrow AdamBeta2 UpdateControl
+arrow AdamEpsilon UpdateControl
+arrow WeightDecay UpdateControl
+arrow OptimizerKind UpdateControl
+arrow ThetaEmbed_t ThetaEmbed_next
+arrow ThetaPosition_t ThetaPosition_next
+arrow ThetaQ_t ThetaQ_next
+arrow ThetaK_t ThetaK_next
+arrow ThetaV_t ThetaV_next
+arrow ThetaO_t ThetaO_next
+arrow ThetaBias_t ThetaBias_next
+arrow ThetaNorm_t ThetaNorm_next
+arrow ThetaFFNUp_t ThetaFFNUp_next
+arrow ThetaFFNDown_t ThetaFFNDown_next
+arrow ThetaReadout_t ThetaReadout_next
+arrow UpdateControl ThetaEmbed_next
+arrow UpdateControl ThetaPosition_next
+arrow UpdateControl ThetaQ_next
+arrow UpdateControl ThetaK_next
+arrow UpdateControl ThetaV_next
+arrow UpdateControl ThetaO_next
+arrow UpdateControl ThetaBias_next
+arrow UpdateControl ThetaNorm_next
+arrow UpdateControl ThetaFFNUp_next
+arrow UpdateControl ThetaFFNDown_next
+arrow UpdateControl ThetaReadout_next
+arrow LossObjective TrainingLoss
+arrow LossObjective GradientBundle
