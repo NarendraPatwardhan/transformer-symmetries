@@ -506,3 +506,33 @@ mod revision008_tests {
         );
     }
 }
+
+#[cfg(test)]
+mod frozen_support_gauge_tests {
+    use super::*;
+    #[test]
+    fn admitted_logit_gauge_is_invariant_only_while_dormant_edges_remain_closed() {
+        // Independent scalar f64 witness; not a proposed completion or a
+        // claim about fitted weights. Constant addition to every admitted
+        // score cancels in restricted softmax, but changes the mass when
+        // dormant scores are opened without moving their stored values.
+        let local = mask(LayerSupport::LocalRadiusTwo)[0];
+        let global = [true; N];
+        let logits = [0.1, 1.3, -0.2, 0.3, -0.4, 0.7, 0.2, -0.5];
+        let shift = 0.75;
+        let shifted = std::array::from_fn(|j| logits[j] + if local[j] { shift } else { 0.0 });
+        let old_ll = masked_softmax(logits, local).unwrap();
+        let new_ll = masked_softmax(shifted, local).unwrap();
+        for j in 0..N {
+            assert!((old_ll[j] - new_ll[j]).abs() < 1e-14);
+        }
+        let old_gg = masked_softmax(logits, global).unwrap();
+        let new_gg = masked_softmax(shifted, global).unwrap();
+        let admitted_mass = |p: [f64; N]| (0..N).filter(|&j| local[j]).map(|j| p[j]).sum::<f64>();
+        let m = admitted_mass(old_gg);
+        let expected = (shift.exp() * m) / (shift.exp() * m + 1.0 - m);
+        assert!(expected > m);
+        assert!((admitted_mass(new_gg) - expected).abs() < 1e-14);
+        assert_ne!(old_gg, new_gg);
+    }
+}
