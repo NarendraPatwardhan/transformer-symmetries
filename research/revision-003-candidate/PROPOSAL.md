@@ -55,8 +55,8 @@ R final routing measurement, M=<F,h+>, N=<F,h_perp>, Y loss. The
 directional candidate connects K,D→P0→W, retains K→W, T,B→W and
 possible latent P0↔W; final actual routing and other W/X paths compose
 into F, with M/N/Y as co-readouts. Generic warm-start candidate
-retains K→W and D→P0 but removes P0→W and P0↔W in this coarse ideal
-model: cue presence can help optimization but direction itself does
+retains K→W, D→P0 and shared P0↔W but removes the directed P0→W
+path in this coarse ideal model: cue presence can help optimization but direction itself does
 not systematically change learned response. More flexible multi-route
 learning can share the directional graph but have a different nonlinear
 law, including compensation over time. Unknowns unrestricted.
@@ -142,7 +142,8 @@ plus explicit protocol/receipt support; not performed or approved.
 The time graph introduces C0,W0,P0,R0,W32, randomized S (retain or
 withdraw), C1, immediate P1,V1,H1,F1, post-switch gradient dynamics G,
 W128,P128,V128,H128,F128,R128,M,Y. There is a time-respecting path
-S→C1→P1→H1→F1→G→W128 and C1→P128→H128→F128. W32 affects both
+S→C1→P1→H1→F1 (immediate evaluation), S→C1→G→W128, and
+C1→P128→H128→F128. W32 affects both
 intermediate compute and learning; V recomputes when downstream hidden
 state changes. Actual graph-only P(Y|do(S)) archived, unchecked finite
 symbolic. The scientific total effect is randomized at common
