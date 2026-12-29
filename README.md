@@ -12,7 +12,7 @@ This directory is an independent Git/Bazel workspace. It does not modify
 or depend on a moving framework checkout. Its scientific framework pin
 is in the inquiry charter. The current native reference and its public
 development checks are not yet a registered scientific training study
-or protected experimental worker.
+or protected sealed-verification worker. The original private runtime implemented separate worker/evaluator execution; it is deliberately not distributed in this mirror. Historical capture and calibration are not a finite CIR likelihood.
 
 The original private checkout used a broader scientific gate. The release intentionally exposes only the independent public trainer/oracle correctness gate, with the pinned Bazel 9.3.2 toolchain:
 
