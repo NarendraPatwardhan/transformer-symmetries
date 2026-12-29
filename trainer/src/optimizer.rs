@@ -275,6 +275,7 @@ impl Training {
         let mut bytes = match self.target {
             Target::Primary(_) => b"TSCP1:f32-cpu\0",
             Target::MixedForwardReverse => b"TSCP2:f32-cpu\0",
+            Target::MixedForwardReverseNovel => b"TSCP3:f32-cpu\0",
         }
         .to_vec();
         let c = &self.model.config;
@@ -316,6 +317,14 @@ impl Training {
             Target::MixedForwardReverse => {
                 bytes.extend_from_slice(b"directional-mixture-003\0");
                 for value in Target::MIXED_COEFFICIENTS {
+                    bytes.extend_from_slice(&value.to_bits().to_le_bytes());
+                }
+            }
+            Target::MixedForwardReverseNovel => {
+                bytes.extend_from_slice(b"directional-mixture-005\0");
+                // The exact approved coefficient expression is repeated
+                // here to pin the canonical target format.
+                for value in [1.0 / 5.0, 24.0_f64.sqrt() / 5.0] {
                     bytes.extend_from_slice(&value.to_bits().to_le_bytes());
                 }
             }

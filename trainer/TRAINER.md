@@ -401,3 +401,24 @@ independent frozen mixed-panel score, both directional readouts, and
 wrong-scope/duplicate-panel rejection. Runtime capture, reviewed resource
 admission, owner-held panel generation, comparative seed-block evidence
 and prospective prediction evaluation are separate obligations.
+
+### Revision 005 target composition
+
+The only new target identity is `Target::MixedForwardReverseNovel`,
+fixed to sequence length eight and coefficients (1/5,sqrt(24)/5).
+The original `MixedForwardReverse` remains (.6,.8), and legacy
+three-mode targets are unchanged. The typed chart is consumed only
+by label generation and independent target scoring. Model inference,
+initialization, content stream, forward/backward work and optimizer
+remain target-independent until supervision is applied.
+
+`mixed_panel_target` explicitly maps the trainer target identity to
+the independent oracle profile; old `mixed_panel` remains the original
+chart. Same captured model and content imply identical predictions
+and basis inner products, Gram and supported coordinate vector, not
+identical label-dependent MSE. Zero-step historical TSCP2 bytes
+were recorded independently before the change and checked alongside
+the TSCP1 witness. TSCP3 has a distinct fixed directional-mixture-005
+tag with the exact two coefficient bits; resume requires an independently
+fixed matching spec and rejects cross-chart or valid-rehashed coefficient
+substitution. These tests use only public synthetic states and panels.

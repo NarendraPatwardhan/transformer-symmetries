@@ -169,15 +169,28 @@ impl Teacher {
 pub enum Target {
     Primary(Teacher),
     MixedForwardReverse,
+    MixedForwardReverseNovel,
 }
 impl Target {
     pub const MIXED_COEFFICIENTS: [f64; 2] = [3.0 / 5.0, 4.0 / 5.0];
 
+    /// The fixed normalized chart, never a caller-selected continuous
+    /// coefficient. The two profiles share content and basis only.
+    pub fn mixed_coefficients(self) -> Option<[f64; 2]> {
+        match self {
+            Self::Primary(_) => None,
+            Self::MixedForwardReverse => Some(Self::MIXED_COEFFICIENTS),
+            Self::MixedForwardReverseNovel => Some([1.0 / 5.0, 24.0_f64.sqrt() / 5.0]),
+        }
+    }
+
     pub fn validate(self, n: usize) -> Result<(), &'static str> {
         match self {
             Self::Primary(teacher) => teacher.validate(n),
-            Self::MixedForwardReverse if n == 8 => Ok(()),
-            Self::MixedForwardReverse => Err("unsupported fixed mixed target sequence length"),
+            Self::MixedForwardReverse | Self::MixedForwardReverseNovel if n == 8 => Ok(()),
+            Self::MixedForwardReverse | Self::MixedForwardReverseNovel => {
+                Err("unsupported fixed mixed target sequence length")
+            }
         }
     }
 
@@ -187,7 +200,7 @@ impl Target {
         self.validate(content.len())?;
         match self {
             Self::Primary(teacher) => teacher.targets(content),
-            Self::MixedForwardReverse => {
+            Self::MixedForwardReverse | Self::MixedForwardReverseNovel => {
                 let n = content.len();
                 // Reuse the training-side historical normalized neighbor
                 // mode at ±1. The scorer independently constructs the
@@ -204,7 +217,9 @@ impl Target {
                 .components(content)?;
                 let rho = -1.0 / (n - 2) as f64;
                 let scale = (1.0 - rho * rho).sqrt().recip();
-                let [a, b] = Self::MIXED_COEFFICIENTS;
+                let [a, b] = self
+                    .mixed_coefficients()
+                    .ok_or("missing mixed coefficients")?;
                 let mut target = Vec::with_capacity(n);
                 for (p, m) in plus.into_iter().zip(minus) {
                     let h_plus = p[1];

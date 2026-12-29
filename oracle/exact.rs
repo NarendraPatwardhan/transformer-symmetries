@@ -931,3 +931,139 @@ fn revision003_gram_gate_reports_finite_raw_data_without_invalid_coordinates() {
         super::OracleError::NonFinitePrediction
     );
 }
+
+/// The population inner product for independent standardized channels is
+/// the mean Frobenius inner product of ordered-pair coefficient matrices:
+/// E[u_i² v_j v_k]=delta_jk. This is exact under the stated input law.
+#[test]
+fn revision005_unit_population_power_and_exhaustive_cyclic_stabilizer() {
+    use super::{MixedTargetProfile, reference_mixed_target_for};
+    const N: usize = 8;
+    fn visit_permutations(
+        order: &mut [usize; N],
+        start: usize,
+        visit: &mut impl FnMut(&[usize; N]),
+    ) {
+        if start == N {
+            visit(order);
+            return;
+        }
+        for j in start..N {
+            order.swap(start, j);
+            visit_permutations(order, start + 1, visit);
+            order.swap(start, j);
+        }
+    }
+    for profile in [MixedTargetProfile::Original, MixedTargetProfile::Novel] {
+        let [a, b] = profile.coefficients();
+        near(a * a + b * b, 1.);
+        let rho = -1. / 6.;
+        let reverse = b / (1_f64 - rho * rho).sqrt();
+        let forward = a - rho * reverse;
+        // h+ = u_i (v_{i+1} - mean_{j≠i} v_j) / sqrt(6/7).
+        // Both marked edges are distinct, positive, and not the off
+        // neighbor or diagonal weight. Thus each permitted permutation
+        // preserves the directed +1 cycle, and is a rotation.
+        let normalizer = (6_f64 / 7.).sqrt();
+        let off = -(forward + reverse) / 7. / normalizer;
+        let plus = off + forward / normalizer;
+        let minus = off + reverse / normalizer;
+        assert!(plus > 0. && minus > 0. && off < 0. && (plus - minus).abs() > 1e-3);
+        let mut matrix = [[0.; N]; N];
+        // Reconstruct the coefficients from independent oracle evaluations
+        // on basis probes, then compare to the closed-form matrix.
+        for j in 0..N {
+            let inputs = std::array::from_fn::<_, N, _>(|k| [1., if j == k { 1. } else { 0. }]);
+            let labels = reference_mixed_target_for(&inputs, profile).unwrap();
+            for i in 0..N {
+                matrix[i][j] = labels[i];
+                let expected = match (j + N - i) % N {
+                    0 => 0.,
+                    1 => plus,
+                    7 => minus,
+                    _ => off,
+                };
+                near(matrix[i][j], expected);
+            }
+        }
+        let power = matrix.iter().flatten().map(|x| x * x).sum::<f64>() / N as f64;
+        near(power, 1.);
+        let mut order = std::array::from_fn(|i| i);
+        let mut count = 0;
+        visit_permutations(&mut order, 0, &mut |p| {
+            let preserves =
+                (0..N).all(|i| (0..N).all(|j| (matrix[i][j] - matrix[p[i]][p[j]]).abs() < 1e-12));
+            let rotation = (0..N).all(|i| p[i] == (i + p[0]) % N);
+            assert_eq!(preserves, rotation);
+            count += usize::from(preserves);
+        });
+        assert_eq!(count, N);
+    }
+}
+
+#[test]
+fn revision005_common_gram_and_chart_specific_error_on_same_panel() {
+    use super::{
+        MixedTargetProfile, reference_mixed_modes, reference_mixed_target_for,
+        score_mixed_panel_for,
+    };
+    const N: usize = 8;
+    // Deterministic public Rademacher basis moment quadrature, not
+    // acquisition. A full grid evaluates the exact independent law.
+    let examples = (0..1usize << (2 * N))
+        .map(|bits| {
+            std::array::from_fn::<_, N, _>(|i| {
+                [
+                    if bits & (1 << i) == 0 { -1. } else { 1. },
+                    if bits & (1 << (N + i)) == 0 { -1. } else { 1. },
+                ]
+            })
+        })
+        .collect::<Vec<_>>();
+    let predictions = examples
+        .iter()
+        .map(|tokens| {
+            reference_mixed_modes(tokens)
+                .unwrap()
+                .iter()
+                .map(|[a, b]| 0.3 * a + 0.4 * b)
+                .collect::<Vec<_>>()
+        })
+        .collect::<Vec<_>>();
+    let panel = examples
+        .iter()
+        .zip(&predictions)
+        .map(|(tokens, predictions)| PanelExample {
+            tokens,
+            predictions,
+        })
+        .collect::<Vec<_>>();
+    let old = score_mixed_panel_for(&panel, MixedTargetProfile::Original).unwrap();
+    let novel = score_mixed_panel_for(&panel, MixedTargetProfile::Novel).unwrap();
+    assert_eq!(old.gram, novel.gram);
+    assert_eq!(old.raw_inner, novel.raw_inner);
+    assert_eq!(old.coefficients, novel.coefficients);
+    let [a, b] = novel.coefficients.unwrap();
+    assert!((a - 0.3).abs() < 1e-10 && (b - 0.4).abs() < 1e-10);
+    for report in [&old, &novel] {
+        assert!((report.target_power - 1.).abs() < 1e-10);
+        assert!(report.template_residual.unwrap() < 1e-20);
+        assert!((report.template_error.unwrap() - report.mse).abs() < 1e-10);
+    }
+    assert_ne!(old.mse, novel.mse);
+    let more = reference_mixed_target_for(&examples[123], MixedTargetProfile::Novel).unwrap();
+    assert_eq!(more.len(), N);
+    // Singular finite panel remains unresolved in both profiles.
+    let constant = [[1., 1.]; N];
+    let zero = [0.; N];
+    let bad = [PanelExample {
+        tokens: &constant,
+        predictions: &zero,
+    }];
+    for profile in [MixedTargetProfile::Original, MixedTargetProfile::Novel] {
+        let report = score_mixed_panel_for(&bad, profile).unwrap();
+        assert!(report.coefficients.is_none());
+        assert!(report.template_error.is_none());
+        assert!(report.mse.is_finite());
+    }
+}

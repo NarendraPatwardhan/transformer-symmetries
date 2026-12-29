@@ -241,3 +241,31 @@ weights and compares final predictions; it also checks bit-exact ordinary
 and zero-displacement inference. These are deterministic public correctness
 tests and not scientific acquisitions. The evaluator's numerical f64
 tolerance is distinct from the bit-exact no-op and permutation checks.
+
+## Revision 005: two fixed normalized coefficient charts
+
+The original 003 oracle entry points remain exact wrappers for
+`MixedTargetProfile::Original`: a=(3/5,4/5). The new, explicitly
+typed `Novel` profile at n=8 uses a*=(1/5,sqrt(24)/5).
+Both use the same basis (h+, h_perp), input law and independent labels.
+The named profile selects only label-dependent fields of the mixed
+panel (MSE, target moments, template error). Prediction moments, raw
+inner products, empirical Gram and its supported projection for
+identical predictions on identical content are unchanged. Population
+unit power does not imply finite-panel target power exactly one.
+
+For f_i=u_i sum_j A_ij v_j, independent standardized channels imply
+E[f_i²]=sum_j A_ij². Let rho=-1/6, r=b/sqrt(1-rho²),
+p=a-rho*r, s=sqrt(6/7). The ordered-pair weights at n=8 are
+0 on diagonal, -(p+r)/(7s) off both neighbors,
+p/s-(p+r)/(7s) at +1, and r/s-(p+r)/(7s) at -1.
+Both chart points have positive unequal marked neighbor weights
+and negative unmarked weights. A permutation preserving A must
+preserve the directed +1 cycle, so g(i+1)=g(i)+1 modulo 8: exactly
+the eight rotations. The public oracle reconstructs A independently
+with impulse probes, checks the row-square norm, and enumerates
+all 40320 permutations for both charts. A separate complete finite
+Rademacher quadrature checks normalized power, shared Gram and
+chart-dependent error, including singular-Gram unresolved logic.
+These are mathematical correctness witnesses; not scientific training
+or evidence of finite Transformer learnability.

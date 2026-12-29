@@ -609,7 +609,29 @@ pub fn mixed_panel(
     panel: &[Content],
     partition: Partition,
 ) -> Result<MixedPanel, &'static str> {
+    mixed_panel_target(
+        model,
+        crate::data::Target::MixedForwardReverse,
+        panel,
+        partition,
+    )
+}
+
+/// Evaluate one of the two registered directional target charts with the
+/// same model predictions and independently computed Gram. Historical
+/// mixed_panel remains the original .6/.8 target.
+pub fn mixed_panel_target(
+    model: &Model,
+    target: crate::data::Target,
+    panel: &[Content],
+    partition: Partition,
+) -> Result<MixedPanel, &'static str> {
     use crate::data::Target;
+    let profile = match target {
+        Target::MixedForwardReverse => symmetry_oracle::MixedTargetProfile::Original,
+        Target::MixedForwardReverseNovel => symmetry_oracle::MixedTargetProfile::Novel,
+        Target::Primary(_) => return Err("not a mixed target"),
+    };
     if panel.is_empty()
         || !matches!(
             partition,
@@ -619,7 +641,7 @@ pub fn mixed_panel(
         return Err("invalid mixed-panel scope");
     }
     let n = model.config().sequence;
-    Target::MixedForwardReverse.validate(n)?;
+    target.validate(n)?;
     let mut keys = BTreeSet::new();
     let mut tokens = Vec::with_capacity(panel.len());
     let mut predictions = Vec::with_capacity(panel.len());
@@ -659,7 +681,7 @@ pub fn mixed_panel(
             predictions,
         })
         .collect::<Vec<_>>();
-    let metrics = symmetry_oracle::score_mixed_panel(&inputs)
+    let metrics = symmetry_oracle::score_mixed_panel_for(&inputs, profile)
         .map_err(|_| "independent mixed-panel score rejected")?;
     let reduce = |mut sums: Vec<f64>| {
         for value in &mut sums {

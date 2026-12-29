@@ -18,6 +18,7 @@ pub enum DataSplit {
 pub enum OracleError {
     SequenceTooShort,
     MixedSequenceLengths,
+    UnsupportedMixedTargetSequence,
     InvalidPowerSimplex,
     EmptyPanel,
     PredictionShape,
@@ -597,20 +598,47 @@ pub fn reference_mixed_modes(tokens: &[[f64; 2]]) -> Result<Vec<[f64; 2]>, Oracl
     Ok(modes)
 }
 
-/// Fixed novel labels, determined only by the input content and the typed
-/// target. There is no cue-direction, architecture or fitted model input.
+/// Independent oracle chart identity. Only these two registered points
+/// are admitted; the trainer never supplies fitted coefficients or labels.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum MixedTargetProfile {
+    Original,
+    Novel,
+}
+impl MixedTargetProfile {
+    pub fn coefficients(self) -> [f64; 2] {
+        match self {
+            Self::Original => MIXED_FORWARD_REVERSE_COEFFICIENTS,
+            Self::Novel => [1.0 / 5.0, 24.0_f64.sqrt() / 5.0],
+        }
+    }
+}
+
+/// Historical original labels: preserve the exact old public entry point.
 pub fn reference_mixed_target(tokens: &[[f64; 2]]) -> Result<Vec<f64>, OracleError> {
+    reference_mixed_target_for(tokens, MixedTargetProfile::Original)
+}
+
+/// Labels are determined by content and the independent fixed chart, not
+/// model initialization, predictions or supplied teacher statistics.
+pub fn reference_mixed_target_for(
+    tokens: &[[f64; 2]],
+    profile: MixedTargetProfile,
+) -> Result<Vec<f64>, OracleError> {
+    if profile == MixedTargetProfile::Novel && tokens.len() != 8 {
+        return Err(OracleError::UnsupportedMixedTargetSequence);
+    }
     let labels: Vec<_> = reference_mixed_modes(tokens)?
         .into_iter()
-        .map(mixed_target_from_modes)
+        .map(|mode| mixed_target_from_modes(mode, profile))
         .collect();
     require_finite(labels.iter().copied())?;
     Ok(labels)
 }
 
-fn mixed_target_from_modes(mode: [f64; 2]) -> f64 {
-    mode[0] * MIXED_FORWARD_REVERSE_COEFFICIENTS[0]
-        + mode[1] * MIXED_FORWARD_REVERSE_COEFFICIENTS[1]
+fn mixed_target_from_modes(mode: [f64; 2], profile: MixedTargetProfile) -> f64 {
+    let [a, b] = profile.coefficients();
+    mode[0] * a + mode[1] * b
 }
 
 /// A distinct report for the fixed revision-003 two-template task. The raw
@@ -673,8 +701,20 @@ fn mixed_gram_coefficients(
 /// teacher statistics from the trainer. Empty, malformed or nonfinite data
 /// remain errors; a finite but ill-conditioned Gram is explicitly unresolved.
 pub fn score_mixed_panel(panel: &[PanelExample<'_>]) -> Result<MixedPanelMetrics, OracleError> {
+    score_mixed_panel_for(panel, MixedTargetProfile::Original)
+}
+
+/// The Gram and raw coordinate inner products are independent of target
+/// chart; label-dependent MSE, target power and template error are not.
+pub fn score_mixed_panel_for(
+    panel: &[PanelExample<'_>],
+    profile: MixedTargetProfile,
+) -> Result<MixedPanelMetrics, OracleError> {
     let n = panel.first().ok_or(OracleError::EmptyPanel)?.tokens.len();
     check_sequence_len(n)?;
+    if profile == MixedTargetProfile::Novel && n != 8 {
+        return Err(OracleError::UnsupportedMixedTargetSequence);
+    }
     let token_count = panel
         .len()
         .checked_mul(n)
@@ -702,7 +742,7 @@ pub fn score_mixed_panel(panel: &[PanelExample<'_>]) -> Result<MixedPanelMetrics
             .iter()
             .zip(reference_mixed_modes(example.tokens)?)
         {
-            let target = mixed_target_from_modes(mode);
+            let target = mixed_target_from_modes(mode, profile);
             require_finite([target])?;
             target_sum += target;
             target_power += target * target;
