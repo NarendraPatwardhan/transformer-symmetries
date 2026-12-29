@@ -1,0 +1,14 @@
+# Generated execution state and protected research data are not Git source.
+bazel-*
+.bazel-cache/
+.cache/
+.scratch/
+.ledger/
+ledger/
+checkpoints/
+results/
+data/
+target/
+.env
+.env.*
+*.secret
