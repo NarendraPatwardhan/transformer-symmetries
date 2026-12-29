@@ -713,3 +713,90 @@ struct Tape {
     final_norm: NormTape,
     output: Vec<f32>,
 }
+
+/// Explicit trace of attention probabilities, in layer/head/query/key order.
+/// The independent evaluator owns the scientific reduction of this trace.
+#[derive(Clone, Debug)]
+pub struct AttentionProbabilities {
+    pub layers: usize,
+    pub heads: usize,
+    pub sequence: usize,
+    pub probabilities: Vec<f32>,
+}
+impl Model {
+    /// Initialize only the zero-valued trainable signed circular pair-orbit
+    /// coordinates. No new parameter, mask, fixed route, optimizer change,
+    /// or content/absolute-value initialization is introduced.
+    pub fn initialize_signed_lag_cue(&mut self, lag: usize, beta: f32) -> Result<(), &'static str> {
+        let n = self.config.sequence;
+        if !matches!(
+            self.config.relation,
+            Relation::Ring | Relation::Conjugate(_)
+        ) || lag == 0
+            || lag >= n
+            || !beta.is_finite()
+            || !(0.0..=4.0).contains(&beta)
+            || beta == 0.0
+        {
+            return Err("unsupported signed-lag cue");
+        }
+        // Reject accidental post-initialization writes.
+        if self
+            .blocks
+            .iter()
+            .any(|block| self.values(&block.bias).iter().any(|&v| v != 0.0))
+        {
+            return Err("signed-lag cue requires untouched zero-initialized relative biases");
+        }
+        let coordinates = (0..n)
+            .map(|slot| {
+                beta * ((if slot == lag { 1.0 } else { 0.0 }) - 1.0 / n as f32) * (n as f32).sqrt()
+            })
+            .collect::<Vec<_>>();
+        for block in &self.blocks {
+            for head in 0..self.config.heads {
+                let start = block.bias.range.start + head * n;
+                self.parameters[start..start + n].copy_from_slice(&coordinates);
+            }
+        }
+        Ok(())
+    }
+    /// Actual effective logit bias, exposing mapping for independent checks.
+    pub fn effective_relative_bias(
+        &self,
+        layer: usize,
+        head: usize,
+        query: usize,
+        key: usize,
+    ) -> Result<f32, &'static str> {
+        if layer >= self.config.layers
+            || head >= self.config.heads
+            || query >= self.config.sequence
+            || key >= self.config.sequence
+        {
+            return Err("relative bias coordinate outside shape");
+        }
+        if self.config.slots() == 0 {
+            return Ok(0.0);
+        }
+        let slot = self.config.slot(query, key);
+        let scales = self.config.relation_scales();
+        Ok(self.values(&self.blocks[layer].bias)[head * self.config.slots() + slot] * scales[slot])
+    }
+    pub fn attention_probabilities(
+        &self,
+        input: &[f32],
+    ) -> Result<AttentionProbabilities, &'static str> {
+        let tape = self.forward(input)?;
+        Ok(AttentionProbabilities {
+            layers: self.config.layers,
+            heads: self.config.heads,
+            sequence: self.config.sequence,
+            probabilities: tape
+                .blocks
+                .into_iter()
+                .flat_map(|block| block.attention.probability)
+                .collect(),
+        })
+    }
+}

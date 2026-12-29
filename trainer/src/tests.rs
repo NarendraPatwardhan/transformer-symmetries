@@ -602,3 +602,91 @@ fn discovery_scope_evaluator_rejects_public_and_legacy_mixture() {
             .is_err()
     );
 }
+#[test]
+fn signed_lag_cue_exact_mapping_equal_norm_and_selectivity() {
+    use crate::evaluation::directional_trace;
+    let n = 8;
+    let pi = vec![1, 0, 2, 3, 4, 5, 6, 7];
+    let cfg = |relation| Config {
+        sequence: n,
+        width: 4,
+        heads: 2,
+        layers: 2,
+        inner: 6,
+        relation,
+        position_values: PositionValues::Absolute,
+    };
+    let mut zero = Model::new(cfg(Relation::Ring), 51).unwrap();
+    let mut aligned = zero.clone();
+    let mut conjugate = Model::new(cfg(Relation::Conjugate(pi.clone())), 51).unwrap();
+    aligned.initialize_signed_lag_cue(1, 1.5).unwrap();
+    conjugate.initialize_signed_lag_cue(1, 1.5).unwrap();
+    assert!(aligned.initialize_signed_lag_cue(1, 1.5).is_err());
+    assert_eq!(aligned.active_parameters(), zero.active_parameters());
+    assert_eq!(aligned.parameters(), conjugate.parameters());
+    for tensor in zero.tensors() {
+        if !tensor.name.ends_with("/bias") {
+            assert_eq!(
+                zero.parameters()[tensor.range.clone()],
+                aligned.parameters()[tensor.range.clone()]
+            );
+        }
+    }
+    for layer in 0..2 {
+        for head in 0..2 {
+            let mut norm = 0.0;
+            let mut norm_conj = 0.0;
+            let mut row_count = 0;
+            for i in 0..n {
+                let mut rowsum = 0.0;
+                for j in 0..n {
+                    let a = aligned.effective_relative_bias(layer, head, i, j).unwrap() as f64;
+                    let b = conjugate
+                        .effective_relative_bias(layer, head, i, j)
+                        .unwrap() as f64;
+                    let expected =
+                        1.5 * (if (j + n - i) % n == 1 { 1.0 } else { 0.0 } - 1.0 / n as f64);
+                    close(a, expected, 3e-7);
+                    close(
+                        b,
+                        aligned
+                            .effective_relative_bias(layer, head, pi[i], pi[j])
+                            .unwrap() as f64,
+                        1e-7,
+                    );
+                    rowsum += a;
+                    norm += a * a;
+                    norm_conj += b * b;
+                    if j == (i + 1) % n && b > 0.0 {
+                        row_count += 1;
+                    }
+                }
+                close(rowsum, 0.0, 1e-6);
+            }
+            close(norm, n as f64 * 1.5 * 1.5 * (1.0 - 1.0 / n as f64), 2e-6);
+            close(norm, norm_conj, 1e-9);
+            assert_eq!(row_count, 5);
+        }
+    }
+    // Zero Q and K so independent analytic softmax oracle applies exactly,
+    // without assuming real trained content scores vanish.
+    for model in [&mut zero, &mut aligned, &mut conjugate] {
+        let tensors = model.tensors().to_vec();
+        let mut values = model.parameters().to_vec();
+        for tensor in tensors {
+            if tensor.name.ends_with("/q") || tensor.name.ends_with("/k") {
+                values[tensor.range].fill(0.0);
+            }
+        }
+        model.replace_parameters(values).unwrap();
+    }
+    let input = vec![0.2; n * 2];
+    let base = directional_trace(&zero.attention_probabilities(&input).unwrap()).unwrap();
+    let a = directional_trace(&aligned.attention_probabilities(&input).unwrap()).unwrap();
+    let c = directional_trace(&conjugate.attention_probabilities(&input).unwrap()).unwrap();
+    let exp = 1.5_f64.exp();
+    let d = (exp - 1.0) / (exp + 7.0);
+    close(base.grand_mean, 0.0, 1e-7);
+    close(a.grand_mean, d, 2e-7);
+    close(c.grand_mean, 4.5 * d / 8.0, 2e-7);
+}

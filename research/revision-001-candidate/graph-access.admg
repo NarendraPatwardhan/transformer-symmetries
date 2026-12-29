@@ -1,0 +1,16 @@
+# Candidate: directional attention selectivity is a causal access path.
+# R is measured at initialization; M and Y are endpoint readouts.
+# Unobserved shared seed/representation variability may confound mediators.
+vertices A I T B R M Y
+arrow A R
+arrow I R
+arrow R M
+arrow R Y
+arrow T M
+# M and Y are co-readouts of the learned function; no M->Y causal claim.
+arrow B M
+arrow T Y
+arrow B Y
+arc R M
+arc R Y
+arc M Y

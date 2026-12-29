@@ -1,0 +1,19 @@
+# Open residual-path candidate: priming and alignment may influence learning
+# by paths not captured in R or the measured cyclic response M.
+vertices A I T B R M Y
+arrow A R
+arrow I R
+arrow R M
+arrow R Y
+arrow A M
+arrow I M
+arrow A Y
+arrow I Y
+arrow T M
+# M and Y are co-readouts of the learned function; no M->Y causal claim.
+arrow B M
+arrow T Y
+arrow B Y
+arc R M
+arc R Y
+arc M Y

@@ -1,0 +1,13 @@
+# Candidate: measured attention selectivity is a correlated marker, not a
+# causal learning mechanism under the current optimization/horizon regime.
+vertices A I T B R M Y
+arrow A R
+arrow I R
+arrow T M
+# M and Y are co-readouts of the learned function; no M->Y causal claim.
+arrow B M
+arrow T Y
+arrow B Y
+arc R M
+arc R Y
+arc M Y

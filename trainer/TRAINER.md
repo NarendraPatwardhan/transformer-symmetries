@@ -276,3 +276,19 @@ and resource/authority receipts, real CPU timing calibration,
 prospective registration, and the comparative research loop.
 These are explicit scientific obligations, not implied by passing
 this reference gate.
+
+## Controlled signed-lag initialization
+
+For the ring pair-orbit parameterization with n positions, the
+orthonormal coordinate for each lag is initialized with sqrt(n)
+times the effective centered bias beta*(indicator(lag=1)-1/n).
+The conjugate arm uses an exact position permutation of the
+same matrix. Shapes, trainable parameter counts and compute are
+unchanged; Q/K/V and the other initial parameters are matched.
+Independent tests check the slot map, norm, centered bias and
+actual forward attention probabilities with zero content scores.
+The directional measurement is the probability on true forward
+neighbor minus the mean probability of the remaining nonself
+neighbors, averaged across examples, queries, heads and layers.
+This describes selectivity of actual attention, not necessarily
+transmission of useful value information or a causal mediator.

@@ -9,6 +9,7 @@
 - [CALIBRATION_RESULTS.md](CALIBRATION_RESULTS.md) reports the actual measured public CPU feasibility calibration with private source and outcome identities withheld.
 - [research/initial/SEED.md](research/initial/SEED.md) is the new model-led initial causal model and first discriminating query candidate.
 - [research/initial/OBSERVED.md](research/initial/OBSERVED.md) reports the actual first query, contrast, discrepancy and scoped evidence.
+- [research/revision-001-candidate/PROPOSAL.md](research/revision-001-candidate/PROPOSAL.md) records the first discrepancy-driven model revision and reviewed next query proposal.
 - [oracle/ORACLE.md](oracle/ORACLE.md) explains the independent mathematical and metric oracle.
 - [trainer/TRAINER.md](trainer/TRAINER.md) explains the actual f32 CPU reference,
   handwritten backward pass, deterministic data, optimizer and checkpoint wire.

@@ -55,3 +55,8 @@ unchecked ID/IDC derivation, not a checked continuous empirical
 theorem; reviewed numerical domain forecasts and contrast
 readouts are separate from exact finite inference. No held-out
 verification execution is admitted by this child profile.
+
+The reviewed adaptive admission and graph-only identification
+source was subsequently synchronized to canonical framework
+main [owner provenance withheld], identical tree
+[owner provenance withheld].
