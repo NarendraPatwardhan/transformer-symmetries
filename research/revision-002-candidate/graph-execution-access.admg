@@ -1,0 +1,39 @@
+# Layer-specific computational dependency graph for frozen execution.
+# P0 is training-initial routing; R0 and R are measured summaries.
+# W is the full trained state. H1/H2 are actual hidden tensors.
+vertices A I T B P0 R0 W X E P1 V1 H1 P2 V2 H2 R F M Y
+arrow A P0
+arrow I P0
+arrow P0 R0
+arrow P0 W
+arrow A W
+arrow I W
+arrow T W
+arrow B W
+arc P0 W
+arrow W P1
+arrow X P1
+arrow E P1
+arrow W V1
+arrow X V1
+arrow P1 H1
+arrow V1 H1
+arrow W H1
+arrow X H1
+arrow H1 P2
+arrow W P2
+arrow E P2
+arrow H1 V2
+arrow W V2
+arrow P2 H2
+arrow V2 H2
+arrow H1 H2
+arrow W H2
+arrow P1 R
+arrow P2 R
+arrow H2 F
+arrow W F
+arrow F M
+arrow F Y
+arrow X M
+arrow X Y

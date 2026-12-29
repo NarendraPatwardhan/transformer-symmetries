@@ -1607,3 +1607,25 @@ host-reviewed work after the initial exact scope and
 numerical/causal bridge are reviewed; it does not permit
 external compute, GPU, hidden evaluator access or unreviewed
 changes to the scientific objective/measurement contract.
+
+## 15. Model uncertainty across research epochs
+
+The instrument must retain whole model portfolios, versioned assumptions,
+likelihoods, prior provenance and scope, not independently estimated arrow
+probabilities. When a prospective joint likelihood and independently
+supported prior are available, record the joint model/mechanism posterior
+at each epoch; derive node/edge inclusion by summing mass over compatible
+models with reviewed ontology correspondence. Unknown variables or unmapped
+structures are not absent; display unresolved/open-world mass separately
+where a justified probability model defines it, and unquantified alternatives
+as unquantified rather than zero. Posterior conditional on a finite declared
+family is not an exhaustive probability of scientific truth. Show prior and
+posterior, uncertainty/calibration, provenance and timeline; distinguish graph
+proof from statistical evidence, structural assertions from consistency
+overlays and posterior inclusion. Archive revisions rather than overwriting old
+graphs. For first two completed epochs only qualitative regions were
+prospective; no historical numerical belief or edge probability may be
+invented. Revision002 also uses qualitative regions, absent a prospectively
+justified independent likelihood/prior. Correlated intra-checkpoint readouts
+are one joint block, not independent evidence factors. Model extensions require
+ontology/evidence alignment; missing historic measurements cannot be fabricated.

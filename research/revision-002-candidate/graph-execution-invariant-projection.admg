@@ -1,0 +1,23 @@
+# Coarse endpoint invariance hypothesis, NOT the exact computational DAG.
+# F is the trained task-prediction function on the evaluated input.
+# Exact operator invariance removes E->F in this projected graph; practical
+# near-null is only a quantitative rival, not exact graphical independence.
+vertices A I T B P0 R0 W X E R F M Y
+arrow A P0
+arrow I P0
+arrow P0 R0
+arrow P0 W
+arrow A W
+arrow I W
+arrow T W
+arrow B W
+arc P0 W
+arrow W R
+arrow X R
+arrow E R
+arrow W F
+arrow X F
+arrow F M
+arrow F Y
+arrow X M
+arrow X Y
