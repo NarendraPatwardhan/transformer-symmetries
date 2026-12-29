@@ -643,7 +643,7 @@ pub struct FrozenSupportStateWitness {
     pub step: u32,
     pub checkpoint: [u8; 32],
     pub named_state_digest: [u8; 32],
-    /// Layer-major/head-major active-lag mean change, in effective logits.
+    /// LL2-only layer-major/head-major active-lag mean change, in effective logits.
     /// This is a relative-bias gauge diagnostic, not a gauge correction.
     pub active_bias_mean_shift: Vec<f64>,
     /// LL2-only dormant lag3/4/5 raw values in layer/head/lag order.
@@ -696,6 +696,13 @@ impl Training {
         // Native cue: beta=1.5, lag+1, 8 relative slots, raw coordinate
         // multiplies sqrt(8); bias tensors are not decayed by AdamW.
         let initial_dormant = (-0.1875_f32 * 8.0_f32.sqrt()).to_bits();
+        // Native f32 multiplication rounds the mathematically exact -3/16
+        // effective bias to 0xbe3fffff (-0.1874999850988388), one ULP
+        // toward zero. Keep actual stored bits, never rewrite to ideal.
+        let effective_dormant = f32::from_bits(initial_dormant) * (1.0 / 8.0_f32.sqrt());
+        if initial_dormant != 0xbf07c3b6 || effective_dormant.to_bits() != 0xbe3fffff {
+            return Err("unsupported native cue rounding");
+        }
         let scale = 1.0 / 8.0_f32.sqrt();
         for layer in 0..self.model.config().layers {
             let name = format!("block/{layer}/bias");
@@ -718,12 +725,14 @@ impl Training {
                         .sum::<f64>()
                         / 5.0
                 };
-                active_bias_mean_shift.push(mean(self) - mean(initial));
+                if source == FrozenSupport::Ll2 {
+                    active_bias_mean_shift.push(mean(self) - mean(initial));
+                }
                 for lag in [3, 4, 5] {
                     let i = start + lag;
                     if initial.model.parameters()[i].to_bits() != initial_dormant
                         || (initial.model.parameters()[i] * scale).to_bits()
-                            != (-0.1875_f32).to_bits()
+                            != effective_dormant.to_bits()
                     {
                         return Err("frozen support initial dormant cue mismatch");
                     }
