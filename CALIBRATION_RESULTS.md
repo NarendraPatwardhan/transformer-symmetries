@@ -175,3 +175,16 @@ logs. It is intentionally not committed as a large binary
 into the small independent source Git history. It can be
 inspected and reopened with the pinned framework CLI, and
 its captured source and receipt dependencies are exact.
+
+## Later clarification of review scope
+
+The phrase "owner-reviewed" in the calibration epoch denotes
+the trusted root host's operational review of the exact four-run
+bounded public-development configuration under Narendra's broad
+CPU-only approval. Narendra did not separately approve those
+exact calibration numerical settings. This clarification does
+not change any plan, assignment, captured measurement, resource
+record, or scientific eligibility. The independently synchronized
+framework main commit [owner provenance withheld]
+has the identical source tree [owner provenance withheld]
+used by the actual calibration.

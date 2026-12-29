@@ -33,3 +33,25 @@ inquiry-native host actually owns independent worker/evaluator
 and checkpoint/source verification. A parent Git synchronization
 may produce an equivalent commit with this exact tree; no moving
 main branch is substituted automatically.
+
+The reviewed quantitative capture source was subsequently
+synchronized to framework main
+[owner provenance withheld], identical tree
+[owner provenance withheld]. This mapping is
+not a new semantic or scientific revision.
+
+## Model-led adaptive admission extension (prospective)
+
+The explicit adaptive study/forecast and graph-only identification
+extension is reviewed framework local commit
+[owner provenance withheld], exact tree
+[owner provenance withheld]. It is the active pin
+for subsequent small protected-discovery epochs, only after
+the full exact pinned framework gates pass. Previous public
+calibration and original correctness source trees remain
+admissible for historical typed replay, not new protected
+discovery. The framework's graph-only symbolic result is
+unchecked ID/IDC derivation, not a checked continuous empirical
+theorem; reviewed numerical domain forecasts and contrast
+readouts are separate from exact finite inference. No held-out
+verification execution is admitted by this child profile.

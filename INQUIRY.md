@@ -2,6 +2,10 @@
 
 > **Public research mirror.** This historical snapshot includes transparent redactions of non-public framework identities and owner-only provenance. The private causal research framework and raw owner evidence are not part of this release. Historical owner acquisition and integration are intentionally disabled or unavailable. The observed scientific measurements, hypotheses and public numerical fixtures are preserved. Historical execution/validation claims describe the original scope, not an independent replay of the public mirror.
 
+> Active prospective amendment: see §14, **model-led adaptive inquiry**.
+> The original fixed factorial grid is now an optional comparison oracle,
+> not the research protocol. No scientific factorial table has been approved
+> or executed.
 **Inquiry:** `transformer-symmetry`
 **Status:** scientific design, provisional preregistration candidate; approved
 research direction, not an authorized experimental run.
@@ -1451,3 +1455,155 @@ The next deliverable is the actual independently tested worker,
 evaluator and typed experimental contract, not a simulated study
 result. The proposing researcher's operating instructions are in
 **RESEARCHER.md**, separate from this human-owned scientific charter.
+
+## 14. Prospective amendment: model-led adaptive inquiry
+
+On 29 December 2026 Narendra corrected the direction of this
+inquiry. A predetermined architecture × task factorial grid
+would be standard experimentation, even if its later analysis
+used causal terminology. The central goal is instead an actual
+evolving causal model: begin with a small, deliberately
+underspecified explanation; query its consequences; obtain the
+most informative next evidence; revise its mechanisms or
+ontology where observations warrant it; then use causal
+calculus to answer meaningful questions and predict outcomes
+outside the currently observed configurations.
+
+This amendment supersedes any instruction in §§7–8, 10 and 11
+that makes a fixed 12 × 4 table the required research sequence.
+The original charter, mathematical teacher/group proof,
+CPU calibration and actual source artifacts remain valid.
+The 48-run blocked factorial is now only an **optional,
+separately reviewed comparison oracle** for acquisition-policy
+evaluation, never an imposed research recipe. No such table
+was approved, registered or executed. The previously proposed
+16,384-example common horizon was not locked. The measured
+4,096-example calibration is retained as retrospective
+feasibility evidence, not discovery or confirmation.
+
+### 14.1 Freeze the scientific contract, not the ontology
+
+The following remain fixed unless prospectively owner-reviewed:
+the scientific objective, independent evaluator and its
+measurement definitions, train/development/discovery/verification
+separation, execution/provenance semantics, outcome missingness,
+resource and authority ceiling, and the prospective statement
+of each actual experimental claim. A query's target, intervention,
+population and scope are frozen for that query and experiment.
+
+Do **not** freeze the graph, hypothesis catalogue, mechanism
+family, available future experiments or the order of discoveries
+at the outset. All are revisable in response to evidence. A new
+variable requires an operational definition, falsifiable
+predictions, correspondence to historical measurements where
+defensible, and prospective acquisition where new measurements
+are needed. It is not permissible to pretend old runs measured
+a newly introduced variable or to retrospectively invent a
+likelihood. Old graphs, explanations, queries, forecasts,
+authorizations and evidence stay immutable; model revisions
+are new linked artifacts, not silent edits.
+
+### 14.2 The initial causal model and first question
+
+The first asserted structural graph is small: a manipulable
+architecture package A, manipulable task-generating symmetry T,
+assigned resource horizon B, and real-valued independent
+evaluation loss Y. A deliberately simple candidate mechanism
+has A, T and B as parents of Y; a competing model omits the
+A→Y edge within the common unrestricted positional route.
+An independent training randomness/context U is exogenous
+to Y; by the experimental protocol, assigned A, T and B do
+not depend on unobserved U within a randomized seed-block
+design. This is a declared starting model, not an assertion
+that these are all causes, or that unrepresented mechanisms
+do not exist. A contextual interaction belongs to the
+structural equation and need not be a new graph node.
+
+[research/initial/SEED.md](research/initial/SEED.md) specifies
+the initial asserted ADMGs, first exact query, candidate
+witness-directed matched intervention and prospective
+discriminating responses. The primary numerical query is
+a real-valued expected risk contrast under actual randomized
+architecture interventions. A symbolic graph planner can derive
+the observational expression under the stated graph assumptions;
+numeric inference additionally requires actual supported
+measurement, randomization, consistency, positivity and a
+stated statistical model. Lean/finite certificates cannot be
+silently treated as exact numerical evidence about continuous
+training outcomes.
+
+The first intervention is deliberately small. It is chosen
+because it directly measures the current query's treatment
+contrast and because candidate explanations disagree about
+whether that relation matters in the common unrestricted
+route. It holds teacher, information access, resource
+horizon, active parameter count, implementation, optimization
+and seed-block distribution fixed. Its exact approved
+configuration, independent seed/evaluator commitments,
+resource allocation and forecast must be archived **before**
+any actual training. It is exploratory evidence, not powered
+confirmation. If numerical likelihoods/priors cannot be justified
+yet, explicitly use a witness-oriented query criterion and
+qualitative or partial forecasts; do not make up information
+gain, confidence probabilities, or precision.
+
+### 14.3 The actual adaptive scientific cycle
+
+1. Recover the exact prior model revision(s), admitted data
+   and unresolved question. State which causal query matters
+   and whether it is identified relative to the current
+   assumptions and available intervention laws. Perform the
+   actual framework graph/query/identification operation.
+2. Compare candidate explanations and interventions. Where
+   a typed predictive distribution and reviewed likelihood
+   exist, calculate query-targeted information gain/EVSI;
+   where they do not, use a checkable identifying or
+   discrimination witness and record the missing probabilistic
+   support. Allocate only the next informative experiment or
+   small matched set, not a predetermined sweep. A candidate
+   design cannot grant itself experimental authority.
+3. Before any outcome, archive the intended graph revision,
+   query, concrete treatment/configuration, seed/evaluator
+   commitments, scientific scope, expected discriminating
+   responses/forecast, and bounded approved actual execution
+   plan. A forecast may be qualitative, interval-valued
+   with stated provenance, or a full calibrated distribution.
+   Unsupported quantities remain explicitly unsupported.
+4. Execute the actual independently admitted worker, capture
+   the raw continuous measurements and resources through the
+   shared framework, and compare the prior forecast with
+   actual readouts. Failure, unknown effect, missing data and
+   lost support are explicit results, not imputed scores.
+5. Update the competing explanations and question. A
+   discrepancy may identify a missing measured or latent
+   mechanism, unmodeled interaction or inadequate prior;
+   introduce it only with a falsifiable alternative and
+   independent measurement/identity alignment. Select the
+   next discriminating experiment on the actual resulting
+   uncertainty, not in advance. A null result or insufficient
+   evidence may warrant replication, tighter assumptions or
+   an unresolved conclusion rather than gratuitous invention.
+6. Freeze prospective predictions on separately reviewed
+   previously unseen task/configuration combinations, with
+   protected evaluator and new independent seed blocks.
+   Compare the evolved theory's prediction to actual sealed
+   observations and a matched simple baseline. Do not select
+   verification targets from observed outcomes or fit the
+   same observations twice.
+
+An optional protected factorial table can later compare
+acquisition policies under a matched budget, with separate
+approval and selective disclosure. It is not needed to
+initiate the live adaptive inquiry. The initial proposed
+total compute envelope is a planning ceiling, not a grant
+to precompute its full table or to manufacture a posterior
+over a fixed arbitrary hypothesis list.
+
+The first live experiment is not yet approved/registered at
+the time of this amendment. No discovery or verification
+outcome has been generated. The user's broad CPU-only
+iterative inquiry direction permits bounded subsequent
+host-reviewed work after the initial exact scope and
+numerical/causal bridge are reviewed; it does not permit
+external compute, GPU, hidden evaluator access or unreviewed
+changes to the scientific objective/measurement contract.

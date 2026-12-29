@@ -1,6 +1,6 @@
-//! Public development evaluation. The independent oracle owns the primary
-//! target formula and metric aggregation. A protected host, separate
-//! evaluation executable and sealed panels are not yet present.
+//! Scoped evaluation. The independent oracle owns the primary
+//! target formula and metric aggregation. The owner-side separate
+//! evaluator process enforces partition scope; actual sealed experiments are not yet admitted.
 use crate::{
     data::{Content, Partition, Teacher},
     model::Model,
@@ -13,6 +13,20 @@ pub fn development(
     teacher: Teacher,
     panel: &[Content],
 ) -> Result<PanelMetrics, &'static str> {
+    scoped(model, teacher, panel, Partition::Development)
+}
+pub fn scoped(
+    model: &Model,
+    teacher: Teacher,
+    panel: &[Content],
+    partition: Partition,
+) -> Result<PanelMetrics, &'static str> {
+    if !matches!(
+        partition,
+        Partition::Development | Partition::Discovery | Partition::SealedVerification
+    ) {
+        return Err("unsupported evaluator partition");
+    }
     if panel.is_empty() {
         return Err("empty panel");
     }
@@ -24,7 +38,7 @@ pub fn development(
     let mut tokens = Vec::with_capacity(panel.len());
     let mut predictions = Vec::with_capacity(panel.len());
     for row in panel {
-        if row.partition() != Partition::Development
+        if !row.belongs_to(partition)
             || row.len() != model.config().sequence
             || !keys.insert(row.orbit_key())
         {

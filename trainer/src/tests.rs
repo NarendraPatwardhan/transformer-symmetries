@@ -536,3 +536,69 @@ fn rejects_invalid_shape_and_nonfinite_work() {
     assert!(model.loss_gradient(&input(), &[f32::INFINITY; 5]).is_err());
     assert!(model.replace_parameters(vec![0.0; 1]).is_err());
 }
+#[test]
+fn science_partition_is_disjoint_and_historical_codes_unchanged() {
+    use std::collections::BTreeSet;
+    let mut keys = BTreeSet::new();
+    for partition in [
+        Partition::Train,
+        Partition::Development,
+        Partition::Discovery,
+        Partition::SealedVerification,
+    ] {
+        let mut data = Dataset::new(8, partition, 901).unwrap();
+        for _ in 0..32 {
+            let row = data.next().unwrap();
+            assert!(row.belongs_to(partition));
+            assert!(keys.insert(row.orbit_key()));
+            let rotated = row.permute(&[7, 0, 1, 2, 3, 4, 5, 6]).unwrap();
+            assert!(rotated.belongs_to(partition));
+            match partition {
+                Partition::Train => assert_eq!(row.partition(), Partition::Train),
+                Partition::Development => assert_eq!(row.partition(), Partition::Development),
+                Partition::Discovery | Partition::SealedVerification => {
+                    assert_eq!(row.partition(), Partition::Verification)
+                }
+                _ => unreachable!(),
+            }
+            assert_eq!(
+                [
+                    Partition::Train,
+                    Partition::Development,
+                    Partition::Discovery,
+                    Partition::SealedVerification
+                ]
+                .into_iter()
+                .filter(|&p| row.belongs_to(p))
+                .count(),
+                1
+            );
+        }
+    }
+}
+#[test]
+fn discovery_scope_evaluator_rejects_public_and_legacy_mixture() {
+    let model = Model::new(
+        Config {
+            sequence: 8,
+            width: 4,
+            heads: 2,
+            layers: 1,
+            inner: 4,
+            relation: Relation::Ring,
+            position_values: PositionValues::Absolute,
+        },
+        91,
+    )
+    .unwrap();
+    // Public test fixture seed, not the protected actual study assignment.
+    let mut data = Dataset::new(8, Partition::Discovery, 902).unwrap();
+    let panel = (0..4).map(|_| data.next().unwrap()).collect::<Vec<_>>();
+    assert!(crate::evaluation::scoped(&model, teacher(), &panel, Partition::Discovery).is_ok());
+    assert!(crate::evaluation::development(&model, teacher(), &panel).is_err());
+    assert!(crate::evaluation::scoped(&model, teacher(), &panel, Partition::Verification).is_err());
+    assert!(
+        crate::evaluation::scoped(&model, teacher(), &panel, Partition::SealedVerification)
+            .is_err()
+    );
+}

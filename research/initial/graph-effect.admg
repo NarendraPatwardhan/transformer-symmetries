@@ -1,0 +1,5 @@
+# Initial asserted candidate graph, not the discovered truth.
+vertices A T B Y
+arrow A Y
+arrow T Y
+arrow B Y

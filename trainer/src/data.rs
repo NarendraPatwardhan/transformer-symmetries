@@ -9,6 +9,8 @@ pub enum Partition {
     Train,
     Development,
     Verification,
+    Discovery,
+    SealedVerification,
 }
 
 #[derive(Clone, Debug)]
@@ -72,17 +74,27 @@ impl Content {
         key.sort_unstable();
         key
     }
-    pub fn partition(&self) -> Partition {
+    pub fn partition_bucket(&self) -> u8 {
         let mut hash = Sha256::new();
         hash.update(b"transformer-symmetry:orbit-split:v1\0");
         hash.update((self.len() as u64).to_le_bytes());
         for row in self.orbit_key() {
             hash.update(row);
         }
-        match hash.finalize()[0] {
+        hash.finalize()[0]
+    }
+    pub fn partition(&self) -> Partition {
+        match self.partition_bucket() {
             0..=191 => Partition::Train,
             192..=223 => Partition::Development,
             _ => Partition::Verification,
+        }
+    }
+    pub fn belongs_to(&self, partition: Partition) -> bool {
+        match partition {
+            Partition::Discovery => (224..=239).contains(&self.partition_bucket()),
+            Partition::SealedVerification => (240..=255).contains(&self.partition_bucket()),
+            other => self.partition() == other,
         }
     }
     /// destination-to-source convention; reject non-permutations.
@@ -168,6 +180,8 @@ impl Dataset {
             Partition::Train => "train-data",
             Partition::Development => "public-development-data",
             Partition::Verification => "verification-data",
+            Partition::Discovery => "protected-discovery-data-v1",
+            Partition::SealedVerification => "sealed-verification-data-v1",
         };
         Ok(Self {
             n,
@@ -186,7 +200,7 @@ impl Dataset {
                     })
                     .collect(),
             )?;
-            if content.partition() == self.partition && self.seen.insert(content.orbit_key()) {
+            if content.belongs_to(self.partition) && self.seen.insert(content.orbit_key()) {
                 return Ok(content);
             }
         }
@@ -210,7 +224,7 @@ impl Dataset {
             let content = Content::new(key.clone())?;
             if content.len() != n
                 || content.orbit_key() != key
-                || content.partition() != partition
+                || !content.belongs_to(partition)
                 || !data.seen.insert(key)
             {
                 return Err("invalid orbit cursor");

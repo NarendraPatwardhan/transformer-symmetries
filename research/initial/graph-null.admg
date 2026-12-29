@@ -1,0 +1,4 @@
+# Competing no-alignment-effect graph in the common unrestricted route.
+vertices A T B Y
+arrow T Y
+arrow B Y
