@@ -31,23 +31,30 @@ fn norm(values: &[f32]) -> f64 {
 /// Native compilation must not enable fast-math reassociation: the native
 /// adaptive increment is (rate * mhat) / denom, not rate * (mhat / denom).
 pub fn paired_step(source: &Training, initial: &Training) -> Result<PairedStep, &'static str> {
+    if source.optimizer.step != 32 {return Err("only original LL clock32 source accepted");}
+    paired_step_at(source, initial)
+}
+
+fn paired_step_at(source: &Training, initial: &Training) -> Result<PairedStep, &'static str> {
     let source_witness = source.frozen_support_state_witness(initial)?;
-    if source_witness.source != FrozenSupport::Ll2 || source_witness.step != 32
-        || source.batch != 32 || source.work.unique_orbits != 1024
+    let previous_clock = source_witness.step;
+    if source_witness.source != FrozenSupport::Ll2 || !(32..40).contains(&previous_clock)
+        || source.batch != 32 || source.work.unique_orbits != u64::from(previous_clock) * 32
         || source.model.attention_schedule() != AttentionSchedule::TwoLayer([AttentionSupport::CircularWindow {radius: 2};2]) {
-        return Err("only authenticated native LL2 checkpoints at step 32 are admissible");
+        return Err("only authenticated LL2 states on the registered trajectory are admissible");
     }
     let (batch,batch_digest)=committed_batch(source)?;
     let mut native = source.clone();
     native.update()?;
-    if native.optimizer.step != 33 || native.data.cursor() != batch.cursor()
-        || native.work.processed_examples != source.work.processed_examples + 32 {
+    if native.optimizer.step != previous_clock + 1 || native.data.cursor() != batch.cursor()
+        || native.work.processed_examples != source.work.processed_examples + 32
+        || native.work.updates != source.work.updates + 1 {
         return Err("native step did not consume the committed next batch");
     }
     let mut matched = native.clone();
     let c = native.optimizer.config;
-    let c1 = (1.0 - f64::from(c.beta1).powf(33.0)) as f32;
-    let c2 = (1.0 - f64::from(c.beta2).powf(33.0)) as f32;
+    let c1 = (1.0 - f64::from(c.beta1).powf(f64::from(previous_clock + 1))) as f32;
+    let c2 = (1.0 - f64::from(c.beta2).powf(f64::from(previous_clock + 1))) as f32;
     let mut tensor_budgets = Vec::new();
     for tensor in source.model.tensors() {
         let decay = if tensor.decay {1.0-c.rate*c.decay} else {1.0};
@@ -107,3 +114,99 @@ fn committed_batch(source:&Training)->Result<(Dataset,[u8;32]),&'static str>{
     Ok((batch,batch_hash.finalize().into()))
 }
 pub fn next_batch_digest(source:&Training)->Result<[u8;32],&'static str>{Ok(committed_batch(source)?.1)}
+
+/// Commit to the next eight ordered minibatches without computing any labels,
+/// gradients, optimizer updates or predictions. The same batch hashes are
+/// independently checked at every clock on the realized trajectories.
+pub const HORIZON: u32 = 8;
+const STREAM_TAG: &[u8] = b"transformer-symmetry:q4-ordered-next-eight-batches:v1\0";
+
+pub fn ordered_batch_stream(source: &Training) -> Result<Vec<[u8;32]>, &'static str> {
+    if source.optimizer.step != 32 || source.batch != 32 || source.maximum_updates < 40
+        || source.work.unique_orbits != 1024 || source.work.updates != 32 {
+        return Err("trajectory requires an authenticated clock32 cursor with enough original planned updates");
+    }
+    let mut preview=source.clone();
+    let mut result=Vec::with_capacity(HORIZON as usize);
+    for _ in 0..HORIZON {
+        let (data,digest)=committed_batch(&preview)?;
+        preview.data=data;
+        result.push(digest);
+    }
+    Ok(result)
+}
+
+pub fn stream_commitment(batches: &[[u8;32]]) -> Result<[u8;32], &'static str> {
+    if batches.len()!=HORIZON as usize {
+        return Err("exact eight ordered batch digests required");
+    }
+    let mut digest=Sha256::new();
+    digest.update(STREAM_TAG);
+    for batch in batches {digest.update(batch);}
+    Ok(digest.finalize().into())
+}
+
+pub struct TrajectoryWitness {
+    pub clock: u32,
+    pub next_batch: [u8;32],
+    pub native_state: [u8;32],
+    pub matched_state: [u8;32],
+    pub tensor_budgets: Vec<TensorBudget>,
+}
+
+pub struct PairedTrajectory {
+    pub native_first: Training,
+    pub matched_first: Training,
+    pub native: Training,
+    pub matched: Training,
+    pub batches: [u8;32],
+    pub steps: Vec<TrajectoryWitness>,
+}
+
+pub fn paired_trajectory(source: &Training, initial: &Training) -> Result<PairedTrajectory, &'static str> {
+    let prespecified_batches=ordered_batch_stream(source)?;
+    let batches=stream_commitment(&prespecified_batches)?;
+    // The first step is the only one with a common gradient; its actual native
+    // update also serves as the shadow reference for the matched branch.
+    let first=paired_step(source,initial)?;
+    if first.next_batch!=prespecified_batches[0] {return Err("first ordered batch mismatch");}
+    let mut native=first.native;
+    let mut matched=first.matched;
+    let native_first=native.clone();
+    let matched_first=matched.clone();
+    let mut steps=vec![TrajectoryWitness{clock:33,
+        next_batch:first.next_batch,native_state:native.fingerprint(),matched_state:matched.fingerprint(),
+        tensor_budgets:first.tensor_budgets}];
+    for (offset, batch) in prespecified_batches.iter().enumerate().skip(1) {
+        let expected_clock=33+offset as u32;
+        // Branch-specific parameter, gradient and optimizer-moment states
+        // persist; only the ordered training examples and scalar policy agree.
+        let (native_cursor, native_batch)=committed_batch(&native)?;
+        let (matched_cursor, matched_batch)=committed_batch(&matched)?;
+        if native_batch!=*batch || matched_batch!=*batch || native_cursor.cursor()!=matched_cursor.cursor() {
+            return Err("divergent ordered minibatch");
+        }
+        let old_native_work=native.work;
+        native.update()?;
+        if native.optimizer.step!=expected_clock || native.data.cursor()!=native_cursor.cursor()
+            || native.work.processed_examples!=old_native_work.processed_examples+32
+            || native.work.updates!=old_native_work.updates+1 {
+            return Err("native step did not consume actual committed work");
+        }
+        // This scratch AdamW step is evaluated at the alternative's OWN state,
+        // including its own second moments. It is not the other arm's norm.
+        let alternative=paired_step_at(&matched,initial)?;
+        if alternative.next_batch!=*batch || alternative.matched.optimizer.step!=expected_clock
+            || alternative.matched.data.cursor()!=matched_cursor.cursor() {
+            return Err("matched branch did not consume committed work");
+        }
+        matched=alternative.matched;
+        if native.work!=matched.work {return Err("retained branch work clocks differ");}
+        native.frozen_support_state_witness(initial)?;
+        matched.frozen_support_state_witness(initial)?;
+        steps.push(TrajectoryWitness{clock:expected_clock,next_batch:*batch,
+            native_state:native.fingerprint(),matched_state:matched.fingerprint(),
+            tensor_budgets:alternative.tensor_budgets});
+    }
+    Ok(PairedTrajectory{native_first,matched_first,native,matched,batches,steps})
+}
