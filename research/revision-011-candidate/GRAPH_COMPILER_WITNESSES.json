@@ -1,6 +1,7 @@
 {
   "compiler": "reviewed Model10 generic graph compiler; source-only, no native/empirical/v4 authority",
   "public_projection": "Private framework source/executable identities, raw canonical report digests and payloads withheld. This summary records source-only structural checks, not public replay of the private compiler or empirical identification.",
+  "revision_note": "Explicit later transport duplicate of original-zero capture guard; three clock0 reports byte-identical to earlier verified source; nine nonzero-clock reports recompiled.",
   "results": [
     {
       "name": "LayerSupportFactorOff0",
@@ -28,73 +29,73 @@
     },
     {
       "name": "LayerSupportFactorOff8",
-      "vertices": 126,
-      "arrows": 662,
-      "report_bytes": 9042794,
+      "vertices": 127,
+      "arrows": 666,
+      "report_bytes": 9086140,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     },
     {
       "name": "LayerSupportFactorAlong8",
-      "vertices": 126,
-      "arrows": 662,
-      "report_bytes": 9233214,
+      "vertices": 127,
+      "arrows": 666,
+      "report_bytes": 9276560,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     },
     {
       "name": "LayerSupportFactorMse8",
-      "vertices": 126,
-      "arrows": 645,
-      "report_bytes": 8784799,
+      "vertices": 127,
+      "arrows": 649,
+      "report_bytes": 8827449,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     },
     {
       "name": "LayerSupportFactorOff32",
-      "vertices": 126,
-      "arrows": 662,
-      "report_bytes": 9247143,
+      "vertices": 127,
+      "arrows": 666,
+      "report_bytes": 9291983,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     },
     {
       "name": "LayerSupportFactorAlong32",
-      "vertices": 126,
-      "arrows": 662,
-      "report_bytes": 9437563,
+      "vertices": 127,
+      "arrows": 666,
+      "report_bytes": 9482403,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     },
     {
       "name": "LayerSupportFactorMse32",
-      "vertices": 126,
-      "arrows": 645,
-      "report_bytes": 8983461,
+      "vertices": 127,
+      "arrows": 649,
+      "report_bytes": 9027581,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     },
     {
       "name": "LayerSupportFactorOff128",
-      "vertices": 126,
-      "arrows": 662,
-      "report_bytes": 9451492,
+      "vertices": 127,
+      "arrows": 666,
+      "report_bytes": 9497826,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     },
     {
       "name": "LayerSupportFactorAlong128",
-      "vertices": 126,
-      "arrows": 662,
-      "report_bytes": 9641912,
+      "vertices": 127,
+      "arrows": 666,
+      "report_bytes": 9688246,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     },
     {
       "name": "LayerSupportFactorMse128",
-      "vertices": 126,
-      "arrows": 645,
-      "report_bytes": 9182123,
+      "vertices": 127,
+      "arrows": 649,
+      "report_bytes": 9227713,
       "obligation": "FrozenNativeOutsideProfile",
       "exact_original_request_header": "matched"
     }
