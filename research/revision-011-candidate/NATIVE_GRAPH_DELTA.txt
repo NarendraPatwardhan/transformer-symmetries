@@ -1,0 +1,136 @@
+Model 10 native → Model 11 native candidate (actual named graph; no prior vertex deleted)
+
+Before: 160/357. After: 181/427.
+
+Added vertices:
+  ActiveBiasMeanShiftAtClock1
+  ActiveBiasMeanShiftAtClock2
+  AppliedDormantOverlay1
+  AppliedDormantOverlay2
+  BiasCompletionEligibility1
+  BiasCompletionEligibility2
+  DormantLagSet1
+  DormantLagSet2
+  EvaluationOperatorFamily
+  HistoricalEndpointReplayWitness
+  HistoricalModel10RecordBinding
+  InitialRelativeBias1
+  InitialRelativeBias2
+  LayerSelectiveAppliedOverlayWitness
+  LayerSupportFactorBinding
+  MixedMaskDeniedWitness1
+  MixedMaskDeniedWitness2
+  StoredRelativeBias1
+  StoredRelativeBias2
+  TrainingBiasPartition1
+  TrainingBiasPartition2
+
+Removed arrows:
+  ActiveBiasMeanShiftAtClock → EffectiveRelativeBiasAtEval1
+  ActiveBiasMeanShiftAtClock → EffectiveRelativeBiasAtEval2
+  DormantLagSet → EffectiveRelativeBiasAtEval1
+  DormantLagSet → EffectiveRelativeBiasAtEval2
+  EvalAttentionProbability1 → LocalSupportWitness
+  EvalAttentionProbability2 → LocalSupportWitness
+  EvaluationMask1 → LocalSupportWitness
+  EvaluationMask2 → LocalSupportWitness
+  EvaluationMaskSchedule → EvaluationLayerSupport1
+  EvaluationMaskSchedule → EvaluationLayerSupport2
+  InitialRelativeBias → ActiveBiasMeanShiftAtClock
+  InitialRelativeBias → EffectiveRelativeBiasAtEval1
+  InitialRelativeBias → EffectiveRelativeBiasAtEval2
+  RawToEffectiveRelativeBiasScale → ActiveBiasMeanShiftAtClock
+  StoredRelativeBias → ActiveBiasMeanShiftAtClock
+  StoredRelativeBias → EffectiveRelativeBiasAtEval1
+  StoredRelativeBias → EffectiveRelativeBiasAtEval2
+  TrainingBiasPartition → ActiveBiasMeanShiftAtClock
+
+Added arrows:
+  ActiveBiasMeanShiftAtClock1 → ActiveBiasMeanShiftAtClock
+  ActiveBiasMeanShiftAtClock1 → EffectiveRelativeBiasAtEval1
+  ActiveBiasMeanShiftAtClock2 → ActiveBiasMeanShiftAtClock
+  ActiveBiasMeanShiftAtClock2 → EffectiveRelativeBiasAtEval2
+  AppliedDormantOverlay1 → CompletionOverlayWitness
+  AppliedDormantOverlay1 → LayerSelectiveAppliedOverlayWitness
+  AppliedDormantOverlay2 → CompletionOverlayWitness
+  AppliedDormantOverlay2 → LayerSelectiveAppliedOverlayWitness
+  ArchitectureRelation → BiasCompletionEligibility1
+  ArchitectureRelation → BiasCompletionEligibility2
+  BiasCompletionEligibility1 → AppliedDormantOverlay1
+  BiasCompletionEligibility1 → EffectiveRelativeBiasAtEval1
+  BiasCompletionEligibility2 → AppliedDormantOverlay2
+  BiasCompletionEligibility2 → EffectiveRelativeBiasAtEval2
+  BiasCompletionPolicy → BiasCompletionEligibility1
+  BiasCompletionPolicy → BiasCompletionEligibility2
+  BiasCompletionPolicy → LayerSupportFactorBinding
+  CheckpointBinding → HistoricalModel10RecordBinding
+  CompletionReplayWitness → HistoricalEndpointReplayWitness
+  DormantLagSet → DormantLagSet1
+  DormantLagSet → DormantLagSet2
+  DormantLagSet1 → BiasCompletionEligibility1
+  DormantLagSet1 → EffectiveRelativeBiasAtEval1
+  DormantLagSet2 → BiasCompletionEligibility2
+  DormantLagSet2 → EffectiveRelativeBiasAtEval2
+  EffectiveRelativeBiasAtEval1 → AppliedDormantOverlay1
+  EffectiveRelativeBiasAtEval2 → AppliedDormantOverlay2
+  EvalAttentionProbability1 → MixedMaskDeniedWitness1
+  EvalAttentionProbability2 → MixedMaskDeniedWitness2
+  EvalPanel → HistoricalModel10RecordBinding
+  EvaluationLayerSupport1 → EvaluationMaskSchedule
+  EvaluationLayerSupport1 → LayerSupportFactorBinding
+  EvaluationLayerSupport2 → EvaluationMaskSchedule
+  EvaluationLayerSupport2 → LayerSupportFactorBinding
+  EvaluationMask1 → AppliedDormantOverlay1
+  EvaluationMask1 → MixedMaskDeniedWitness1
+  EvaluationMask2 → AppliedDormantOverlay2
+  EvaluationMask2 → MixedMaskDeniedWitness2
+  EvaluationMaskSchedule → LayerSupportFactorBinding
+  EvaluationOperatorFamily → LayerSupportFactorBinding
+  FrozenCheckpointClock → HistoricalModel10RecordBinding
+  HistoricalEndpointReplayWitness → DerivedCaptureStatus
+  HistoricalModel10RecordBinding → CompletionReplayWitness
+  HistoricalModel10RecordBinding → DerivedRecordBinding
+  HistoricalModel10RecordBinding → HistoricalEndpointReplayWitness
+  HistoricalModel10RecordBinding → PanelReuseLineageWitness
+  HistoricalModel9RecordBinding → HistoricalEndpointReplayWitness
+  HistoricalModel9RecordBinding → HistoricalModel10RecordBinding
+  InitialRelativeBias → InitialRelativeBias1
+  InitialRelativeBias → InitialRelativeBias2
+  InitialRelativeBias1 → ActiveBiasMeanShiftAtClock1
+  InitialRelativeBias1 → EffectiveRelativeBiasAtEval1
+  InitialRelativeBias2 → ActiveBiasMeanShiftAtClock2
+  InitialRelativeBias2 → EffectiveRelativeBiasAtEval2
+  LayerCount → BiasCompletionEligibility1
+  LayerCount → BiasCompletionEligibility2
+  LayerSelectiveAppliedOverlayWitness → CompletionOverlayWitness
+  LayerSupportFactorBinding → CompletionScopeWitness
+  LayerSupportFactorBinding → DerivedRecordBinding
+  LayerSupportFactorBinding → HistoricalEndpointReplayWitness
+  LayerSupportFactorBinding → LayerSelectiveAppliedOverlayWitness
+  MixedMaskDeniedWitness1 → LocalSupportWitness
+  MixedMaskDeniedWitness2 → LocalSupportWitness
+  PriorDerivedReceiptReference → HistoricalModel10RecordBinding
+  RawToEffectiveRelativeBiasScale → ActiveBiasMeanShiftAtClock1
+  RawToEffectiveRelativeBiasScale → ActiveBiasMeanShiftAtClock2
+  SourceEvidenceBinding → HistoricalModel10RecordBinding
+  StoredRelativeBias → StoredRelativeBias1
+  StoredRelativeBias → StoredRelativeBias2
+  StoredRelativeBias1 → ActiveBiasMeanShiftAtClock1
+  StoredRelativeBias1 → EffectiveRelativeBiasAtEval1
+  StoredRelativeBias2 → ActiveBiasMeanShiftAtClock2
+  StoredRelativeBias2 → EffectiveRelativeBiasAtEval2
+  TrainingBiasPartition → TrainingBiasPartition1
+  TrainingBiasPartition → TrainingBiasPartition2
+  TrainingBiasPartition1 → ActiveBiasMeanShiftAtClock1
+  TrainingBiasPartition1 → DormantLagSet1
+  TrainingBiasPartition2 → ActiveBiasMeanShiftAtClock2
+  TrainingBiasPartition2 → DormantLagSet2
+  TrainingLayerSupport1 → BiasCompletionEligibility1
+  TrainingLayerSupport1 → TrainingBiasPartition1
+  TrainingLayerSupport2 → BiasCompletionEligibility2
+  TrainingLayerSupport2 → TrainingBiasPartition2
+  TrainingMask1 → TrainingBiasPartition1
+  TrainingMask2 → TrainingBiasPartition2
+  TrainingMaskSchedule → LayerSupportFactorBinding
+  Width → BiasCompletionEligibility1
+  Width → BiasCompletionEligibility2
