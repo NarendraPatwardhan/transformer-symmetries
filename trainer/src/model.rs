@@ -542,7 +542,7 @@ impl Model {
         Ok((loss, gradient))
     }
     fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
-        Ok(self.forward_inner(input, None, None, None)?.0)
+        Ok(self.forward_inner(input, None, None, None, None)?.0)
     }
 
     /// The ordinary forward path and the intervention run the same blocks.
@@ -560,7 +560,7 @@ impl Model {
         {
             return Err("unsupported two-layer routing profile");
         }
-        let (tape, trace, _) = self.forward_inner(input, Some(regime), None, None)?;
+        let (tape, trace, _) = self.forward_inner(input, Some(regime), None, None, None)?;
         Ok(RoutingPrediction {
             output: tape.output,
             layers: trace.try_into().map_err(|_| "routing trace layer shape")?,
@@ -591,7 +591,8 @@ impl Model {
         } else {
             self
         };
-        let (tape, _, layers) = base.forward_inner(input, None, Some((early, regime)), None)?;
+        let (tape, _, layers) =
+            base.forward_inner(input, None, Some((early, regime)), None, None)?;
         Ok(ScorePrediction {
             output: tape.output,
             layers: layers.try_into().map_err(|_| "score trace layer shape")?,
@@ -604,10 +605,20 @@ impl Model {
         routing: Option<RoutingRegime>,
         scoring: Option<(&Model, ScoreRegime)>,
         support: Option<FrozenSupport>,
+        anchor: Option<&[f32]>,
     ) -> Result<(Tape, Vec<RoutingLayerTrace>, Vec<ScoreLayerTrace>), &'static str> {
         let n = self.config.sequence;
         let d = self.config.width;
         let m = self.config.inner;
+        if anchor.is_some_and(|a| {
+            support.is_none()
+                || routing.is_some()
+                || scoring.is_some()
+                || a.len() != self.config.layers * self.config.heads * 3
+                || a.iter().any(|v| !v.is_finite())
+        }) {
+            return Err("unsupported effective bias overlay path");
+        }
         if input.len() != n * 2 || input.iter().chain(&self.parameters).any(|v| !v.is_finite()) {
             return Err("invalid model/input");
         }
@@ -649,6 +660,9 @@ impl Model {
                 &v,
                 self.values(&block.bias),
                 &scales,
+                anchor.map(|a| {
+                    &a[layer * self.config.heads * 3..(layer + 1) * self.config.heads * 3]
+                }),
             )?;
             if let Some(regime) = routing {
                 let routed =
@@ -1014,6 +1028,7 @@ fn attention(
     v: &[f32],
     bias: &[f32],
     scales: &[f32],
+    anchored_dormant: Option<&[f32]>,
 ) -> Result<AttentionTape, &'static str> {
     if q.iter().chain(k).chain(v).any(|value| !value.is_finite()) {
         return Err("nonfinite attention projection");
@@ -1040,7 +1055,12 @@ fn attention(
                 row[j] = score
                     + if config.slots() > 0 {
                         let slot = config.slot(i, j);
-                        bias[head * config.slots() + slot] * scales[slot]
+                        if let Some(overlay) = anchored_dormant.filter(|_| (3..=5).contains(&slot))
+                        {
+                            overlay[head * 3 + slot - 3]
+                        } else {
+                            bias[head * config.slots() + slot] * scales[slot]
+                        }
                     } else {
                         0.0
                     };
@@ -1445,7 +1465,9 @@ impl Model {
     ) -> Result<(Vec<f32>, AttentionProbabilities), &'static str> {
         FrozenSupport::from_schedule(self.schedule)?.validate(&self.config)?;
         operator.validate(&self.config)?;
-        let tape = self.forward_inner(input, None, None, Some(operator))?.0;
+        let tape = self
+            .forward_inner(input, None, None, Some(operator), None)?
+            .0;
         Ok((
             tape.output,
             AttentionProbabilities {
@@ -1494,5 +1516,262 @@ impl Model {
                 .flat_map(|block| block.attention.probability)
                 .collect(),
         })
+    }
+}
+
+/// Measured effective coordinates of one layer/head, in ring lag order
+/// [3,4,5]. The arithmetic is an f64 promotion of already-rounded native
+/// f32 raw×scale, followed by one f32 RNE conversion for each dormant slot.
+#[derive(Clone, Debug, PartialEq)]
+pub struct AnchoredBiasHead {
+    pub active_mean_shift: f64,
+    pub initial_effective_bits: [u32; 3],
+    pub anchored_effective_bits: [u32; 3],
+}
+
+/// Closed evaluator-only overlay. No caller-supplied array of logits, no
+/// mutable model, optimizer, or checkpoint representation. The policy borrows
+/// exactly the source model, so it cannot be applied to a different state.
+pub struct AnchoredDormantBias<'a> {
+    source: &'a Model,
+    effective: Vec<f32>,
+    witness: Vec<AnchoredBiasHead>,
+}
+impl<'a> AnchoredDormantBias<'a> {
+    pub(crate) fn source(&self) -> &Model {
+        self.source
+    }
+    pub fn witness(&self) -> &[AnchoredBiasHead] {
+        &self.witness
+    }
+    pub fn predict(
+        &self,
+        input: &[f32],
+        operator: FrozenSupport,
+    ) -> Result<(Vec<f32>, AttentionProbabilities), &'static str> {
+        operator.validate(self.source.config())?;
+        let tape = self
+            .source
+            .forward_inner(input, None, None, Some(operator), Some(&self.effective))?
+            .0;
+        Ok((
+            tape.output,
+            AttentionProbabilities {
+                layers: self.source.config.layers,
+                heads: self.source.config.heads,
+                sequence: self.source.config.sequence,
+                probabilities: tape
+                    .blocks
+                    .into_iter()
+                    .flat_map(|b| b.attention.probability)
+                    .collect(),
+            },
+        ))
+    }
+}
+impl Model {
+    /// Model10 exact local source profile. This is a fixed deterministic
+    /// completion of otherwise unobserved coordinates of the LL2 function.
+    /// No state is copied into a replacement model, and no new raw parameter
+    /// is recovered by division through the native scale.
+    pub fn anchored_dormant_bias<'a>(
+        &'a self,
+        initial: &Model,
+    ) -> Result<AnchoredDormantBias<'a>, &'static str> {
+        FrozenSupport::Ll2.validate(&self.config)?;
+        if self.schedule != FrozenSupport::Ll2.schedule()
+            || initial.schedule != self.schedule
+            || self.config != initial.config
+            || self.initialization_seed != initial.initialization_seed
+            || (self.config.width, self.config.heads, self.config.inner) != (32, 4, 64)
+        {
+            return Err("anchored completion requires exact local source shape and initialization");
+        }
+        let scales = self.config.relation_scales();
+        let native_scale = 1.0 / 8.0_f32.sqrt();
+        if scales.len() != 8 || scales.iter().any(|s| s.to_bits() != native_scale.to_bits()) {
+            return Err("anchored native ring scale mismatch");
+        }
+        let mut effective = Vec::new();
+        let mut witness = Vec::new();
+        for layer in 0..self.config.layers {
+            for head in 0..self.config.heads {
+                let active_mean = |state: &Model| {
+                    [0, 1, 2, 6, 7]
+                        .into_iter()
+                        .map(|lag| {
+                            f64::from(
+                                state.values(&state.blocks[layer].bias)[head * 8 + lag]
+                                    * native_scale,
+                            )
+                        })
+                        .sum::<f64>()
+                        / 5.0
+                };
+                let active_mean_shift = active_mean(self) - active_mean(initial);
+                if !active_mean_shift.is_finite() {
+                    return Err("nonfinite anchored bias drift");
+                }
+                let mut initial_effective_bits = [0; 3];
+                let mut anchored_effective_bits = [0; 3];
+                for (index, lag) in [3, 4, 5].into_iter().enumerate() {
+                    let raw = self.values(&self.blocks[layer].bias)[head * 8 + lag];
+                    let raw0 = initial.values(&initial.blocks[layer].bias)[head * 8 + lag];
+                    let b0 = raw0 * native_scale;
+                    if raw.to_bits() != 0xbf07c3b6
+                        || raw0.to_bits() != 0xbf07c3b6
+                        || b0.to_bits() != 0xbe3fffff
+                    {
+                        return Err("anchored dormant source/initial native bits mismatch");
+                    }
+                    // Ordinary Rust float narrowing is RNE. No f32
+                    // intermediate addition and no division by the scale.
+                    let anchored = if active_mean_shift == 0.0 {
+                        b0
+                    } else {
+                        (f64::from(b0) + active_mean_shift) as f32
+                    };
+                    if !anchored.is_finite() {
+                        return Err("nonfinite anchored effective coordinate");
+                    }
+                    initial_effective_bits[index] = b0.to_bits();
+                    anchored_effective_bits[index] = anchored.to_bits();
+                    effective.push(anchored);
+                }
+                witness.push(AnchoredBiasHead {
+                    active_mean_shift,
+                    initial_effective_bits,
+                    anchored_effective_bits,
+                });
+            }
+        }
+        Ok(AnchoredDormantBias {
+            source: self,
+            effective,
+            witness,
+        })
+    }
+}
+
+#[cfg(test)]
+mod anchored_completion_tests {
+    use super::*;
+    fn source() -> Model {
+        let config = Config {
+            sequence: 8,
+            width: 32,
+            heads: 4,
+            layers: 2,
+            inner: 64,
+            relation: Relation::Ring,
+            position_values: PositionValues::Shared,
+        };
+        let mut model =
+            Model::new_with_schedule(config, 81, FrozenSupport::Ll2.schedule()).unwrap();
+        model.initialize_signed_lag_cue(1, 1.5).unwrap();
+        model
+    }
+    fn bits(values: &[f32]) -> Vec<u32> {
+        values.iter().map(|v| v.to_bits()).collect()
+    }
+    #[test]
+    fn exact_t0_and_nonzero_anchor_does_not_change_any_dormant_source_bits() {
+        let initial = source();
+        let input = (0..16).map(|i| (i as f32 - 7.5) / 8.).collect::<Vec<_>>();
+        let zero = initial.anchored_dormant_bias(&initial).unwrap();
+        for head in zero.witness() {
+            assert_eq!(head.active_mean_shift.to_bits(), 0.0f64.to_bits());
+            assert_eq!(head.initial_effective_bits, [0xbe3fffff; 3]);
+            assert_eq!(head.anchored_effective_bits, head.initial_effective_bits);
+        }
+        let (native, trace) = initial
+            .predict_with_frozen_support(&input, FrozenSupport::Gg)
+            .unwrap();
+        let (anchor, anchor_trace) = zero.predict(&input, FrozenSupport::Gg).unwrap();
+        assert_eq!(bits(&native), bits(&anchor));
+        assert_eq!(
+            bits(&trace.probabilities),
+            bits(&anchor_trace.probabilities)
+        );
+        let mut late = initial.clone();
+        let start = late.blocks[0].bias.range.start;
+        late.parameters[start] += 0.125;
+        let immutable = bits(late.parameters());
+        let anchor = late.anchored_dormant_bias(&initial).unwrap();
+        let shift = (f64::from(late.parameters[start] * (1.0 / 8.0_f32.sqrt()))
+            - f64::from(initial.parameters[start] * (1.0 / 8.0_f32.sqrt())))
+            / 5.;
+        // The fixed ordered means (not a differently associated equivalent
+        // sum) are the exact contract; compare the independent single-change
+        // arithmetic within only f64 roundoff and then actual output bits.
+        assert!((anchor.witness()[0].active_mean_shift - shift).abs() < 1e-15);
+        let expected =
+            (f64::from(f32::from_bits(0xbe3fffff)) + anchor.witness()[0].active_mean_shift) as f32;
+        assert_eq!(
+            anchor.witness()[0].anchored_effective_bits,
+            [expected.to_bits(); 3]
+        );
+        assert_ne!(anchor.witness()[0].anchored_effective_bits, [0xbe3fffff; 3]);
+        let (native, trace) = late
+            .predict_with_frozen_support(&input, FrozenSupport::Ll2)
+            .unwrap();
+        let (anchored, anchored_trace) = anchor.predict(&input, FrozenSupport::Ll2).unwrap();
+        assert_eq!(bits(&native), bits(&anchored));
+        assert_eq!(
+            bits(&trace.probabilities),
+            bits(&anchored_trace.probabilities)
+        );
+        let (native, _) = late
+            .predict_with_frozen_support(&input, FrozenSupport::Gg)
+            .unwrap();
+        let (anchored, _) = anchor.predict(&input, FrozenSupport::Gg).unwrap();
+        assert_ne!(bits(&native), bits(&anchored));
+        assert_eq!(bits(late.parameters()), immutable);
+        let mut corrupt = late.clone();
+        corrupt.parameters[start + 3] += 0.1;
+        assert!(corrupt.anchored_dormant_bias(&initial).is_err());
+    }
+    #[test]
+    fn arbitrary_private_dormant_overlay_is_ll_function_invariant() {
+        let m = source();
+        let input = [0.25; 16];
+        let reference = m
+            .forward_inner(&input, None, None, Some(FrozenSupport::Ll2), None)
+            .unwrap()
+            .0;
+        // Test the actual private overlay selector, NOT a public arbitrary
+        // intervention API. Every dormant slot is unrelated and large.
+        let arbitrary = (0..24).map(|i| (i as f32 - 12.) * 7.).collect::<Vec<_>>();
+        let altered = m
+            .forward_inner(
+                &input,
+                None,
+                None,
+                Some(FrozenSupport::Ll2),
+                Some(&arbitrary),
+            )
+            .unwrap()
+            .0;
+        assert_eq!(bits(&reference.output), bits(&altered.output));
+        for (lhs, rhs) in reference.blocks.iter().zip(altered.blocks) {
+            assert_eq!(
+                bits(&lhs.attention.probability),
+                bits(&rhs.attention.probability)
+            );
+        }
+        assert!(
+            m.forward_inner(&input, None, None, None, Some(&arbitrary))
+                .is_err()
+        );
+        assert!(
+            m.forward_inner(
+                &input,
+                Some(RoutingRegime::Identity),
+                None,
+                Some(FrozenSupport::Gg),
+                Some(&arbitrary)
+            )
+            .is_err()
+        );
     }
 }

@@ -632,7 +632,7 @@ pub fn mixed_panel_target(
     panel: &[Content],
     partition: Partition,
 ) -> Result<MixedPanel, &'static str> {
-    Ok(mixed_panel_target_inner(model, target, panel, partition, None)?.0)
+    Ok(mixed_panel_target_inner(model, target, panel, partition, None, None)?.0)
 }
 
 /// Public-development-only immutable support readout. Source schedule
@@ -775,7 +775,7 @@ pub fn frozen_support_panel_checked(
     crate::model::FrozenSupport::from_schedule(model.attention_schedule())?
         .validate(model.config())?;
     let (measurements, witness) =
-        mixed_panel_target_inner(model, target, panel, partition, Some(operator))?;
+        mixed_panel_target_inner(model, target, panel, partition, Some(operator), None)?;
     Ok(CheckedFrozenSupportPanel {
         measurements,
         witness: witness.ok_or("missing actual frozen witness")?,
@@ -788,6 +788,7 @@ fn mixed_panel_target_inner(
     panel: &[Content],
     partition: Partition,
     operator: Option<crate::model::FrozenSupport>,
+    anchor: Option<&crate::model::AnchoredDormantBias<'_>>,
 ) -> Result<(MixedPanel, Option<FrozenSupportForwardWitness>), &'static str> {
     use crate::data::Target;
     crate::optimizer::validate_training_schedule(
@@ -856,7 +857,13 @@ fn mixed_panel_target_inner(
         // One deterministic frozen forward per row supplies predictions
         // and both directional traces from the same calculation.
         let (prediction, attention) = match operator {
-            Some(operator) => model.predict_with_frozen_support(&row.values(), operator)?,
+            Some(operator) => {
+                if let Some(anchor) = anchor {
+                    anchor.predict(&row.values(), operator)?
+                } else {
+                    model.predict_with_frozen_support(&row.values(), operator)?
+                }
+            }
             None => model.predict_with_attention(&row.values())?,
         };
         if let Some(hash) = prediction_hash.as_mut() {
@@ -1346,4 +1353,38 @@ mod frozen_witness_tests {
         trace.probabilities[3] = -0.0;
         assert!(check_denied_trace(&mut hash, FrozenSupport::Ll2, &trace, &config).is_err());
     }
+}
+
+/// Same actual scorer and pointwise witness convention as Model9, with only
+/// the closed effective-bias overlay selected. The local mask is unchanged.
+pub fn anchored_completion_panel_checked(
+    anchor: &crate::model::AnchoredDormantBias<'_>,
+    target: crate::data::Target,
+    panel: &[Content],
+    partition: Partition,
+    operator: crate::model::FrozenSupport,
+) -> Result<CheckedFrozenSupportPanel, &'static str> {
+    use crate::data::Target;
+    if partition != Partition::Development
+        || !matches!(
+            target,
+            Target::MixedForwardReverse | Target::MixedForwardReverseNovel
+        )
+    {
+        return Err("anchored completion requires Development O/N");
+    }
+    let model = anchor.source();
+    operator.validate(model.config())?;
+    let (measurements, witness) = mixed_panel_target_inner(
+        model,
+        target,
+        panel,
+        partition,
+        Some(operator),
+        Some(anchor),
+    )?;
+    Ok(CheckedFrozenSupportPanel {
+        measurements,
+        witness: witness.ok_or("missing actual anchored witness")?,
+    })
 }
