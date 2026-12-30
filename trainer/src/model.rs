@@ -151,23 +151,34 @@ impl AttentionSupport {
 pub enum AttentionSchedule {
     Dense,
     TwoLayer([AttentionSupport; 2]),
+    /// Prefix-NoPE has a separate terminal query and repeats one frozen
+    /// geometric predicate through every active layer.
+    RepeatedTerminalNope,
 }
 impl AttentionSchedule {
     pub fn validate(self, config: &Config) -> Result<(), &'static str> {
         match self {
             Self::Dense => Ok(()),
+            Self::RepeatedTerminalNope
+                if config.sequence == 9
+                    && config.relation == Relation::None
+                    && config.position_values == PositionValues::None =>
+            {
+                Ok(())
+            }
             Self::TwoLayer(supports) if config.layers == 2 => {
                 for support in supports {
                     support.validate(config.sequence)?;
                 }
                 Ok(())
             }
-            _ => Err("two-layer support schedule requires two layers"),
+            _ => Err("unsupported attention schedule or shape"),
         }
     }
     pub fn layer(self, layer: usize) -> AttentionSupport {
         match self {
             Self::Dense => AttentionSupport::Global,
+            Self::RepeatedTerminalNope => AttentionSupport::TerminalNope { causal: true },
             Self::TwoLayer(supports) => supports[layer],
         }
     }
