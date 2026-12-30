@@ -1,0 +1,15 @@
+module(name = "model9_controlled_certificate", version = "0.1.0", bazel_compatibility = [">=9.3.2"])
+bazel_dep(name = "rules_lean", version = "0.7.0")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "rules_license", version = "1.0.0")
+archive_override(
+    module_name = "rules_lean",
+    urls = ["https://github.com/tomato-bazel/rules_lean/archive/refs/tags/v0.7.0.tar.gz"],
+    integrity = "sha256-htN/KWJ3qhmj5hYR8icX0yJpcRwx9ZH8DlorMOdQ0iw=",
+    strip_prefix = "rules_lean-0.7.0",
+)
+lean = use_extension("@rules_lean//lean:lake.bzl", "lake")
+lean.workspace(name = "lean_deps", lake_manifest = "//:lake-manifest.json", lakefile = "//:lakefile.lean", lean_toolchain = "//:lean-toolchain", allow_source_build = True)
+use_repo(lean, "lean_deps")
+register_toolchains("@lean_deps//:lean_toolchain_def")

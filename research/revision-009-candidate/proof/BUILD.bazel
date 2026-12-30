@@ -1,0 +1,18 @@
+load("@rules_lean//lean:lean.bzl", "lean_test")
+
+# The entry point imports all independent modules and fails elaboration
+# upon any transitive axiom outside Lean's standard foundations.
+lean_test(
+    name = "certificate",
+    srcs = [
+        "Model9Controlled.lean",
+        "Model9GraphData.lean",
+        "Model9Graph.lean",
+        "Model9RegistryData.lean",
+        "Model9Registry.lean",
+        "Model9CompiledGraphData.lean",
+        "Model9CompiledGraph.lean",
+        "Model9Audit.lean",
+    ],
+    entry = "Model9Audit.lean",
+)

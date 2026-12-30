@@ -1,0 +1,139 @@
+import Lean
+import Model9Controlled
+import Model9Graph
+import Model9Registry
+import Model9CompiledGraph
+
+/-! Reject any transitive dependency beyond Lean's standard foundations.
+This is an executable elaboration gate, not a printed axiom list. -/
+open Lean Elab Command
+elab "#model9Audit " name:ident : command => do
+  let theoremName ← liftCoreM <| realizeGlobalConstNoOverload name
+  let axioms ← liftCoreM <| Lean.collectAxioms theoremName
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let rejected := axioms.filter (fun a => !allowed.contains a)
+  unless rejected.isEmpty do
+    throwError "disallowed transitive axioms for {theoremName}: {rejected.toList}"
+  logInfo m!"checked {theoremName}; allowed axioms {axioms.toList}"
+
+#model9Audit Model9.sumOver_congr
+#model9Audit Model9.sumOver_zero
+#model9Audit Model9.sumOver_sub
+#model9Audit Model9.sumOver_add
+#model9Audit Model9.sumOver_mul_left
+#model9Audit Model9.sum_delta
+#model9Audit Model9.six_block_count
+#model9Audit Model9.downstream_state_panel_invariance
+#model9Audit Model9.fixed_state_action_deletion
+#model9Audit Model9.frozen_evaluation_is_surgery_at_actual_state
+#model9Audit Model9.fixed_state_expected_action_deletion
+#model9Audit Model9.finite_g_formula
+#model9Audit Model9.conditional_finite_g_formula
+#model9Audit Model9.zero_evidence_refused
+#model9Audit Model9.unconditioned_evidence_mass
+#model9Audit Model9.factorial_interaction
+#model9Audit Model9.two_joint_paths
+#model9Audit Model9.symmetric_bookkeeping
+#model9Audit Model9.model_zero_parity
+#model9Audit Model9.zero_equalities
+#model9Audit Model9.dominance_cross_change
+#model9Audit Model9.growth_decomposition
+#model9Audit Model9.fixed_G_state_effect
+#model9Audit Model9.fixed_L_state_effect
+#model9Audit Model9.expectation_sub
+#model9Audit Model9.expected_VG
+#model9Audit Model9.expected_VL
+#model9Audit Model9.expected_LG
+#model9Audit Model9.expected_LL
+#model9Audit Model9.expected_J
+#model9Audit Model9.expected_E
+#model9Audit Model9.expected_zero_parity
+#model9Audit Model9.expected_Q
+#model9Audit Model9.toy_same_diagonal
+#model9Audit Model9.toy_zero_parity
+#model9Audit Model9.toy_interaction_q_distinct
+#model9Audit Model9.diagonal_only_not_identified
+#model9Audit Model9.diagonal_only_J_not_identified
+#model9Audit Model9.diagonal_only_Q_not_identified
+#model9Audit Model9.dormant_support_invariance
+#model9Audit Model9.dormant_normalized_invariance
+#model9Audit Model9.anchored_at_zero
+#model9Audit Model9.anchored_preserves_separation
+#model9Audit Model9.completion_sensitivity
+#model9Audit Model9Graph.closed_step
+#model9Audit Model9Graph.closed_reach
+#model9Audit Model9Graph.no_reach_outside
+#model9Audit Model9Graph.native_closure_checked
+#model9Audit Model9Graph.paired_closure_checked
+#model9Audit Model9Graph.cross_closure_checked
+#model9Audit Model9Graph.native_action_deleted_predictions
+#model9Audit Model9Graph.native_action_deleted_off
+#model9Audit Model9Graph.native_action_deleted_along
+#model9Audit Model9Graph.native_action_deleted_mse
+#model9Audit Model9Graph.paired_action_deleted_off_GG
+#model9Audit Model9Graph.paired_action_deleted_off_LL
+#model9Audit Model9Graph.paired_action_deleted_along_GG
+#model9Audit Model9Graph.paired_action_deleted_along_LL
+#model9Audit Model9Graph.paired_action_deleted_mse_GG
+#model9Audit Model9Graph.paired_action_deleted_mse_LL
+#model9Audit Model9Graph.paired_before_surgery_training_path
+#model9Audit Model9Graph.cross_action_deleted_physical_GG128
+#model9Audit Model9Graph.cross_action_deleted_physical_LL128
+#model9Audit Model9Graph.cross_action_deleted_physical_GG0
+#model9Audit Model9Graph.cross_action_deleted_physical_LL0
+#model9Audit Model9Graph.cross_selector_retains_training_path
+#model9Audit Model9Registry.actual_registry_exact
+#model9Audit Model9Registry.actual_registry_count
+#model9Audit Model9Registry.registry_C_GG
+#model9Audit Model9Registry.registry_C_GL
+#model9Audit Model9Registry.registry_C_LG
+#model9Audit Model9Registry.registry_C_LL
+#model9Audit Model9Registry.registry_VG
+#model9Audit Model9Registry.registry_VL
+#model9Audit Model9Registry.registry_LG
+#model9Audit Model9Registry.registry_LL
+#model9Audit Model9Registry.registry_J
+#model9Audit Model9Registry.registry_Q
+#model9Audit Model9Graph.compiled0_closure
+#model9Audit Model9Graph.compiled0_no_PredictionsGG
+#model9Audit Model9Graph.compiled0_no_PredictionsLL
+#model9Audit Model9Graph.compiled0_no_OffCoeffGG
+#model9Audit Model9Graph.compiled0_no_OffCoeffLL
+#model9Audit Model9Graph.compiled0_no_AlongCoeffGG
+#model9Audit Model9Graph.compiled0_no_AlongCoeffLL
+#model9Audit Model9Graph.compiled0_no_YGG
+#model9Audit Model9Graph.compiled0_no_YLL
+#model9Audit Model9Graph.compiled8_closure
+#model9Audit Model9Graph.compiled8_no_PredictionsGG
+#model9Audit Model9Graph.compiled8_no_PredictionsLL
+#model9Audit Model9Graph.compiled8_no_OffCoeffGG
+#model9Audit Model9Graph.compiled8_no_OffCoeffLL
+#model9Audit Model9Graph.compiled8_no_AlongCoeffGG
+#model9Audit Model9Graph.compiled8_no_AlongCoeffLL
+#model9Audit Model9Graph.compiled8_no_YGG
+#model9Audit Model9Graph.compiled8_no_YLL
+#model9Audit Model9Graph.compiled32_closure
+#model9Audit Model9Graph.compiled32_no_PredictionsGG
+#model9Audit Model9Graph.compiled32_no_PredictionsLL
+#model9Audit Model9Graph.compiled32_no_OffCoeffGG
+#model9Audit Model9Graph.compiled32_no_OffCoeffLL
+#model9Audit Model9Graph.compiled32_no_AlongCoeffGG
+#model9Audit Model9Graph.compiled32_no_AlongCoeffLL
+#model9Audit Model9Graph.compiled32_no_YGG
+#model9Audit Model9Graph.compiled32_no_YLL
+#model9Audit Model9Graph.compiled128_closure
+#model9Audit Model9Graph.compiled128_no_PredictionsGG
+#model9Audit Model9Graph.compiled128_no_PredictionsLL
+#model9Audit Model9Graph.compiled128_no_OffCoeffGG
+#model9Audit Model9Graph.compiled128_no_OffCoeffLL
+#model9Audit Model9Graph.compiled128_no_AlongCoeffGG
+#model9Audit Model9Graph.compiled128_no_AlongCoeffLL
+#model9Audit Model9Graph.compiled128_no_YGG
+#model9Audit Model9Graph.compiled128_no_YLL
+#model9Audit Model9Graph.compiledCross_closure
+#model9Audit Model9Graph.compiledCross_no_GG0
+#model9Audit Model9Graph.compiledCross_no_LL0
+#model9Audit Model9Graph.compiledCross_no_GG128
+#model9Audit Model9Graph.compiledCross_no_LL128
+#model9Audit Model9Graph.compiledCross_selector_path
+#model9Audit Model9.sixBlockLaw
