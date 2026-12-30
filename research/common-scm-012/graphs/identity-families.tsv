@@ -1,0 +1,334 @@
+concrete_identity	canonical_family	index_role	active_contexts
+ActiveBiasMeanShiftAtClock	ActiveBiasMeanShiftAtClock	unindexed	legacy11
+ActiveBiasMeanShiftAtClock1	ActiveBiasMeanShiftAtClock1	unindexed	legacy11
+ActiveBiasMeanShiftAtClock2	ActiveBiasMeanShiftAtClock2	unindexed	legacy11
+ActiveParameterCount	ActiveParameterCount	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+ActualWork	ActualWork	unindexed	q12-selective,q3-depth,q4-trajectory
+ActualWorkReceipt	ActualWorkReceipt	unindexed	legacy11
+AdamBeta1	AdamBeta1	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+AdamBeta2	AdamBeta2	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+AdamEpsilon	AdamEpsilon	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+AdaptiveUpdateNorm	AdaptiveUpdateNorm[clock]	step-local or registered frozen endpoint	q12-step-template,q3-step-template
+AdaptiveUpdateNorm_33	AdaptiveUpdateNorm[clock]	clock 33	q4-trajectory
+AdaptiveUpdateNorm_34	AdaptiveUpdateNorm[clock]	clock 34	q4-trajectory
+AdaptiveUpdateNorm_35	AdaptiveUpdateNorm[clock]	clock 35	q4-trajectory
+AdaptiveUpdateNorm_36	AdaptiveUpdateNorm[clock]	clock 36	q4-trajectory
+AdaptiveUpdateNorm_37	AdaptiveUpdateNorm[clock]	clock 37	q4-trajectory
+AdaptiveUpdateNorm_38	AdaptiveUpdateNorm[clock]	clock 38	q4-trajectory
+AdaptiveUpdateNorm_39	AdaptiveUpdateNorm[clock]	clock 39	q4-trajectory
+AdaptiveUpdateNorm_40	AdaptiveUpdateNorm[clock]	clock 40	q4-trajectory
+AlignedSquaredError	AlignedSquaredError	unindexed	q12-selective
+AlongCoeff	AlongCoeff[clock]	step-local or registered frozen endpoint	legacy11
+AlongCoeff_32	AlongCoeff[clock]	clock 32	q4-trajectory
+AlongCoeff_33	AlongCoeff[clock]	clock 33	q4-trajectory
+AlongCoeff_40	AlongCoeff[clock]	clock 40	q4-trajectory
+Amplitude	Amplitude	unindexed	legacy11
+Angle	Angle	unindexed	legacy11
+AppliedAdaptiveUpdate	AppliedAdaptiveUpdate[clock]	step-local or registered frozen endpoint	q12-step-template,q3-step-template
+AppliedAdaptiveUpdate_33	AppliedAdaptiveUpdate[clock]	clock 33	q4-trajectory
+AppliedAdaptiveUpdate_34	AppliedAdaptiveUpdate[clock]	clock 34	q4-trajectory
+AppliedAdaptiveUpdate_35	AppliedAdaptiveUpdate[clock]	clock 35	q4-trajectory
+AppliedAdaptiveUpdate_36	AppliedAdaptiveUpdate[clock]	clock 36	q4-trajectory
+AppliedAdaptiveUpdate_37	AppliedAdaptiveUpdate[clock]	clock 37	q4-trajectory
+AppliedAdaptiveUpdate_38	AppliedAdaptiveUpdate[clock]	clock 38	q4-trajectory
+AppliedAdaptiveUpdate_39	AppliedAdaptiveUpdate[clock]	clock 39	q4-trajectory
+AppliedAdaptiveUpdate_40	AppliedAdaptiveUpdate[clock]	clock 40	q4-trajectory
+AppliedDormantOverlay1	AppliedDormantOverlay1	unindexed	legacy11
+AppliedDormantOverlay2	AppliedDormantOverlay2	unindexed	legacy11
+ArchitectureRelation	ArchitectureRelation	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+ArchitectureSpec	ArchitectureSpec	unindexed	q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+AttentionContraction1	AttentionContraction[layer]	layer 1	legacy11,q12-step-template,q3-step-template
+AttentionContraction2	AttentionContraction[layer]	layer 2	legacy11,q12-step-template,q3-step-template
+AttentionContraction3	AttentionContraction[layer]	layer 3	q3-step-template
+AttentionContraction4	AttentionContraction[layer]	layer 4	q3-step-template
+AttentionProbability1	AttentionProbability[layer]	layer 1	legacy11,q12-step-template,q3-step-template
+AttentionProbability2	AttentionProbability[layer]	layer 2	legacy11,q12-step-template,q3-step-template
+AttentionProbability3	AttentionProbability[layer]	layer 3	q3-step-template
+AttentionProbability4	AttentionProbability[layer]	layer 4	q3-step-template
+BackwardGradient1	BackwardGradient[layer]	layer 1	legacy11,q12-step-template,q3-step-template
+BackwardGradient2	BackwardGradient[layer]	layer 2	legacy11,q12-step-template,q3-step-template
+BackwardGradient3	BackwardGradient[layer]	layer 3	q3-step-template
+BackwardGradient4	BackwardGradient[layer]	layer 4	q3-step-template
+BasisFunctions	BasisFunctions	unindexed	legacy11,q3-depth,q4-trajectory
+BatchSize	BatchSize	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+BiasCompletionEligibility1	BiasCompletionEligibility1	unindexed	legacy11
+BiasCompletionEligibility2	BiasCompletionEligibility2	unindexed	legacy11
+BiasCompletionPolicy	BiasCompletionPolicy	unindexed	legacy11
+BiasDriftDiagnostic	BiasDriftDiagnostic	unindexed	legacy11
+CalibratedRisk	CalibratedRisk	unindexed	q12-selective
+CalibrationA	CalibrationA	unindexed	q12-selective
+CalibrationB	CalibrationB	unindexed	q12-selective
+CalibrationPanel	CalibrationPanel	unindexed	q12-selective
+CalibrationPanelSeed	CalibrationPanelSeed	unindexed	q12-selective
+CalibrationRotationEnsemble	CalibrationRotationEnsemble	unindexed	q12-selective
+CalibrationTarget	CalibrationTarget	unindexed	q12-selective
+CheckpointBinding	CheckpointBinding	unindexed	legacy11
+CheckpointCursor	CheckpointCursor	unindexed	q4-trajectory
+CoeffOff	CoeffOff	unindexed	legacy11
+CoeffParallel	CoeffParallel	unindexed	legacy11
+CompetenceGuard	CompetenceGuard	unindexed	q3-depth
+CompletionOverlayWitness	CompletionOverlayWitness	unindexed	legacy11
+CompletionReplayWitness	CompletionReplayWitness	unindexed	legacy11
+CompletionScopeWitness	CompletionScopeWitness	unindexed	legacy11
+CueDirection	CueDirection	unindexed	legacy11
+CueHeadScope	CueHeadScope	unindexed	legacy11
+CueLayerScope	CueLayerScope	unindexed	legacy11
+CueMagnitude	CueMagnitude	unindexed	legacy11
+CuePresence	CuePresence	unindexed	legacy11
+DecayPolicy	DecayPolicy	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+DerivedCaptureStatus	DerivedCaptureStatus	unindexed	legacy11
+DerivedRecordBinding	DerivedRecordBinding	unindexed	legacy11
+DiagonalReplayWitness	DiagonalReplayWitness	unindexed	legacy11
+DirectionalSelectivity	DirectionalSelectivity	unindexed	legacy11
+DormantBiasWitness	DormantBiasWitness	unindexed	legacy11
+DormantLagSet	DormantLagSet	unindexed	legacy11
+DormantLagSet1	DormantLagSet1	unindexed	legacy11
+DormantLagSet2	DormantLagSet2	unindexed	legacy11
+EffectiveRelativeBiasAtEval1	EffectiveRelativeBiasAtEval1	unindexed	legacy11
+EffectiveRelativeBiasAtEval2	EffectiveRelativeBiasAtEval2	unindexed	legacy11
+EmbeddingGradient	EmbeddingGradient	unindexed	legacy11,q12-step-template,q3-step-template
+EvalAttentionContraction1	EvalAttentionContraction[layer]	layer 1	legacy11,q12-selective,q3-depth
+EvalAttentionContraction2	EvalAttentionContraction[layer]	layer 2	legacy11,q12-selective,q3-depth
+EvalAttentionContraction3	EvalAttentionContraction[layer]	layer 3	q3-depth
+EvalAttentionContraction4	EvalAttentionContraction[layer]	layer 4	q3-depth
+EvalAttentionProbability1	EvalAttentionProbability[layer]	layer 1	legacy11,q12-selective,q3-depth
+EvalAttentionProbability2	EvalAttentionProbability[layer]	layer 2	legacy11,q12-selective,q3-depth
+EvalAttentionProbability3	EvalAttentionProbability[layer]	layer 3	q3-depth
+EvalAttentionProbability4	EvalAttentionProbability[layer]	layer 4	q3-depth
+EvalForwardTape1	EvalForwardTape[layer]	layer 1	legacy11,q12-selective,q3-depth
+EvalForwardTape2	EvalForwardTape[layer]	layer 2	legacy11,q12-selective,q3-depth
+EvalForwardTape3	EvalForwardTape[layer]	layer 3	q3-depth
+EvalForwardTape4	EvalForwardTape[layer]	layer 4	q3-depth
+EvalForwardWork	EvalForwardWork	unindexed	legacy11
+EvalLayerInput1	EvalLayerInput[layer]	layer 1	legacy11,q12-selective,q3-depth
+EvalLayerInput2	EvalLayerInput[layer]	layer 2	legacy11,q12-selective,q3-depth
+EvalLayerInput3	EvalLayerInput[layer]	layer 3	q3-depth
+EvalLayerInput4	EvalLayerInput[layer]	layer 4	q3-depth
+EvalLayerOutput1	EvalLayerOutput[layer]	layer 1	legacy11,q12-selective,q3-depth
+EvalLayerOutput2	EvalLayerOutput[layer]	layer 2	legacy11,q12-selective,q3-depth
+EvalLayerOutput3	EvalLayerOutput[layer]	layer 3	q3-depth
+EvalLayerOutput4	EvalLayerOutput[layer]	layer 4	q3-depth
+EvalPanel	EvalPanel	unindexed	legacy11,q12-selective,q3-depth,q4-trajectory
+EvalPanelSeed	EvalPanelSeed	unindexed	legacy11,q12-selective,q4-trajectory
+EvalTarget	EvalTarget	unindexed	legacy11,q12-selective,q3-depth,q4-trajectory
+EvaluationAllowedPairCount	EvaluationAllowedPairCount	unindexed	legacy11
+EvaluationAttentionPathMultiplicity	EvaluationAttentionPathMultiplicity	unindexed	legacy11
+EvaluationEquivarianceConstraint	EvaluationEquivarianceConstraint	unindexed	legacy11
+EvaluationFinalInformationFloor	EvaluationFinalInformationFloor	unindexed	legacy11
+EvaluationFirstArrival	EvaluationFirstArrival	unindexed	legacy11
+EvaluationLayerSupport	EvaluationLayerSupport[layer]	all active layers (array)	q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+EvaluationLayerSupport1	EvaluationLayerSupport[layer]	layer 1	legacy11
+EvaluationLayerSupport2	EvaluationLayerSupport[layer]	layer 2	legacy11
+EvaluationMask1	EvaluationMask[layer]	layer 1	legacy11,q12-selective,q3-depth
+EvaluationMask2	EvaluationMask[layer]	layer 2	legacy11,q12-selective,q3-depth
+EvaluationMask3	EvaluationMask[layer]	layer 3	q3-depth
+EvaluationMask4	EvaluationMask[layer]	layer 4	q3-depth
+EvaluationMaskSchedule	EvaluationMaskSchedule	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+EvaluationOneHopInformationFloor	EvaluationOneHopInformationFloor	unindexed	legacy11
+EvaluationOperatorFamily	EvaluationOperatorFamily	unindexed	legacy11
+EvaluationReachableSites	EvaluationReachableSites	unindexed	legacy11
+FFNWidth	FFNWidth	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+FinalHiddenGradient	FinalHiddenGradient	unindexed	q12-step-template,q3-step-template
+FiniteTargetPower	FiniteTargetPower	unindexed	legacy11
+ForwardBackwardOperator	ForwardBackwardOperator	unindexed	q12-selective,q3-depth,q4-trajectory
+ForwardTape1	ForwardTape[layer]	layer 1	legacy11,q12-step-template,q3-step-template
+ForwardTape2	ForwardTape[layer]	layer 2	legacy11,q12-step-template,q3-step-template
+ForwardTape3	ForwardTape[layer]	layer 3	q3-step-template
+ForwardTape4	ForwardTape[layer]	layer 4	q3-step-template
+FrozenCheckpointClock	FrozenCheckpointClock	unindexed	legacy11,q4-trajectory
+FrozenEvaluationOperator	FrozenEvaluationOperator	unindexed	q4-trajectory
+FrozenNonBiasWeights	FrozenNonBiasWeights	unindexed	legacy11
+FrozenOutputAuditProtocol	FrozenOutputAuditProtocol	unindexed	q12-selective
+FrozenWeights	FrozenWeights	unindexed	legacy11,q12-selective,q3-depth,q4-trajectory
+GeneratorVersion	GeneratorVersion	unindexed	legacy11
+Gram	Gram	unindexed	legacy11,q4-trajectory
+GramGate	GramGate	unindexed	legacy11,q4-trajectory
+GroupAction	GroupAction	unindexed	legacy11,q12-selective,q12-step-template
+HardProjectionRisk	HardProjectionRisk	unindexed	q12-selective
+HeadCount	HeadCount	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+HistoricalEndpointReplayWitness	HistoricalEndpointReplayWitness	unindexed	legacy11
+HistoricalModel10RecordBinding	HistoricalModel10RecordBinding	unindexed	legacy11
+HistoricalModel9RecordBinding	HistoricalModel9RecordBinding	unindexed	legacy11
+InitSeed	InitSeed	unindexed	legacy11,q12-selective,q3-depth
+InitialMoments	InitialMoments	unindexed	legacy11,q12-selective,q3-depth
+InitialRelativeBias	InitialRelativeBias	unindexed	legacy11
+InitialRelativeBias1	InitialRelativeBias1	unindexed	legacy11
+InitialRelativeBias2	InitialRelativeBias2	unindexed	legacy11
+InitialState	State[clock]	initial fold state	legacy11,q12-selective,q3-depth
+InputCovariance	InputCovariance	unindexed	legacy11
+InputLaw	InputLaw	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+InteriorOrderAmplitude	InteriorOrderAmplitude	unindexed	q3-depth
+InvariantAmplitude	InvariantAmplitude	unindexed	q3-depth
+InvariantComponentError	InvariantComponentError	unindexed	q12-selective
+LabelNoise	LabelNoise	unindexed	legacy11
+LayerCount	LayerCount	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+LayerInput1	LayerInput[layer]	layer 1	legacy11,q12-step-template,q3-step-template
+LayerInput2	LayerInput[layer]	layer 2	legacy11,q12-step-template,q3-step-template
+LayerInput3	LayerInput[layer]	layer 3	q3-step-template
+LayerInput4	LayerInput[layer]	layer 4	q3-step-template
+LayerOutput1	LayerOutput[layer]	layer 1	legacy11,q12-step-template,q3-step-template
+LayerOutput2	LayerOutput[layer]	layer 2	legacy11,q12-step-template,q3-step-template
+LayerOutput3	LayerOutput[layer]	layer 3	q3-step-template
+LayerOutput4	LayerOutput[layer]	layer 4	q3-step-template
+LayerSelectiveAppliedOverlayWitness	LayerSelectiveAppliedOverlayWitness	unindexed	legacy11
+LayerSupportFactorBinding	LayerSupportFactorBinding	unindexed	legacy11
+LearnedState	State[clock]	terminal fold state	legacy11,q12-selective,q3-depth
+LearningRate	LearningRate	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+LocalSupportWitness	LocalSupportWitness	unindexed	legacy11
+LossObjective	LossObjective	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+MatchedUnitWitness	MatchedUnitWitness	unindexed	legacy11
+MaximumInteriorSwapResponse	MaximumInteriorSwapResponse	unindexed	q3-depth
+MixedMaskDeniedWitness1	MixedMaskDeniedWitness1	unindexed	legacy11
+MixedMaskDeniedWitness2	MixedMaskDeniedWitness2	unindexed	legacy11
+Mse	Mse[clock]	step-local or registered frozen endpoint	q3-depth
+Mse_32	Mse[clock]	clock 32	q4-trajectory
+Mse_33	Mse[clock]	clock 33	q4-trajectory
+Mse_40	Mse[clock]	clock 40	q4-trajectory
+NamedInitialTensors	NamedInitialTensors	unindexed	legacy11,q12-selective,q3-depth
+NativeAdaptiveVector	NativeAdaptiveVector[clock]	step-local or registered frozen endpoint	q12-step-template,q3-step-template
+NativeAdaptiveVector_33	NativeAdaptiveVector[clock]	clock 33	q4-trajectory
+NativeAdaptiveVector_34	NativeAdaptiveVector[clock]	clock 34	q4-trajectory
+NativeAdaptiveVector_35	NativeAdaptiveVector[clock]	clock 35	q4-trajectory
+NativeAdaptiveVector_36	NativeAdaptiveVector[clock]	clock 36	q4-trajectory
+NativeAdaptiveVector_37	NativeAdaptiveVector[clock]	clock 37	q4-trajectory
+NativeAdaptiveVector_38	NativeAdaptiveVector[clock]	clock 38	q4-trajectory
+NativeAdaptiveVector_39	NativeAdaptiveVector[clock]	clock 39	q4-trajectory
+NativeAdaptiveVector_40	NativeAdaptiveVector[clock]	clock 40	q4-trajectory
+NoTrainingWorkWitness	NoTrainingWorkWitness	unindexed	legacy11
+NonlinearPredictionPower	NonlinearPredictionPower	unindexed	q3-depth
+NormPolicy	NormPolicy	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+NormalizedPrefixColorClass	NormalizedPrefixColorClass	unindexed	q3-depth,q3-step-template
+OffCoeff	OffCoeff[clock]	step-local or registered frozen endpoint	legacy11
+OffCoeff_32	OffCoeff[clock]	clock 32	q4-trajectory
+OffCoeff_33	OffCoeff[clock]	clock 33	q4-trajectory
+OffCoeff_40	OffCoeff[clock]	clock 40	q4-trajectory
+OrbitPartition	OrbitPartition	unindexed	legacy11,q12-selective,q4-trajectory
+OrderPolicy	OrderPolicy	unindexed	legacy11
+OrderedBatch	OrderedBatch[clock]	step-local or registered frozen endpoint	legacy11,q12-step-template,q3-step-template
+OrderedBatchStream	OrderedBatchStream	unindexed	q12-selective,q3-depth,q4-trajectory
+OrderedBatch_33	OrderedBatch[clock]	clock 33	q4-trajectory
+OrderedBatch_34	OrderedBatch[clock]	clock 34	q4-trajectory
+OrderedBatch_35	OrderedBatch[clock]	clock 35	q4-trajectory
+OrderedBatch_36	OrderedBatch[clock]	clock 36	q4-trajectory
+OrderedBatch_37	OrderedBatch[clock]	clock 37	q4-trajectory
+OrderedBatch_38	OrderedBatch[clock]	clock 38	q4-trajectory
+OrderedBatch_39	OrderedBatch[clock]	clock 39	q4-trajectory
+OrderedBatch_40	OrderedBatch[clock]	clock 40	q4-trajectory
+OrthogonalOutputEnergy	OrthogonalOutputEnergy	unindexed	q12-selective
+OutputLossGradient	OutputLossGradient	unindexed	legacy11,q12-step-template,q3-step-template
+OutputRetentionPolicy	OutputRetentionPolicy	unindexed	q12-selective
+OutputRotationEnsemble	OutputRotationEnsemble	unindexed	q12-selective
+PairedRotationSeed	PairedRotationSeed	unindexed	q12-selective,q12-step-template
+PairedTrainingRotation	PairedTrainingRotation	unindexed	q12-selective,q12-step-template
+PanelExclusion	PanelExclusion	unindexed	legacy11,q12-selective
+PanelReuseLineageWitness	PanelReuseLineageWitness	unindexed	legacy11
+PanelReusePolicy	PanelReusePolicy	unindexed	legacy11
+ParameterGradient	ParameterGradient[clock]	step-local or registered frozen endpoint	legacy11,q12-step-template,q3-step-template
+ParameterGradient_33	ParameterGradient[clock]	clock 33	q4-trajectory
+ParameterGradient_34	ParameterGradient[clock]	clock 34	q4-trajectory
+ParameterGradient_35	ParameterGradient[clock]	clock 35	q4-trajectory
+ParameterGradient_36	ParameterGradient[clock]	clock 36	q4-trajectory
+ParameterGradient_37	ParameterGradient[clock]	clock 37	q4-trajectory
+ParameterGradient_38	ParameterGradient[clock]	clock 38	q4-trajectory
+ParameterGradient_39	ParameterGradient[clock]	clock 39	q4-trajectory
+ParameterGradient_40	ParameterGradient[clock]	clock 40	q4-trajectory
+PopulationTargetPower	PopulationTargetPower	unindexed	legacy11
+PositionAdamStateShape	PositionAdamStateShape	unindexed	legacy11
+PositionFreedom	PositionFreedom	unindexed	legacy11
+PositionGradientMap	PositionGradientMap	unindexed	legacy11
+PositionInitialCoordinates	PositionInitialCoordinates	unindexed	legacy11
+PositionParameterMap	PositionParameterMap	unindexed	legacy11
+PositionalTying	PositionalTying	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+PredictionPower	PredictionPower	unindexed	legacy11
+Predictions	Predictions[clock]	step-local or registered frozen endpoint	legacy11,q12-selective,q3-depth
+Predictions_32	Predictions[clock]	clock 32	q4-trajectory
+Predictions_33	Predictions[clock]	clock 33	q4-trajectory
+Predictions_40	Predictions[clock]	clock 40	q4-trajectory
+PrefixAnchorPolicy	PrefixAnchorPolicy	unindexed	q3-depth,q3-step-template
+PriorDerivedReceiptReference	PriorDerivedReceiptReference	unindexed	legacy11
+PriorExclusionCommitment	PriorExclusionCommitment	unindexed	legacy11
+RawInner	RawInner	unindexed	legacy11
+RawMinusProjectedMse	RawMinusProjectedMse	unindexed	q12-selective
+RawRisk	RawRisk	unindexed	q12-selective
+RawToEffectiveRelativeBiasScale	RawToEffectiveRelativeBiasScale	unindexed	legacy11
+ReadoutGradient	ReadoutGradient	unindexed	legacy11,q12-step-template,q3-step-template
+RequestedUpdates	RequestedUpdates	unindexed	legacy11,q12-selective,q3-depth
+SelectedFinalEvalState	SelectedFinalEvalState	unindexed	q12-selective,q3-depth
+SelectedFinalTrainingState	SelectedFinalTrainingState	unindexed	q12-step-template,q3-step-template
+SelectiveAddressingGuard	SelectiveAddressingGuard	unindexed	q3-depth
+SelectivePenaltyLambda	SelectivePenaltyLambda	unindexed	q12-selective,q12-step-template
+SiteGeometry	SiteGeometry	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+SiteLinearCoefficients	SiteLinearCoefficients	unindexed	q3-depth
+SourceCaptureStatus	SourceCaptureStatus	unindexed	legacy11
+SourceEligibilityWitness	SourceEligibilityWitness	unindexed	legacy11
+SourceEvidenceBinding	SourceEvidenceBinding	unindexed	legacy11
+SourceStateGuard	SourceStateGuard	unindexed	q4-trajectory
+State_32	State[clock]	clock 32	q4-trajectory
+State_33	State[clock]	clock 33	q4-trajectory
+State_34	State[clock]	clock 34	q4-trajectory
+State_35	State[clock]	clock 35	q4-trajectory
+State_36	State[clock]	clock 36	q4-trajectory
+State_37	State[clock]	clock 37	q4-trajectory
+State_38	State[clock]	clock 38	q4-trajectory
+State_39	State[clock]	clock 39	q4-trajectory
+State_40	State[clock]	clock 40	q4-trajectory
+State_next	State[clock]	next clock (step output)	legacy11,q12-step-template,q3-step-template
+State_t	State[clock]	current clock (step input)	legacy11,q12-step-template,q3-step-template
+StoredOptimizerMoments	StoredOptimizerMoments	unindexed	legacy11,q4-trajectory
+StoredRelativeBias	StoredRelativeBias	unindexed	legacy11
+StoredRelativeBias1	StoredRelativeBias1	unindexed	legacy11
+StoredRelativeBias2	StoredRelativeBias2	unindexed	legacy11
+SymmetryBreakingPower	SymmetryBreakingPower	unindexed	q12-selective
+SymmetryTargetAlignment	SymmetryTargetAlignment	unindexed	q12-selective
+SymmetryTargetPower	SymmetryTargetPower	unindexed	q12-selective
+T0ParityWitness	T0ParityWitness	unindexed	legacy11
+TargetAlignedGain	TargetAlignedGain	unindexed	q12-selective
+TargetMap	TargetMap	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+TargetStabilizer	TargetStabilizer	unindexed	legacy11
+TeacherChart	TeacherChart	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+TemplateError	TemplateError	unindexed	legacy11
+TemplateResidual	TemplateResidual	unindexed	legacy11
+TerminalReadoutAccess	TerminalReadoutAccess	unindexed	q3-depth,q3-step-template
+TrainingAllowedPairCount	TrainingAllowedPairCount	unindexed	legacy11
+TrainingAttentionPathMultiplicity	TrainingAttentionPathMultiplicity	unindexed	legacy11
+TrainingBiasPartition	TrainingBiasPartition	unindexed	legacy11
+TrainingBiasPartition1	TrainingBiasPartition1	unindexed	legacy11
+TrainingBiasPartition2	TrainingBiasPartition2	unindexed	legacy11
+TrainingEquivarianceConstraint	TrainingEquivarianceConstraint	unindexed	legacy11
+TrainingFinalInformationFloor	TrainingFinalInformationFloor	unindexed	legacy11
+TrainingFirstArrival	TrainingFirstArrival	unindexed	legacy11
+TrainingGradientSupport	TrainingGradientSupport	unindexed	legacy11
+TrainingInputs	TrainingInputs	unindexed	q12-selective,q12-step-template,q3-depth,q3-step-template
+TrainingLabels	TrainingLabels	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template
+TrainingLayerSupport	TrainingLayerSupport[layer]	all active layers (array)	q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+TrainingLayerSupport1	TrainingLayerSupport[layer]	layer 1	legacy11
+TrainingLayerSupport2	TrainingLayerSupport[layer]	layer 2	legacy11
+TrainingMask1	TrainingMask[layer]	layer 1	legacy11,q12-step-template,q3-step-template
+TrainingMask2	TrainingMask[layer]	layer 2	legacy11,q12-step-template,q3-step-template
+TrainingMask3	TrainingMask[layer]	layer 3	q3-step-template
+TrainingMask4	TrainingMask[layer]	layer 4	q3-step-template
+TrainingMaskSchedule	TrainingMaskSchedule	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+TrainingMaskedBiasSupport	TrainingMaskedBiasSupport	unindexed	legacy11
+TrainingOneHopInformationFloor	TrainingOneHopInformationFloor	unindexed	legacy11
+TrainingPairResidual	TrainingPairResidual	unindexed	q12-step-template
+TrainingPoolSeed	TrainingPoolSeed	unindexed	legacy11,q12-selective,q3-depth,q4-trajectory
+TrainingPrediction	TrainingPrediction	unindexed	legacy11,q12-step-template,q3-step-template
+TrainingReachableSites	TrainingReachableSites	unindexed	legacy11
+TrainingResidualColoredPaths	TrainingResidualColoredPaths	unindexed	legacy11
+TrainingTransition	TrainingTransition	unindexed	q12-selective,q3-depth
+TrajectoryHorizon	TrajectoryHorizon	unindexed	q4-trajectory
+TrajectoryNormGuard	TrajectoryNormGuard	unindexed	q4-trajectory
+TrajectoryStreamGuard	TrajectoryStreamGuard	unindexed	q4-trajectory
+UpdateDirectionRule	UpdateDirectionRule	unindexed	q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+UpdatedOptimizerMoments	UpdatedOptimizerMoments[clock]	step-local or registered frozen endpoint	q12-step-template,q3-step-template
+UpdatedOptimizerMoments_33	UpdatedOptimizerMoments[clock]	clock 33	q4-trajectory
+UpdatedOptimizerMoments_34	UpdatedOptimizerMoments[clock]	clock 34	q4-trajectory
+UpdatedOptimizerMoments_35	UpdatedOptimizerMoments[clock]	clock 35	q4-trajectory
+UpdatedOptimizerMoments_36	UpdatedOptimizerMoments[clock]	clock 36	q4-trajectory
+UpdatedOptimizerMoments_37	UpdatedOptimizerMoments[clock]	clock 37	q4-trajectory
+UpdatedOptimizerMoments_38	UpdatedOptimizerMoments[clock]	clock 38	q4-trajectory
+UpdatedOptimizerMoments_39	UpdatedOptimizerMoments[clock]	clock 39	q4-trajectory
+UpdatedOptimizerMoments_40	UpdatedOptimizerMoments[clock]	clock 40	q4-trajectory
+Width	Width	unindexed	legacy11,q12-selective,q12-step-template,q3-depth,q3-step-template,q4-trajectory
+WorkCounters_next	WorkCounters_next	unindexed	legacy11
+Y	Y	unindexed	legacy11

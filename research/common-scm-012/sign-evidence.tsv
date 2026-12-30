@@ -1,0 +1,7 @@
+scope	event	k	n	posterior	posterior_mean_exact	95pct_equal_tail_low	95pct_equal_tail_high	mean_beta2_2_prior
+Q12	selective−sham U < 0	6	6	Beta(7,1)	7/8	0.590384	0.996390	0.800000
+Q12	selective−sham B < 0	6	6	Beta(7,1)	7/8	0.590384	0.996390	0.800000
+Q12	selective−sham calibrated risk > 0	5	6	Beta(6,2)	6/8	0.421277	0.963307	0.700000
+Q4	native−norm-matched novel MSE at clock40 < 0	6	6	Beta(7,1)	7/8	0.590384	0.996390	0.800000
+Q4	native−norm-matched novel off at clock40 < 0	3	6	Beta(4,4)	4/8	0.184052	0.815948	0.500000
+Q4	native−norm-matched original MSE at clock40 < 0	4	6	Beta(5,3)	5/8	0.290421	0.901012	0.600000

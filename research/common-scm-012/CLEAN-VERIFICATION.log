@@ -1,0 +1,45 @@
+./BUILD.bazel: OK
+./COMPILED_SHA256SUMS: OK
+./README.md: OK
+./common.rs: OK
+./effect-evidence.tsv: OK
+./graphs/GraphObligations.check.log: OK
+./graphs/GraphObligations.lean: OK
+./graphs/counts.tsv: OK
+./graphs/edge-registry.tsv: OK
+./graphs/identity-families.tsv: OK
+./graphs/model11-canonical-identities.admg: OK
+./graphs/node-registry.tsv: OK
+./graphs/q12-selective.admg: OK
+./graphs/q12-selective.compile.log: OK
+./graphs/q12-selective.scope: OK
+./graphs/q12-step-template.admg: OK
+./graphs/q3-depth.admg: OK
+./graphs/q3-depth.compile.log: OK
+./graphs/q3-depth.scope: OK
+./graphs/q3-step-template.admg: OK
+./graphs/q4-trajectory.admg: OK
+./graphs/q4-trajectory.compile.log: OK
+./graphs/q4-trajectory.scope: OK
+./graphs/shared-identities.tsv: OK
+./sign-evidence.tsv: OK
+./sign_evidence.rs: OK
+./sources/model11-native.admg: OK
+./sources/q12-native.admg: OK
+./sources/q3-proposed-native-delta.json: OK
+./sources/q4-native.admg: OK
+./verify.sh: OK
+context	vertices	arrows
+legacy11	181	427
+q3-depth	79	159
+q12-selective	82	159
+q4-trajectory	114	284
+q3-step-template	72	153
+q12-step-template	60	109
+canonical registry (distinct concrete names; indexed families reconciled separately)	333	context-specific
+canonical variable families (including historical and diagnostic families)	218	not a flat graph
+PASS: aliases, native legacy graph set identity, context DAGs, required causal paths, no leakage, no backward time path, actual query-scope compilation.
+q12-selective.compiled: OK
+q3-depth.compiled: OK
+q4-trajectory.compiled: OK
+PASS: context graphs and registries regenerated; actual native graph compiler receipts and Lean graph obligations verified.

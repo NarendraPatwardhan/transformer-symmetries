@@ -118,3 +118,28 @@ On the novel teacher, the signed native-minus-matched off-coordinate contrast wa
 The novel-teacher **total MSE** contrast grew from −.00012458 (four of six negative) after the first step to −.00520116 (all six negative) at clock 40; the growth in advantage was negative in all six. On the other teacher, final MSE contrast was −.00421695, four of six negative. This secondary endpoint offers bounded evidence for a total risk benefit of native AdamW over the particular norm-matched alternative in these source states, not a population-wide optimizer comparison. It does not identify which error component was repaired. Actual complete campaign time was 345.17 seconds; the performance goal is still not satisfied.
 
 **Causal statement.** ⟨G, historical local-attention sources and eight common ordered batches⟩: do(update-direction rule) changes the learned trajectory, with increasing heterogeneous off-coordinate divergence and a consistent bounded-horizon novel-task total-risk difference. No stable signed directional effect was established. The next architectural investigation separates mean projection from energy normalization using three pointwise normalization policies with identical affine parameterization and fixed spatial symmetry. This asks which symmetry-preserving computational mechanism changes target-aligned learning, not which optimizer wins a leaderboard. The global SCM retains a single state recurrence and treats paired readouts as evidence of its intervention, not as separate permanent worlds or new units.
+
+### Entry 14 — common structural revision 12: context-indexed causal mechanisms
+
+[Common structural model, source generator, actual context graphs, proof obligations and scoped evidence](research/common-scm-012/README.md).
+
+The new candidate is independently reviewed and published as the shared structural revision. It reconciles the three completed research paths without treating their different geometry, targets, source populations or measurements as interchangeable. It is not a new experiment or blanket authorization of future profiles. Model 11 and all branch protocols retain their original bytes and scientific chronology.
+
+The common state equation is a composition of the actual indexed forward/backward function, chosen loss, ordered batch stream and optimizer update. A frozen evaluator reads the resulting state under its assigned support and output policy. For a registerable fixed context, the training fold is an explicit function of the whole ordered stream and initial state; its detailed one-step template remains separately inspectable. For the eight-step optimizer trajectory, time is explicitly unfolded. The two measured update-policy responses are a comparison of the same original sources, not two permanent independent populations.
+
+| Actual graph representation | Vertices | Directed arrows | Relevant query ancestors |
+|---|---:|---:|---:|
+| Model 11 exact compatibility projection | 181 | 427 | Original scope preserved |
+| NoPE depth fold/evaluator | 79 | 159 | 68 / 128 |
+| Selective objective and frozen C8 assessment | 82 | 159 | 65 / 110 |
+| Update-direction trajectory (single-world) | 114 | 284 | 97 / 226 |
+| NoPE indexed training step | 72 | 153 | Composed within fold |
+| Two-view indexed training step | 60 | 109 | Composed within fold |
+
+There are 333 concrete registered names mapped to 218 shared variable families including indexed and historical families. That is not the vertex count of a union graph. The original Model 11 alias projection round-trips its exact 181 vertices and 427 edges, while the actual context-specific graphs preserve the physical dependencies relevant to their different queries.
+
+The existing causal compiler has compiled all three actual questions. The Rust generator and clean regeneration reproduce the scoped graph reports, and Lean has checked the emitted topological ranks and finite no-directed-path obligations: protected assessment cannot select the calibration policy, assigned penalty cannot select training inputs, and a future optimizer update cannot change its historical source or ordered stream. These are graph-level obligations, not proofs of learned numerical dynamics or latent-confounding absence.
+
+To retain measured uncertainty without fabricating weights for deterministic structural arrows, the revision records scoped effect-sign evidence. Under an explicitly assumed exchangeable Bernoulli sign model with Beta(1,1) prior, six negative signs in six comparable independent matched blocks give Beta(7,1), posterior mean 7/8 and equal-tail 95% interval [.590,.996]. Five of six signs give Beta(6,2), mean 3/4, interval [.421,.963], while three of six give Beta(4,4), mean 1/2, interval [.184,.816]. The assumptions and prior sensitivity are explicit; outcomes sharing the same blocks are not independent probability estimates, and one NoPE calibration block is not assigned a seed-population sign posterior. An effect-sign parameter is not the probability that a graph edge exists.
+
+This revision is the common structural basis for mapping subsequent reviewed mechanistic changes. New anchor-cardinality, target-power/depth–objective, and normalization interventions retain their own prospective scope and evidence. A valid shared ontology does not imply a causal transport theorem for every future context.

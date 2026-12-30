@@ -1,0 +1,589 @@
+context	vertex	role	activation	physical_meaning
+legacy11	ActiveBiasMeanShiftAtClock	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ActiveBiasMeanShiftAtClock1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ActiveBiasMeanShiftAtClock2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ActiveParameterCount	resource	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ActualWorkReceipt	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AdamBeta1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AdamBeta2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AdamEpsilon	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AlongCoeff	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	Amplitude	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	Angle	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AppliedDormantOverlay1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AppliedDormantOverlay2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ArchitectureRelation	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AttentionContraction1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AttentionContraction2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AttentionProbability1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	AttentionProbability2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	BackwardGradient1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	BackwardGradient2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	BasisFunctions	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	BatchSize	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	BiasCompletionEligibility1	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	BiasCompletionEligibility2	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	BiasCompletionPolicy	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	BiasDriftDiagnostic	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CheckpointBinding	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CoeffOff	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CoeffParallel	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CompletionOverlayWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CompletionReplayWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CompletionScopeWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CueDirection	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CueHeadScope	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CueLayerScope	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CueMagnitude	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	CuePresence	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DecayPolicy	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DerivedCaptureStatus	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DerivedRecordBinding	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DiagonalReplayWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DirectionalSelectivity	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DormantBiasWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DormantLagSet	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DormantLagSet1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	DormantLagSet2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EffectiveRelativeBiasAtEval1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EffectiveRelativeBiasAtEval2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EmbeddingGradient	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalAttentionContraction1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalAttentionContraction2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalAttentionProbability1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalAttentionProbability2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalForwardTape1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalForwardTape2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalForwardWork	resource	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalLayerInput1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalLayerInput2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalLayerOutput1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalLayerOutput2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalPanel	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalPanelSeed	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvalTarget	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationAllowedPairCount	resource	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationAttentionPathMultiplicity	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationEquivarianceConstraint	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationFinalInformationFloor	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationFirstArrival	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationLayerSupport1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationLayerSupport2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationMask1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationMask2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationMaskSchedule	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationOneHopInformationFloor	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationOperatorFamily	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	EvaluationReachableSites	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	FFNWidth	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	FiniteTargetPower	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ForwardTape1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ForwardTape2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	FrozenCheckpointClock	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	FrozenNonBiasWeights	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	FrozenWeights	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	GeneratorVersion	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	Gram	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	GramGate	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	GroupAction	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	HeadCount	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	HistoricalEndpointReplayWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	HistoricalModel10RecordBinding	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	HistoricalModel9RecordBinding	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	InitSeed	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	InitialMoments	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	InitialRelativeBias	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	InitialRelativeBias1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	InitialRelativeBias2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	InitialState	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	InputCovariance	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	InputLaw	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LabelNoise	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LayerCount	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LayerInput1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LayerInput2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LayerOutput1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LayerOutput2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LayerSelectiveAppliedOverlayWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LayerSupportFactorBinding	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LearnedState	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LearningRate	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LocalSupportWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	LossObjective	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	MatchedUnitWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	MixedMaskDeniedWitness1	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	MixedMaskDeniedWitness2	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	NamedInitialTensors	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	NoTrainingWorkWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	NormPolicy	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	OffCoeff	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	OrbitPartition	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	OrderPolicy	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	OrderedBatch	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	OutputLossGradient	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PanelExclusion	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PanelReuseLineageWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PanelReusePolicy	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ParameterGradient	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PopulationTargetPower	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PositionAdamStateShape	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PositionFreedom	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PositionGradientMap	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PositionInitialCoordinates	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PositionParameterMap	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PositionalTying	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PredictionPower	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	Predictions	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PriorDerivedReceiptReference	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	PriorExclusionCommitment	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	RawInner	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	RawToEffectiveRelativeBiasScale	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	ReadoutGradient	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	RequestedUpdates	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	SiteGeometry	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	SourceCaptureStatus	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	SourceEligibilityWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	SourceEvidenceBinding	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	State_next	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	State_t	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	StoredOptimizerMoments	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	StoredRelativeBias	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	StoredRelativeBias1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	StoredRelativeBias2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	T0ParityWitness	guard	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TargetMap	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TargetStabilizer	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TeacherChart	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TemplateError	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TemplateResidual	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingAllowedPairCount	resource	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingAttentionPathMultiplicity	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingBiasPartition	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingBiasPartition1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingBiasPartition2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingEquivarianceConstraint	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingFinalInformationFloor	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingFirstArrival	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingGradientSupport	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingLabels	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingLayerSupport1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingLayerSupport2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingMask1	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingMask2	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingMaskSchedule	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingMaskedBiasSupport	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingOneHopInformationFloor	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingPoolSeed	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingPrediction	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingReachableSites	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	TrainingResidualColoredPaths	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	Width	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	WorkCounters_next	resource	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+legacy11	Y	mechanism	legacy11	Historical Model11 native variable; original mechanism retained unchanged.
+q3-depth	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q3-depth	ActualWork	resource	active in this context	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q3-depth	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q3-depth	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q3-depth	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q3-depth	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q3-depth	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-depth	BasisFunctions	mechanism	active in this context	The invariant I and signed interior O target coordinates evaluated at each census input.
+q3-depth	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q3-depth	CompetenceGuard	guard	active in this context	Original jointly declared thresholds for MSE, invariant and signed-order amplitudes, never used to adjust the treatment effect.
+q3-depth	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q3-depth	EvalAttentionContraction1	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q3-depth	EvalAttentionContraction2	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q3-depth	EvalAttentionContraction3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Weighted sum of actual projected value vectors.
+q3-depth	EvalAttentionContraction4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Weighted sum of actual projected value vectors.
+q3-depth	EvalAttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q3-depth	EvalAttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q3-depth	EvalAttentionProbability3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Head-wise normalized attention scores on allowed support.
+q3-depth	EvalAttentionProbability4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Head-wise normalized attention scores on allowed support.
+q3-depth	EvalForwardTape1	mechanism	active in this context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-depth	EvalForwardTape2	mechanism	active in this context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-depth	EvalForwardTape3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-depth	EvalForwardTape4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-depth	EvalLayerInput1	state	active in this context	Actual input embedding/positional representation of the frozen evaluation panel.
+q3-depth	EvalLayerInput2	state	active in this context	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-depth	EvalLayerInput3	state	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-depth	EvalLayerInput4	state	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-depth	EvalLayerOutput1	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-depth	EvalLayerOutput2	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-depth	EvalLayerOutput3	state	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-depth	EvalLayerOutput4	state	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-depth	EvalPanel	exogenous	active in this context	Exact complete finite census of the 256 sign-valued eight-token payloads, not 256 independent training units.
+q3-depth	EvalTarget	measurement	active in this context	Census truth I+O with I=sum(x)/4 and O=(x6-x3)/2.
+q3-depth	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-depth	EvaluationMask1	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-depth	EvaluationMask2	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-depth	EvaluationMask3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-depth	EvaluationMask4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-depth	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q3-depth	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q3-depth	ForwardBackwardOperator	mechanism	active in this context	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q3-depth	FrozenWeights	state	active in this context	Trainable parameters retained at the registered training endpoint; evaluation does not change them.
+q3-depth	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q3-depth	InitSeed	exogenous	active in this context	Seed for named tensor initialization; shared names match across depth arms.
+q3-depth	InitialMoments	state	active in this context	Optimizer's initially zero first/second moment tensors and update clock.
+q3-depth	InitialState	state	active in this context	Parameters, moment tensors and initial data cursor.
+q3-depth	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q3-depth	InteriorOrderAmplitude	measurement	active in this context	E[p O]/0.5, signed recovery of the interior contrast.
+q3-depth	InvariantAmplitude	measurement	active in this context	E[p I]/0.5, recovery of the bag-invariant target coordinate.
+q3-depth	LayerCount	assigned	active in this context	Number of actual transformer blocks, controls instantiation of parameter tensors and active layer paths.
+q3-depth	LearnedState	state	active in this context	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q3-depth	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q3-depth	LossObjective	exogenous	active in this context	Registered supervised mean squared loss.
+q3-depth	MaximumInteriorSwapResponse	measurement	active in this context	Maximum pairing within census across the fixed site 3/6 swap, preserving bag and endpoints.
+q3-depth	Mse	measurement	active in this context	Mean squared error on the complete fixed census.
+q3-depth	NamedInitialTensors	state	active in this context	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q3-depth	NonlinearPredictionPower	measurement	active in this context	Power of prediction remaining after the additive sign projection, not a separately trained predictor.
+q3-depth	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q3-depth	NormalizedPrefixColorClass	mechanism	prefix-only diagnostic	Finite architecture-imposed upper bound on distinguishable payloads using normalized predecessor-color histograms, NOT learned attention or sufficient finite-width representation.
+q3-depth	OrderedBatchStream	exogenous	active in this context	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q3-depth	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q3-depth	Predictions	measurement	active in this context	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q3-depth	PrefixAnchorPolicy	exogenous	active in this context	No anchor in measured depth calibration. Future visible/withheld/proportional anchors are possible specification values, not observed effects or currently admitted actions.
+q3-depth	RequestedUpdates	exogenous	active in this context	Number of optimizer updates defining the finite fold.
+q3-depth	SelectedFinalEvalState	state	active in this context	Select exactly the output of active final block; inactive deeper outputs are not read.
+q3-depth	SelectiveAddressingGuard	guard	active in this context	Actual sign at site 3 and site 6 peak versus adjacent sites, not a claim about a hidden mechanism.
+q3-depth	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q3-depth	SiteLinearCoefficients	measurement	active in this context	Vector beta_j=E[p*x_j] over the eight independent signs, measuring learned behavior not attention weights.
+q3-depth	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q3-depth	TeacherChart	exogenous	active in this context	Coefficients and structural law of the experiment's supervised teacher.
+q3-depth	TerminalReadoutAccess	exogenous	active in this context	Every terminal query can access all eight payload keys and terminal is never a key; equal across the depth arms.
+q3-depth	TrainingInputs	mechanism	active in this context	Actual ordered input draws used by the training fold.
+q3-depth	TrainingLabels	mechanism	active in this context	Teacher targets for the actual ordered input draws.
+q3-depth	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q3-depth	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q3-depth	TrainingPoolSeed	exogenous	active in this context	Seed committing the native ordered training stream.
+q3-depth	TrainingTransition	mechanism	active in this context	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-depth	UpdateDirectionRule	exogenous	active in this context	Native AdamW fixed for the depth and selective training folds.
+q3-depth	Width	exogenous	active in this context	Hidden-vector feature dimension.
+q12-selective	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q12-selective	ActualWork	resource	active in this context	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q12-selective	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q12-selective	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q12-selective	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q12-selective	AlignedSquaredError	measurement	active in this context	P(1-alpha)^2 for P>0; zero aligned-coordinate contribution when P=0.
+q12-selective	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q12-selective	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-selective	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q12-selective	CalibratedRisk	measurement	active in this context	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-selective	CalibrationA	measurement	active in this context	Breaking-output energy on calibration panel.
+q12-selective	CalibrationB	measurement	active in this context	Inner product of breaking output and breaking true target on calibration panel.
+q12-selective	CalibrationPanel	exogenous	active in this context	Calibration orbit census, distinct from assessment data.
+q12-selective	CalibrationPanelSeed	exogenous	active in this context	Fresh Development panel seed used only to estimate retention t.
+q12-selective	CalibrationRotationEnsemble	measurement	active in this context	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-selective	CalibrationTarget	measurement	active in this context	True labels on calibration panel only.
+q12-selective	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q12-selective	EvalAttentionContraction1	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q12-selective	EvalAttentionContraction2	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q12-selective	EvalAttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q12-selective	EvalAttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q12-selective	EvalForwardTape1	mechanism	active in this context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-selective	EvalForwardTape2	mechanism	active in this context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-selective	EvalLayerInput1	state	active in this context	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-selective	EvalLayerInput2	state	active in this context	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-selective	EvalLayerOutput1	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-selective	EvalLayerOutput2	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-selective	EvalPanel	exogenous	active in this context	Protected assessment orbits independent of calibration values.
+q12-selective	EvalPanelSeed	exogenous	active in this context	Separate protected Discovery assessment panel seed.
+q12-selective	EvalTarget	measurement	active in this context	True assessment targets on all aligned cyclic views.
+q12-selective	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-selective	EvaluationMask1	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-selective	EvaluationMask2	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-selective	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q12-selective	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q12-selective	ForwardBackwardOperator	mechanism	active in this context	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-selective	FrozenOutputAuditProtocol	exogenous	active in this context	Full aligned C8 orbit of frozen predictions, all sites/shifts equally weighted.
+q12-selective	FrozenWeights	state	active in this context	Trainable parameters retained at the registered training endpoint; evaluation does not change them.
+q12-selective	GroupAction	exogenous	active in this context	C8 cyclic translations on the ring, aligning prediction and labels to the same site frame.
+q12-selective	HardProjectionRisk	measurement	active in this context	R(0)=C+P, hard equivariant output projection risk.
+q12-selective	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q12-selective	InitSeed	exogenous	active in this context	Seed for named tensor initialization; shared names match across depth arms.
+q12-selective	InitialMoments	state	active in this context	Optimizer's initially zero first/second moment tensors and update clock.
+q12-selective	InitialState	state	active in this context	Parameters, moment tensors and initial data cursor.
+q12-selective	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q12-selective	InvariantComponentError	measurement	active in this context	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-selective	LayerCount	exogenous	active in this context	Number of actual transformer blocks, controls instantiation of parameter tensors and active layer paths.
+q12-selective	LearnedState	state	active in this context	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q12-selective	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q12-selective	LossObjective	mechanism	active in this context	Mean two-view supervised MSE + lambda times minibatch target-orthogonal squared output-difference; exact analytical gradient.
+q12-selective	NamedInitialTensors	state	active in this context	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q12-selective	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q12-selective	OrbitPartition	exogenous	active in this context	Registered disjoint Train, Development and Discovery orbit classes.
+q12-selective	OrderedBatchStream	exogenous	active in this context	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-selective	OrthogonalOutputEnergy	measurement	active in this context	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-selective	OutputRetentionPolicy	mechanism	active in this context	t=clip(B_cal/A_cal,0,1), frozen before evaluation; zero-denominator handled by registered rule.
+q12-selective	OutputRotationEnsemble	measurement	active in this context	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-selective	PairedRotationSeed	exogenous	active in this context	Seed for independently drawn nonidentity rotation of each base training orbit.
+q12-selective	PairedTrainingRotation	mechanism	active in this context	Nonidentity cyclic transformation assigned to each base training example.
+q12-selective	PanelExclusion	guard	active in this context	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-selective	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q12-selective	Predictions	measurement	active in this context	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-selective	RawMinusProjectedMse	measurement	active in this context	R(1)-R(0)=A-2B; negative favors retained breaking.
+q12-selective	RawRisk	measurement	active in this context	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-selective	RequestedUpdates	exogenous	active in this context	Number of optimizer updates defining the finite fold.
+q12-selective	SelectedFinalEvalState	state	active in this context	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-selective	SelectivePenaltyLambda	assigned	active in this context	Actual weight of the supervised target-orthogonal output penalty: 0 sham or 0.5 selective.
+q12-selective	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q12-selective	SymmetryBreakingPower	measurement	active in this context	A = ||f-P_G f||^2, assessment-panel breaking output energy.
+q12-selective	SymmetryTargetAlignment	measurement	active in this context	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-selective	SymmetryTargetPower	measurement	active in this context	P = ||y-P_G y||^2, assessment target-break power (NOT total target power).
+q12-selective	TargetAlignedGain	measurement	P > 0	alpha = B/P when P>0. At P=0 no such coefficient exists; explicitly degenerate branch, no fabricated ratio.
+q12-selective	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-selective	TeacherChart	exogenous	active in this context	Coefficients and structural law of the experiment's supervised teacher.
+q12-selective	TrainingInputs	mechanism	active in this context	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-selective	TrainingLabels	mechanism	active in this context	True target evaluated separately on both input views, not assumed equivariant.
+q12-selective	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q12-selective	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q12-selective	TrainingPoolSeed	exogenous	active in this context	Seed committing the native ordered training stream.
+q12-selective	TrainingTransition	mechanism	active in this context	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-selective	UpdateDirectionRule	exogenous	active in this context	Native AdamW fixed for the depth and selective training folds.
+q12-selective	Width	exogenous	active in this context	Hidden-vector feature dimension.
+q4-trajectory	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q4-trajectory	ActualWork	resource	active in this context	Per-rule realized training/evaluation work at the registered horizon; the external paired protocol accounts for one shared gradient, branch-specific later gradients and own-shadow writes separately.
+q4-trajectory	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q4-trajectory	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q4-trajectory	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q4-trajectory	AdaptiveUpdateNorm_33	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-trajectory	AdaptiveUpdateNorm_34	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-trajectory	AdaptiveUpdateNorm_35	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-trajectory	AdaptiveUpdateNorm_36	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-trajectory	AdaptiveUpdateNorm_37	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-trajectory	AdaptiveUpdateNorm_38	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-trajectory	AdaptiveUpdateNorm_39	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-trajectory	AdaptiveUpdateNorm_40	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-trajectory	AlongCoeff_32	measurement	active in this context	Signed along-template coefficient from common Gram/target basis.
+q4-trajectory	AlongCoeff_33	measurement	active in this context	Signed along-template coefficient from common Gram/target basis.
+q4-trajectory	AlongCoeff_40	measurement	active in this context	Signed along-template coefficient from common Gram/target basis.
+q4-trajectory	AppliedAdaptiveUpdate_33	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-trajectory	AppliedAdaptiveUpdate_34	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-trajectory	AppliedAdaptiveUpdate_35	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-trajectory	AppliedAdaptiveUpdate_36	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-trajectory	AppliedAdaptiveUpdate_37	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-trajectory	AppliedAdaptiveUpdate_38	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-trajectory	AppliedAdaptiveUpdate_39	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-trajectory	AppliedAdaptiveUpdate_40	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-trajectory	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q4-trajectory	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q4-trajectory	BasisFunctions	mechanism	active in this context	Registered along/off teacher template basis evaluated at the same panel.
+q4-trajectory	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q4-trajectory	CheckpointCursor	state	active in this context	Preserved source data cursor defining the next ordered minibatches.
+q4-trajectory	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q4-trajectory	EvalPanel	exogenous	active in this context	One fresh 512-orbit Development panel per original block, shared across teachers and rule values/clocks.
+q4-trajectory	EvalPanelSeed	exogenous	active in this context	Fresh shared Development panel seed for both hypothetical rule values and clocks.
+q4-trajectory	EvalTarget	measurement	active in this context	Actual target labels at the common fresh panel.
+q4-trajectory	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q4-trajectory	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q4-trajectory	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q4-trajectory	ForwardBackwardOperator	mechanism	active in this context	The same compiled one-step gradient function specialized to historical local support and architecture; optimizer rule follows explicitly below.
+q4-trajectory	FrozenCheckpointClock	exogenous	active in this context	Exact historical source clock 32, not a causal intervention on past history.
+q4-trajectory	FrozenEvaluationOperator	mechanism	active in this context	Exact local LL2 forward/readout operator under fixed eval masks and architecture.
+q4-trajectory	FrozenWeights	state	active in this context	Authenticated Model11 LL2 source parameters at clock 32.
+q4-trajectory	Gram	measurement	active in this context	Actual panel Gram matrix of basis functions used by the independent scorer.
+q4-trajectory	GramGate	guard	active in this context	Registered finite-panel Gram validity gate; coefficient readouts are only defined under its supported condition.
+q4-trajectory	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q4-trajectory	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q4-trajectory	LayerCount	exogenous	active in this context	Number of actual transformer blocks, controls instantiation of parameter tensors and active layer paths.
+q4-trajectory	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q4-trajectory	LossObjective	exogenous	active in this context	Original native supervised squared-error objective.
+q4-trajectory	Mse_32	measurement	active in this context	Mean squared error on actual common panel.
+q4-trajectory	Mse_33	measurement	active in this context	Mean squared error on actual common panel.
+q4-trajectory	Mse_40	measurement	active in this context	Mean squared error on actual common panel.
+q4-trajectory	NativeAdaptiveVector_33	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-trajectory	NativeAdaptiveVector_34	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-trajectory	NativeAdaptiveVector_35	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-trajectory	NativeAdaptiveVector_36	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-trajectory	NativeAdaptiveVector_37	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-trajectory	NativeAdaptiveVector_38	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-trajectory	NativeAdaptiveVector_39	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-trajectory	NativeAdaptiveVector_40	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-trajectory	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q4-trajectory	OffCoeff_32	measurement	active in this context	Signed off-template coefficient from common Gram/target basis.
+q4-trajectory	OffCoeff_33	measurement	active in this context	Signed off-template coefficient from common Gram/target basis.
+q4-trajectory	OffCoeff_40	measurement	active in this context	Signed off-template coefficient from common Gram/target basis.
+q4-trajectory	OrbitPartition	exogenous	active in this context	Development exclusions and original source-unit identity.
+q4-trajectory	OrderedBatchStream	exogenous	active in this context	Eight ordered next-batch payloads fixed from the original native cursor, stream, law and batch size.
+q4-trajectory	OrderedBatch_33	mechanism	active in this context	The actual next common ordered native minibatch at this step, independent of rule value.
+q4-trajectory	OrderedBatch_34	mechanism	active in this context	The actual next common ordered native minibatch at this step, independent of rule value.
+q4-trajectory	OrderedBatch_35	mechanism	active in this context	The actual next common ordered native minibatch at this step, independent of rule value.
+q4-trajectory	OrderedBatch_36	mechanism	active in this context	The actual next common ordered native minibatch at this step, independent of rule value.
+q4-trajectory	OrderedBatch_37	mechanism	active in this context	The actual next common ordered native minibatch at this step, independent of rule value.
+q4-trajectory	OrderedBatch_38	mechanism	active in this context	The actual next common ordered native minibatch at this step, independent of rule value.
+q4-trajectory	OrderedBatch_39	mechanism	active in this context	The actual next common ordered native minibatch at this step, independent of rule value.
+q4-trajectory	OrderedBatch_40	mechanism	active in this context	The actual next common ordered native minibatch at this step, independent of rule value.
+q4-trajectory	ParameterGradient_33	mechanism	active in this context	Actual analytical gradient from own branch state, next common batch, original teacher and fixed forward/backward mechanism.
+q4-trajectory	ParameterGradient_34	mechanism	active in this context	Actual analytical gradient from own branch state, next common batch, original teacher and fixed forward/backward mechanism.
+q4-trajectory	ParameterGradient_35	mechanism	active in this context	Actual analytical gradient from own branch state, next common batch, original teacher and fixed forward/backward mechanism.
+q4-trajectory	ParameterGradient_36	mechanism	active in this context	Actual analytical gradient from own branch state, next common batch, original teacher and fixed forward/backward mechanism.
+q4-trajectory	ParameterGradient_37	mechanism	active in this context	Actual analytical gradient from own branch state, next common batch, original teacher and fixed forward/backward mechanism.
+q4-trajectory	ParameterGradient_38	mechanism	active in this context	Actual analytical gradient from own branch state, next common batch, original teacher and fixed forward/backward mechanism.
+q4-trajectory	ParameterGradient_39	mechanism	active in this context	Actual analytical gradient from own branch state, next common batch, original teacher and fixed forward/backward mechanism.
+q4-trajectory	ParameterGradient_40	mechanism	active in this context	Actual analytical gradient from own branch state, next common batch, original teacher and fixed forward/backward mechanism.
+q4-trajectory	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q4-trajectory	Predictions_32	measurement	active in this context	Frozen forward at this actual clock's parameter state, using identical fixed readout panel and local support.
+q4-trajectory	Predictions_33	measurement	active in this context	Frozen forward at this actual clock's parameter state, using identical fixed readout panel and local support.
+q4-trajectory	Predictions_40	measurement	active in this context	Frozen forward at this actual clock's parameter state, using identical fixed readout panel and local support.
+q4-trajectory	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q4-trajectory	SourceStateGuard	guard	active in this context	Source tensor/clock/cursor identity and eligibility checked before intervention; not a physical cause of actual historical state.
+q4-trajectory	State_32	state	active in this context	Exact same source potential state for either rule; no assignment can rewrite its parameters, moments or cursor.
+q4-trajectory	State_33	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-trajectory	State_34	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-trajectory	State_35	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-trajectory	State_36	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-trajectory	State_37	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-trajectory	State_38	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-trajectory	State_39	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-trajectory	State_40	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-trajectory	StoredOptimizerMoments	state	active in this context	Authenticated Model11 LL2 source optimizer moments and native training clock.
+q4-trajectory	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q4-trajectory	TeacherChart	exogenous	active in this context	Coefficients and structural law of the experiment's supervised teacher.
+q4-trajectory	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q4-trajectory	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q4-trajectory	TrainingPoolSeed	exogenous	active in this context	Original source training stream generator identity.
+q4-trajectory	TrajectoryHorizon	exogenous	active in this context	Fixed eight actual ordered updates from clock 32 to 40.
+q4-trajectory	TrajectoryNormGuard	guard	active in this context	Verify per-tensor own-shadow matching, scalar/zero cases and actual rounded displacement. Pair-specific constraints verified against native captures.
+q4-trajectory	TrajectoryStreamGuard	guard	active in this context	Chronological common minibatch identity and no panel reuse; neither an extra unit nor a treatment adjustment.
+q4-trajectory	UpdateDirectionRule	assigned	active in this context	Native AdamW or own-state per-tensor norm-matched first moment; Q3/Q12 native fixed.
+q4-trajectory	UpdatedOptimizerMoments_33	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-trajectory	UpdatedOptimizerMoments_34	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-trajectory	UpdatedOptimizerMoments_35	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-trajectory	UpdatedOptimizerMoments_36	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-trajectory	UpdatedOptimizerMoments_37	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-trajectory	UpdatedOptimizerMoments_38	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-trajectory	UpdatedOptimizerMoments_39	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-trajectory	UpdatedOptimizerMoments_40	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-trajectory	Width	exogenous	active in this context	Hidden-vector feature dimension.
+q3-step-template	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q3-step-template	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q3-step-template	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q3-step-template	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q3-step-template	AdaptiveUpdateNorm	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q3-step-template	AppliedAdaptiveUpdate	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q3-step-template	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q3-step-template	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-step-template	AttentionContraction1	mechanism	active in this context	Weighted contraction of projected value vectors.
+q3-step-template	AttentionContraction2	mechanism	active in this context	Weighted contraction of projected value vectors.
+q3-step-template	AttentionContraction3	mechanism	LayerCount >= 3; otherwise typed Inactive	Weighted contraction of projected value vectors.
+q3-step-template	AttentionContraction4	mechanism	LayerCount >= 4; otherwise typed Inactive	Weighted contraction of projected value vectors.
+q3-step-template	AttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q3-step-template	AttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q3-step-template	AttentionProbability3	mechanism	LayerCount >= 3; otherwise typed Inactive	Head-wise normalized attention scores on actual training support.
+q3-step-template	AttentionProbability4	mechanism	LayerCount >= 4; otherwise typed Inactive	Head-wise normalized attention scores on actual training support.
+q3-step-template	BackwardGradient1	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-step-template	BackwardGradient2	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-step-template	BackwardGradient3	mechanism	LayerCount >= 3; otherwise typed Inactive	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-step-template	BackwardGradient4	mechanism	LayerCount >= 4; otherwise typed Inactive	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-step-template	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q3-step-template	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q3-step-template	EmbeddingGradient	mechanism	active in this context	Backward gradient of input embedding/positional parameters.
+q3-step-template	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-step-template	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q3-step-template	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q3-step-template	FinalHiddenGradient	mechanism	active in this context	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q3-step-template	ForwardTape1	mechanism	active in this context	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-step-template	ForwardTape2	mechanism	active in this context	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-step-template	ForwardTape3	mechanism	LayerCount >= 3; otherwise typed Inactive	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-step-template	ForwardTape4	mechanism	LayerCount >= 4; otherwise typed Inactive	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-step-template	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q3-step-template	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q3-step-template	LayerCount	assigned	active in this context	Number of actual transformer blocks, controls instantiation of parameter tensors and active layer paths.
+q3-step-template	LayerInput1	state	active in this context	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q3-step-template	LayerInput2	state	active in this context	Previous active block output enters this block.
+q3-step-template	LayerInput3	state	LayerCount >= 3; otherwise typed Inactive	Previous active block output enters this block.
+q3-step-template	LayerInput4	state	LayerCount >= 4; otherwise typed Inactive	Previous active block output enters this block.
+q3-step-template	LayerOutput1	state	active in this context	Attention residual and pointwise feedforward output.
+q3-step-template	LayerOutput2	state	active in this context	Attention residual and pointwise feedforward output.
+q3-step-template	LayerOutput3	state	LayerCount >= 3; otherwise typed Inactive	Attention residual and pointwise feedforward output.
+q3-step-template	LayerOutput4	state	LayerCount >= 4; otherwise typed Inactive	Attention residual and pointwise feedforward output.
+q3-step-template	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q3-step-template	LossObjective	exogenous	active in this context	Registered mean squared loss.
+q3-step-template	NativeAdaptiveVector	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q3-step-template	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q3-step-template	NormalizedPrefixColorClass	mechanism	prefix-only diagnostic	Finite architecture-imposed upper bound on distinguishable payloads using normalized predecessor-color histograms, NOT learned attention or sufficient finite-width representation.
+q3-step-template	OrderedBatch	exogenous	active in this context	One actual next ordered base minibatch at this state; stream assignment shared by matched arms.
+q3-step-template	OutputLossGradient	mechanism	active in this context	Analytical gradient with respect to the current presented outputs.
+q3-step-template	ParameterGradient	mechanism	active in this context	Aggregate native analytical gradient over real presented views and active tensors.
+q3-step-template	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q3-step-template	PrefixAnchorPolicy	exogenous	active in this context	No anchor in measured depth calibration. Future visible/withheld/proportional anchors are possible specification values, not observed effects or currently admitted actions.
+q3-step-template	ReadoutGradient	mechanism	active in this context	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q3-step-template	SelectedFinalTrainingState	state	active in this context	Actual active last-block output; no reading inactive states.
+q3-step-template	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q3-step-template	State_next	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q3-step-template	State_t	state	active in this context	One actual pre-update parameter/moment/cursor state supplied by the fold, not simultaneously the entire trajectory.
+q3-step-template	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q3-step-template	TeacherChart	exogenous	active in this context	Coefficients and structural law of the experiment's supervised teacher.
+q3-step-template	TerminalReadoutAccess	exogenous	active in this context	Every terminal query can access all eight payload keys and terminal is never a key; equal across the depth arms.
+q3-step-template	TrainingInputs	mechanism	active in this context	Actual current batch input signs.
+q3-step-template	TrainingLabels	mechanism	active in this context	Actual teacher targets calculated independently for every presented input view.
+q3-step-template	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q3-step-template	TrainingMask1	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q3-step-template	TrainingMask2	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q3-step-template	TrainingMask3	mechanism	LayerCount >= 3; otherwise typed Inactive	Allowed current-layer training query/key pairs.
+q3-step-template	TrainingMask4	mechanism	LayerCount >= 4; otherwise typed Inactive	Allowed current-layer training query/key pairs.
+q3-step-template	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q3-step-template	TrainingPrediction	mechanism	active in this context	Current outputs from the real forward on presented inputs.
+q3-step-template	UpdateDirectionRule	exogenous	active in this context	Native AdamW or own-state per-tensor norm-matched first moment; Q3/Q12 native fixed.
+q3-step-template	UpdatedOptimizerMoments	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q3-step-template	Width	exogenous	active in this context	Hidden-vector feature dimension.
+q12-step-template	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q12-step-template	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q12-step-template	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q12-step-template	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q12-step-template	AdaptiveUpdateNorm	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q12-step-template	AppliedAdaptiveUpdate	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q12-step-template	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q12-step-template	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-step-template	AttentionContraction1	mechanism	active in this context	Weighted contraction of projected value vectors.
+q12-step-template	AttentionContraction2	mechanism	active in this context	Weighted contraction of projected value vectors.
+q12-step-template	AttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q12-step-template	AttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q12-step-template	BackwardGradient1	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-step-template	BackwardGradient2	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-step-template	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q12-step-template	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q12-step-template	EmbeddingGradient	mechanism	active in this context	Backward gradient of input embedding/positional parameters.
+q12-step-template	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-step-template	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q12-step-template	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q12-step-template	FinalHiddenGradient	mechanism	active in this context	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q12-step-template	ForwardTape1	mechanism	active in this context	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-step-template	ForwardTape2	mechanism	active in this context	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-step-template	GroupAction	exogenous	active in this context	C8 cyclic translations on ring.
+q12-step-template	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q12-step-template	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q12-step-template	LayerCount	exogenous	active in this context	Number of actual transformer blocks, controls instantiation of parameter tensors and active layer paths.
+q12-step-template	LayerInput1	state	active in this context	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q12-step-template	LayerInput2	state	active in this context	Previous active block output enters this block.
+q12-step-template	LayerOutput1	state	active in this context	Attention residual and pointwise feedforward output.
+q12-step-template	LayerOutput2	state	active in this context	Attention residual and pointwise feedforward output.
+q12-step-template	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q12-step-template	LossObjective	mechanism	active in this context	Two-view supervised objective plus weighted target-informed projected residual.
+q12-step-template	NativeAdaptiveVector	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q12-step-template	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q12-step-template	OrderedBatch	exogenous	active in this context	One actual next ordered base minibatch at this state; stream assignment shared by matched arms.
+q12-step-template	OutputLossGradient	mechanism	active in this context	Analytical gradient with respect to the current presented outputs.
+q12-step-template	PairedRotationSeed	exogenous	active in this context	Registered nonidentity minibatch rotation stream.
+q12-step-template	PairedTrainingRotation	mechanism	active in this context	Actual nonidentity cyclic transformation for the current batch.
+q12-step-template	ParameterGradient	mechanism	active in this context	Aggregate native analytical gradient over real presented views and active tensors.
+q12-step-template	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q12-step-template	ReadoutGradient	mechanism	active in this context	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q12-step-template	SelectedFinalTrainingState	state	active in this context	Actual active last-block output; no reading inactive states.
+q12-step-template	SelectivePenaltyLambda	assigned	active in this context	Weight 0/.5 of target-orthogonal output penalty.
+q12-step-template	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q12-step-template	State_next	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q12-step-template	State_t	state	active in this context	One actual pre-update parameter/moment/cursor state supplied by the fold, not simultaneously the entire trajectory.
+q12-step-template	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-step-template	TeacherChart	exogenous	active in this context	Coefficients and structural law of the experiment's supervised teacher.
+q12-step-template	TrainingInputs	mechanism	active in this context	The two real views in each base pair.
+q12-step-template	TrainingLabels	mechanism	active in this context	Actual teacher targets calculated independently for every presented input view.
+q12-step-template	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q12-step-template	TrainingMask1	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q12-step-template	TrainingMask2	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q12-step-template	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q12-step-template	TrainingPairResidual	mechanism	active in this context	Aligned pair difference d_f minus fitted minibatch alpha*d_y, with zero-denominator guard. Its Jacobian output direction is target-orthogonal; parameter-space coupling remains unmeasured.
+q12-step-template	TrainingPrediction	mechanism	active in this context	Current outputs from the real forward on presented inputs.
+q12-step-template	UpdateDirectionRule	exogenous	active in this context	Native AdamW or own-state per-tensor norm-matched first moment; Q3/Q12 native fixed.
+q12-step-template	UpdatedOptimizerMoments	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q12-step-template	Width	exogenous	active in this context	Hidden-vector feature dimension.

@@ -1,0 +1,13 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary")
+
+rust_binary(
+    name = "common_compiler",
+    srcs = ["common.rs"],
+    edition = "2024",
+)
+
+rust_binary(
+    name = "sign_evidence",
+    srcs = ["sign_evidence.rs"],
+    edition = "2024",
+)

@@ -1,0 +1,766 @@
+{
+  "status": "proposed-contextual-global-amendment-not-admitted",
+  "reference": "Model11 native stencil",
+  "explanation": "Concrete expansion of GRAPH_DELTA.md, not the compiled or deployed global SCM. The contexts are semantics for typed inactive nodes and selected layers, not a numerical mechanism.",
+  "base": {
+    "vertices": 181,
+    "arrows": 427
+  },
+  "candidate": {
+    "vertices": 220,
+    "arrows": 563,
+    "directedAcyclic": true
+  },
+  "new_vertices": [
+    "SelectedFinalTrainingState",
+    "SelectedFinalEvalState",
+    "TerminalReadoutAccess",
+    "SwapSites3And6",
+    "InteriorOrderAmplitude",
+    "InvariantAmplitude",
+    "SiteLinearCoefficients",
+    "NonlinearPredictionPower",
+    "MaximumInteriorSwapResponse",
+    "TrainingLayerSupport3",
+    "TrainingMask3",
+    "LayerInput3",
+    "ForwardTape3",
+    "AttentionProbability3",
+    "AttentionContraction3",
+    "LayerOutput3",
+    "BackwardGradient3",
+    "EvaluationLayerSupport3",
+    "EvaluationMask3",
+    "EvalLayerInput3",
+    "EvalForwardTape3",
+    "EvalAttentionProbability3",
+    "EvalAttentionContraction3",
+    "EvalLayerOutput3",
+    "TrainingLayerSupport4",
+    "TrainingMask4",
+    "LayerInput4",
+    "ForwardTape4",
+    "AttentionProbability4",
+    "AttentionContraction4",
+    "LayerOutput4",
+    "BackwardGradient4",
+    "EvaluationLayerSupport4",
+    "EvaluationMask4",
+    "EvalLayerInput4",
+    "EvalForwardTape4",
+    "EvalAttentionProbability4",
+    "EvalAttentionContraction4",
+    "EvalLayerOutput4"
+  ],
+  "replaced_edges": [
+    [
+      "LayerOutput2",
+      "TrainingPrediction"
+    ],
+    [
+      "LayerOutput2",
+      "ReadoutGradient"
+    ],
+    [
+      "EvalLayerOutput2",
+      "Predictions"
+    ]
+  ],
+  "added_arrows": [
+    {
+      "from": "LayerCount",
+      "to": "TrainingLayerSupport3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "LayerCount",
+      "to": "EvaluationLayerSupport3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "LayerCount",
+      "to": "LayerInput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "LayerCount",
+      "to": "EvalLayerInput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMaskSchedule",
+      "to": "TrainingLayerSupport3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMaskSchedule",
+      "to": "EvaluationLayerSupport3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingLayerSupport3",
+      "to": "TrainingMask3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationLayerSupport3",
+      "to": "EvaluationMask3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "RingGeometry",
+      "to": "TrainingMask3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "RingGeometry",
+      "to": "EvaluationMask3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TerminalReadoutAccess",
+      "to": "TrainingMask3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TerminalReadoutAccess",
+      "to": "EvaluationMask3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "LayerOutput2",
+      "to": "LayerInput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvalLayerOutput2",
+      "to": "EvalLayerInput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "LayerInput3",
+      "to": "ForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "State_t",
+      "to": "ForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "NormPolicy",
+      "to": "ForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "ArchitectureRelation",
+      "to": "ForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask3",
+      "to": "ForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "ForwardTape3",
+      "to": "AttentionProbability3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask3",
+      "to": "AttentionProbability3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "ForwardTape3",
+      "to": "AttentionContraction3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "AttentionProbability3",
+      "to": "AttentionContraction3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "AttentionContraction3",
+      "to": "LayerOutput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "LayerInput3",
+      "to": "LayerOutput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "State_t",
+      "to": "LayerOutput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "NormPolicy",
+      "to": "LayerOutput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "ForwardTape3",
+      "to": "BackwardGradient3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask3",
+      "to": "BackwardGradient3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "OutputLossGradient",
+      "to": "BackwardGradient3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "BackwardGradient3",
+      "to": "BackwardGradient2",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "BackwardGradient3",
+      "to": "ParameterGradient",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvalLayerInput3",
+      "to": "EvalForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "FrozenNonBiasWeights",
+      "to": "EvalForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "NormPolicy",
+      "to": "EvalForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "ArchitectureRelation",
+      "to": "EvalForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask3",
+      "to": "EvalForwardTape3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvalForwardTape3",
+      "to": "EvalAttentionProbability3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask3",
+      "to": "EvalAttentionProbability3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvalForwardTape3",
+      "to": "EvalAttentionContraction3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvalAttentionProbability3",
+      "to": "EvalAttentionContraction3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvalAttentionContraction3",
+      "to": "EvalLayerOutput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvalLayerInput3",
+      "to": "EvalLayerOutput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "FrozenNonBiasWeights",
+      "to": "EvalLayerOutput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "NormPolicy",
+      "to": "EvalLayerOutput3",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask3",
+      "to": "TrainingAllowedPairCount",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask3",
+      "to": "TrainingAttentionPathMultiplicity",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask3",
+      "to": "TrainingReachableSites",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask3",
+      "to": "TrainingGradientSupport",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask3",
+      "to": "EvaluationAllowedPairCount",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask3",
+      "to": "EvaluationAttentionPathMultiplicity",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask3",
+      "to": "EvaluationReachableSites",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask3",
+      "to": "EvaluationEquivarianceConstraint",
+      "context": "NoPE; LayerCount≥3; otherwise typed inactive"
+    },
+    {
+      "from": "LayerCount",
+      "to": "TrainingLayerSupport4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "LayerCount",
+      "to": "EvaluationLayerSupport4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "LayerCount",
+      "to": "LayerInput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "LayerCount",
+      "to": "EvalLayerInput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMaskSchedule",
+      "to": "TrainingLayerSupport4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMaskSchedule",
+      "to": "EvaluationLayerSupport4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingLayerSupport4",
+      "to": "TrainingMask4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationLayerSupport4",
+      "to": "EvaluationMask4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "RingGeometry",
+      "to": "TrainingMask4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "RingGeometry",
+      "to": "EvaluationMask4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TerminalReadoutAccess",
+      "to": "TrainingMask4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TerminalReadoutAccess",
+      "to": "EvaluationMask4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "LayerOutput3",
+      "to": "LayerInput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvalLayerOutput3",
+      "to": "EvalLayerInput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "LayerInput4",
+      "to": "ForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "State_t",
+      "to": "ForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "NormPolicy",
+      "to": "ForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "ArchitectureRelation",
+      "to": "ForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask4",
+      "to": "ForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "ForwardTape4",
+      "to": "AttentionProbability4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask4",
+      "to": "AttentionProbability4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "ForwardTape4",
+      "to": "AttentionContraction4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "AttentionProbability4",
+      "to": "AttentionContraction4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "AttentionContraction4",
+      "to": "LayerOutput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "LayerInput4",
+      "to": "LayerOutput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "State_t",
+      "to": "LayerOutput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "NormPolicy",
+      "to": "LayerOutput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "ForwardTape4",
+      "to": "BackwardGradient4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask4",
+      "to": "BackwardGradient4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "OutputLossGradient",
+      "to": "BackwardGradient4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "BackwardGradient4",
+      "to": "BackwardGradient3",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "BackwardGradient4",
+      "to": "ParameterGradient",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvalLayerInput4",
+      "to": "EvalForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "FrozenNonBiasWeights",
+      "to": "EvalForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "NormPolicy",
+      "to": "EvalForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "ArchitectureRelation",
+      "to": "EvalForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask4",
+      "to": "EvalForwardTape4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvalForwardTape4",
+      "to": "EvalAttentionProbability4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask4",
+      "to": "EvalAttentionProbability4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvalForwardTape4",
+      "to": "EvalAttentionContraction4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvalAttentionProbability4",
+      "to": "EvalAttentionContraction4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvalAttentionContraction4",
+      "to": "EvalLayerOutput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvalLayerInput4",
+      "to": "EvalLayerOutput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "FrozenNonBiasWeights",
+      "to": "EvalLayerOutput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "NormPolicy",
+      "to": "EvalLayerOutput4",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask4",
+      "to": "TrainingAllowedPairCount",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask4",
+      "to": "TrainingAttentionPathMultiplicity",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask4",
+      "to": "TrainingReachableSites",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "TrainingMask4",
+      "to": "TrainingGradientSupport",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask4",
+      "to": "EvaluationAllowedPairCount",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask4",
+      "to": "EvaluationAttentionPathMultiplicity",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask4",
+      "to": "EvaluationReachableSites",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "EvaluationMask4",
+      "to": "EvaluationEquivarianceConstraint",
+      "context": "NoPE; LayerCount≥4; otherwise typed inactive"
+    },
+    {
+      "from": "LayerCount",
+      "to": "SelectedFinalTrainingState",
+      "context": "selected by LayerCount; original depth2 contexts exactly retained"
+    },
+    {
+      "from": "LayerOutput2",
+      "to": "SelectedFinalTrainingState",
+      "context": "selected by LayerCount; original depth2 contexts exactly retained"
+    },
+    {
+      "from": "LayerOutput3",
+      "to": "SelectedFinalTrainingState",
+      "context": "selected by LayerCount; original depth2 contexts exactly retained"
+    },
+    {
+      "from": "LayerOutput4",
+      "to": "SelectedFinalTrainingState",
+      "context": "selected by LayerCount; original depth2 contexts exactly retained"
+    },
+    {
+      "from": "SelectedFinalTrainingState",
+      "to": "TrainingPrediction",
+      "context": "selected final layer"
+    },
+    {
+      "from": "SelectedFinalTrainingState",
+      "to": "ReadoutGradient",
+      "context": "selected final layer"
+    },
+    {
+      "from": "LayerCount",
+      "to": "SelectedFinalEvalState",
+      "context": "selected by LayerCount; original depth2 contexts exactly retained"
+    },
+    {
+      "from": "EvalLayerOutput2",
+      "to": "SelectedFinalEvalState",
+      "context": "selected by LayerCount; original depth2 contexts exactly retained"
+    },
+    {
+      "from": "EvalLayerOutput3",
+      "to": "SelectedFinalEvalState",
+      "context": "selected by LayerCount; original depth2 contexts exactly retained"
+    },
+    {
+      "from": "EvalLayerOutput4",
+      "to": "SelectedFinalEvalState",
+      "context": "selected by LayerCount; original depth2 contexts exactly retained"
+    },
+    {
+      "from": "SelectedFinalEvalState",
+      "to": "Predictions",
+      "context": "selected final layer"
+    },
+    {
+      "from": "TerminalReadoutAccess",
+      "to": "TrainingMask1",
+      "context": "NoPE only; historical mask semantics unchanged"
+    },
+    {
+      "from": "TerminalReadoutAccess",
+      "to": "TrainingMask2",
+      "context": "NoPE only; historical mask semantics unchanged"
+    },
+    {
+      "from": "TerminalReadoutAccess",
+      "to": "EvaluationMask1",
+      "context": "NoPE only; historical mask semantics unchanged"
+    },
+    {
+      "from": "TerminalReadoutAccess",
+      "to": "EvaluationMask2",
+      "context": "NoPE only; historical mask semantics unchanged"
+    },
+    {
+      "from": "SwapSites3And6",
+      "to": "EvalLayerInput1",
+      "context": "controlled swap query"
+    },
+    {
+      "from": "SwapSites3And6",
+      "to": "EvalTarget",
+      "context": "controlled swap query"
+    },
+    {
+      "from": "SwapSites3And6",
+      "to": "MaximumInteriorSwapResponse",
+      "context": "controlled swap query"
+    },
+    {
+      "from": "Predictions",
+      "to": "InteriorOrderAmplitude",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "Predictions",
+      "to": "InvariantAmplitude",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "Predictions",
+      "to": "SiteLinearCoefficients",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "Predictions",
+      "to": "NonlinearPredictionPower",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "Predictions",
+      "to": "MaximumInteriorSwapResponse",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalTarget",
+      "to": "InteriorOrderAmplitude",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalTarget",
+      "to": "InvariantAmplitude",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalTarget",
+      "to": "SiteLinearCoefficients",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalTarget",
+      "to": "NonlinearPredictionPower",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalTarget",
+      "to": "MaximumInteriorSwapResponse",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalPanel",
+      "to": "InteriorOrderAmplitude",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalPanel",
+      "to": "InvariantAmplitude",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalPanel",
+      "to": "SiteLinearCoefficients",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalPanel",
+      "to": "NonlinearPredictionPower",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    },
+    {
+      "from": "EvalPanel",
+      "to": "MaximumInteriorSwapResponse",
+      "context": "NoPE summary; typed inactive in unmeasured contexts"
+    }
+  ]
+}

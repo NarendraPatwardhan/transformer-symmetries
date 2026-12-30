@@ -1,0 +1,12 @@
+context	assigned_contrast	endpoint	independent_matched_units	mean_difference	paired_sample_sd	signs	interpretation
+Q3 public-development depth	four layers minus two	MSE	1	-0.06447	not estimated from one block	one negative	Fixed exposure; depth also changes active parameters and MACs.
+Q3 public-development depth	four layers minus two	InteriorOrderAmplitude	1	0.11434	not estimated from one block	one positive	Both competence gates fail; no selective site sign/peak; no population ATE.
+Q12 protected-discovery selective	lambda .5 minus 0	OrthogonalOutputEnergy U	6	-0.02420106798065702	0.007380565582421728	6 negative	Total assigned training-policy response, not a structural edge coefficient.
+Q12 protected-discovery selective	lambda .5 minus 0	SymmetryTargetAlignment B	6	-0.04559946598917641	0.012414976996537324	6 negative	Useful target-aligned response deteriorated as nuisance fell.
+Q12 protected-discovery selective	lambda .5 minus 0	InvariantComponentError C	6	-0.0038686455559865337	0.007409985581224986	5 negative, 1 positive	Preservation guard met at this profile.
+Q12 protected-discovery selective	lambda .5 minus 0	CalibratedRisk Rt	6	0.010897248444946642	0.013240742509625808	5 positive, 1 negative	Risk preservation failed; heldout t fixed by distinct calibration.
+Q12 protected-discovery selective	lambda .5 minus 0	AlignedSquaredError	6	0.03900061848173966	0.014349755973299036	6 positive	Exact risk decomposition; not identified parameter-level mediation.
+Q4 source-conditional clock40	native minus norm-matched	novel OffCoeff	6 historical, 0 new	-0.00019644553873666518	0.0009412482385076399	3 negative, 3 positive	Heterogeneous signed direction response, no stable directional advantage or equivalence claim.
+Q4 source-conditional clock40	native minus norm-matched	novel MSE	6 historical, 0 new	-0.005201157739019709	0.004122636324722206	6 negative	Finite source conditional risk decrease with native update at this horizon.
+Q4 source-conditional clock40	native minus norm-matched	original MSE	6 historical, 0 new	-0.004216951775968296	0.007830741519164427	4 negative, 2 positive	Scope limited to original historical matched source blocks.
+Q4 source-conditional growth clock40 minus clock33	native minus norm-matched	novel MSE contrast growth	6 historical, 0 new	-0.005076578827746629	0.003588747407006102	6 negative	Accumulation in risk response, not stable directional coordinate advantage.
