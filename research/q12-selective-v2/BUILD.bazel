@@ -1,0 +1,13 @@
+load("@rules_rust//rust:defs.bzl", "rust_binary", "rust_test")
+
+rust_binary(
+    name = "reproduce",
+    srcs = ["reproduce.rs"],
+    edition = "2024",
+    deps = ["//trainer:trainer"],
+)
+
+rust_test(
+    name = "reproduce_test",
+    crate = ":reproduce",
+)
