@@ -24,3 +24,11 @@ rust_binary(
     deps = [":trainer", "//oracle:oracle"],
     visibility = ["//visibility:public"],
 )
+
+rust_binary(
+    name = "nope_interior",
+    srcs = ["tools/nope_interior.rs"],
+    edition = "2024",
+    deps = [":trainer", "@crates//:sha2"],
+    visibility = ["//visibility:public"],
+)

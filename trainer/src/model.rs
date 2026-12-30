@@ -103,12 +103,16 @@ impl Config {
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum AttentionSupport {
     Global,
+    /// Eight exchangeable payload sites plus a separately typed terminal query.
+    /// The terminal is never a key; every terminal has identical payload coverage.
+    TerminalNope { causal: bool },
     CircularWindow { radius: usize },
 }
 impl AttentionSupport {
     pub fn allows(self, n: usize, query: usize, key: usize) -> bool {
         match self {
             Self::Global => true,
+            Self::TerminalNope { causal } => key < n - 1 && (query == n - 1 || !causal || key <= query),
             Self::CircularWindow { radius } => {
                 let lag = (key + n - query) % n;
                 lag.min(n - lag) <= radius
@@ -118,6 +122,7 @@ impl AttentionSupport {
     pub fn validate(self, n: usize) -> Result<(), &'static str> {
         match self {
             Self::Global => Ok(()),
+            Self::TerminalNope { .. } if n == 9 => Ok(()),
             Self::CircularWindow { radius } if radius > 0 && radius < n / 2 => Ok(()),
             _ => Err("unsupported circular radius"),
         }
@@ -125,6 +130,7 @@ impl AttentionSupport {
     pub fn pairs(self, n: usize) -> usize {
         match self {
             Self::Global => n * n,
+            Self::TerminalNope { .. } => (0..n).flat_map(|i| (0..n).map(move |j| self.allows(n,i,j) as usize)).sum(),
             Self::CircularWindow { radius } => n * (2 * radius + 1),
         }
     }
@@ -540,6 +546,18 @@ impl Model {
             return Err("nonfinite loss/gradient");
         }
         Ok((loss, gradient))
+    }
+    /// Scalar terminal supervision. Payload activations receive gradients through
+    /// attention, never from fictitious auxiliary next-token labels.
+    pub fn terminal_gradient(&self, input: &[f32], target: f32) -> Result<(f32, Vec<f32>), &'static str> {
+        let tape = self.forward(input)?;
+        let terminal = self.config.sequence - 1;
+        let residual = tape.output[terminal] - target;
+        let mut output_gradient = vec![0.0; self.config.sequence];
+        output_gradient[terminal] = 2.0 * residual;
+        let gradient = self.backward(input, &tape, &output_gradient);
+        if !residual.is_finite() || gradient.iter().any(|x| !x.is_finite()) { return Err("nonfinite terminal gradient"); }
+        Ok((residual * residual, gradient))
     }
     fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
         Ok(self.forward_inner(input, None, None, None, None)?.0)
