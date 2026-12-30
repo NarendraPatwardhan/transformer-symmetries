@@ -1,0 +1,13 @@
+load("@rules_lean//lean:lean.bzl", "lean_test")
+
+# Entry elaborates the theorem imports and fail-closed axiom audit.
+lean_test(
+    name = "certificate",
+    srcs = [
+        "Model11Finite.lean",
+        "Model11Algebra.lean",
+        "Model11Mask.lean",
+        "Model11Audit.lean",
+    ],
+    entry = "Model11Audit.lean",
+)
