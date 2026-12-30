@@ -61,3 +61,48 @@ A branch finding is integrated only after:
 5. The common graph revision is versioned and checked; query-local compilations preserve their assumptions, guards and evidence scope. The previous graph and branch histories stay immutable.
 
 Git branches are permanent experimental histories. This journal and the reviewed common causal model are their scientific integration, not an automatic union of graph edges or a vote over hypotheses.
+
+### Entry 13 — learning mechanisms, 31 December 2026
+
+Two actual controlled studies completed and passed independent scientific and public-release review. The common Model 11 historical graph is unchanged; the following is evidence-led refinement of its mechanisms rather than a new set of disconnected inquiries.
+
+#### 13a. Orthogonality in output risk does not guarantee independent learning (Q1–Q2)
+
+[Selective symmetry regularization: protocol, observed results, reproducible code and Lean algebra](https://github.com/NarendraPatwardhan/transformer-symmetries/blob/69048dac78627710238e7282048960974bddbc12/research/q12-selective-v2/OBSERVED.md).
+
+Both arms receive identical ordered two-view training input and supervision. The extra training penalty, assigned λ=0 versus λ=.5, acts on the prediction-difference residual orthogonal to the target-difference direction. Each of six fresh independent matched blocks trains two networks. Calibration selects a frozen output retention fraction before assessment on a separate panel.
+
+For finite full cyclic orbits the exact held-out risk is $R(t)=C+P(1-t\alpha)^2+t^2 U$, where $\alpha=B/P$, $U=A-B^2/P$, C is invariant error, A is learned breaking power, B its inner product with target breaking, and P is nonzero target broken-symmetry power. P=0 has a separate guarded identity. The algebra and finite C8 pair relation have been checked in Lean; the learned quantities remain empirical.
+
+| Quantity (six block means) | Sham | Selective | Paired Δ |
+|---|---:|---:|---:|
+| Orthogonal breaking energy U | .04712 | .02292 | −.02420 |
+| Useful target alignment B | .17075 | .12515 | −.04560 |
+| Useful amplitude α | .66729 | .48854 | −.17875 |
+| Aligned squared error | .02961 | .06862 | +.03900 |
+| Invariant error C | .09301 | .08915 | −.00387 |
+| Calibrated assessment MSE | .16978 | .18068 | +.01090 |
+
+U fell in all six blocks (paired SD .00738) and B fell in all six (paired SD .01241); calibrated risk increased in five of six. The U primary gate passed, the B preservation and risk gates failed, and C was preserved. Hard output projection still harmed both arms in all blocks.
+
+**Causal statement.** ⟨G, two-view C8 task and fixed two-layer architecture⟩: do(λ=.5) versus do(λ=0) reduces nuisance breaking but also target-aligned learning and worsens calibrated assessment risk. These are matched total training-policy effects at the tested configuration, not identified path-specific effects. Output-space orthogonality does not imply parameter-space orthogonality: two output gradients u and v with uᵀv=0 can yield (Jᵀu)ᵀ(Jᵀv)=uᵀJJᵀv≠0, where J is the network's parameter-to-output Jacobian. Adaptive moment normalization may further alter coupling. This is a candidate learning mechanism, not a measured mediator. The next intervention jointly assigns target breaking power, depth, and the same two objective policies with early fixed-clock gradient/update diagnostics and separate calibration-to-assessment predictions. Distinguish shared-capacity competition from persistent parameter-gradient coupling rather than tune λ.
+
+#### 13b. Architectural order sensitivity is not reliable learned addressing (Q3)
+
+[Depth intervention: exact prospective plan, observed calibration and finite Lean color witness](https://github.com/NarendraPatwardhan/transformer-symmetries/blob/08c67f592f4bb2a1ba8ad4ee1c5c077100666ed1/research/q3-nope-depth-calibration/OBSERVED.md).
+
+Assign two versus four layers of an inclusive causal-prefix NoPE Transformer. Keep width 16, two heads, signed interior-order target, equal-access terminal readout, task and training exposure fixed. Four layers necessarily increase parameters (4,304 to 8,528) and leading training forward MACs (164.3M to 326.8M); this is a fixed-exposure total depth contrast, not an iso-compute one.
+
+In one fresh matched public-development calibration block, risk falls .45248→.38802 and recovered interior-order amplitude rises .10022→.21456. Neither passes the .40 competence threshold; the incremental .11434 increase also misses the .15 predeclared threshold. The four-layer per-site additive coefficients [.235,.095,.118,.200,.274,.333,.376,.409] strengthen broad later-site recency rather than the negative site-3 coefficient and positive site-6 peak required by the teacher. Nonlinear power decreases .00957→.00467.
+
+A separate Lean finite witness on all 256 sign payloads shows that normalized predecessor-color refinement distinguishes nine terminal classes at its first step but all 256 at its second. This exact finite combinatorial fact (using native_decide, with its compiler trust assumptions) removes a coarse color-collapse obstruction; it neither proves finite-width trained representation nor turns 256 payloads into independent training units.
+
+**Causal statement.** ⟨G, ordered-prefix NoPE and fixed exposure⟩: do(LayerCount=4) versus do(LayerCount=2) improves the single matched calibration without demonstrating selective interior addressing. The global model must distinguish structural reachability and context-dependent distinguishability from the learned position response. Next assign depth crossed with an explicit anchor-cardinality manipulation, with the same payload and terminal access, rather than repeatedly increasing depth.
+
+#### Reconciliation
+
+Both findings require the same distinction between what information is permitted by a structural architecture, how the objective and state-update mechanism turn that information into a learned function, and what the frozen measurement reveals. Model 11's context remains a valid special case. The next common revision will encode generalized site geometry, active layer indices and selected final states, paired input/target transformation and loss gradients, and distinct group-projection assessment/calibration. A time-indexed optimizer update belongs to the same structural state recurrence. Evidence and operational guards are not physical causal effects. No arbitrary node or edge probability is assigned; paired empirical uncertainty and competing structural explanations remain scoped to observed regimes.
+
+These outcomes are informative constraints, but do not settle the original Q1 iso-resource statistical efficiency, Q2 optimum soft-breaking, or Q3 mechanism questions. They motivate coherent new interventions. Q5 comparative research-policy efficiency is untested.
+
+Actual end-to-end campaign wall time was 246.97 s for Q3 and 292.58 s for Q1–Q2. The physical campaigns overlapped; the acquisition and durable evidence overhead still exceeds the target. No synthetic timing or replay is counted as a scientific result.
