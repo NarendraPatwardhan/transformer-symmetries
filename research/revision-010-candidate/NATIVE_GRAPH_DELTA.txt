@@ -1,0 +1,89 @@
+Base public research/revision-009-candidate/graph-model9-native-stencil.admg
+Base SHA256 b58fa095941300faeffa89a3a355d16211ae2f3e48088d7dfd44059de63b28c1
+
++ vertex ActiveBiasMeanShiftAtClock
++ vertex BiasCompletionPolicy
++ vertex CompletionOverlayWitness
++ vertex CompletionReplayWitness
++ vertex CompletionScopeWitness
++ vertex DormantLagSet
++ vertex EffectiveRelativeBiasAtEval1
++ vertex EffectiveRelativeBiasAtEval2
++ vertex FrozenCheckpointClock
++ vertex HistoricalModel9RecordBinding
++ vertex PanelReuseLineageWitness
++ vertex PanelReusePolicy
++ vertex PriorDerivedReceiptReference
++ vertex RawToEffectiveRelativeBiasScale
+- arrow InitialRelativeBias BiasDriftDiagnostic
+- arrow StoredRelativeBias BiasDriftDiagnostic
+- arrow StoredRelativeBias EvalForwardTape1
+- arrow StoredRelativeBias EvalForwardTape2
+- arrow TrainingBiasPartition BiasDriftDiagnostic
++ arrow ActiveBiasMeanShiftAtClock BiasDriftDiagnostic
++ arrow ActiveBiasMeanShiftAtClock CompletionOverlayWitness
++ arrow ActiveBiasMeanShiftAtClock EffectiveRelativeBiasAtEval1
++ arrow ActiveBiasMeanShiftAtClock EffectiveRelativeBiasAtEval2
++ arrow AlongCoeff CompletionReplayWitness
++ arrow ArchitectureRelation RawToEffectiveRelativeBiasScale
++ arrow BiasCompletionPolicy CompletionOverlayWitness
++ arrow BiasCompletionPolicy CompletionReplayWitness
++ arrow BiasCompletionPolicy CompletionScopeWitness
++ arrow BiasCompletionPolicy DerivedRecordBinding
++ arrow BiasCompletionPolicy EffectiveRelativeBiasAtEval1
++ arrow BiasCompletionPolicy EffectiveRelativeBiasAtEval2
++ arrow CheckpointBinding HistoricalModel9RecordBinding
++ arrow CompletionOverlayWitness DerivedCaptureStatus
++ arrow CompletionOverlayWitness DerivedRecordBinding
++ arrow CompletionReplayWitness DerivedCaptureStatus
++ arrow CompletionScopeWitness DerivedCaptureStatus
++ arrow DirectionalSelectivity CompletionReplayWitness
++ arrow DormantLagSet CompletionOverlayWitness
++ arrow DormantLagSet CompletionScopeWitness
++ arrow DormantLagSet EffectiveRelativeBiasAtEval1
++ arrow DormantLagSet EffectiveRelativeBiasAtEval2
++ arrow EffectiveRelativeBiasAtEval1 CompletionOverlayWitness
++ arrow EffectiveRelativeBiasAtEval1 EvalForwardTape1
++ arrow EffectiveRelativeBiasAtEval2 CompletionOverlayWitness
++ arrow EffectiveRelativeBiasAtEval2 EvalForwardTape2
++ arrow EvalPanel HistoricalModel9RecordBinding
++ arrow EvalPanel PanelReuseLineageWitness
++ arrow EvaluationMaskSchedule CompletionReplayWitness
++ arrow EvaluationMaskSchedule CompletionScopeWitness
++ arrow FiniteTargetPower CompletionReplayWitness
++ arrow FrozenCheckpointClock CheckpointBinding
++ arrow FrozenCheckpointClock CompletionReplayWitness
++ arrow FrozenCheckpointClock HistoricalModel9RecordBinding
++ arrow FrozenCheckpointClock LearnedState
++ arrow Gram CompletionReplayWitness
++ arrow HistoricalModel9RecordBinding CompletionReplayWitness
++ arrow HistoricalModel9RecordBinding DerivedRecordBinding
++ arrow HistoricalModel9RecordBinding PanelReuseLineageWitness
++ arrow InitialRelativeBias ActiveBiasMeanShiftAtClock
++ arrow InitialRelativeBias EffectiveRelativeBiasAtEval1
++ arrow InitialRelativeBias EffectiveRelativeBiasAtEval2
++ arrow OffCoeff CompletionReplayWitness
++ arrow PanelReuseLineageWitness CompletionScopeWitness
++ arrow PanelReuseLineageWitness DerivedCaptureStatus
++ arrow PanelReuseLineageWitness DerivedRecordBinding
++ arrow PanelReusePolicy PanelReuseLineageWitness
++ arrow PredictionPower CompletionReplayWitness
++ arrow Predictions CompletionReplayWitness
++ arrow PriorDerivedReceiptReference HistoricalModel9RecordBinding
++ arrow RawInner CompletionReplayWitness
++ arrow RawToEffectiveRelativeBiasScale ActiveBiasMeanShiftAtClock
++ arrow RawToEffectiveRelativeBiasScale CompletionScopeWitness
++ arrow RawToEffectiveRelativeBiasScale EffectiveRelativeBiasAtEval1
++ arrow RawToEffectiveRelativeBiasScale EffectiveRelativeBiasAtEval2
++ arrow RingGeometry RawToEffectiveRelativeBiasScale
++ arrow SourceEvidenceBinding HistoricalModel9RecordBinding
++ arrow StoredRelativeBias ActiveBiasMeanShiftAtClock
++ arrow StoredRelativeBias CompletionOverlayWitness
++ arrow StoredRelativeBias EffectiveRelativeBiasAtEval1
++ arrow StoredRelativeBias EffectiveRelativeBiasAtEval2
++ arrow TemplateError CompletionReplayWitness
++ arrow TemplateResidual CompletionReplayWitness
++ arrow TrainingBiasPartition ActiveBiasMeanShiftAtClock
++ arrow TrainingBiasPartition DormantLagSet
++ arrow TrainingMaskSchedule CompletionScopeWitness
++ arrow Y CompletionReplayWitness
