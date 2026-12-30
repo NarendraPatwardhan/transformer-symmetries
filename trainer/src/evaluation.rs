@@ -1388,3 +1388,269 @@ pub fn anchored_completion_panel_checked(
         witness: witness.ok_or("missing actual anchored witness")?,
     })
 }
+
+/// Dedicated Model11 same-state support product witness. The aggregate
+/// hash deliberately retains Model9's canonical order/domain for endpoint
+/// replay, while per-layer hashes distinguish GL/LG and record no denied
+/// slot digest on an open layer. Exactly one forward supplies each row.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub struct LayerSupportForwardWitness {
+    pub operator: crate::model::LayerSupport,
+    pub prediction_digest: [u8; 32],
+    pub denied_slots_checked: [u64; 2],
+    pub denied_slots_digest: [Option<[u8; 32]>; 2],
+    pub aggregate_denied_digest: Option<[u8; 32]>,
+}
+impl LayerSupportForwardWitness {
+    pub fn legacy(self) -> Option<FrozenSupportForwardWitness> {
+        self.operator
+            .legacy()
+            .map(|operator| FrozenSupportForwardWitness {
+                operator,
+                prediction_digest: self.prediction_digest,
+                denied_slots_checked: self.denied_slots_checked.iter().sum(),
+                denied_slots_digest: self.aggregate_denied_digest,
+            })
+    }
+    pub fn validate(
+        self,
+        config: &crate::model::Config,
+        examples: usize,
+    ) -> Result<(), &'static str> {
+        self.operator.validate(config)?;
+        if self.prediction_digest == [0; 32] || examples == 0 || examples > 512 {
+            return Err("invalid actual layer support prediction witness");
+        }
+        let mut total = 0;
+        for layer in 0..2 {
+            let count = (config.sequence * config.sequence
+                - self.operator.schedule().layer(layer).pairs(config.sequence))
+                * config.heads
+                * examples;
+            let expected = if count == 0 {
+                None
+            } else {
+                Some(zero_digest(
+                    layer_denied_header(config, examples, self.operator, Some(layer))?,
+                    count as u64,
+                ))
+            };
+            if self.denied_slots_checked[layer] != count as u64
+                || self.denied_slots_digest[layer] != expected
+            {
+                return Err("layer denied +0 witness mismatch");
+            }
+            total += count;
+        }
+        let expected = if total == 0 {
+            None
+        } else {
+            Some(zero_digest(
+                layer_denied_header(config, examples, self.operator, None)?,
+                total as u64,
+            ))
+        };
+        if self.aggregate_denied_digest != expected {
+            return Err("aggregate layer denied +0 witness mismatch");
+        }
+        if let Some(old) = self.legacy() {
+            old.validate(config, examples)?;
+        }
+        Ok(())
+    }
+}
+fn zero_digest(mut hash: sha2::Sha256, count: u64) -> [u8; 32] {
+    use sha2::Digest;
+    let zero = [0; 4096];
+    let mut bytes = 4 * count;
+    while bytes > 0 {
+        let take = bytes.min(zero.len() as u64) as usize;
+        hash.update(&zero[..take]);
+        bytes -= take as u64;
+    }
+    hash.finalize().into()
+}
+fn layer_denied_header(
+    config: &crate::model::Config,
+    examples: usize,
+    operator: crate::model::LayerSupport,
+    layer: Option<usize>,
+) -> Result<sha2::Sha256, &'static str> {
+    use sha2::{Digest, Sha256};
+    let mut hash = Sha256::new();
+    if let Some(layer) = layer {
+        hash.update(b"transformer-symmetry:layer-denied-slots:v1\0");
+        hash.update((layer as u64).to_le_bytes());
+    } else {
+        hash.update(b"transformer-symmetry:frozen-denied-slots:v1\0");
+    }
+    hash.update(operator.schedule().mask_identity(config)?);
+    for value in [examples, config.layers, config.heads, config.sequence] {
+        hash.update((value as u64).to_le_bytes());
+    }
+    Ok(hash)
+}
+#[derive(Clone, Debug)]
+pub struct CheckedLayerSupportPanel {
+    pub measurements: MixedPanel,
+    pub witness: LayerSupportForwardWitness,
+}
+/// Frozen native or closed borrowed completion field. No arbitrary
+/// model replacement, training schedule or panel generation is permitted.
+pub fn layer_support_panel_checked(
+    model: &Model,
+    target: crate::data::Target,
+    panel: &[Content],
+    partition: Partition,
+    operator: crate::model::LayerSupport,
+    anchor: Option<&crate::model::AnchoredDormantBias<'_>>,
+) -> Result<CheckedLayerSupportPanel, &'static str> {
+    use crate::{
+        data::Target,
+        model::{AttentionSupport, FrozenSupport},
+    };
+    use sha2::{Digest, Sha256};
+    if partition != Partition::Development || panel.is_empty() || panel.len() > 512 {
+        return Err("layer support requires exact Development O/N panel");
+    }
+    let profile = match target {
+        Target::MixedForwardReverse => symmetry_oracle::MixedTargetProfile::Original,
+        Target::MixedForwardReverseNovel => symmetry_oracle::MixedTargetProfile::Novel,
+        _ => return Err("layer support target scope"),
+    };
+    operator.validate(model.config())?;
+    FrozenSupport::from_schedule(model.attention_schedule())?.validate(model.config())?;
+    crate::optimizer::validate_training_schedule(
+        model.config(),
+        model.attention_schedule(),
+        target,
+    )?;
+    if anchor.is_some_and(|a| !std::ptr::eq(a.source(), model)) {
+        return Err("foreign borrowed layer anchor");
+    }
+    let cfg = model.config();
+    let n = cfg.sequence;
+    let mut keys = BTreeSet::new();
+    let mut tokens = Vec::new();
+    let mut predictions = Vec::new();
+    let mut forward_sums = vec![0.0; cfg.layers * cfg.heads];
+    let mut reverse_sums = forward_sums.clone();
+    let mut prediction_hash = Sha256::new();
+    prediction_hash.update(b"transformer-symmetry:frozen-pointwise-predictions:v1\0");
+    prediction_hash.update(operator.schedule().mask_identity(cfg)?);
+    for value in [panel.len(), n] {
+        prediction_hash.update((value as u64).to_le_bytes());
+    }
+    let mut denied: [Option<Sha256>; 2] = [None, None];
+    for (layer, hash) in denied.iter_mut().enumerate() {
+        if operator.schedule().layer(layer) != AttentionSupport::Global {
+            *hash = Some(layer_denied_header(
+                cfg,
+                panel.len(),
+                operator,
+                Some(layer),
+            )?);
+        }
+    }
+    let mut aggregate = if denied.iter().any(Option::is_some) {
+        Some(layer_denied_header(cfg, panel.len(), operator, None)?)
+    } else {
+        None
+    };
+    let mut counts = [0u64; 2];
+    for row in panel {
+        if row.len() != n || !row.belongs_to(partition) || !keys.insert(row.orbit_key()) {
+            return Err("invalid layer panel orbit");
+        }
+        tokens.push(
+            row.codes()
+                .iter()
+                .map(|code| code.map(|v| (2.0 * v as f64 - 15.0) / 85.0_f64.sqrt()))
+                .collect::<Vec<_>>(),
+        );
+        let (prediction, trace) = if let Some(anchor) = anchor {
+            anchor.predict_layer_support(&row.values(), operator)?
+        } else {
+            model.predict_with_layer_support(&row.values(), operator)?
+        };
+        if prediction.len() != n || prediction.iter().any(|v| !v.is_finite()) {
+            return Err("invalid actual layer predictions");
+        }
+        for code in row.codes() {
+            prediction_hash.update(code);
+        }
+        for value in &prediction {
+            prediction_hash.update(value.to_bits().to_le_bytes());
+        }
+        // directional trace validates actual probability shape, finite
+        // normalized rows. Denied word verification uses actual bit words.
+        let (forward, reverse) = directional_two_way_trace(&trace)?;
+        for layer in 0..2 {
+            for head in 0..cfg.heads {
+                for q in 0..n {
+                    for k in 0..n {
+                        if !operator.schedule().layer(layer).allows(n, q, k) {
+                            let bits = trace.probabilities
+                                [((layer * cfg.heads + head) * n + q) * n + k]
+                                .to_bits();
+                            if bits != 0 {
+                                return Err("actual layer denied probability not +0");
+                            }
+                            denied[layer]
+                                .as_mut()
+                                .ok_or("missing layer denied hash")?
+                                .update(bits.to_le_bytes());
+                            aggregate
+                                .as_mut()
+                                .ok_or("missing aggregate denied hash")?
+                                .update(bits.to_le_bytes());
+                            counts[layer] += 1;
+                        }
+                    }
+                }
+            }
+        }
+        predictions.push(prediction.into_iter().map(f64::from).collect::<Vec<_>>());
+        for (sum, value) in forward_sums.iter_mut().zip(forward.per_layer_head) {
+            *sum += value;
+        }
+        for (sum, value) in reverse_sums.iter_mut().zip(reverse.per_layer_head) {
+            *sum += value;
+        }
+    }
+    let inputs = tokens
+        .iter()
+        .zip(&predictions)
+        .map(|(tokens, predictions)| PanelExample {
+            tokens,
+            predictions,
+        })
+        .collect::<Vec<_>>();
+    let metrics = symmetry_oracle::score_mixed_panel_for(&inputs, profile)
+        .map_err(|_| "independent layer support score rejected")?;
+    let reduce = |mut sums: Vec<f64>| {
+        for value in &mut sums {
+            *value /= panel.len() as f64;
+        }
+        DirectionalSelectivity {
+            grand_mean: sums.iter().sum::<f64>() / sums.len() as f64,
+            per_layer_head: sums,
+        }
+    };
+    let witness = LayerSupportForwardWitness {
+        operator,
+        prediction_digest: prediction_hash.finalize().into(),
+        denied_slots_checked: counts,
+        denied_slots_digest: denied.map(|h| h.map(|h| h.finalize().into())),
+        aggregate_denied_digest: aggregate.map(|h| h.finalize().into()),
+    };
+    witness.validate(cfg, panel.len())?;
+    Ok(CheckedLayerSupportPanel {
+        measurements: MixedPanel {
+            metrics,
+            selectivity_forward: reduce(forward_sums),
+            selectivity_reverse: reduce(reverse_sums),
+        },
+        witness,
+    })
+}

@@ -607,6 +607,25 @@ impl Model {
         support: Option<FrozenSupport>,
         anchor: Option<&[f32]>,
     ) -> Result<(Tape, Vec<RoutingLayerTrace>, Vec<ScoreLayerTrace>), &'static str> {
+        self.forward_inner_schedule(
+            input,
+            routing,
+            scoring,
+            support.map(FrozenSupport::schedule),
+            anchor,
+            false,
+        )
+    }
+
+    fn forward_inner_schedule(
+        &self,
+        input: &[f32],
+        routing: Option<RoutingRegime>,
+        scoring: Option<(&Model, ScoreRegime)>,
+        support: Option<AttentionSchedule>,
+        anchor: Option<&[f32]>,
+        selective: bool,
+    ) -> Result<(Tape, Vec<RoutingLayerTrace>, Vec<ScoreLayerTrace>), &'static str> {
         let n = self.config.sequence;
         let d = self.config.width;
         let m = self.config.inner;
@@ -652,17 +671,21 @@ impl Model {
             let v = linear(&first.output, self.values(&block.v), n, d, d);
             let mut attention = attention(
                 &self.config,
-                support
-                    .map_or(self.schedule, FrozenSupport::schedule)
-                    .layer(layer),
+                support.unwrap_or(self.schedule).layer(layer),
                 &q,
                 &k,
                 &v,
                 self.values(&block.bias),
                 &scales,
-                anchor.map(|a| {
-                    &a[layer * self.config.heads * 3..(layer + 1) * self.config.heads * 3]
-                }),
+                anchor
+                    .filter(|_| {
+                        !selective
+                            || support.unwrap_or(self.schedule).layer(layer)
+                                == AttentionSupport::Global
+                    })
+                    .map(|a| {
+                        &a[layer * self.config.heads * 3..(layer + 1) * self.config.heads * 3]
+                    }),
             )?;
             if let Some(regime) = routing {
                 let routed =
@@ -1773,5 +1796,243 @@ mod anchored_completion_tests {
             )
             .is_err()
         );
+    }
+}
+
+/// Model11 evaluator-only ordered layer supports. This type has no
+/// training/RunSpec serialization path; FrozenSupport remains exactly GG
+/// and LL2. GL and LG differ in first-layer arrival despite equal path
+/// counts, and each actual forward recomputes layer 2 from layer 1.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum LayerSupport {
+    Gg,
+    Ll,
+    Gl,
+    Lg,
+}
+impl LayerSupport {
+    pub const ALL: [Self; 4] = [Self::Gg, Self::Ll, Self::Gl, Self::Lg];
+    pub fn schedule(self) -> AttentionSchedule {
+        let local = AttentionSupport::CircularWindow { radius: 2 };
+        match self {
+            Self::Gg => AttentionSchedule::Dense,
+            Self::Ll => AttentionSchedule::TwoLayer([local, local]),
+            Self::Gl => AttentionSchedule::TwoLayer([AttentionSupport::Global, local]),
+            Self::Lg => AttentionSchedule::TwoLayer([local, AttentionSupport::Global]),
+        }
+    }
+    pub fn validate(self, config: &Config) -> Result<(), &'static str> {
+        FrozenSupport::Gg.validate(config)?;
+        if (config.width, config.heads, config.inner) != (32, 4, 64) {
+            return Err("unsupported layer-support intervention shape");
+        }
+        self.schedule().validate(config)
+    }
+    pub fn legacy(self) -> Option<FrozenSupport> {
+        match self {
+            Self::Gg => Some(FrozenSupport::Gg),
+            Self::Ll => Some(FrozenSupport::Ll2),
+            _ => None,
+        }
+    }
+}
+impl Model {
+    pub fn predict_with_layer_support(
+        &self,
+        input: &[f32],
+        operator: LayerSupport,
+    ) -> Result<(Vec<f32>, AttentionProbabilities), &'static str> {
+        FrozenSupport::from_schedule(self.schedule)?.validate(&self.config)?;
+        operator.validate(&self.config)?;
+        let tape = self
+            .forward_inner_schedule(input, None, None, Some(operator.schedule()), None, true)?
+            .0;
+        Ok((
+            tape.output,
+            AttentionProbabilities {
+                layers: self.config.layers,
+                heads: self.config.heads,
+                sequence: self.config.sequence,
+                probabilities: tape
+                    .blocks
+                    .into_iter()
+                    .flat_map(|b| b.attention.probability)
+                    .collect(),
+            },
+        ))
+    }
+}
+impl AnchoredDormantBias<'_> {
+    /// A single fixed completed field is used for every schedule. Only
+    /// reopened global layers receive the corresponding borrowed overlay.
+    /// Closed layers skip denied pairs before reading their bias, so this
+    /// is extensionally identical to a completed full field. No arbitrary
+    /// effective array or source mutation is exposed.
+    pub fn predict_layer_support(
+        &self,
+        input: &[f32],
+        operator: LayerSupport,
+    ) -> Result<(Vec<f32>, AttentionProbabilities), &'static str> {
+        operator.validate(self.source.config())?;
+        let tape = self
+            .source
+            .forward_inner_schedule(
+                input,
+                None,
+                None,
+                Some(operator.schedule()),
+                Some(&self.effective),
+                true,
+            )?
+            .0;
+        Ok((
+            tape.output,
+            AttentionProbabilities {
+                layers: self.source.config.layers,
+                heads: self.source.config.heads,
+                sequence: self.source.config.sequence,
+                probabilities: tape
+                    .blocks
+                    .into_iter()
+                    .flat_map(|b| b.attention.probability)
+                    .collect(),
+            },
+        ))
+    }
+}
+
+#[cfg(test)]
+mod layer_support_tests {
+    use super::*;
+    fn bits(v: &[f32]) -> Vec<u32> {
+        v.iter().map(|x| x.to_bits()).collect()
+    }
+    fn source(schedule: AttentionSchedule) -> Model {
+        let mut m = Model::new_with_schedule(
+            Config {
+                sequence: 8,
+                width: 32,
+                heads: 4,
+                layers: 2,
+                inner: 64,
+                position_values: PositionValues::Shared,
+                relation: Relation::Ring,
+            },
+            81,
+            schedule,
+        )
+        .unwrap();
+        m.initialize_signed_lag_cue(1, 1.5).unwrap();
+        m
+    }
+    #[test]
+    fn exact_ordered_masks_and_direct_restricted_forward() {
+        let m = source(AttentionSchedule::Dense);
+        let x = (0..16).map(|i| (i as f32 - 5.) / 7.).collect::<Vec<_>>();
+        let mut ids = std::collections::BTreeSet::new();
+        for op in LayerSupport::ALL {
+            let schedule = op.schedule();
+            assert!(ids.insert(schedule.mask_identity(m.config()).unwrap()));
+            let expected = match op {
+                LayerSupport::Gg => [64, 64],
+                LayerSupport::Ll => [40, 40],
+                LayerSupport::Gl => [64, 40],
+                LayerSupport::Lg => [40, 64],
+            };
+            for layer in 0..2 {
+                let pairs = (0..8)
+                    .flat_map(|q| (0..8).map(move |k| (q, k)))
+                    .filter(|&(q, k)| {
+                        let lag = (k + 8 - q) % 8;
+                        let admitted = expected[layer] == 64 || matches!(lag, 0 | 1 | 2 | 6 | 7);
+                        assert_eq!(schedule.layer(layer).allows(8, q, k), admitted);
+                        admitted
+                    })
+                    .count();
+                assert_eq!(pairs, expected[layer]);
+            }
+            // Independent direct restricted-schedule construction only in
+            // this public fixture: recomputes both entire nonlinear layers,
+            // same exact named weight bytes, no cached tape or overlay.
+            let mut reference = Model::new_with_schedule(m.config().clone(), 81, schedule).unwrap();
+            reference
+                .replace_parameters(m.parameters().to_vec())
+                .unwrap();
+            let (prediction, trace) = m.predict_with_layer_support(&x, op).unwrap();
+            let (other, other_trace) = reference.predict_with_attention(&x).unwrap();
+            assert_eq!(bits(&prediction), bits(&other));
+            assert_eq!(bits(&trace.probabilities), bits(&other_trace.probabilities));
+            if let Some(old) = op.legacy() {
+                let (p, a) = m.predict_with_frozen_support(&x, old).unwrap();
+                assert_eq!(bits(&p), bits(&prediction));
+                assert_eq!(bits(&a.probabilities), bits(&trace.probabilities));
+            } else {
+                assert!(FrozenSupport::from_schedule(schedule).is_err());
+                assert!(reference.predict_with_layer_support(&x, op).is_err());
+            }
+        }
+        let gl = m
+            .predict_with_layer_support(&x, LayerSupport::Gl)
+            .unwrap()
+            .0;
+        let lg = m
+            .predict_with_layer_support(&x, LayerSupport::Lg)
+            .unwrap()
+            .0;
+        assert_ne!(bits(&gl), bits(&lg));
+    }
+    #[test]
+    fn full_field_and_selective_layer_anchor_are_extensionally_equal() {
+        let initial = source(LayerSupport::Ll.schedule());
+        let mut late = initial.clone();
+        let x = (0..16).map(|i| (i as f32 - 7.) / 8.).collect::<Vec<_>>();
+        let zero = initial.anchored_dormant_bias(&initial).unwrap();
+        for op in LayerSupport::ALL {
+            let (a, t) = zero.predict_layer_support(&x, op).unwrap();
+            let (b, u) = initial.predict_with_layer_support(&x, op).unwrap();
+            assert_eq!(bits(&a), bits(&b));
+            assert_eq!(bits(&t.probabilities), bits(&u.probabilities));
+        }
+        for layer in 0..2 {
+            let start = late.blocks[layer].bias.range.start;
+            late.parameters[start] += (layer + 1) as f32 * 0.9;
+        }
+        let immutable = bits(late.parameters());
+        let anchor = late.anchored_dormant_bias(&initial).unwrap();
+        for op in LayerSupport::ALL {
+            let full = late
+                .forward_inner_schedule(
+                    &x,
+                    None,
+                    None,
+                    Some(op.schedule()),
+                    Some(&anchor.effective),
+                    false,
+                )
+                .unwrap()
+                .0;
+            let (selective, trace) = anchor.predict_layer_support(&x, op).unwrap();
+            assert_eq!(bits(&full.output), bits(&selective));
+            assert_eq!(
+                bits(
+                    &full
+                        .blocks
+                        .into_iter()
+                        .flat_map(|b| b.attention.probability)
+                        .collect::<Vec<_>>()
+                ),
+                bits(&trace.probabilities)
+            );
+            if op == LayerSupport::Ll {
+                assert_eq!(
+                    bits(&selective),
+                    bits(&late.predict_with_layer_support(&x, op).unwrap().0)
+                );
+            }
+        }
+        // Public API must never accept an anchored field from GG training.
+        let global = source(AttentionSchedule::Dense);
+        assert!(global.anchored_dormant_bias(&global).is_err());
+        assert_eq!(bits(late.parameters()), immutable);
     }
 }
