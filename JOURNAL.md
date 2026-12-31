@@ -196,3 +196,31 @@ Independent calibration predicts the sign of raw-minus-hard projection correctly
 Let φ_j be specified orthogonal response modes and J the current parameter-to-output Jacobian. Their parameter gradients g_j=Jᵀφ_j induce a local response Gram matrix K_jk=⟨g_j,g_k⟩, or g_jᵀDg_k under a fixed positive preconditioner D. A local linear gradient step couples modal errors through these terms even when output modes are exactly orthogonal. Architectural geometry, anchor mass, layer count and pointwise normalization can alter J; the optimizer changes the actual displacement under state-dependent moments. Thus structural distinguishability, local directional learnability, and finite trained response are related but distinct causal questions. For adaptive AdamW the measured same-state twin is stronger evidence than treating D as a fixed linear map. No local derivative identity proves a finite whole-training mechanism or justifies a new inferred mediation edge. The next shared structural revision retains diagnostics as measured readouts and the local response operator as a scoped hypothesis.
 
 Actual complete measured acquisition E2E was 460.17s for Q3 and 557.39s for Q12. Existing exact compact single-head coordination enabled overlapping physical workers but external reservation and evidence custody remain the dominant time costs. These timings do not satisfy the desired two-minute total; no synthetic replay is counted as a new scientific result.
+
+#### 15c. Normalization can improve the relevant target fit while increasing irrelevant output energy (Q4)
+
+[Nested normalization intervention: prospective protocol, actual reads, native source and Lean site-map commutation](https://github.com/NarendraPatwardhan/transformer-symmetries/blob/8449d77291fd9b201411cd0dc91a3f659bcdd41f/research/q4-normalization/OBSERVED.md).
+
+At fixed circular local attention, shared spatial parameters, depth and training exposure, the three assigned pointwise channel rules are A=(x−μ)/√(σ²+ε), B=(x−μ)/√(σ²+μ²+ε) and C=x/√(σ²+μ²+ε), with the same affine parameterization. A→B changes denominator rule while leaving centering intact; B→C changes the numerator's mean projection while retaining the second-moment denominator formula. Learned states differ, so B→C does not hold the realized denominator equal during training. Six fresh matched independent blocks cross O/N and all three normalization policies, 36 actual training endpoints. A shared pointwise site map commutes with site reindexing; the checked Lean theorem is structural, not a proof of equality of learned dynamics.
+
+The N signed reverse-amplitude gain contrast B−A is −.00179228 (sample SD .00456329; one positive/five negative) and C−B is +.00178913 (SD .01237017; three positive/three negative). A and C mean gains are essentially equal (.0378793 versus .0378761). The larger C−B absolute contrast exceeds the B−A absolute contrast in five of six blocks, but the preregistered material signed reverse-selection gate does not pass.
+
+The actual finite target-subspace decomposition reveals a more informative trade-off:
+
+| C−B contrast | N | O |
+|---|---:|---:|
+| In-template projection error | −.00706271 (5/6 negative) | −.00618159 (5/6 negative) |
+| Orthogonal residual output power | +.00748662 (5/6 positive) | +.00451993 (mixed) |
+| Total risk | +.00042391 (mixed) | −.00166166 (mixed) |
+
+Thus the mean-channel operation can improve fit within the relevant target span while adding extraneous error that cancels much of the benefit in total loss. B−A increases final-site preaffine mean-energy fraction in every block for both teachers (mean +.014627 N, +.013533 O); the first-site fraction changes little. These physical readouts are distinct, and the change in energy is not an identified mediator of the risk contrast.
+
+**Causal statement.** ⟨G, same hard spatial group and matched finite training exposure⟩: changing a channel-normalization function alters the decomposition of learned prediction error even where total risk and signed reverse-coordinate advantages do not establish material superiority. The next controlled comparison decomposes expression at a frozen source: independently toggle the mean numerator contribution at internal normalizers and the final readout normalizer under the B/C denominator formula, with source B/C training crossed with the two evaluator actions. At the final-site-only toggle, antecedent feature tensor and denominator are identical, so the direct readout effect has an exact algebraic form; internal interventions can change downstream states and denominators. That distinction can localize expression of the mean channel without treating it as natural mediation or claiming that frozen probes identify formation. It reuses the actual retained normalization source checkpoints and introduces no new independent training units.
+
+Actual end-to-end normalization acquisition 227.84 seconds, reduced by the reviewed compact external authority path but still above the two-minute preferred limit.
+
+#### Supplemental exploratory readout: the Q12 gradient conflict is distributed
+
+[Post hoc grouped tensor contributions](https://github.com/NarendraPatwardhan/transformer-symmetries/blob/55245a11948e809ede10b44578b5fe2dab515df7/research/q12-factorial-v3/TENSOR_COUPLING.md).
+
+The previously acquired parameter-gradient inner products at clock128 can be grouped by named tensor family without new training. On the high broken-power task, attention projections plus feedforward transformations account for approximately 53%/60% of the negative inner-product mass at depths two/four, while absolute position embeddings account for less than 16% in each context. This is a scale-weighted post hoc description of the same six matched blocks and repeated state histories, not proof of causal mediation by named layers. It strengthens the motivation to test an optimizer-space correction involving the actual shared parameter vector rather than only modifying the absolute-position coordinates.
