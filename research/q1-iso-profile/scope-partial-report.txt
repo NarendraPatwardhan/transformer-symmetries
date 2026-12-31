@@ -1,0 +1,9 @@
+profile=graph-only-unchecked; no empirical support or Lean certificate
+original vertices=121 arrows=257 arcs=0
+working ancestors vertices=83 arrows=147 arcs=0
+marginalize ordinary joint: ActiveParameterCount,ActualWork,AlignedErrorAulc,AlignedError_0,EvalTarget,GramGate,HardEquivarianceNumericalWitness,InitialPredictionIdentityWitness,InvariantComponentError_0,MatchedInitialParameterWitness,MatchedOrderedDataWitness,NormalizedAlignedError_0,NormalizedInvariantError_0,OrbitRiskIdentityWitness,OrthogonalOutputEnergy_0,OrthogonalOutputEnergy_128,OrthogonalOutputEnergy_32,OrthogonalOutputEnergy_8,OutputRotationEnsemble_0,PanelExclusion,PositionIsometryWitness,PositionProfileStabilizer,Predictions_0,ProjectedPredictions_0,RawMinusProjectedMse_0,RawMinusProjectedMse_128,RawMinusProjectedMse_32,RawMinusProjectedMse_8,RawRiskAulc,RawRisk_0,RawRisk_128,RawRisk_32,RawRisk_8,SymmetryBreakingPower_0,SymmetryBreakingPower_128,SymmetryBreakingPower_32,SymmetryBreakingPower_8,SymmetryTargetAlignment_0
+absent actions (retain in scope): 
+inactive actions after surgery (not observational graph): 
+guard ancestors=91 resource ancestors=42 validation ancestors=0
+DAG-projected query view vertices=6 arrows=8 arcs=6
+evidence obligation=AssignedOutcomeSupport { missing_declared_measurements: {} }

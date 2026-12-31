@@ -1,0 +1,1 @@
+PASS 54 actual arms, 216 distinct clock readouts, 270 registered contrast coordinates match independent parent report exactly within roundoff; numerical outputs only, six independent blocks.

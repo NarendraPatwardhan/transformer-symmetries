@@ -1,0 +1,16 @@
+--- frozen/score_capture.rs
++++ replay/score_capture.rs
+@@ -185,7 +185,12 @@
+         let (payload, digest) = cp
+             .split_at_checked(cp.len().checked_sub(32).ok_or("short checkpoint")?)
+             .ok_or("short checkpoint")?;
+-        if sha(payload) != digest {
++        // The native Training::digest deliberately domain-separates checkpoint
++        // payloads. Validate this exact source-anchored identity, not bare SHA.
++        let mut checkpoint_hasher = Sha256::new();
++        checkpoint_hasher.update(b"transformer-symmetry:training-state:v1\0");
++        checkpoint_hasher.update(payload);
++        if checkpoint_hasher.finalize().as_slice() != digest {
+             return Err("checkpoint digest invalid".into());
+         }
+         digests[i] = digest.try_into()?;
