@@ -269,6 +269,10 @@ impl Training {
     pub fn work(&self) -> Work {
         self.work
     }
+    /// A separately reconstructed declared stream must end at this exact cursor.
+    pub fn verify_data_cursor(&self, expected: &Dataset) -> bool {
+        self.data.cursor()==expected.cursor()
+    }
     pub fn update(&mut self) -> Result<f32, &'static str> {
         if self.optimizer.step >= self.maximum_updates {
             return Err("training envelope exhausted");
@@ -419,6 +423,11 @@ impl Training {
             bytes.extend_from_slice(&value.to_bits().to_le_bytes());
         }
         bytes.extend_from_slice(&self.maximum_updates.to_le_bytes());
+        // Preserve every historical centered-variance specification byte.
+        if self.model.normalization_policy().identity()!=0 {
+            bytes.extend_from_slice(b"channel-normalization-policy-v1\0");
+            bytes.push(self.model.normalization_policy().identity());
+        }
         bytes
     }
     fn state_bytes(&self) -> Vec<u8> {

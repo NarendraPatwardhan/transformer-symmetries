@@ -371,10 +371,27 @@ struct Block {
     up: Tensor,
     down: Tensor,
 }
+/// All choices commute with site permutations. They differ in which feature
+/// coordinate is removed and in how total per-site channel energy is scaled.
+/// The explicit affine scale and bias are present in every mode.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub enum NormalizationPolicy {
+    #[default]
+    CenteredVariance,
+    CenteredRms,
+    UncenteredRms,
+}
+impl NormalizationPolicy {
+    pub fn identity(self) -> u8 {
+        match self { Self::CenteredVariance=>0, Self::CenteredRms=>1, Self::UncenteredRms=>2 }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct Model {
     pub(crate) config: Config,
     schedule: AttentionSchedule,
+    normalization_policy: NormalizationPolicy,
     initialization_seed: u64,
     pub(crate) parameters: Vec<f32>,
     pub(crate) tensors: Vec<Tensor>,
@@ -410,6 +427,11 @@ impl Model {
         config: Config,
         seed: u64,
         schedule: AttentionSchedule,
+    ) -> Result<Self, &'static str> {
+        Self::new_with_normalization(config,seed,schedule,NormalizationPolicy::CenteredVariance)
+    }
+    pub fn new_with_normalization(
+        config: Config, seed: u64, schedule: AttentionSchedule, normalization_policy: NormalizationPolicy,
     ) -> Result<Self, &'static str> {
         config.validate()?;
         schedule.validate(&config)?;
@@ -464,6 +486,7 @@ impl Model {
         Ok(Self {
             config,
             schedule,
+            normalization_policy,
             initialization_seed: seed,
             parameters,
             tensors,
@@ -474,6 +497,7 @@ impl Model {
             readout,
         })
     }
+    pub fn normalization_policy(&self) -> NormalizationPolicy { self.normalization_policy }
     pub fn initialization_seed(&self) -> u64 {
         self.initialization_seed
     }
@@ -665,7 +689,7 @@ impl Model {
         let mut score_trace = Vec::new();
         let scales = self.config.relation_scales();
         for (layer, block) in self.blocks.iter().enumerate() {
-            let first = normalize(&hidden, self.values(&block.norm1), n, d)?;
+            let first = normalize_with_policy(&hidden, self.values(&block.norm1), n, d, self.normalization_policy)?;
             let q = linear(&first.output, self.values(&block.q), n, d, d);
             let k = linear(&first.output, self.values(&block.k), n, d, d);
             let v = linear(&first.output, self.values(&block.v), n, d, d);
@@ -759,7 +783,7 @@ impl Model {
             }
             let projected = linear(&attention.output, self.values(&block.o), n, d, d);
             let residual = add(&hidden, &projected);
-            let second = normalize(&residual, self.values(&block.norm2), n, d)?;
+            let second = normalize_with_policy(&residual, self.values(&block.norm2), n, d, self.normalization_policy)?;
             let preactivation = linear(&second.output, self.values(&block.up), n, d, m);
             if preactivation
                 .iter()
@@ -781,7 +805,7 @@ impl Model {
                 activated,
             });
         }
-        let final_norm = normalize(&hidden, self.values(&self.final_norm), n, d)?;
+        let final_norm = normalize_with_policy(&hidden, self.values(&self.final_norm), n, d, self.normalization_policy)?;
         let output = linear(&final_norm.output, self.values(&self.readout), n, d, 1);
         if output.iter().any(|v| !v.is_finite()) {
             return Err("nonfinite prediction");
@@ -962,20 +986,27 @@ fn linear_backward(
     result
 }
 struct NormTape {
+    policy: NormalizationPolicy,
+    denominator_direction: Vec<f32>,
+    mean_energy: f64,
+    total_energy: f64,
     standardized: Vec<f32>,
     inverse_std: Vec<f32>,
     output: Vec<f32>,
 }
 const EPSILON: f32 = 1e-5;
-fn normalize(
+fn normalize_with_policy(
     input: &[f32],
     weight: &[f32],
     rows: usize,
     d: usize,
+    policy: NormalizationPolicy,
 ) -> Result<NormTape, &'static str> {
     let mut standardized = vec![0.0; rows * d];
     let mut inverse_std = vec![0.0; rows];
     let mut output = vec![0.0; rows * d];
+    let mut denominator_direction = if policy==NormalizationPolicy::CenteredRms {vec![0.0; rows*d]} else {Vec::new()};
+    let mut mean_energy=0.0;let mut total_energy=0.0;
     for i in 0..rows {
         let row = &input[i * d..(i + 1) * d];
         let mean = row.iter().sum::<f32>() / d as f32;
@@ -983,9 +1014,13 @@ fn normalize(
         if !mean.is_finite() || !variance.is_finite() {
             return Err("nonfinite normalization statistics");
         }
-        inverse_std[i] = 1.0 / (variance + EPSILON).sqrt();
+        let second_moment = if policy==NormalizationPolicy::CenteredVariance {variance} else {row.iter().map(|x|x*x).sum::<f32>() / d as f32};
+        if !second_moment.is_finite() {return Err("nonfinite channel second moment");}
+        mean_energy+=f64::from(mean).powi(2);total_energy+=f64::from(mean).powi(2)+f64::from(variance);
+        inverse_std[i] = 1.0 / (second_moment + EPSILON).sqrt();
         for f in 0..d {
-            let value = (row[f] - mean) * inverse_std[i];
+            let value = (if policy==NormalizationPolicy::UncenteredRms {row[f]} else {row[f]-mean}) * inverse_std[i];
+            if policy==NormalizationPolicy::CenteredRms {denominator_direction[i*d+f]=row[f]*inverse_std[i];}
             standardized[i * d + f] = value;
             output[i * d + f] = value * weight[f] + weight[d + f];
         }
@@ -994,6 +1029,7 @@ fn normalize(
         return Err("nonfinite normalization output");
     }
     Ok(NormTape {
+        policy, denominator_direction, mean_energy, total_energy,
         standardized,
         inverse_std,
         output,
@@ -1023,9 +1059,16 @@ fn normalize_backward(
         }
         for f in 0..d {
             let idx = i * d + f;
+            // The input derivative for N=x-μ or x and D=sqrt(E[x²]+ε)
+            // uses the direction x/D when differentiating D. In the
+            // centered-variance branch preserve the historical arithmetic.
+            let removed_mean = if cache.policy==NormalizationPolicy::UncenteredRms {0.0} else {mean};
+            let denominator_direction = if cache.policy==NormalizationPolicy::CenteredRms {
+                cache.denominator_direction[idx]
+            } else {cache.standardized[idx]};
             result[idx] = cache.inverse_std[i]
                 * (upstream[idx] * weight[f]
-                    - (mean + cache.standardized[idx] * correlation) / d as f32);
+                    - (removed_mean + denominator_direction * correlation) / d as f32);
         }
     }
     result
@@ -1455,6 +1498,26 @@ impl Model {
         let scales = self.config.relation_scales();
         Ok(self.values(&self.blocks[layer].bias)[head * self.config.slots() + slot] * scales[slot])
     }
+
+    /// The actual ordinary forward, its attention trace, and pre-affine
+    /// channel-mean and total energy at each normalization site. The scorer
+    /// consumes these together; no second model forward is needed.
+    pub fn predict_with_normalization_trace(
+        &self, input: &[f32],
+    ) -> Result<(Vec<f32>,AttentionProbabilities,Vec<[f64;2]>), &'static str> {
+        let tape=self.forward(input)?;
+        let mut norm=Vec::with_capacity(self.config.layers*2+1);
+        for block in &tape.blocks {
+            for site in [&block.first,&block.second] {norm.push([site.mean_energy,site.total_energy]);}
+        }
+        norm.push([tape.final_norm.mean_energy,tape.final_norm.total_energy]);
+        let attention=AttentionProbabilities{
+            layers:self.config.layers,heads:self.config.heads,sequence:self.config.sequence,
+            probabilities:tape.blocks.into_iter().flat_map(|b|b.attention.probability).collect(),
+        };
+        Ok((tape.output,attention,norm))
+    }
+
     /// Read the prediction and actual attention probabilities from one
     /// frozen forward execution, without a second model pass. No target or
     /// cue identity is supplied to the inference path.
@@ -2034,5 +2097,31 @@ mod layer_support_tests {
         let global = source(AttentionSchedule::Dense);
         assert!(global.anchored_dormant_bias(&global).is_err());
         assert_eq!(bits(late.parameters()), immutable);
+    }
+}
+
+#[cfg(test)]
+mod normalization_policy_correctness {
+    use super::*;
+    #[test]
+    fn handwritten_normalization_derivatives() {
+        let input=[-1.0,0.2,0.8,2.1];
+        let weights=[0.8,1.3,1.1,0.6,0.0,0.1,-0.1,0.2];
+        let upstream=[0.1,-0.4,0.7,1.2];
+        for policy in [NormalizationPolicy::CenteredVariance,NormalizationPolicy::CenteredRms,NormalizationPolicy::UncenteredRms] {
+            let tape=normalize_with_policy(&input,&weights,1,4,policy).unwrap();
+            let mut parameter_gradient=[0.;8];
+            let analytic=normalize_backward(&tape,&weights,&upstream,&mut parameter_gradient,1,4);
+            let f=|row:&[f32]| normalize_with_policy(row,&weights,1,4,policy).unwrap().output.iter().zip(upstream).map(|(x,q)|x*q).sum::<f32>();
+            for j in 0..4 {
+                let mut plus=input;let mut minus=input;plus[j]+=0.001;minus[j]-=0.001;
+                let numerical=(f(&plus)-f(&minus))/0.002;
+                assert!((analytic[j]-numerical).abs()<0.0005, "{policy:?}, coordinate {j}, {} vs {numerical}",analytic[j]);
+            }
+        }
+        let b=normalize_with_policy(&input,&weights,1,4,NormalizationPolicy::CenteredRms).unwrap();
+        let c=normalize_with_policy(&input,&weights,1,4,NormalizationPolicy::UncenteredRms).unwrap();
+        assert_eq!(b.inverse_std[0].to_bits(),c.inverse_std[0].to_bits());
+        assert_eq!(b.denominator_direction.iter().map(|x|x.to_bits()).collect::<Vec<_>>(),c.standardized.iter().map(|x|x.to_bits()).collect::<Vec<_>>());
     }
 }
