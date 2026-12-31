@@ -1,0 +1,3 @@
+'FrozenNormalization.sharedFinalMeanChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenNormalization.exactPathClosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrozenNormalization.exactInteractionSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,9 @@
+context	graph_path	role	vertices	directed_arrows	sha256
+q3-target	graphs/q3-target.admg	structural context	97	215	6e9e27720181d2805f6a8f06691684f7f10b18b85827ae513f7fe9c15a78d80a
+q3-target-scope	graphs/q3-target-scope.admg	actual scoped source	91	198	83dfc097d3ed8e5d2e0860a8306c8795bb14495c6c559bd4cb68fa012c09edfa
+q3-frozen-geometry	graphs/q3-frozen-geometry.admg	operator/evidence stencil	64	212	76af672c224ae9e9b9a2ce73b26a9371ea4fd6f1e51116ef0bac9a69d1dbd135
+q3-frozen-anchor	graphs/q3-frozen-anchor.admg	operator/evidence stencil	42	89	b53b3dba86b04e29ef9df137d44ed7d5c2ff1ebcb56fef80abb4a0022f60c75c
+q12-optimizer-guard	graphs/q12-optimizer-guard.admg	structural context	124	276	dacd28d58232a5c3391e908740915c7169f666103a5d02af02d47de1c12697e7
+q12-optimizer-guard-step	graphs/q12-optimizer-guard-step.admg	indexed mechanism	88	187	c890a14e4531b19a60ebd7729cdfb158f316eee3fd4f689d1892e11dd46d10b8
+q4-frozen-normalization	graphs/q4-frozen-normalization.admg	actual global overlay with operator/evidence stencil	360	849	79f12accda2b1d3d56e946e4812906b582e745a27ba83c55ea3ee4c8f5f070cb
+q4-frozen-normalization-risk-scope	graphs/q4-frozen-normalization-risk-scope.admg	actual scoped source	124	232	d85416fc6522b204b5f018f9bd2e95107b819b78ff906b5332aedc63ee71f205

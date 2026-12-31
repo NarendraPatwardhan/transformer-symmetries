@@ -1,0 +1,39 @@
+context	intervention contrast or diagnostic	endpoint	matched independent blocks	mean difference or diagnostic value	signs in applicable units	qualification
+Q3 target d2	I+R minus I+L	final assigned amplitude	4	+.60284	4/4 positive	Actual separate assigned teacher training, equal energy, fixed exposure.
+Q3 target d4	I+R minus I+L	final assigned amplitude	4	+.58980	4/4 positive	Actual separate assigned teacher training, equal energy, fixed exposure.
+Q3 target d2	ramp minus residual local K preference	initial normalized Gram contrast	4	+.73369	4/4 positive	Same initial state within target pairing; mechanism diagnostic, not mediation.
+Q3 target d4	ramp minus residual local K preference	initial normalized Gram contrast	4	+.80706	4/4 positive	Same initial state within target pairing; mechanism diagnostic, not mediation.
+Q3 target d2	L ridge replacement minus native	assigned amplitude	4	+.01229	below .15 material rescue	Same body and grouped fit split.
+Q3 target d4	L ridge replacement minus native	assigned amplitude	4	+.03630	below .15 material rescue	Same body and grouped fit split.
+Q3 geometry d2	joint L/R norm cost at init	actual displacement norm ratio	4	3.06×	matched four original blocks	Same required local selected response; not an optimizer intervention.
+Q3 geometry d4	joint L/R norm cost at init	actual displacement norm ratio	4	3.38×	matched four original blocks	Same required local selected response.
+Q3 geometry d2 R-trained final	joint L actual assessment response normalized to request	selected change	4	−.933	4/4 negative	The local calibration direction predicts positive selected response; actual assessment reverses sign.
+Q3 geometry d4 R-trained final	joint L actual assessment response normalized to request	selected change	4	+.163	finite paired source contrast	Different initial/late states are nested in the same four blocks.
+Q3 anchor d2 S-trained	SC−CC	order amplitude	4	+.11880	4/4 positive	First axis; later axis exact zero due declared synchronous support and readout path.
+Q3 anchor d4 S-trained	SC−CC	order amplitude	4	+.06952	3/4 positive	First axis at later-C.
+Q3 anchor d4 S-trained	CS−CC	order amplitude	4	+.02976	4/4 positive	Later axis at first-C.
+Q3 anchor d4 S-trained	SS−SC−CS+CC	order amplitude	4	+.01852	2/4 positive	Controlled factorial interaction; not natural mediation.
+Q3 anchor d4 S-trained	SS−CC	order amplitude	4	+.11780	paired source blocks	Exact telescoping sum, no independent additional seeds.
+Q12 guard d2	actual-step guard minus gradient projection	calibrated risk	6	+.118483	6/6 positive	Endpoint repeated assigned policy effect, at equal training exposure.
+Q12 guard d4	actual-step guard minus gradient projection	calibrated risk	6	+.052425	6/6 positive	Endpoint repeated assigned policy effect.
+Q12 guard d2	gradient projection minus sham	calibrated risk	6	−.049866	6/6 negative	Actual selective nuisance reduction with retained alignment at shallow depth.
+Q12 guard d4	gradient projection minus sham	calibrated risk	6	+.015432	5/6 positive	Larger depth does not establish a universal optimizer theorem.
+Q12 guard d2	actual-step guard minus selective	adjacent-batch aligned error late	6	−.005636	6/6 negative	Same-state local finite comparison averaged within matched blocks.
+Q12 guard d2	gradient projection minus selective	adjacent-batch aligned error late	6	−.005605	6/6 negative	Same-state local finite comparison averaged within matched blocks.
+Q12 guard d4	actual-step guard minus selective	adjacent-batch aligned error late	6	−.004030	6/6 negative	Same-state local finite comparison averaged within matched blocks.
+Q12 guard d4	gradient projection minus selective	adjacent-batch aligned error late	6	−.003833	6/6 negative	Same-state local finite comparison averaged within matched blocks.
+Q12 guard	actual-step guard relative to sham	actual finite adjacent-batch aligned error	6	45/48 worse	48 diagnostic histories nested in six blocks	First-batch sign guard held every measured late history; this count is descriptive, not n=48 independent.
+Q4 norm N B-trained	CC−BB	actual MSE	6	+.039713	5/6 positive	Same clock32 frozen source, four physical evaluator cells.
+Q4 norm N C-trained	CC−BB	actual MSE	6	−.031560	5/6 negative	Same clock32 frozen source, four physical evaluator cells.
+Q4 norm N	(C-trained CC−BB) minus (B-trained CC−BB)	training×operator MSE interaction	6	−.071273	6/6 negative	Source assignment moderates frozen operator effect, not natural mediation.
+Q4 norm O	(C-trained CC−BB) minus (B-trained CC−BB)	training×operator MSE interaction	6	−.089690	6/6 negative	Same six original blocks, teacher-specific context.
+Q4 norm N	C-trained minus B-trained final equal-order effect	MSE	6	−.0513245	6/6 negative	Arithmetic controlled attribution, not path-specific mediation.
+Q4 norm	actual final direct mean contribution	fraction outside checked target template span	6	minimum98.209%; mean99.730%	48 nested source×internal cells	Further residual cancellation can improve MSE even when direct signal is almost entirely outside target span.
+Q4 norm N internal B	C-trained minus B-trained residual cross term	2<r_B,r_d>	6	−.051638	6/6 negative	Actual direct mean-channel coadaptation diagnostic, no causal mediation claim.
+Q4 norm N internal C	C-trained minus B-trained residual cross term	2<r_B,r_d>	6	−.052196	6/6 negative	Actual direct mean-channel coadaptation diagnostic under alternate internal rule.
+Q4 norm posthoc N internal B	C-trained minus B-trained standardized residual alignment cosine	direct residual orientation	6	−.42569	6/6 negative	Existing actual rows only; no new native evaluation or independent units.
+Q4 norm posthoc N internal C	C-trained minus B-trained standardized residual alignment cosine	direct residual orientation	6	−.50626	6/6 negative	Existing actual rows only; no new native evaluation or independent units.
+Q4 norm posthoc N	|k_C|−|k_B| where k=dot(w,γ)	readout coupling magnitude	6	−.07480	6/6 negative	Actual source-specific scalars, scale-gauge caveat; not mediator.
+Q4 norm posthoc O	|k_C|−|k_B| where k=dot(w,γ)	readout coupling magnitude	6	−.07349	6/6 negative	Actual source-specific scalars, scale-gauge caveat; not mediator.
+Q4 norm posthoc N internal B	C versus B residual with fixed B-trained direct channel	2<r_B,r_d>	6	−.025807	6/6 negative	Hypothetical paired algebraic splice, not another native physical operator.
+Q4 norm posthoc N internal C	C versus B residual with fixed B-trained direct channel	2<r_B,r_d>	6	−.032007	6/6 negative	Hypothetical paired algebraic splice, not another native physical operator.

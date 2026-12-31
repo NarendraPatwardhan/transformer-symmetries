@@ -1,0 +1,44 @@
+context	concrete_identity_pattern	shared_canonical_family	index_and_scope
+q3-target	TeacherChart	TargetMap[teacher,mode]	I+R or I+L, identical power and support; teacher only is assigned within depth.
+q3-target	CheckpointState0/32;FrozenWeights;LearnedState	CheckpointState[source,clock]	Actual weights at corresponding source clock; do not treat different clocks as different seeds.
+q3-target	LocalModeVJP_0/32/256	ParameterGradient[source,clock,mode,panel]	Native I/R/L calibration coefficient derivatives at exact source state.
+q3-target	LocalModeKPreference_0/32/256	LocalModeResponse[source,clock,mode_i,mode_j]	Measured Euclidean Gram preference, not the current optimizer transition.
+q3-target	AlignedModeAmplitude_32/256;UnselectedModeAmplitude_256	ReadoutMetric[source,clock,mode,panel]	Actual selected/unselected teacher response, normalization indexed by mode power.
+q3-target	ReadoutCalibrationFeatures;ReadoutAssessmentFeatures	FrozenFeatureTape[source,clock,panel_partition]	Actual terminal 16-dimensional representation under same body; different fit/assessment groups.
+q3-target	ReadoutRidgeFit	ReadoutParameterPolicy[replacement,calibration]	Physical ridge replacement of final head only. No new training source.
+q3-target	NativeAssessmentPrediction;ReadoutAssessmentPrediction;ReadoutGainAmplitude_256	ReadoutMetric[source,clock,head_policy,assessment]	Controlled head intervention at fixed body, not a population test on unseen native training data.
+q3-frozen-geometry	LayerCount	ArchitectureSpec.LayerCount	Original assigned depth, fixed within each source-state operator contrast.
+q3-frozen-geometry	TeacherChart	TargetMap.TeacherChart	Original assigned R/L teacher, fixed within each source-state operator contrast.
+q3-frozen-geometry	FrozenWeights	CheckpointState[source,clock].weights	Exact old retained numeric weight state; no moments captured.
+q3-frozen-geometry	EvalPanel	EvalPanel[fixed_finite_census,group]	Fixed 256-row exact finite census, grouped calibration/assessment.
+q3-frozen-geometry	RetainedCalibrationVJP	ParameterGradient[source,clock,mode,calibration]	Actual retained calibration derivative row vectors G.
+q3-frozen-geometry	LocalModeResponse	LocalModeResponse[source,clock,mode_i,mode_j,calibration]	Derived actual Euclidean Gram K=GGᵀ; measured diagnostic, not intervention.
+q3-frozen-geometry	Operator_RN/RJ/LN/LJ	ParameterDisplacementRule[mode,rule,source,clock]	Physical parameter-copy intervention at fixed source, not a new training transition.
+q3-frozen-geometry	Raw_*_norm/pred_selected/pred_other	AppliedParameterDisplacement[source,clock,mode,rule];LocalModeResponse	Rounded actual norm and first-order response Gd; validation of intended manipulation.
+q3-frozen-geometry	Raw_*_cal_*/assess_*	ReadoutMetric[source,clock,displacement,mode,panel_partition]	Actual finite response after modifying copied weights, two finite groups.
+q3-frozen-geometry	Logical_*;Measured_*	ReadoutContrast[context,coordinates]	Typed logical/arithmetic coordinates of the physical observations, not extra semantic causes or independent units.
+q3-frozen-geometry	BaselineReplay;GramCondition;RoundingGuard;EqualNorm;NoTraining	EvidenceEligibility[operator];WorkCounter	Guards and resource fields certify scoped measurement; none is a mediator.
+q3-frozen-anchor	TrainingAnchorMode	PrefixAnchorPolicy[training]	Original assigned W/S/C source training policy fixed during crossed evaluator runs.
+q3-frozen-anchor	FrozenWeights	CheckpointState[source,clock].weights	Resulting actual original retained weights, held fixed during each evaluator crossover.
+q3-frozen-anchor	Operator_CC/CS/SC/SS	PrefixAnchorPolicy[evaluation,layer_index]	Independent first-block versus later-stack policy assignment, synchronous support retained.
+q3-frozen-anchor	Raw_*_first_span/later_span	AttentionProbabilitySpan[source,operator,layer]	Actual early and later attention mass summaries, not assumed learned mediator.
+q3-frozen-anchor	Raw_*_order/invariant/risk	ReadoutMetric[source,operator,panel,component]	Same-state actual finite output per operator.
+q3-frozen-anchor	Logical_*;Measured_*	ReadoutContrast[context,coordinates]	Arithmetic first/later conditional contrasts and interaction, not additional interventions.
+q3-frozen-anchor	FirstLayerIdentityGuard;PriorActualReplayGuard;NoTrainingWorkWitness	EvidenceEligibility[operator];WorkCounter	Exact first-layer parity and original all-C/all-S replay, zero training.
+q12-optimizer-guard	SymmetryUpdatePolicy	UpdateDirectionRule[policy]	One of four repeated persistent assignments; changes both actual displacement and optimizer state.
+q12-optimizer-guard	AlignedGradientOperator;CandidateGradientBundleOperator	ForwardBackwardOperator[objective,chart]	Actual matched derivative components at common state and two forward tapes.
+q12-optimizer-guard	OptimizerGuardOperator	UpdateDirectionRule[actual_geometry]	Projection of selective-minus-sham actual Adam displacement, retains selective moments.
+q12-optimizer-guard	DiagnosticCheckpoint_32/128;State_32	CheckpointState[source,clock]	Native retained weights, first/second moments and original ordered data lineage.
+q12-optimizer-guard	DiagnosticGradientBundle_32/128;DiagnosticGradientCoupling_32/128	ParameterGradient[source,clock,objective];LocalModeResponse	Native local norm/dot/cosine; not a measured endpoint mediation arrow.
+q12-optimizer-guard	DiagnosticCandidateStates_32/128;AdjacentPolicyEffects_32/128	CandidateState[source,clock,policy];ReadoutMetric[adjacent_batch]	Actual one-step candidate copies at common state and distinct adjacent batch; never adopted into parent.
+q12-optimizer-guard-step	Sham/Selective/Projected/AlignedParameterGradient;ExtraPenaltyGradient	ParameterGradient[component]	Separate actual components in common parameter chart before adaptive optimizer.
+q12-optimizer-guard-step	ShamAdamCandidate;SelectiveAdamCandidate;ProjectedGradientAdamCandidate	CandidateState[policy]	Actual complete weight/moment candidate from same input state.
+q12-optimizer-guard-step	SelectiveRelativeDisplacement;GuardedRelativeDisplacement;GuardedCandidateWeights	ParameterDisplacementRule[source,policy]	Actual realized relative displacement and candidate weights, distinct from candidate moments.
+q12-optimizer-guard-step	GuardedCandidateMoments;PolicySelectedState	OptimizerMemoryRule[policy];TrainingTransition[source,clock]	Retained native selective moments; selected next state is the recurrence input. Future crossed memory intervention is prospective.
+q4-frozen-normalization	NormPolicy	NormPolicy[training,site]	Original B/C assigned training rule, fixed in each evaluator comparison.
+q4-frozen-normalization	FrozenWeights	CheckpointState[source,clock].weights	Actual resulting original B/C-trained numeric weight checkpoint, held invariant during all four evaluator cells.
+q4-frozen-normalization	NormalizationEvaluationOperatorFamily;NormCrossInternalB/C	NormPolicy[evaluation,internal_site]	Physical internal-rule selection; same denominator formula B/C; different internal antecedents may result.
+q4-frozen-normalization	NormCrossPhysicalBB/BC/CB/CC;NormCrossReadoutBB/BC/CB/CC	FrozenEvaluationOperator[internal,final];NormalizationTape[final,source]	Two final numerator rules share the antecedent and numerical denominator within each internal rule.
+q4-frozen-normalization	NormCrossDiagnosticB/CDirectAlong/Off/Power/Residual/Error/Guard	ReadoutMetric[direct_mean_channel,internal_rule];EvidenceEligibility[identity]	Actual final C−B direct mean channel and checked algebra μ·inverseRMS times dot(w,γ). No native training.
+q4-frozen-normalization	NormCrossBB/BC/CB/CC*;NormCrossArithmetic*;NormCrossLogical*	ReadoutMetric[source,internal,final,metric];ReadoutContrast[coordinates]	Physical measures and arithmetic/typed logical contrasts, including interaction and equal-order attribution; no natural mediation inference.
+q4-frozen-normalization	NormCross*Witness;NormCrossWork*;NormCrossForwardRows	EvidenceEligibility[operator];WorkCounter	Original source, common panel, same-antecedent numerical identity, mask and actual operation counts.

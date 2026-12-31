@@ -1,0 +1,9 @@
+profile=graph-only-unchecked; no empirical support or Lean certificate
+original vertices=19 arrows=34 arcs=91
+working ancestors vertices=10 arrows=14 arcs=10
+marginalize ordinary joint: ActualWork,AdjacentPolicyEffects_32,CalibrationPredictedRawMinusHard,CheckpointBinding,DiagnosticGradientCoupling_128,DiagnosticGradientCoupling_32,DiagnosticWork,PanelExclusion,RealizedProjectionGuardWitness
+absent actions (retain in scope): 
+inactive actions after surgery (not observational graph): 
+guard ancestors=4 resource ancestors=8 validation ancestors=1
+DAG projection unsupported for asserted ADMG
+evidence obligation=AssignedOutcomeSupport { missing_declared_measurements: {} }

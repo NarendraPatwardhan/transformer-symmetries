@@ -1,0 +1,18 @@
+scope	event	k	n	posterior	mean	95% low	95% high	condition
+Q3 target depth2	R−L final assigned amplitude positive	4	4	Beta(5,1)	0.833333	0.478176	0.994949	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q3 target depth4	R−L final assigned amplitude positive	4	4	Beta(5,1)	0.833333	0.478176	0.994949	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q3 geometry depth2 R-trained final	joint L assessment response reverses sign	4	4	Beta(5,1)	0.833333	0.478176	0.994949	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q3 anchor depth4 S-trained	first operator effect at later C positive	3	4	Beta(4,2)	0.666667	0.283582	0.947255	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q3 anchor depth4 S-trained	later operator effect at first C positive	4	4	Beta(5,1)	0.833333	0.478176	0.994949	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q3 anchor depth4 S-trained	two-axis interaction positive	2	4	Beta(3,3)	0.500000	0.146633	0.853367	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q12 guard depth2	guard−PC endpoint risk positive	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q12 guard depth4	guard−PC endpoint risk positive	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q12 guard depth2	PC−sham endpoint risk negative	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q12 guard depth4	PC−sham endpoint risk positive	5	6	Beta(6,2)	0.750000	0.421277	0.963307	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q4 norm N	C-trained−B-trained operator interaction negative	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q4 norm O	C-trained−B-trained operator interaction negative	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q4 norm N	final equal-order attribution moderation negative	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q4 norm N internal B	residual overlap moderation negative	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q4 norm N internal C	residual overlap moderation negative	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q4 norm posthoc N internal B	standardized residual alignment moderation negative	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only
+Q4 norm posthoc N internal C	standardized residual alignment moderation negative	6	6	Beta(7,1)	0.875000	0.590384	0.996390	Matched independent original seed blocks; Beta(1,1) sign prior only

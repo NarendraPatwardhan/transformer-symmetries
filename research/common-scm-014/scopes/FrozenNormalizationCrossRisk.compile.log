@@ -1,0 +1,9 @@
+profile=graph-only-unchecked; no empirical support or Lean certificate
+original vertices=126 arrows=230 arcs=0
+working ancestors vertices=117 arrows=212 arcs=0
+marginalize ordinary joint: CheckpointBinding,NormCrossForwardRows,NormCrossMaskWitness,NormCrossPanelWitness,NormCrossSharedFinalWitness,NormCrossSourceWitness,NormCrossWorkWitness,PanelExclusion,PriorExclusionCommitment
+absent actions (retain in scope): 
+inactive actions after surgery (not observational graph): 
+guard ancestors=109 resource ancestors=88 validation ancestors=96
+DAG-projected query view vertices=10 arrows=16 arcs=28
+evidence obligation=FrozenNativeOutsideProfile

@@ -1,0 +1,9 @@
+q3-target: 97 vertices / 215 directed arrows, exact descriptions and DAG verified
+q3-target-scope: 91 vertices / 198 directed arrows, exact descriptions and DAG verified
+q3-frozen-geometry: 64 vertices / 212 directed arrows, exact descriptions and DAG verified
+q3-frozen-anchor: 42 vertices / 89 directed arrows, exact descriptions and DAG verified
+q12-optimizer-guard: 124 vertices / 276 directed arrows, exact descriptions and DAG verified
+q12-optimizer-guard-step: 88 vertices / 187 directed arrows, exact descriptions and DAG verified
+q4-frozen-normalization: 360 vertices / 849 directed arrows, exact descriptions and DAG verified
+q4-frozen-normalization-risk-scope: 124 vertices / 232 directed arrows, exact descriptions and DAG verified
+Verified 8 contextual views, 990 contextual vertex registrations and 2258 contextual arrow registrations; not a count of unique global causal variables.

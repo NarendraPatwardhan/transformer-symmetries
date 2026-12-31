@@ -1,0 +1,7 @@
+# Stable public scope and evidence assets. Native verify script accepts exact
+# selected Rust and Lean toolchains; no private framework dependency here.
+filegroup(
+    name = "revision_014_evidence",
+    srcs = glob(["**"], exclude = ["BUILD.bazel"]),
+    visibility = ["//visibility:public"],
+)

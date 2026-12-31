@@ -1,0 +1,25 @@
+revision q12-guard-v4
+context assigned high broken power fixed x actual depth x symmetry optimizer policy
+regime assigned
+guards CheckpointBinding,RealizedProjectionGuardWitness
+resources ActualWork,DiagnosticWork
+validation PanelExclusion
+support ActualWork forbidden unmeasured
+support AdjacentPolicyEffects_128 forbidden unmeasured
+support AdjacentPolicyEffects_32 forbidden unmeasured
+support CalibratedRisk forbidden measurement
+support CalibrationPredictedRawMinusHard forbidden unmeasured
+support CheckpointBinding forbidden unmeasured
+support DiagnosticGradientCoupling_128 forbidden unmeasured
+support DiagnosticGradientCoupling_32 forbidden unmeasured
+support DiagnosticWork forbidden unmeasured
+support GuardLocalAlignedDelta128 forbidden measurement
+support GuardVsPcLocalAlignedDelta128 forbidden measurement
+support InvariantComponentError forbidden measurement
+support LayerCount admitted unmeasured
+support OrthogonalOutputEnergy forbidden measurement
+support PanelExclusion forbidden unmeasured
+support PcLocalAlignedDelta128 forbidden measurement
+support RealizedProjectionGuardWitness forbidden unmeasured
+support SymmetryUpdatePolicy admitted unmeasured
+support TargetAlignedGain forbidden measurement

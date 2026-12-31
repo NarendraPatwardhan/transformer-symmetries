@@ -1,0 +1,9 @@
+profile=graph-only-unchecked; no empirical support or Lean certificate
+original vertices=42 arrows=89 arcs=0
+working ancestors vertices=23 arrows=35 arcs=0
+marginalize ordinary joint: FirstLayerIdentityGuard,NoTrainingWorkWitness,PriorActualReplayGuard,Raw_CC_first_span,Raw_CC_invariant,Raw_CC_later_span,Raw_CC_risk,Raw_CS_first_span,Raw_CS_invariant,Raw_CS_later_span,Raw_CS_risk,Raw_SC_first_span,Raw_SC_invariant,Raw_SC_later_span,Raw_SC_risk,Raw_SS_first_span,Raw_SS_invariant,Raw_SS_later_span,Raw_SS_risk
+absent actions (retain in scope): 
+inactive actions after surgery (not observational graph): 
+guard ancestors=37 resource ancestors=0 validation ancestors=0
+DAG-projected query view vertices=7 arrows=10 arcs=10
+evidence obligation=FrozenNativeOutsideProfile
