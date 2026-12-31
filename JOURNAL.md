@@ -143,3 +143,56 @@ The existing causal compiler has compiled all three actual questions. The Rust g
 To retain measured uncertainty without fabricating weights for deterministic structural arrows, the revision records scoped effect-sign evidence. Under an explicitly assumed exchangeable Bernoulli sign model with Beta(1,1) prior, six negative signs in six comparable independent matched blocks give Beta(7,1), posterior mean 7/8 and equal-tail 95% interval [.590,.996]. Five of six signs give Beta(6,2), mean 3/4, interval [.421,.963], while three of six give Beta(4,4), mean 1/2, interval [.184,.816]. The assumptions and prior sensitivity are explicit; outcomes sharing the same blocks are not independent probability estimates, and one NoPE calibration block is not assigned a seed-population sign posterior. An effect-sign parameter is not the probability that a graph edge exists.
 
 This revision is the common structural basis for mapping subsequent reviewed mechanistic changes. New anchor-cardinality, target-power/depth–objective, and normalization interventions retain their own prospective scope and evidence. A valid shared ontology does not imply a causal transport theorem for every future context.
+
+### Entry 15 — a learned positional cue and a measured gradient conflict, 31 December 2026
+
+The next two independent research paths completed 24 and 48 native training assignments respectively. Their additions refine the same context-indexed structural model. The observed studies are published; the next common model amendment will reconcile their actual mechanisms without silently changing Model 12 or the still-prospective normalization study.
+
+#### 15a. A causal NoPE network can learn dependence on a count-dependent operator without learning robust selective addressing
+
+[Anchor cardinality: actual matched depth × anchor policy, full frozen interventions, forecast evidence and Lean witnesses](https://github.com/NarendraPatwardhan/transformer-symmetries/blob/f2cfad03065c3df98f42f521929eb3b5e134812c/research/q3-nope-anchor-discovery/OBSERVED.md).
+
+At fixed eight-payload sign task and complete terminal access, the three data-query policies are withheld anchor W, a single visible anchor S, and compensated anchor C, which adjusts anchor mass by available prefix cardinality. The latter preserves an extra input channel but cancels ideal homogeneous-prefix mass dependence on count. Exact rational cross-product identities and strict-decrease theorems are checked in Lean; the actual homogeneous attention-mass guard verifies the intended implementation. This is not a theorem that a network will learn positional addressing.
+
+Four independent matched blocks cross two depths and the three training policies (24 real trained states). Every native frozen network is evaluated under all three operator choices (72 panels, not 72 independent training units). Let Q(W_s,e) denote signed interior-order amplitude on weights acquired under source policy s and evaluated under e. The primary evidence of dependence is the source × evaluation interaction, not the native diagonal alone.
+
+| Signed amplitude contrast | Depth 2 | Depth 4 |
+|---|---:|---:|
+| Native single minus compensated | +.0911 (4/4 positive) | +.0493 (4/4 positive) |
+| Frozen S minus C on S-trained state | +.1188 (4/4 positive) | +.1178 (4/4 positive) |
+| Frozen S minus C on C-trained state | −.00361 | +.00626 |
+| Source × evaluator interaction | +.1224 (4/4 positive) | +.11154 (4/4 positive) |
+| Native compensated minus withheld | −.0348 | −.0812 (4/4 negative) |
+
+At depth four the total native S−C difference +.04932 decomposes exactly into the same-state expression difference +.11780 plus the source-training effect under common C evaluation −.06848 (all four negative). This is one controlled decomposition; the alternate reference is also retained. It is not a natural indirect effect.
+
+The count-dependent operator is being used by the network that learned under it. Yet removing this evaluation cue exposes worse robust/common-operator response in the S-trained state than in the C-trained state, and the withheld depth-four arm actually has the highest mean order amplitude (.2168) and lowest risk (.4485) of the native arms at that depth. No native arm meets the original signed interior competence or site-specific sign/peak gates (0/24), and no registered material +.15 mean gate passes. The locked forecast families each miss parts of the joint observed response; their coordinate counts are not evidence units or posterior probabilities.
+
+**Causal statement.** ⟨G, ordered-prefix NoPE, fixed terminal access and anchor mass intervention⟩: single-visible training increases reliance on the count-dependent evaluator, but it does not produce reliable selective interior location learning, and its common-operator training effect can oppose its native expression effect. The next question is whether the recency-shaped response reflects a broader mode-specific inductive preference instead of an arbitrary failure at sites 3 and 6. Equal-energy orthogonal interior ramp and residual target modes, a prospectively specified fixed-clock local mode-response diagnostic, and a frozen readout replacement directly test that explanation; any source-bound layer-specific replay must retain actual checkpoint custody and the same terminal access.
+
+#### 15b. Nuisance suppression and useful target alignment are coupled in the shared parameter space
+
+[Matched target-power × depth × objective factorial: actual gradient and adaptive-update diagnostic](https://github.com/NarendraPatwardhan/transformer-symmetries/blob/2154c532ad4f3334a4644b08568d278700cae97f/research/q12-factorial-v3/OBSERVED.md).
+
+The new randomized assignments are target broken-symmetry power p=.25/.75, two/four blocks, and sham/selective objective λ=0/.5; six fresh matched blocks, 48 completed endpoints. Every context's selective arm reduces orthogonal energy U and also lowers useful target amplitude α, in every matched block.
+
+| Target p | Depth | ΔU | Δα | Δ calibrated risk |
+|---:|---:|---:|---:|---:|
+| .25 | 2 | −.02265 | −.14673 | +.01610 |
+| .25 | 4 | −.02511 | −.16731 | +.01195 |
+| .75 | 2 | −.07251 | −.18810 | +.08109 |
+| .75 | 4 | −.05619 | −.13734 | +.04365 |
+
+The greater depth moderates the loss of useful alignment at high target power (+.05076), but not at low power (−.02058). Risk worsens in 20 of the 24 matched context pairs and all twelve high-power pairs. These are four contexts within six independent blocks, not independent samples for each observation.
+
+For the first time, this branch measured the relevant shared-parameter conflict itself. At fixed clock 32 the mean cosine between aligned and nuisance parameter gradients is −.297 (40/48 negative histories); at clock 128 it is −.729 (48/48 negative). The two output directions are orthogonal by construction, but the parameter derivatives need not be. At each fixed current state and identical stored moments, the native same-state Adam twin comparison with/without the nuisance penalty reduces the nuisance on a distinct adjacent training-only batch in every history at both clocks. Its aligned error increases in 41/48 histories at clock32 and all48 at clock128 (late mean +.005595, nuisance mean −.017236). This is an actual controlled local effect of the assigned optimizer step on adjacent-batch prediction, not proof that this local response mediates the entire difference between separately learned endpoint states.
+
+Independent calibration predicts the sign of raw-minus-hard projection correctly in all 48 outcomes, with mean absolute predicted-versus-assessment contrast error .02052; every raw condition beats hard projection and 44/48 calibration policies choose full retention. These predictions are a mathematically grounded out-of-panel test of the response identity, not a demonstration of general model transfer.
+
+**Causal statement.** ⟨G, matched task power/depth/two-view objective, fixed-clock shared histories⟩: selective training consistently reduces nuisance but harms alignment; local same-moment adaptive updates exhibit the same conflicting effect on a distinct adjacent batch. Depth can mitigate high-power harm, but does not generally remove it. A more discriminating constructive test is not another penalty-strength sweep: compare the sham and selective objective with a known pre-optimizer conflict projection and a guard on the actual adaptive displacement relative to the sham. A first-order half-space projection can preserve the target-aligned directional derivative at the same state; actual finite updates and retrained assessment must still test whether it improves learned outcomes.
+
+#### One theoretical direction
+
+Let φ_j be specified orthogonal response modes and J the current parameter-to-output Jacobian. Their parameter gradients g_j=Jᵀφ_j induce a local response Gram matrix K_jk=⟨g_j,g_k⟩, or g_jᵀDg_k under a fixed positive preconditioner D. A local linear gradient step couples modal errors through these terms even when output modes are exactly orthogonal. Architectural geometry, anchor mass, layer count and pointwise normalization can alter J; the optimizer changes the actual displacement under state-dependent moments. Thus structural distinguishability, local directional learnability, and finite trained response are related but distinct causal questions. For adaptive AdamW the measured same-state twin is stronger evidence than treating D as a fixed linear map. No local derivative identity proves a finite whole-training mechanism or justifies a new inferred mediation edge. The next shared structural revision retains diagnostics as measured readouts and the local response operator as a scoped hypothesis.
+
+Actual complete measured acquisition E2E was 460.17s for Q3 and 557.39s for Q12. Existing exact compact single-head coordination enabled overlapping physical workers but external reservation and evidence custody remain the dominant time costs. These timings do not satisfy the desired two-minute total; no synthetic replay is counted as a new scientific result.
