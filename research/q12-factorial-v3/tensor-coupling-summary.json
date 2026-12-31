@@ -1,0 +1,988 @@
+{
+  "scope": "Post hoc descriptive grouping of exact previously acquired tensor-gradient moments; no new model evaluations, no inference of causal mediation.",
+  "independent_seed_blocks": 6,
+  "context_and_clock_summary": {
+    "p25-l2-sham:32": {
+      "content_embedding": {
+        "mean_inner": -0.0006385183295385984,
+        "negative_count": 4,
+        "mean_negative_share": 0.06807369752459075,
+        "mean_cosine": -0.27370910903321194
+      },
+      "absolute_positions": {
+        "mean_inner": -0.00926438032098933,
+        "negative_count": 5,
+        "mean_negative_share": 0.6337839377384464,
+        "mean_cosine": -0.22939429561515046
+      },
+      "block_norm": {
+        "mean_inner": -0.000041727131388619604,
+        "negative_count": 5,
+        "mean_negative_share": 0.010673597250559436,
+        "mean_cosine": -0.16311855910413278
+      },
+      "attention_projection": {
+        "mean_inner": -0.001222608497841408,
+        "negative_count": 5,
+        "mean_negative_share": 0.159364511562312,
+        "mean_cosine": -0.24647336829224184
+      },
+      "relative_attention_bias": {
+        "mean_inner": -3.730442269234937e-7,
+        "negative_count": 5,
+        "mean_negative_share": 0.00019216930286143576,
+        "mean_cosine": -0.21592515659588843
+      },
+      "feedforward": {
+        "mean_inner": -0.0003131170991072871,
+        "negative_count": 6,
+        "mean_negative_share": 0.07411718761338579,
+        "mean_cosine": -0.31311201287786855
+      },
+      "final_norm": {
+        "mean_inner": -0.000010869172894115874,
+        "negative_count": 5,
+        "mean_negative_share": 0.0026982008178748,
+        "mean_cosine": -0.3847056933543119
+      },
+      "readout": {
+        "mean_inner": -0.0001142831482308052,
+        "negative_count": 4,
+        "mean_negative_share": 0.05109669818996937,
+        "mean_cosine": -0.2904628280261088
+      }
+    },
+    "p25-l2-sham:128": {
+      "content_embedding": {
+        "mean_inner": -0.02541576196591783,
+        "negative_count": 6,
+        "mean_negative_share": 0.079524933338324,
+        "mean_cosine": -0.5645637793236132
+      },
+      "absolute_positions": {
+        "mean_inner": -0.11390428307850821,
+        "negative_count": 6,
+        "mean_negative_share": 0.36008232150757996,
+        "mean_cosine": -0.8131633936771165
+      },
+      "block_norm": {
+        "mean_inner": -0.027949958619616525,
+        "negative_count": 6,
+        "mean_negative_share": 0.09905726691682094,
+        "mean_cosine": -0.9127303170250106
+      },
+      "attention_projection": {
+        "mean_inner": -0.0880421881481918,
+        "negative_count": 6,
+        "mean_negative_share": 0.2888570209633891,
+        "mean_cosine": -0.6677968710781435
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.00004749312996472146,
+        "negative_count": 5,
+        "mean_negative_share": 0.00014234504033918422,
+        "mean_cosine": -0.47873642394710975
+      },
+      "feedforward": {
+        "mean_inner": -0.040409851425599635,
+        "negative_count": 6,
+        "mean_negative_share": 0.1374236111680178,
+        "mean_cosine": -0.6944163367198745
+      },
+      "final_norm": {
+        "mean_inner": -0.0007795568321169204,
+        "negative_count": 6,
+        "mean_negative_share": 0.0025753727536324557,
+        "mean_cosine": -0.8304288767639457
+      },
+      "readout": {
+        "mean_inner": -0.009674054171429398,
+        "negative_count": 6,
+        "mean_negative_share": 0.032337128311896626,
+        "mean_cosine": -0.7840424123011088
+      }
+    },
+    "p25-l2-selective:32": {
+      "content_embedding": {
+        "mean_inner": -0.00016473867566863226,
+        "negative_count": 4,
+        "mean_negative_share": 0.06445278046633532,
+        "mean_cosine": -0.2473263487189997
+      },
+      "absolute_positions": {
+        "mean_inner": -0.004224334737772226,
+        "negative_count": 4,
+        "mean_negative_share": 0.5199561438072867,
+        "mean_cosine": -0.14039079282979425
+      },
+      "block_norm": {
+        "mean_inner": 0.000007808668262202833,
+        "negative_count": 3,
+        "mean_negative_share": 0.014346234789478456,
+        "mean_cosine": -0.025364476481538653
+      },
+      "attention_projection": {
+        "mean_inner": -0.00036756953000577434,
+        "negative_count": 5,
+        "mean_negative_share": 0.18214356689511715,
+        "mean_cosine": -0.18778234415912562
+      },
+      "relative_attention_bias": {
+        "mean_inner": 1.3230709060848375e-8,
+        "negative_count": 4,
+        "mean_negative_share": 0.00024553506138311594,
+        "mean_cosine": -0.04831573135926474
+      },
+      "feedforward": {
+        "mean_inner": -0.00009894383053597266,
+        "negative_count": 5,
+        "mean_negative_share": 0.11839657556944398,
+        "mean_cosine": -0.22198966340113516
+      },
+      "final_norm": {
+        "mean_inner": -0.000005071810719385592,
+        "negative_count": 4,
+        "mean_negative_share": 0.006096149328452383,
+        "mean_cosine": -0.33307713090651264
+      },
+      "readout": {
+        "mean_inner": -0.000048203668266127215,
+        "negative_count": 4,
+        "mean_negative_share": 0.0943630140825029,
+        "mean_cosine": -0.24088455412233203
+      }
+    },
+    "p25-l2-selective:128": {
+      "content_embedding": {
+        "mean_inner": -0.011359251818885774,
+        "negative_count": 6,
+        "mean_negative_share": 0.07932131471739177,
+        "mean_cosine": -0.5904716949841836
+      },
+      "absolute_positions": {
+        "mean_inner": -0.06413757479644831,
+        "negative_count": 6,
+        "mean_negative_share": 0.398250677612473,
+        "mean_cosine": -0.7609882816639421
+      },
+      "block_norm": {
+        "mean_inner": -0.01632916984949683,
+        "negative_count": 6,
+        "mean_negative_share": 0.09148962716546838,
+        "mean_cosine": -0.8905473439059112
+      },
+      "attention_projection": {
+        "mean_inner": -0.04111340098306266,
+        "negative_count": 6,
+        "mean_negative_share": 0.2685195814583503,
+        "mean_cosine": -0.6472879805980564
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.000021622867278072926,
+        "negative_count": 5,
+        "mean_negative_share": 0.00013444692523824516,
+        "mean_cosine": -0.451509103084528
+      },
+      "feedforward": {
+        "mean_inner": -0.020236724524901748,
+        "negative_count": 6,
+        "mean_negative_share": 0.13073436203080516,
+        "mean_cosine": -0.6923967301431144
+      },
+      "final_norm": {
+        "mean_inner": -0.0003703320066369713,
+        "negative_count": 6,
+        "mean_negative_share": 0.0023849347325910573,
+        "mean_cosine": -0.8207591012631897
+      },
+      "readout": {
+        "mean_inner": -0.004539958356484998,
+        "negative_count": 6,
+        "mean_negative_share": 0.029165055357682042,
+        "mean_cosine": -0.7707395288605937
+      }
+    },
+    "p25-l4-sham:32": {
+      "content_embedding": {
+        "mean_inner": -0.00022922127413048106,
+        "negative_count": 4,
+        "mean_negative_share": 0.04093909520176189,
+        "mean_cosine": -0.028171565269093868
+      },
+      "absolute_positions": {
+        "mean_inner": -0.013590376892856497,
+        "negative_count": 5,
+        "mean_negative_share": 0.7089466634399516,
+        "mean_cosine": -0.275558224193383
+      },
+      "block_norm": {
+        "mean_inner": -0.00007042193645162178,
+        "negative_count": 6,
+        "mean_negative_share": 0.008614383883963983,
+        "mean_cosine": -0.17705359381673677
+      },
+      "attention_projection": {
+        "mean_inner": -0.0011161703595426147,
+        "negative_count": 3,
+        "mean_negative_share": 0.18629687995746283,
+        "mean_cosine": -0.08657443991422138
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.0000023949538794283077,
+        "negative_count": 3,
+        "mean_negative_share": 0.00005849945733105185,
+        "mean_cosine": 0.013404879229551544
+      },
+      "feedforward": {
+        "mean_inner": -0.0003885075575150567,
+        "negative_count": 5,
+        "mean_negative_share": 0.02798479434723421,
+        "mean_cosine": -0.24540929264575295
+      },
+      "final_norm": {
+        "mean_inner": -0.00001818673620108487,
+        "negative_count": 5,
+        "mean_negative_share": 0.0016372569951405857,
+        "mean_cosine": -0.5120633521924155
+      },
+      "readout": {
+        "mean_inner": -0.00016668531873493544,
+        "negative_count": 4,
+        "mean_negative_share": 0.025522426717153785,
+        "mean_cosine": -0.4824469275740673
+      }
+    },
+    "p25-l4-sham:128": {
+      "content_embedding": {
+        "mean_inner": -0.03080289267840922,
+        "negative_count": 6,
+        "mean_negative_share": 0.08935511809617801,
+        "mean_cosine": -0.6462344825666652
+      },
+      "absolute_positions": {
+        "mean_inner": -0.08132035747343788,
+        "negative_count": 6,
+        "mean_negative_share": 0.2434764023495596,
+        "mean_cosine": -0.7564035663227857
+      },
+      "block_norm": {
+        "mean_inner": -0.02739871443287102,
+        "negative_count": 6,
+        "mean_negative_share": 0.08838240456534689,
+        "mean_cosine": -0.907264993523562
+      },
+      "attention_projection": {
+        "mean_inner": -0.11874945620600026,
+        "negative_count": 6,
+        "mean_negative_share": 0.36307958277509944,
+        "mean_cosine": -0.7300086609498572
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.000020634969626489376,
+        "negative_count": 6,
+        "mean_negative_share": 0.00006701553230271336,
+        "mean_cosine": -0.4288283947391281
+      },
+      "feedforward": {
+        "mean_inner": -0.05552095001459215,
+        "negative_count": 6,
+        "mean_negative_share": 0.17313690477515264,
+        "mean_cosine": -0.7206576823432771
+      },
+      "final_norm": {
+        "mean_inner": -0.0009892878771079296,
+        "negative_count": 6,
+        "mean_negative_share": 0.0032158390332886824,
+        "mean_cosine": -0.8612623299527803
+      },
+      "readout": {
+        "mean_inner": -0.012284897518121576,
+        "negative_count": 6,
+        "mean_negative_share": 0.039286732873072015,
+        "mean_cosine": -0.7526028496599911
+      }
+    },
+    "p25-l4-selective:32": {
+      "content_embedding": {
+        "mean_inner": 0.00006749602989418686,
+        "negative_count": 3,
+        "mean_negative_share": 0.0172344143729431,
+        "mean_cosine": 0.09029359816322209
+      },
+      "absolute_positions": {
+        "mean_inner": -0.011194132235856441,
+        "negative_count": 4,
+        "mean_negative_share": 0.6166732530347032,
+        "mean_cosine": -0.2159251542070375
+      },
+      "block_norm": {
+        "mean_inner": -0.000020011614894585277,
+        "negative_count": 5,
+        "mean_negative_share": 0.00782108942770823,
+        "mean_cosine": -0.1412686954745394
+      },
+      "attention_projection": {
+        "mean_inner": -0.00013523414340829197,
+        "negative_count": 2,
+        "mean_negative_share": 0.16617838562133072,
+        "mean_cosine": -0.005097272403907036
+      },
+      "relative_attention_bias": {
+        "mean_inner": 1.1051116950656601e-7,
+        "negative_count": 3,
+        "mean_negative_share": 0.00005028522738330953,
+        "mean_cosine": 0.15439843059157474
+      },
+      "feedforward": {
+        "mean_inner": -0.00014219684321674695,
+        "negative_count": 4,
+        "mean_negative_share": 0.04573619604046578,
+        "mean_cosine": -0.2250546315024979
+      },
+      "final_norm": {
+        "mean_inner": -0.000009508784562838768,
+        "negative_count": 5,
+        "mean_negative_share": 0.005574338927771326,
+        "mean_cosine": -0.5897218111943326
+      },
+      "readout": {
+        "mean_inner": -0.00015362534151783396,
+        "negative_count": 5,
+        "mean_negative_share": 0.14073203734769427,
+        "mean_cosine": -0.5997470934092927
+      }
+    },
+    "p25-l4-selective:128": {
+      "content_embedding": {
+        "mean_inner": -0.021996656314856294,
+        "negative_count": 6,
+        "mean_negative_share": 0.0773749336766507,
+        "mean_cosine": -0.6752414298181498
+      },
+      "absolute_positions": {
+        "mean_inner": -0.09516053947942321,
+        "negative_count": 6,
+        "mean_negative_share": 0.36188604348437403,
+        "mean_cosine": -0.8129244658577663
+      },
+      "block_norm": {
+        "mean_inner": -0.02487834747165453,
+        "negative_count": 6,
+        "mean_negative_share": 0.09054245009917233,
+        "mean_cosine": -0.9398844046316629
+      },
+      "attention_projection": {
+        "mean_inner": -0.08163888147039705,
+        "negative_count": 6,
+        "mean_negative_share": 0.3037185784707788,
+        "mean_cosine": -0.7488279573315363
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.00002725330169921997,
+        "negative_count": 6,
+        "mean_negative_share": 0.00009533546462207615,
+        "mean_cosine": -0.6678765234837019
+      },
+      "feedforward": {
+        "mean_inner": -0.035039603600154415,
+        "negative_count": 6,
+        "mean_negative_share": 0.13621405608621082,
+        "mean_cosine": -0.7790538703065416
+      },
+      "final_norm": {
+        "mean_inner": -0.0005644459503677269,
+        "negative_count": 6,
+        "mean_negative_share": 0.0022043420436784413,
+        "mean_cosine": -0.9040103685678629
+      },
+      "readout": {
+        "mean_inner": -0.006937470053342489,
+        "negative_count": 6,
+        "mean_negative_share": 0.027964260674512798,
+        "mean_cosine": -0.819746349795838
+      }
+    },
+    "p75-l2-sham:32": {
+      "content_embedding": {
+        "mean_inner": -0.0018201341139279434,
+        "negative_count": 6,
+        "mean_negative_share": 0.05808601581449552,
+        "mean_cosine": -0.5645180907990205
+      },
+      "absolute_positions": {
+        "mean_inner": -0.014562097727323033,
+        "negative_count": 5,
+        "mean_negative_share": 0.5650962835637479,
+        "mean_cosine": -0.3764269502839394
+      },
+      "block_norm": {
+        "mean_inner": -0.00035385238573907934,
+        "negative_count": 6,
+        "mean_negative_share": 0.00868149247190852,
+        "mean_cosine": -0.5345792368105248
+      },
+      "attention_projection": {
+        "mean_inner": -0.006744476078052764,
+        "negative_count": 6,
+        "mean_negative_share": 0.1868861560741026,
+        "mean_cosine": -0.5709489328399783
+      },
+      "relative_attention_bias": {
+        "mean_inner": -6.131420150074717e-7,
+        "negative_count": 5,
+        "mean_negative_share": 0.00004334575079275329,
+        "mean_cosine": -0.30162239168576843
+      },
+      "feedforward": {
+        "mean_inner": -0.004324713565313627,
+        "negative_count": 6,
+        "mean_negative_share": 0.11601171931069242,
+        "mean_cosine": -0.5589112231117627
+      },
+      "final_norm": {
+        "mean_inner": -0.00040433218499604743,
+        "negative_count": 5,
+        "mean_negative_share": 0.0034021399434445826,
+        "mean_cosine": -0.5216387562206911
+      },
+      "readout": {
+        "mean_inner": -0.00544200741382097,
+        "negative_count": 6,
+        "mean_negative_share": 0.06179284707081578,
+        "mean_cosine": -0.5285806853569871
+      }
+    },
+    "p75-l2-sham:128": {
+      "content_embedding": {
+        "mean_inner": -0.18513154195675796,
+        "negative_count": 6,
+        "mean_negative_share": 0.13495735016535426,
+        "mean_cosine": -0.708636722616812
+      },
+      "absolute_positions": {
+        "mean_inner": -0.1536143290082009,
+        "negative_count": 6,
+        "mean_negative_share": 0.11686020904547739,
+        "mean_cosine": -0.675752148562989
+      },
+      "block_norm": {
+        "mean_inner": -0.08661589919441663,
+        "negative_count": 6,
+        "mean_negative_share": 0.06653505391439572,
+        "mean_cosine": -0.8775438292630554
+      },
+      "attention_projection": {
+        "mean_inner": -0.4888528661415333,
+        "negative_count": 6,
+        "mean_negative_share": 0.3574948892260912,
+        "mean_cosine": -0.7361466905490262
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.0000982115613033414,
+        "negative_count": 4,
+        "mean_negative_share": 0.00006567496787323349,
+        "mean_cosine": -0.23679153671848405
+      },
+      "feedforward": {
+        "mean_inner": -0.2524024892507479,
+        "negative_count": 6,
+        "mean_negative_share": 0.19204853078567596,
+        "mean_cosine": -0.7679552796730281
+      },
+      "final_norm": {
+        "mean_inner": -0.01063416596889589,
+        "negative_count": 6,
+        "mean_negative_share": 0.008141284543422757,
+        "mean_cosine": -0.8708422583088481
+      },
+      "readout": {
+        "mean_inner": -0.16145499294413032,
+        "negative_count": 6,
+        "mean_negative_share": 0.1238970073517095,
+        "mean_cosine": -0.8592838280169913
+      }
+    },
+    "p75-l2-selective:32": {
+      "content_embedding": {
+        "mean_inner": -0.0009082047814549179,
+        "negative_count": 6,
+        "mean_negative_share": 0.046466472282935205,
+        "mean_cosine": -0.5874729143257786
+      },
+      "absolute_positions": {
+        "mean_inner": -0.00961195986473849,
+        "negative_count": 5,
+        "mean_negative_share": 0.6093964230776402,
+        "mean_cosine": -0.3891979173853069
+      },
+      "block_norm": {
+        "mean_inner": -0.0001729912160961706,
+        "negative_count": 6,
+        "mean_negative_share": 0.006651574124964786,
+        "mean_cosine": -0.5292020853500988
+      },
+      "attention_projection": {
+        "mean_inner": -0.0036682987095363324,
+        "negative_count": 6,
+        "mean_negative_share": 0.16363427665729033,
+        "mean_cosine": -0.5835589373756594
+      },
+      "relative_attention_bias": {
+        "mean_inner": -3.3918290394092363e-7,
+        "negative_count": 5,
+        "mean_negative_share": 0.000034514393058624984,
+        "mean_cosine": -0.3288311326233661
+      },
+      "feedforward": {
+        "mean_inner": -0.00230403056705772,
+        "negative_count": 6,
+        "mean_negative_share": 0.09831209682024487,
+        "mean_cosine": -0.5553785523658809
+      },
+      "final_norm": {
+        "mean_inner": -0.0002195290819083028,
+        "negative_count": 6,
+        "mean_negative_share": 0.0038335229262328268,
+        "mean_cosine": -0.5239027520219909
+      },
+      "readout": {
+        "mean_inner": -0.0028108155473818334,
+        "negative_count": 6,
+        "mean_negative_share": 0.0716711197176332,
+        "mean_cosine": -0.5297390560446139
+      }
+    },
+    "p75-l2-selective:128": {
+      "content_embedding": {
+        "mean_inner": -0.07781228100377115,
+        "negative_count": 6,
+        "mean_negative_share": 0.09801248817319369,
+        "mean_cosine": -0.6706975363251462
+      },
+      "absolute_positions": {
+        "mean_inner": -0.15727984757136512,
+        "negative_count": 6,
+        "mean_negative_share": 0.20028360866849226,
+        "mean_cosine": -0.730545238006651
+      },
+      "block_norm": {
+        "mean_inner": -0.06692538535493449,
+        "negative_count": 6,
+        "mean_negative_share": 0.07411398537642105,
+        "mean_cosine": -0.8888379083627743
+      },
+      "attention_projection": {
+        "mean_inner": -0.24479466770557065,
+        "negative_count": 6,
+        "mean_negative_share": 0.31754634900295886,
+        "mean_cosine": -0.7138714265263832
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.0000351765076596486,
+        "negative_count": 4,
+        "mean_negative_share": 0.00013214243061026185,
+        "mean_cosine": -0.23720882851122915
+      },
+      "feedforward": {
+        "mean_inner": -0.14330538845973206,
+        "negative_count": 6,
+        "mean_negative_share": 0.19426298216751045,
+        "mean_cosine": -0.7544202111255772
+      },
+      "final_norm": {
+        "mean_inner": -0.004410709421805436,
+        "negative_count": 6,
+        "mean_negative_share": 0.006923690220708056,
+        "mean_cosine": -0.8467440819556012
+      },
+      "readout": {
+        "mean_inner": -0.0685807796843589,
+        "negative_count": 6,
+        "mean_negative_share": 0.10872475396010543,
+        "mean_cosine": -0.8118568860584084
+      }
+    },
+    "p75-l4-sham:32": {
+      "content_embedding": {
+        "mean_inner": -0.0002247608592649953,
+        "negative_count": 6,
+        "mean_negative_share": 0.03619590801764708,
+        "mean_cosine": -0.447589578906608
+      },
+      "absolute_positions": {
+        "mean_inner": -0.0038269657551690483,
+        "negative_count": 6,
+        "mean_negative_share": 0.64565195455565,
+        "mean_cosine": -0.3282159073838444
+      },
+      "block_norm": {
+        "mean_inner": -0.00008916637602669209,
+        "negative_count": 6,
+        "mean_negative_share": 0.008520205140943643,
+        "mean_cosine": -0.5010334231284449
+      },
+      "attention_projection": {
+        "mean_inner": -0.0012510946311574884,
+        "negative_count": 6,
+        "mean_negative_share": 0.13238718393226345,
+        "mean_cosine": -0.41892813530426914
+      },
+      "relative_attention_bias": {
+        "mean_inner": -2.0176381872011843e-7,
+        "negative_count": 5,
+        "mean_negative_share": 0.000019270399339178675,
+        "mean_cosine": -0.24961971893959842
+      },
+      "feedforward": {
+        "mean_inner": -0.0008901528877914375,
+        "negative_count": 6,
+        "mean_negative_share": 0.0698715260362761,
+        "mean_cosine": -0.49380827139494876
+      },
+      "final_norm": {
+        "mean_inner": -0.00005410745441993314,
+        "negative_count": 6,
+        "mean_negative_share": 0.004545245370809946,
+        "mean_cosine": -0.6573993792537264
+      },
+      "readout": {
+        "mean_inner": -0.0012898310601129645,
+        "negative_count": 6,
+        "mean_negative_share": 0.10280870654707065,
+        "mean_cosine": -0.6336274752812968
+      }
+    },
+    "p75-l4-sham:128": {
+      "content_embedding": {
+        "mean_inner": -0.14605967262046013,
+        "negative_count": 6,
+        "mean_negative_share": 0.11038171854256444,
+        "mean_cosine": -0.5510800061984312
+      },
+      "absolute_positions": {
+        "mean_inner": -0.10823818909243699,
+        "negative_count": 5,
+        "mean_negative_share": 0.09055907340794427,
+        "mean_cosine": -0.5185972572762978
+      },
+      "block_norm": {
+        "mean_inner": -0.08315666309738176,
+        "negative_count": 6,
+        "mean_negative_share": 0.06670014973673109,
+        "mean_cosine": -0.8168548083126307
+      },
+      "attention_projection": {
+        "mean_inner": -0.431654906121713,
+        "negative_count": 6,
+        "mean_negative_share": 0.3564232221878929,
+        "mean_cosine": -0.6735329368336056
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.00015466016656948887,
+        "negative_count": 6,
+        "mean_negative_share": 0.00013888745128642655,
+        "mean_cosine": -0.5759249022945561
+      },
+      "feedforward": {
+        "mean_inner": -0.28706136163631674,
+        "negative_count": 6,
+        "mean_negative_share": 0.25174089691362467,
+        "mean_cosine": -0.7729619609157535
+      },
+      "final_norm": {
+        "mean_inner": -0.008521692126268849,
+        "negative_count": 6,
+        "mean_negative_share": 0.007642265289417478,
+        "mean_cosine": -0.8594613006483888
+      },
+      "readout": {
+        "mean_inner": -0.13307720770700865,
+        "negative_count": 6,
+        "mean_negative_share": 0.11641378647053872,
+        "mean_cosine": -0.798645176612277
+      }
+    },
+    "p75-l4-selective:32": {
+      "content_embedding": {
+        "mean_inner": -0.00020248326199463708,
+        "negative_count": 6,
+        "mean_negative_share": 0.039109728227141045,
+        "mean_cosine": -0.49899016996197937
+      },
+      "absolute_positions": {
+        "mean_inner": -0.00308054631538701,
+        "negative_count": 6,
+        "mean_negative_share": 0.6878986665936448,
+        "mean_cosine": -0.33569314696678054
+      },
+      "block_norm": {
+        "mean_inner": -0.00005344005498308995,
+        "negative_count": 6,
+        "mean_negative_share": 0.007434233105464293,
+        "mean_cosine": -0.5234861475461138
+      },
+      "attention_projection": {
+        "mean_inner": -0.0007950117487306991,
+        "negative_count": 6,
+        "mean_negative_share": 0.12061720891992019,
+        "mean_cosine": -0.43822242622162627
+      },
+      "relative_attention_bias": {
+        "mean_inner": -9.617742916186265e-8,
+        "negative_count": 5,
+        "mean_negative_share": 0.000015447290872257693,
+        "mean_cosine": -0.23438747401243298
+      },
+      "feedforward": {
+        "mean_inner": -0.0004832812357797706,
+        "negative_count": 6,
+        "mean_negative_share": 0.057068820439406275,
+        "mean_cosine": -0.4876881085766284
+      },
+      "final_norm": {
+        "mean_inner": -0.000030456580491025034,
+        "negative_count": 6,
+        "mean_negative_share": 0.0037772045790263656,
+        "mean_cosine": -0.6515528406835049
+      },
+      "readout": {
+        "mean_inner": -0.0007062296709303994,
+        "negative_count": 6,
+        "mean_negative_share": 0.08407869084452478,
+        "mean_cosine": -0.6216887608621676
+      }
+    },
+    "p75-l4-selective:128": {
+      "content_embedding": {
+        "mean_inner": -0.1146474860856271,
+        "negative_count": 6,
+        "mean_negative_share": 0.1120542022869415,
+        "mean_cosine": -0.6145167994343091
+      },
+      "absolute_positions": {
+        "mean_inner": -0.09832905787261488,
+        "negative_count": 6,
+        "mean_negative_share": 0.12284542013975337,
+        "mean_cosine": -0.6044876121702764
+      },
+      "block_norm": {
+        "mean_inner": -0.06519718693566577,
+        "negative_count": 6,
+        "mean_negative_share": 0.07069785960501083,
+        "mean_cosine": -0.8783008477866402
+      },
+      "attention_projection": {
+        "mean_inner": -0.31475106137538594,
+        "negative_count": 6,
+        "mean_negative_share": 0.3530139159856968,
+        "mean_cosine": -0.689907987883748
+      },
+      "relative_attention_bias": {
+        "mean_inner": -0.0000531070096577337,
+        "negative_count": 5,
+        "mean_negative_share": 0.00006845403478595563,
+        "mean_cosine": -0.31268853904934485
+      },
+      "feedforward": {
+        "mean_inner": -0.19991725015699413,
+        "negative_count": 6,
+        "mean_negative_share": 0.23393311768240158,
+        "mean_cosine": -0.7827483701989313
+      },
+      "final_norm": {
+        "mean_inner": -0.005007740431330861,
+        "negative_count": 6,
+        "mean_negative_share": 0.006263040111587991,
+        "mean_cosine": -0.8837609931840963
+      },
+      "readout": {
+        "mean_inner": -0.07601305796535272,
+        "negative_count": 6,
+        "mean_negative_share": 0.10112399015382202,
+        "mean_cosine": -0.8387078588966808
+      }
+    }
+  },
+  "clock128_grouped": {
+    "all": {
+      "nested_model_histories": 48,
+      "families": {
+        "content_embedding": {
+          "mean_negative_share": 0.09762275737457482,
+          "mean_inner": -0.0766531930555857,
+          "negative_family_dot_count": 48
+        },
+        "absolute_positions": {
+          "mean_negative_share": 0.23678046952695667,
+          "mean_inner": -0.10899802229655442,
+          "negative_family_dot_count": 47
+        },
+        "block_norm": {
+          "mean_negative_share": 0.08093984967242089,
+          "mean_inner": -0.0498064156195047,
+          "negative_family_dot_count": 48
+        },
+        "attention_projection": {
+          "mean_negative_share": 0.3260816425087821,
+          "mean_inner": -0.2261996785189819,
+          "negative_family_dot_count": 48
+        },
+        "relative_attention_bias": {
+          "mean_negative_share": 0.00010553773088226204,
+          "mean_inner": -0.00005726993921983956,
+          "negative_family_dot_count": 41
+        },
+        "feedforward": {
+          "mean_negative_share": 0.1811868077011749,
+          "mean_inner": -0.12923670238362986,
+          "negative_family_dot_count": 48
+        },
+        "final_norm": {
+          "mean_negative_share": 0.004918846091040864,
+          "mean_inner": -0.003909741326816323,
+          "negative_family_dot_count": 48
+        },
+        "readout": {
+          "mean_negative_share": 0.0723640893941674,
+          "mean_inner": -0.05907030230002863,
+          "negative_family_dot_count": 48
+        }
+      }
+    },
+    "high": {
+      "nested_model_histories": 24,
+      "families": {
+        "content_embedding": {
+          "mean_negative_share": 0.1138514397920135,
+          "mean_inner": -0.13091274541665407,
+          "negative_family_dot_count": 24
+        },
+        "absolute_positions": {
+          "mean_negative_share": 0.1326370778154168,
+          "mean_inner": -0.1293653558861545,
+          "negative_family_dot_count": 23
+        },
+        "block_norm": {
+          "mean_negative_share": 0.06951176215813969,
+          "mean_inner": -0.07547378364559966,
+          "negative_family_dot_count": 24
+        },
+        "attention_projection": {
+          "mean_negative_share": 0.3461195941006599,
+          "mean_inner": -0.3700133753360508,
+          "negative_family_dot_count": 24
+        },
+        "relative_attention_bias": {
+          "mean_negative_share": 0.0001012897211389694,
+          "mean_inner": -0.00008528881129755316,
+          "negative_family_dot_count": 19
+        },
+        "feedforward": {
+          "mean_negative_share": 0.21799638188730316,
+          "mean_inner": -0.2206716223759477,
+          "negative_family_dot_count": 24
+        },
+        "final_norm": {
+          "mean_negative_share": 0.00724257004128407,
+          "mean_inner": -0.007143576987075258,
+          "negative_family_dot_count": 24
+        },
+        "readout": {
+          "mean_negative_share": 0.11253988448404394,
+          "mean_inner": -0.10978150957521264,
+          "negative_family_dot_count": 24
+        }
+      }
+    },
+    "highL2": {
+      "nested_model_histories": 12,
+      "families": {
+        "content_embedding": {
+          "mean_negative_share": 0.11648491916927399,
+          "mean_inner": -0.13147191148026452,
+          "negative_family_dot_count": 12
+        },
+        "absolute_positions": {
+          "mean_negative_share": 0.15857190885698483,
+          "mean_inner": -0.15544708828978304,
+          "negative_family_dot_count": 12
+        },
+        "block_norm": {
+          "mean_negative_share": 0.07032451964540838,
+          "mean_inner": -0.07677064227467556,
+          "negative_family_dot_count": 12
+        },
+        "attention_projection": {
+          "mean_negative_share": 0.337520619114525,
+          "mean_inner": -0.3668237669235519,
+          "negative_family_dot_count": 12
+        },
+        "relative_attention_bias": {
+          "mean_negative_share": 0.0000989086992417477,
+          "mean_inner": -0.00006669403448149499,
+          "negative_family_dot_count": 8
+        },
+        "feedforward": {
+          "mean_negative_share": 0.1931557564765932,
+          "mean_inner": -0.19785393885523997,
+          "negative_family_dot_count": 12
+        },
+        "final_norm": {
+          "mean_negative_share": 0.007532487382065405,
+          "mean_inner": -0.007522437695350663,
+          "negative_family_dot_count": 12
+        },
+        "readout": {
+          "mean_negative_share": 0.11631088065590746,
+          "mean_inner": -0.11501788631424459,
+          "negative_family_dot_count": 12
+        }
+      }
+    },
+    "highL4": {
+      "nested_model_histories": 12,
+      "families": {
+        "content_embedding": {
+          "mean_negative_share": 0.11121796041475297,
+          "mean_inner": -0.13035357935304362,
+          "negative_family_dot_count": 12
+        },
+        "absolute_positions": {
+          "mean_negative_share": 0.10670224677384882,
+          "mean_inner": -0.10328362348252591,
+          "negative_family_dot_count": 11
+        },
+        "block_norm": {
+          "mean_negative_share": 0.06869900467087096,
+          "mean_inner": -0.07417692501652379,
+          "negative_family_dot_count": 12
+        },
+        "attention_projection": {
+          "mean_negative_share": 0.35471856908679483,
+          "mean_inner": -0.3732029837485495,
+          "negative_family_dot_count": 12
+        },
+        "relative_attention_bias": {
+          "mean_negative_share": 0.0001036707430361911,
+          "mean_inner": -0.00010388358811361129,
+          "negative_family_dot_count": 11
+        },
+        "feedforward": {
+          "mean_negative_share": 0.24283700729801316,
+          "mean_inner": -0.2434893058966555,
+          "negative_family_dot_count": 12
+        },
+        "final_norm": {
+          "mean_negative_share": 0.006952652700502736,
+          "mean_inner": -0.006764716278799855,
+          "negative_family_dot_count": 12
+        },
+        "readout": {
+          "mean_negative_share": 0.10876888831218039,
+          "mean_inner": -0.10454513283618068,
+          "negative_family_dot_count": 12
+        }
+      }
+    }
+  }
+}
