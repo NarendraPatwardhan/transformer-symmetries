@@ -1,0 +1,122 @@
+[
+  {
+    "name": "native-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "native-order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "native-invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "native-site3",
+    "unit": "normalized-target",
+    "nonnegative": false
+  },
+  {
+    "name": "native-site6",
+    "unit": "normalized-target",
+    "nonnegative": false
+  },
+  {
+    "name": "native-site6-peak",
+    "unit": "normalized-target",
+    "nonnegative": false
+  },
+  {
+    "name": "native-max-swap",
+    "unit": "normalized-target",
+    "nonnegative": true
+  },
+  {
+    "name": "native-anchor-mass-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "native-feature-spread",
+    "unit": "normalized-feature",
+    "nonnegative": true
+  },
+  {
+    "name": "frozen-single-minus-compensated-order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "frozen-compensated-minus-withheld-order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "active-parameters",
+    "unit": "count",
+    "nonnegative": true
+  },
+  {
+    "name": "processed-examples",
+    "unit": "count",
+    "nonnegative": true
+  },
+  {
+    "name": "training-forward-leading-macs",
+    "unit": "mac",
+    "nonnegative": true
+  },
+  {
+    "name": "training-backward-leading-macs",
+    "unit": "mac",
+    "nonnegative": true
+  },
+  {
+    "name": "withheld-eval-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "withheld-eval-order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "withheld-eval-invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "single-eval-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "single-eval-order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "single-eval-invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "compensated-eval-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "compensated-eval-order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "compensated-eval-invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  }
+]

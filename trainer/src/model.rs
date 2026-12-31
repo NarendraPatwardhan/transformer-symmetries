@@ -101,6 +101,13 @@ impl Config {
 /// A query's exact static admissible key set. Ring radius counts positions
 /// in both directions, including self. This is not a soft distance penalty.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum PrefixAnchorMode {
+    Withheld,
+    Single,
+    EqualProportion,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum AttentionSupport {
     Global,
     /// Eight exchangeable payload sites plus a separately typed terminal query.
@@ -111,11 +118,24 @@ pub enum AttentionSupport {
     CircularWindow {
         radius: usize,
     },
+    /// n=10: typed anchor at site 0, eight payloads at 1..8, terminal at 9.
+    AnchoredPrefix {
+        mode: PrefixAnchorMode,
+    },
 }
 impl AttentionSupport {
     pub fn allows(self, n: usize, query: usize, key: usize) -> bool {
         match self {
             Self::Global => true,
+            Self::AnchoredPrefix { mode } => {
+                if query == 0 {
+                    key == 0
+                } else if query == n - 1 {
+                    key > 0 && key < n - 1
+                } else {
+                    (key > 0 && key <= query) || (key == 0 && mode != PrefixAnchorMode::Withheld)
+                }
+            }
             Self::TerminalNope { causal } => {
                 key < n - 1 && (query == n - 1 || !causal || key <= query)
             }
@@ -129,14 +149,32 @@ impl AttentionSupport {
         match self {
             Self::Global => Ok(()),
             Self::TerminalNope { .. } if n == 9 => Ok(()),
+            Self::AnchoredPrefix { .. } if n == 10 => Ok(()),
             Self::CircularWindow { radius } if radius > 0 && radius < n / 2 => Ok(()),
             _ => Err("unsupported circular radius"),
+        }
+    }
+    /// Fixed virtual key multiplicity, not a learned position embedding.
+    /// The compensated anchor represents as many identical keys as the
+    /// available payload prefix. No additional key contractions are executed.
+    fn key_log_multiplicity(self, n: usize, query: usize, key: usize) -> f32 {
+        if self
+            == (Self::AnchoredPrefix {
+                mode: PrefixAnchorMode::EqualProportion,
+            })
+            && key == 0
+            && query > 0
+            && query < n - 1
+        {
+            (query as f32).ln()
+        } else {
+            0.0
         }
     }
     pub fn pairs(self, n: usize) -> usize {
         match self {
             Self::Global => n * n,
-            Self::TerminalNope { .. } => (0..n)
+            Self::TerminalNope { .. } | Self::AnchoredPrefix { .. } => (0..n)
                 .flat_map(|i| (0..n).map(move |j| self.allows(n, i, j) as usize))
                 .sum(),
             Self::CircularWindow { radius } => n * (2 * radius + 1),
@@ -154,11 +192,19 @@ pub enum AttentionSchedule {
     /// Prefix-NoPE has a separate terminal query and repeats one frozen
     /// geometric predicate through every active layer.
     RepeatedTerminalNope,
+    RepeatedAnchoredPrefix(PrefixAnchorMode),
 }
 impl AttentionSchedule {
     pub fn validate(self, config: &Config) -> Result<(), &'static str> {
         match self {
             Self::Dense => Ok(()),
+            Self::RepeatedAnchoredPrefix(_)
+                if config.sequence == 10
+                    && config.relation == Relation::None
+                    && config.position_values == PositionValues::None =>
+            {
+                Ok(())
+            }
             Self::RepeatedTerminalNope
                 if config.sequence == 9
                     && config.relation == Relation::None
@@ -179,6 +225,7 @@ impl AttentionSchedule {
         match self {
             Self::Dense => AttentionSupport::Global,
             Self::RepeatedTerminalNope => AttentionSupport::TerminalNope { causal: true },
+            Self::RepeatedAnchoredPrefix(mode) => AttentionSupport::AnchoredPrefix { mode },
             Self::TwoLayer(supports) => supports[layer],
         }
     }
@@ -206,6 +253,21 @@ impl AttentionSchedule {
                         query,
                         key,
                     ))]);
+                }
+            }
+        }
+        if matches!(self, Self::RepeatedAnchoredPrefix(_)) {
+            hash.update(b"fixed-log-multiplicity:v1");
+            for layer in 0..config.layers {
+                for query in 0..config.sequence {
+                    for key in 0..config.sequence {
+                        hash.update(
+                            self.layer(layer)
+                                .key_log_multiplicity(config.sequence, query, key)
+                                .to_bits()
+                                .to_le_bytes(),
+                        );
+                    }
                 }
             }
         }
@@ -583,6 +645,41 @@ impl Model {
             return Err("nonfinite terminal gradient");
         }
         Ok((residual * residual, gradient))
+    }
+    /// Actual frozen forward operation. Every state and parameter is retained;
+    /// only the fixed anchor support/multiplicity operator changes.
+    /// The optional homogeneous probe returns first-layer anchor probability
+    /// and normalized data features entering the second block, not a learned
+    /// decoder or a causal-mediation estimate.
+    pub fn evaluate_anchor_mode(
+        &self,
+        input: &[f32],
+        mode: PrefixAnchorMode,
+        probe: bool,
+    ) -> Result<(f32, Vec<f32>, Vec<f32>), &'static str> {
+        if !matches!(self.schedule, AttentionSchedule::RepeatedAnchoredPrefix(_))
+            || self.config.layers < 2
+        {
+            return Err("unsupported frozen anchor source");
+        }
+        let schedule = AttentionSchedule::RepeatedAnchoredPrefix(mode);
+        schedule.validate(&self.config)?;
+        let tape = self
+            .forward_inner_schedule(input, None, None, Some(schedule), None, false)?
+            .0;
+        let mut masses = Vec::new();
+        let mut features = Vec::new();
+        if probe {
+            let n = self.config.sequence;
+            for head in 0..self.config.heads {
+                for i in 1..n - 1 {
+                    masses.push(tape.blocks[0].attention.probability[(head * n + i) * n]);
+                }
+            }
+            let width = self.config.width;
+            features.extend_from_slice(&tape.blocks[1].first.output[width..(n - 1) * width]);
+        }
+        Ok((tape.output[self.config.sequence - 1], masses, features))
     }
     fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
         Ok(self.forward_inner(input, None, None, None, None)?.0)
@@ -1118,6 +1215,12 @@ fn attention(
                     .map(|f| q[i * d + head * width + f] * k[j * d + head * width + f])
                     .sum::<f32>()
                     * scale;
+                let multiplicity = support.key_log_multiplicity(n, i, j);
+                let score = if multiplicity != 0.0 {
+                    score + multiplicity
+                } else {
+                    score
+                };
                 row[j] = score
                     + if config.slots() > 0 {
                         let slot = config.slot(i, j);
