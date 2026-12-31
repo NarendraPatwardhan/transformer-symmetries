@@ -1,0 +1,157 @@
+[
+  {
+    "name": "native-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "native-holdout-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "readout-trained-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "readout-ramp-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "readout-residual-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "native-invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "native-ramp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "native-residual",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "native-trained-amp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "native-untrained-amp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "native-holdout-trained-amp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "readout-trained-amp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "readout-ramp-amp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "readout-residual-amp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "readout-gain-amp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "readout-ramp-minus-residual-amp",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "readout-gain-risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": false
+  },
+  {
+    "name": "gradient-K-II",
+    "unit": "parameter-jacobian-gram",
+    "nonnegative": true
+  },
+  {
+    "name": "gradient-K-RR",
+    "unit": "parameter-jacobian-gram",
+    "nonnegative": true
+  },
+  {
+    "name": "gradient-K-LL",
+    "unit": "parameter-jacobian-gram",
+    "nonnegative": true
+  },
+  {
+    "name": "gradient-K-IR",
+    "unit": "parameter-jacobian-gram",
+    "nonnegative": false
+  },
+  {
+    "name": "gradient-K-IL",
+    "unit": "parameter-jacobian-gram",
+    "nonnegative": false
+  },
+  {
+    "name": "gradient-K-RL",
+    "unit": "parameter-jacobian-gram",
+    "nonnegative": false
+  },
+  {
+    "name": "gradient-K-preference",
+    "unit": "fraction",
+    "nonnegative": false
+  },
+  {
+    "name": "gradient-K-RL-correlation",
+    "unit": "fraction",
+    "nonnegative": false
+  },
+  {
+    "name": "active-parameters",
+    "unit": "count",
+    "nonnegative": true
+  },
+  {
+    "name": "processed-examples",
+    "unit": "count",
+    "nonnegative": true
+  },
+  {
+    "name": "training-forward-leading-macs",
+    "unit": "mac",
+    "nonnegative": true
+  },
+  {
+    "name": "training-backward-leading-macs",
+    "unit": "mac",
+    "nonnegative": true
+  },
+  {
+    "name": "evaluation-forward-leading-macs",
+    "unit": "mac",
+    "nonnegative": true
+  },
+  {
+    "name": "evaluation-vjp-backward-leading-macs",
+    "unit": "mac",
+    "nonnegative": true
+  }
+]

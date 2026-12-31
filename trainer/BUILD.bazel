@@ -48,3 +48,11 @@ rust_binary(
     deps = [":trainer", "@crates//:sha2"],
     visibility = ["//visibility:public"],
 )
+
+rust_binary(
+    name = "nope_target_modes",
+    srcs = ["tools/nope_target_modes.rs"],
+    edition = "2024",
+    deps = [":trainer", "@crates//:sha2"],
+    visibility = ["//visibility:public"],
+)

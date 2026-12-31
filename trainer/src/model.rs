@@ -681,6 +681,35 @@ impl Model {
         }
         Ok((tape.output[self.config.sequence - 1], masses, features))
     }
+    /// Native terminal feature and, on request, its actual scalar Jacobian
+    /// transpose applied to unit cotangent. This freezes the source state:
+    /// no optimizer step or moment update is performed. The analytical tape
+    /// computed for the forward pass is reused for this VJP.
+    pub fn terminal_features_and_vjp(
+        &self,
+        input: &[f32],
+        with_vjp: bool,
+    ) -> Result<(f32, Vec<f32>, Option<Vec<f32>>), &'static str> {
+        if self.schedule != AttentionSchedule::RepeatedTerminalNope {
+            return Err("unsupported terminal-feature profile");
+        }
+        let tape = self.forward(input)?;
+        let terminal = self.config.sequence - 1;
+        let width = self.config.width;
+        let features = tape.final_norm.output[terminal * width..(terminal + 1) * width].to_vec();
+        let gradient = if with_vjp {
+            let mut cotangent = vec![0.; self.config.sequence];
+            cotangent[terminal] = 1.;
+            let g = self.backward(input, &tape, &cotangent);
+            if g.iter().any(|x| !x.is_finite()) {
+                return Err("nonfinite terminal VJP");
+            }
+            Some(g)
+        } else {
+            None
+        };
+        Ok((tape.output[terminal], features, gradient))
+    }
     fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
         Ok(self.forward_inner(input, None, None, None, None)?.0)
     }

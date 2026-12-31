@@ -1,0 +1,532 @@
+{
+  "schema": "public-nonidentifying-prospective-design",
+  "plan": [
+    {
+      "slot": 0,
+      "block": 0,
+      "arm": "depth2-ramp",
+      "depth": 2,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 1,
+      "block": 0,
+      "arm": "depth2-residual",
+      "depth": 2,
+      "teacher": "residual"
+    },
+    {
+      "slot": 2,
+      "block": 0,
+      "arm": "depth4-ramp",
+      "depth": 4,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 3,
+      "block": 0,
+      "arm": "depth4-residual",
+      "depth": 4,
+      "teacher": "residual"
+    },
+    {
+      "slot": 4,
+      "block": 1,
+      "arm": "depth2-ramp",
+      "depth": 2,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 5,
+      "block": 1,
+      "arm": "depth2-residual",
+      "depth": 2,
+      "teacher": "residual"
+    },
+    {
+      "slot": 6,
+      "block": 1,
+      "arm": "depth4-ramp",
+      "depth": 4,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 7,
+      "block": 1,
+      "arm": "depth4-residual",
+      "depth": 4,
+      "teacher": "residual"
+    },
+    {
+      "slot": 8,
+      "block": 2,
+      "arm": "depth2-ramp",
+      "depth": 2,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 9,
+      "block": 2,
+      "arm": "depth2-residual",
+      "depth": 2,
+      "teacher": "residual"
+    },
+    {
+      "slot": 10,
+      "block": 2,
+      "arm": "depth4-ramp",
+      "depth": 4,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 11,
+      "block": 2,
+      "arm": "depth4-residual",
+      "depth": 4,
+      "teacher": "residual"
+    },
+    {
+      "slot": 12,
+      "block": 3,
+      "arm": "depth2-ramp",
+      "depth": 2,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 13,
+      "block": 3,
+      "arm": "depth2-residual",
+      "depth": 2,
+      "teacher": "residual"
+    },
+    {
+      "slot": 14,
+      "block": 3,
+      "arm": "depth4-ramp",
+      "depth": 4,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 15,
+      "block": 3,
+      "arm": "depth4-residual",
+      "depth": 4,
+      "teacher": "residual"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "native-risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "native-holdout-risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "readout-trained-risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "readout-ramp-risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "readout-residual-risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "native-invariant",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "native-ramp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "native-residual",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "native-trained-amp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "native-untrained-amp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "native-holdout-trained-amp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "readout-trained-amp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "readout-ramp-amp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "readout-residual-amp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "readout-gain-amp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "readout-ramp-minus-residual-amp",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "readout-gain-risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": false
+    },
+    {
+      "name": "gradient-K-II",
+      "unit": "parameter-jacobian-gram",
+      "nonnegative": true
+    },
+    {
+      "name": "gradient-K-RR",
+      "unit": "parameter-jacobian-gram",
+      "nonnegative": true
+    },
+    {
+      "name": "gradient-K-LL",
+      "unit": "parameter-jacobian-gram",
+      "nonnegative": true
+    },
+    {
+      "name": "gradient-K-IR",
+      "unit": "parameter-jacobian-gram",
+      "nonnegative": false
+    },
+    {
+      "name": "gradient-K-IL",
+      "unit": "parameter-jacobian-gram",
+      "nonnegative": false
+    },
+    {
+      "name": "gradient-K-RL",
+      "unit": "parameter-jacobian-gram",
+      "nonnegative": false
+    },
+    {
+      "name": "gradient-K-preference",
+      "unit": "fraction",
+      "nonnegative": false
+    },
+    {
+      "name": "gradient-K-RL-correlation",
+      "unit": "fraction",
+      "nonnegative": false
+    },
+    {
+      "name": "active-parameters",
+      "unit": "count",
+      "nonnegative": true
+    },
+    {
+      "name": "processed-examples",
+      "unit": "count",
+      "nonnegative": true
+    },
+    {
+      "name": "training-forward-leading-macs",
+      "unit": "mac",
+      "nonnegative": true
+    },
+    {
+      "name": "training-backward-leading-macs",
+      "unit": "mac",
+      "nonnegative": true
+    },
+    {
+      "name": "evaluation-forward-leading-macs",
+      "unit": "mac",
+      "nonnegative": true
+    },
+    {
+      "name": "evaluation-vjp-backward-leading-macs",
+      "unit": "mac",
+      "nonnegative": true
+    }
+  ],
+  "contrasts": [
+    {
+      "name": "d2-ramp-minus-residual-aligned-k32",
+      "metric": "native-trained-amp",
+      "vertex": "AlignedModeAmplitude_32",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1,
+        "depth2-residual": -1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d2-ramp-minus-residual-aligned-k256",
+      "metric": "native-trained-amp",
+      "vertex": "AlignedModeAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1,
+        "depth2-residual": -1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d2-ramp-minus-residual-risk-final",
+      "metric": "native-risk",
+      "vertex": "Mse",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1,
+        "depth2-residual": -1
+      },
+      "divisor": 1,
+      "unit": "normalized-target-squared"
+    },
+    {
+      "name": "d2-mean-K-preference-k0",
+      "metric": "gradient-K-preference",
+      "vertex": "LocalModeKPreference_0",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1,
+        "depth2-residual": 1
+      },
+      "divisor": 2,
+      "unit": "fraction"
+    },
+    {
+      "name": "d2-mean-K-preference-k32",
+      "metric": "gradient-K-preference",
+      "vertex": "LocalModeKPreference_32",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1,
+        "depth2-residual": 1
+      },
+      "divisor": 2,
+      "unit": "fraction"
+    },
+    {
+      "name": "d2-mean-K-preference-k256",
+      "metric": "gradient-K-preference",
+      "vertex": "LocalModeKPreference_256",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1,
+        "depth2-residual": 1
+      },
+      "divisor": 2,
+      "unit": "fraction"
+    },
+    {
+      "name": "d2-residual-readout-gain-final",
+      "metric": "readout-gain-amp",
+      "vertex": "ReadoutGainAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d2-ramp-readout-gain-final",
+      "metric": "readout-gain-amp",
+      "vertex": "ReadoutGainAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d2-residual-trained-ramp-final",
+      "metric": "native-untrained-amp",
+      "vertex": "UnselectedModeAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d2-ramp-trained-residual-final",
+      "metric": "native-untrained-amp",
+      "vertex": "UnselectedModeAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d4-ramp-minus-residual-aligned-k32",
+      "metric": "native-trained-amp",
+      "vertex": "AlignedModeAmplitude_32",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1,
+        "depth4-residual": -1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d4-ramp-minus-residual-aligned-k256",
+      "metric": "native-trained-amp",
+      "vertex": "AlignedModeAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1,
+        "depth4-residual": -1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d4-ramp-minus-residual-risk-final",
+      "metric": "native-risk",
+      "vertex": "Mse",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1,
+        "depth4-residual": -1
+      },
+      "divisor": 1,
+      "unit": "normalized-target-squared"
+    },
+    {
+      "name": "d4-mean-K-preference-k0",
+      "metric": "gradient-K-preference",
+      "vertex": "LocalModeKPreference_0",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1,
+        "depth4-residual": 1
+      },
+      "divisor": 2,
+      "unit": "fraction"
+    },
+    {
+      "name": "d4-mean-K-preference-k32",
+      "metric": "gradient-K-preference",
+      "vertex": "LocalModeKPreference_32",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1,
+        "depth4-residual": 1
+      },
+      "divisor": 2,
+      "unit": "fraction"
+    },
+    {
+      "name": "d4-mean-K-preference-k256",
+      "metric": "gradient-K-preference",
+      "vertex": "LocalModeKPreference_256",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1,
+        "depth4-residual": 1
+      },
+      "divisor": 2,
+      "unit": "fraction"
+    },
+    {
+      "name": "d4-residual-readout-gain-final",
+      "metric": "readout-gain-amp",
+      "vertex": "ReadoutGainAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d4-ramp-readout-gain-final",
+      "metric": "readout-gain-amp",
+      "vertex": "ReadoutGainAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d4-residual-trained-ramp-final",
+      "metric": "native-untrained-amp",
+      "vertex": "UnselectedModeAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "d4-ramp-trained-residual-final",
+      "metric": "native-untrained-amp",
+      "vertex": "UnselectedModeAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "depth4-minus-depth2-ramp-aligned-final",
+      "metric": "native-trained-amp",
+      "vertex": "AlignedModeAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1,
+        "depth2-ramp": -1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    },
+    {
+      "name": "depth4-minus-depth2-residual-aligned-final",
+      "metric": "native-trained-amp",
+      "vertex": "AlignedModeAmplitude_256",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1,
+        "depth2-residual": -1
+      },
+      "divisor": 1,
+      "unit": "fraction-of-teacher"
+    }
+  ]
+}
