@@ -758,3 +758,39 @@ impl Training {
         })
     }
 }
+
+impl AdamW {
+    /// Immutable checkpoint access for the separately versioned selective-training experiment.
+    pub fn moment_buffers(&self) -> (&[f32], &[f32]) {
+        (&self.first, &self.second)
+    }
+}
+
+impl AdamW {
+    /// Restore the exact optimizer moments as well as weights before a
+    /// bounded same-state twin update. The independently bound spec fixes
+    /// AdamW's rate, betas, epsilon and decay; the wire fixes the step.
+    pub fn restore_moments(
+        model: &Model,
+        config: AdamWConfig,
+        step: u32,
+        first: Vec<f32>,
+        second: Vec<f32>,
+    ) -> Result<Self, &'static str> {
+        config.validate()?;
+        if step > 512
+            || first.len() != model.active_parameters()
+            || second.len() != first.len()
+            || first.iter().chain(&second).any(|x| !x.is_finite())
+            || second.iter().any(|&x| x < 0.0)
+        {
+            return Err("invalid moment checkpoint");
+        }
+        Ok(Self {
+            config,
+            first,
+            second,
+            step,
+        })
+    }
+}

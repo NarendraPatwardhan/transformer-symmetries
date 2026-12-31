@@ -202,3 +202,231 @@ mod tests {
         }
     }
 }
+
+/// The exact pair chart separates the mean-view error, target-aligned
+/// difference error, and orthogonal pair energy. At population level the
+/// latter is 16/7 of full C8 U; finite minibatch coefficients differ.
+#[derive(Clone, Copy, Debug)]
+pub struct PairAudit {
+    pub alpha: f64,
+    pub mean_error: f64,
+    pub aligned_error: f64,
+    pub nuisance: f64,
+    pub target_pair_power: f64,
+}
+#[derive(Clone, Debug)]
+pub struct TensorCoupling {
+    pub name: String,
+    pub elements: usize,
+    pub aligned_norm2: f64,
+    pub nuisance_norm2: f64,
+    pub inner: f64,
+}
+struct PairChart {
+    tapes: Vec<(Tape, Tape)>,
+    delta_y: Vec<f64>,
+    orthogonal: Vec<f64>,
+    audit: PairAudit,
+}
+impl Model {
+    fn pair_chart(&self, pairs: &[Pair]) -> Result<PairChart, &'static str> {
+        let n = self.config.sequence;
+        if pairs.is_empty() || pairs.len() > 64 {
+            return Err("invalid pair audit envelope");
+        }
+        let mut tapes = Vec::new();
+        let mut delta_f = Vec::new();
+        let mut delta_y = Vec::new();
+        let mut mean_error = 0.;
+        for p in pairs {
+            if p.shift == 0 || p.shift >= n || p.target.len() != n || p.rotated_target.len() != n {
+                return Err("invalid pair audit shape");
+            }
+            let first = self.forward(&p.input)?;
+            let second = self.forward(&p.rotated)?;
+            for i in 0..n {
+                let j = (i + p.shift) % n;
+                let (f, g, y, z) = (
+                    first.output[i] as f64,
+                    second.output[j] as f64,
+                    p.target[i] as f64,
+                    p.rotated_target[j] as f64,
+                );
+                delta_f.push(f - g);
+                delta_y.push(y - z);
+                mean_error += ((f + g - y - z) * 0.5).powi(2);
+            }
+            tapes.push((first, second));
+        }
+        let (alpha, orthogonal) = orthogonal_residual(&delta_f, &delta_y);
+        let normalization = (pairs.len() * n) as f64;
+        let target_pair_power = delta_y.iter().map(|x| x * x).sum::<f64>() / normalization;
+        let audit = PairAudit {
+            alpha,
+            mean_error: mean_error / normalization,
+            aligned_error: 0.25 * target_pair_power * (alpha - 1.).powi(2),
+            nuisance: orthogonal.iter().map(|x| x * x).sum::<f64>() / normalization,
+            target_pair_power,
+        };
+        if [
+            audit.alpha,
+            audit.mean_error,
+            audit.aligned_error,
+            audit.nuisance,
+            audit.target_pair_power,
+        ]
+        .iter()
+        .any(|x| !x.is_finite())
+        {
+            return Err("nonfinite pair chart");
+        }
+        Ok(PairChart {
+            tapes,
+            delta_y,
+            orthogonal,
+            audit,
+        })
+    }
+    pub fn pair_audit(&self, pairs: &[Pair]) -> Result<PairAudit, &'static str> {
+        Ok(self.pair_chart(pairs)?.audit)
+    }
+    /// Independently differentiate the aligned and orthogonal components.
+    /// Their output-space directions are orthogonal; parameter-space dot
+    /// products test the shared-Jacobian coupling, not an Adam update.
+    pub fn pair_parameter_coupling(
+        &self,
+        pairs: &[Pair],
+    ) -> Result<(PairAudit, Vec<TensorCoupling>), &'static str> {
+        let chart = self.pair_chart(pairs)?;
+        let n = self.config.sequence;
+        let normalization = (pairs.len() * n) as f64;
+        let mut aligned = vec![0.0f32; self.active_parameters()];
+        let mut nuisance = aligned.clone();
+        for (index, (p, (first, second))) in pairs.iter().zip(&chart.tapes).enumerate() {
+            for which in 0..2 {
+                let mut a = vec![0.; n];
+                let mut b = vec![0.; n];
+                for i in 0..n {
+                    let k = index * n + i;
+                    let value = if which == 0 {
+                        (chart.audit.alpha - 1.) * chart.delta_y[k] / (2. * normalization)
+                    } else {
+                        2. * chart.orthogonal[k] / normalization
+                    };
+                    a[i] = value as f32;
+                    b[(i + p.shift) % n] = (-value) as f32;
+                }
+                let ga = self.backward(&p.input, first, &a);
+                let gb = self.backward(&p.rotated, second, &b);
+                let dst = if which == 0 {
+                    &mut aligned
+                } else {
+                    &mut nuisance
+                };
+                for ((d, x), y) in dst.iter_mut().zip(ga).zip(gb) {
+                    *d += x + y;
+                }
+            }
+        }
+        let mut tensors = Vec::new();
+        for t in &self.tensors {
+            let mut result = TensorCoupling {
+                name: t.name.clone(),
+                elements: t.range.len(),
+                aligned_norm2: 0.,
+                nuisance_norm2: 0.,
+                inner: 0.,
+            };
+            for i in t.range.clone() {
+                let a = aligned[i] as f64;
+                let b = nuisance[i] as f64;
+                result.aligned_norm2 += a * a;
+                result.nuisance_norm2 += b * b;
+                result.inner += a * b;
+            }
+            if ![result.aligned_norm2, result.nuisance_norm2, result.inner]
+                .iter()
+                .all(|x| x.is_finite())
+            {
+                return Err("nonfinite parameter gradient coupling");
+            }
+            tensors.push(result);
+        }
+        Ok((chart.audit, tensors))
+    }
+    /// Aligned pair outputs and labels, useful for an independent audit of
+    /// the actual twin one-step readout on the next training-only minibatch.
+    pub fn pair_audit_rows(
+        &self,
+        pairs: &[Pair],
+    ) -> Result<(PairAudit, Vec<[f64; 4]>), &'static str> {
+        let chart = self.pair_chart(pairs)?;
+        let n = self.config.sequence;
+        let mut rows = Vec::with_capacity(n * pairs.len());
+        for (p, (first, second)) in pairs.iter().zip(&chart.tapes) {
+            for i in 0..n {
+                let j = (i + p.shift) % n;
+                rows.push([
+                    first.output[i] as f64,
+                    second.output[j] as f64,
+                    p.target[i] as f64,
+                    p.rotated_target[j] as f64,
+                ]);
+            }
+        }
+        Ok((chart.audit, rows))
+    }
+}
+#[cfg(test)]
+mod diagnostic_tests {
+    use super::*;
+    use crate::{
+        data::{Content, Teacher},
+        model::{Config, PositionValues, Relation},
+    };
+    #[test]
+    fn paired_chart_is_supervised_loss_and_coupling_finite() {
+        let model = Model::new(
+            Config {
+                sequence: 5,
+                width: 4,
+                heads: 2,
+                layers: 2,
+                inner: 4,
+                relation: Relation::Ring,
+                position_values: PositionValues::Absolute,
+            },
+            87,
+        )
+        .unwrap();
+        let target = Teacher {
+            power: [0., 0.25, 0.75],
+            lag: 1,
+        };
+        let c = Content::new((0..5).map(|i| [i as u8, (2 * i) as u8 + 1]).collect()).unwrap();
+        let d = c.permute(&[3, 4, 0, 1, 2]).unwrap();
+        let p = Pair {
+            input: c.values(),
+            rotated: d.values(),
+            target: target.targets(&c).unwrap(),
+            rotated_target: target.targets(&d).unwrap(),
+            shift: 2,
+        };
+        let pairs = [p];
+        let (sup, pen, _) = model.selective_pair_gradient(&pairs, 0.5).unwrap();
+        let (a, groups) = model.pair_parameter_coupling(&pairs).unwrap();
+        assert!((sup - (a.mean_error + a.aligned_error + 0.25 * a.nuisance)).abs() < 1e-10);
+        assert!((pen - a.nuisance).abs() < 1e-10);
+        assert_eq!(
+            groups.iter().map(|x| x.elements).sum::<usize>(),
+            model.active_parameters()
+        );
+        for g in groups {
+            assert!(
+                g.inner * g.inner
+                    <= g.aligned_norm2 * g.nuisance_norm2
+                        + 1e-8 * (1. + g.aligned_norm2 * g.nuisance_norm2)
+            );
+        }
+    }
+}

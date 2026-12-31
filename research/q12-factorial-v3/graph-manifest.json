@@ -1,0 +1,45 @@
+{
+  "actions": [
+    "LayerCount",
+    "SelectivePenaltyLambda",
+    "TargetBrokenPower"
+  ],
+  "outcomes": [
+    "AlignedOutputGain",
+    "OrthogonalOutputEnergy",
+    "CalibratedOutputRisk"
+  ],
+  "guards": [
+    "CheckpointBinding"
+  ],
+  "resources": [
+    "ActualWorkReceipt"
+  ],
+  "validation": [
+    "PanelExclusion"
+  ],
+  "retained": [
+    "ActualWorkReceipt",
+    "AlignedOutputGain",
+    "CalibratedOutputRisk",
+    "CalibrationPredictedRawBenefit",
+    "CheckpointBinding",
+    "InvariantOutputError",
+    "LayerCount",
+    "OrthogonalOutputEnergy",
+    "PanelExclusion",
+    "ParameterGradientCoupling",
+    "SameStateAdamAlignmentEffect",
+    "SelectivePenaltyLambda",
+    "TargetBrokenPower"
+  ],
+  "global_vertices": 249,
+  "global_arrows": 612,
+  "projected_vertices": 13,
+  "projected_arrows": 28,
+  "projected_arcs": 45,
+  "global_sha256": "575dd83fe1ffc5078a482037f10dc290994eab65dfea4469da04f74404683ff6",
+  "projected_sha256": "45b8b3c54c7aeba9c44cafa8c07b8b3b6021a0ddfdf85544d3be74746a891902",
+  "witness_sha256": "5e01184a284f31f46450def64d4ea553b5e7733828fd024e493819153b2ac5e7",
+  "independent_projection_agreement": true
+}
