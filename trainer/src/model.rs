@@ -650,6 +650,24 @@ impl Model {
         anchor: Option<&[f32]>,
         selective: bool,
     ) -> Result<(Tape, Vec<RoutingLayerTrace>, Vec<ScoreLayerTrace>), &'static str> {
+        self.forward_inner_schedule_normalization(input,routing,scoring,support,anchor,selective,
+            self.normalization_policy,self.normalization_policy)
+    }
+
+    /// The historical training/evaluation API above still uses the model's
+    /// own policy. Only the immutable paired diagnostic selects independent
+    /// internal and final rules; no state or learned weight is changed.
+    fn forward_inner_schedule_normalization(
+        &self,
+        input: &[f32],
+        routing: Option<RoutingRegime>,
+        scoring: Option<(&Model, ScoreRegime)>,
+        support: Option<AttentionSchedule>,
+        anchor: Option<&[f32]>,
+        selective: bool,
+        internal_policy: NormalizationPolicy,
+        final_policy: NormalizationPolicy,
+    ) -> Result<(Tape, Vec<RoutingLayerTrace>, Vec<ScoreLayerTrace>), &'static str> {
         let n = self.config.sequence;
         let d = self.config.width;
         let m = self.config.inner;
@@ -689,7 +707,7 @@ impl Model {
         let mut score_trace = Vec::new();
         let scales = self.config.relation_scales();
         for (layer, block) in self.blocks.iter().enumerate() {
-            let first = normalize_with_policy(&hidden, self.values(&block.norm1), n, d, self.normalization_policy)?;
+            let first = normalize_with_policy(&hidden, self.values(&block.norm1), n, d, internal_policy)?;
             let q = linear(&first.output, self.values(&block.q), n, d, d);
             let k = linear(&first.output, self.values(&block.k), n, d, d);
             let v = linear(&first.output, self.values(&block.v), n, d, d);
@@ -783,7 +801,7 @@ impl Model {
             }
             let projected = linear(&attention.output, self.values(&block.o), n, d, d);
             let residual = add(&hidden, &projected);
-            let second = normalize_with_policy(&residual, self.values(&block.norm2), n, d, self.normalization_policy)?;
+            let second = normalize_with_policy(&residual, self.values(&block.norm2), n, d, internal_policy)?;
             let preactivation = linear(&second.output, self.values(&block.up), n, d, m);
             if preactivation
                 .iter()
@@ -805,7 +823,7 @@ impl Model {
                 activated,
             });
         }
-        let final_norm = normalize_with_policy(&hidden, self.values(&self.final_norm), n, d, self.normalization_policy)?;
+        let final_norm = normalize_with_policy(&hidden, self.values(&self.final_norm), n, d, final_policy)?;
         let output = linear(&final_norm.output, self.values(&self.readout), n, d, 1);
         if output.iter().any(|v| !v.is_finite()) {
             return Err("nonfinite prediction");
@@ -813,6 +831,7 @@ impl Model {
         Ok((
             Tape {
                 blocks,
+                final_antecedent: hidden,
                 final_norm,
                 output,
             },
@@ -1425,6 +1444,7 @@ struct BlockTape {
 }
 struct Tape {
     blocks: Vec<BlockTape>,
+    final_antecedent: Vec<f32>,
     final_norm: NormTape,
     output: Vec<f32>,
 }
@@ -1438,6 +1458,24 @@ pub struct AttentionProbabilities {
     pub sequence: usize,
     pub probabilities: Vec<f32>,
 }
+/// Two exact final-site operators on the SAME retained antecedent.
+/// Only one actual internal forward is performed. The centered final readout
+/// is taken from that tape; uncentered final norm and linear readout are
+/// additional computations on the identical stored hidden rows.
+pub struct FinalMeanPair {
+    pub centered: Vec<f32>,
+    pub uncentered: Vec<f32>,
+    pub direct_algebra: Vec<f64>,
+    pub mean: Vec<f32>,
+    pub inverse: Vec<f32>,
+    pub gamma_readout_dot: f64,
+    pub maximum_discrepancy: f64,
+    pub maximum_guard: f64,
+    pub antecedent_digest: [u8;32],
+    pub inverse_denominator_digest: [u8;32],
+    pub attention: AttentionProbabilities,
+}
+
 impl Model {
     /// Initialize only the zero-valued trainable signed circular pair-orbit
     /// coordinates. No new parameter, mask, fixed route, optimizer change,
@@ -1497,6 +1535,65 @@ impl Model {
         let slot = self.config.slot(query, key);
         let scales = self.config.relation_scales();
         Ok(self.values(&self.blocks[layer].bias)[head * self.config.slots() + slot] * scales[slot])
+    }
+
+
+    /// Evaluate a frozen B/C-trained model's internal channels using one of
+    /// the two RMS-denominator modes, then compare the two final numerators.
+    /// This is not a training method and cannot update parameters or moments.
+    pub fn predict_with_final_mean_pair(
+        &self,input:&[f32],internal:NormalizationPolicy,
+    ) -> Result<FinalMeanPair,&'static str>{
+        use sha2::{Digest,Sha256};
+        use NormalizationPolicy::{CenteredRms,UncenteredRms};
+        if !matches!(self.normalization_policy,CenteredRms|UncenteredRms)
+            || !matches!(internal,CenteredRms|UncenteredRms)
+            || FrozenSupport::from_schedule(self.schedule)?!=FrozenSupport::Ll2 {
+            return Err("only source-conditioned LL2 B/C evaluation");
+        }
+        let (tape,_,_)=self.forward_inner_schedule_normalization(input,None,None,
+            None,None,false,internal,CenteredRms)?;
+        let n=self.config.sequence;let d=self.config.width;
+        let affine=self.values(&self.final_norm);let weight=self.values(&self.readout);
+        let alternate=normalize_with_policy(&tape.final_antecedent,affine,n,d,UncenteredRms)?;
+        if tape.final_norm.inverse_std.iter().zip(&alternate.inverse_std).any(|(a,b)|a.to_bits()!=b.to_bits()){
+            return Err("same antecedent final RMS denominator differed");
+        }
+        let other=linear(&alternate.output,weight,n,d,1);
+        let gamma_weight=affine[..d].iter().zip(weight).map(|(&a,&w)|f64::from(a)*f64::from(w)).sum::<f64>();
+        let mut direct=Vec::with_capacity(n);
+        let mut means=Vec::with_capacity(n);
+        let mut max_error=0.0_f64;let mut max_guard=0.0_f64;
+        for i in 0..n {
+            let row=&tape.final_antecedent[i*d..(i+1)*d];
+            let native_mean=row.iter().sum::<f32>()/d as f32;means.push(native_mean);
+            let stored_mean=f64::from(native_mean);
+            let inverse=f64::from(tape.final_norm.inverse_std[i]);
+            // Exact-real identity evaluated using actual native f32 operands;
+            // two f32 affine and dot-product reductions introduce rounding.
+            let expected=stored_mean*inverse*gamma_weight;
+            let actual=f64::from(other[i])-f64::from(tape.output[i]);
+            let scale=row.iter().enumerate().map(|(j,&x)|{
+                let gamma=f64::from(affine[j]);let beta=f64::from(affine[d+j]);let w=f64::from(weight[j]);
+                ((f64::from(x).abs()+stored_mean.abs())*inverse.abs()*gamma.abs()+beta.abs())*w.abs()
+            }).sum::<f64>();
+            // Conservative explicit floating-point guard, not a proof of
+            // exact f32 equality of the different operation orderings.
+            let guard=16.0*f64::from(f32::EPSILON)*(d as f64+8.0)*(scale+1e-12);
+            let error=(expected-actual).abs();
+            if !expected.is_finite()||!scale.is_finite()||!actual.is_finite()||error>guard{
+                return Err("final mean term failed native arithmetic guard");
+            }
+            max_error=max_error.max(error);max_guard=max_guard.max(guard);direct.push(expected);
+        }
+        let mut antecedent_hash=Sha256::new();antecedent_hash.update(b"transformer-symmetry:q4-final-antecedent-v1\0");
+        for x in tape.final_antecedent {antecedent_hash.update(x.to_bits().to_le_bytes());}
+        let mut inverse_hash=Sha256::new();inverse_hash.update(b"transformer-symmetry:q4-final-rms-inverse-v1\0");
+        for x in &tape.final_norm.inverse_std {inverse_hash.update(x.to_bits().to_le_bytes());}
+        let attention=AttentionProbabilities{layers:self.config.layers,heads:self.config.heads,sequence:n,
+            probabilities:tape.blocks.into_iter().flat_map(|b|b.attention.probability).collect()};
+        Ok(FinalMeanPair{centered:tape.output,uncentered:other,direct_algebra:direct,mean:means,inverse:tape.final_norm.inverse_std,gamma_readout_dot:gamma_weight,maximum_discrepancy:max_error,maximum_guard:max_guard,
+            antecedent_digest:antecedent_hash.finalize().into(),inverse_denominator_digest:inverse_hash.finalize().into(),attention})
     }
 
     /// The actual ordinary forward, its attention trace, and pre-affine
@@ -2123,5 +2220,28 @@ mod normalization_policy_correctness {
         let c=normalize_with_policy(&input,&weights,1,4,NormalizationPolicy::UncenteredRms).unwrap();
         assert_eq!(b.inverse_std[0].to_bits(),c.inverse_std[0].to_bits());
         assert_eq!(b.denominator_direction.iter().map(|x|x.to_bits()).collect::<Vec<_>>(),c.standardized.iter().map(|x|x.to_bits()).collect::<Vec<_>>());
+    }
+}
+
+#[cfg(test)]
+mod final_mean_pair_correctness {
+    use super::*;
+    #[test]
+    fn native_policy_parity_and_frozen_pair_identity() {
+        for policy in [NormalizationPolicy::CenteredRms,NormalizationPolicy::UncenteredRms] {
+            let config=Config{sequence:8,width:32,heads:4,layers:2,inner:64,
+                relation:Relation::Ring,position_values:PositionValues::Shared};
+            let mut model=Model::new_with_normalization(config,81,FrozenSupport::Ll2.schedule(),policy).unwrap();
+            model.initialize_signed_lag_cue(1,1.5).unwrap();
+            let input=(0..16).map(|i|(i as f32-7.5)/7.0).collect::<Vec<_>>();
+            let before=model.parameters().to_vec();
+            let native=model.predict(&input).unwrap();
+            let pair=model.predict_with_final_mean_pair(&input,policy).unwrap();
+            let same=if policy==NormalizationPolicy::CenteredRms {pair.centered}else{pair.uncentered};
+            assert_eq!(native.iter().map(|x|x.to_bits()).collect::<Vec<_>>(),same.iter().map(|x|x.to_bits()).collect::<Vec<_>>());
+            assert!(pair.maximum_discrepancy<=pair.maximum_guard);
+            assert_eq!(before,model.parameters());
+            assert_eq!(model.normalization_policy(),policy);
+        }
     }
 }
