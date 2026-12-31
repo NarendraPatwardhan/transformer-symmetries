@@ -1,0 +1,50 @@
+# Localizing count-dependent anchor use in a frozen causal NoPE stack
+
+The previous ordinary source study distinguished an unavailable anchor W, one visible anchor S, and count-compensated anchor C. S and C have the same visible key set, but the latter adds log(prefix payload count) to the anchor attention logit, which removes homogeneous first-layer count-dependent anchor mass while leaving the anchor physically available. Source-conditioned S-vs-C behavior differed significantly after S training, even though neither native anchor treatment established competence on the earlier signed order task. The next question is *where along the shared stack* this evaluation operator matters: first-block cue formation versus later repeated use. The count mechanism itself is not new; see [Avitan et al., 2026](https://arxiv.org/html/2612.41896v1), which derives BOS-direction position decoding, and the more specific distinctions discussed below.
+
+## Exact matched source-conditioned assignments
+
+All 24 actual retained checkpoint-256 sources from the original ordinary anchor study, four independent matched training blocks × depth2/4 × W/S/C training assignment. No new training or independent units. For each frozen source, four physical evaluation forward operators form the first/later factorial: CC (compensated everywhere), CS (compensated first, single anchor later), SC (single first, compensated later), SS (single everywhere). The terminal is never an anchor query and never sees the anchor as a key; every physical evaluation sees all eight data keys at the terminal. The factor only changes the anchor logit in existing visible key pairs. Exactly the same deterministic complete 256-sign census, same actual frozen checkpoint, and all later computations recomputed. The new evaluation is paired within source; the original training assignment is inherited rather than randomized again.
+
+All 24 assigned frozen sources completed once. 96 physical panels, 12,288 predictions under SS and CC bit-exactly match the original actual independent evaluation panels (not a synthetic parity expectation). First-layer homogeneous mass values also match exactly under same first operator and different later assignments. Zero new training and zero new independent units. The first-layer span control and later-span description retain actual measurements; later homogeneous inputs may yield nonhomogeneous internal representations after the first S operation, so compensation is **not** assumed to mathematically remove all later-layer mass variation.
+
+## Controlled output response at each retained source
+
+Entries are mean signed interior-order amplitude against the same original teacher coordinate across four independent matched blocks. Ideal amplitude 1. Complete per-block values, observed invariant/risk, sitewise coefficients, actual anchor-mass ranges and all 36 registered contrasts in [VERIFIED_AGGREGATE.json](VERIFIED_AGGREGATE.json).
+
+| Depth | Original training anchor | CC | CS | SC | SS | First at C: SC−CC | Later at C: CS−CC | Interaction: SS−SC−CS+CC |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 2 | C | .08380 | .08380 | .08020 | .08020 | -.00361 | .00000 | .00000 |
+| 2 | S | .05613 | .05613 | .17493 | .17493 | +.11880 | .00000 | .00000 |
+| 2 | W | .05587 | .05587 | .08833 | .08833 | +.03246 | .00000 | .00000 |
+| 4 | C | .13561 | .14405 | .13772 | .14187 | +.00211 | +.00844 | -.00429 |
+| 4 | S | .06713 | .09690 | .13665 | .18493 | +.06952 | +.02976 | +.01852 |
+| 4 | W | .08460 | .12659 | .10839 | .14411 | +.02378 | +.04199 | -.00626 |
+
+### Depth 2: structural negative control, not a discovery of an obligatory circuit
+
+At two layers, later means the last synchronous block. The S/C later change acts only on that block's *data queries*, and the terminal at that block uses the previous-layer data states and its own residual, never the anchor. There is no directed path from a changed final-block data-query logit to the terminal output in the same block. The exact native later effects and interactions are therefore **zero in every source block, every training assignment**, not merely small on average. The [Lean finite support witness](AnchorTerminalSupport.lean) checks this declared structural property and the admitted earlier routes; it does not prove that admitted routes have nonzero learned effects. This is a particularly useful structural negative control on the native computation. The first-block S/C toggle on S-trained sources still gives +.11880 in all four blocks, compared with -.00361 under C training; paired first-effect difference between S- and C-trained source states +.12240, positive in all four matched blocks.
+
+### Depth 4: count-dependent behavior has both first-block and later-stack contributions
+
+At depth4, on the four S-trained sources SC−CC+.06952 (3/4 positive) and CS−CC+.02976 (4/4 positive); the corresponding first effect with later S held fixed SS−CS+.08804, later effect with first S held fixed SS−SC+.04828. The signed interaction+.01852 is mixed (2/4 positive), not uniform evidence of synergy. The sum of the two C-reference controlled effects and their interaction exactly telescopes to SS−CC+.11780; one should not discard the later-stack term or call first-block formation a complete mediation explanation.
+
+When contrasting originally S-trained against originally C-trained sources, the first-at-C difference +.06741 and later-at-C +.02132 are both positive in all four matched independent source blocks. The difference in interaction +.02281 has mixed sign. This shows a training-assignment-specific change in *both* controlled forward responses; not proof of an invariant neural circuit. The first and later groups of layers are bundled operators; at depth4 the later-stack effect has a route through blocks2/3, and the final block toggle still cannot influence its terminal through a same-layer data-query change. The study does not individually localize each middle layer or provide path-specific mediation.
+
+W-trained sources at depth4 also show response to the new evaluation count-dependent operator, first+.02378 and later+.04199, positive in all four. Since these source states did not train with the anchor key, this is functional sensitivity under a novel evaluation operator, **not learned reliance on an available anchor during training**. S/C source differences remain the appropriate training-conditioned control.
+
+### Actual anchor mass controls
+
+On S-trained d4 sources, the first-layer homogeneous anchor mass span under first=C averages approximately zero in both CC and CS, and .30367 under first=S in both SC and SS; corresponding later-stack means CC approximately zero, CS .39487, SC .05859, SS .39824. This illustrates why first-layer equalization is a precise mass control under homogeneous input, yet later states affected by S can remain heterogeneous even when subsequent count compensation is applied. These mass measurements are scoped mechanism observations, not themselves a proof that a particular representation mediates a later behavioral change.
+
+## What the shared causal model learns
+
+`<TrainingAnchorMode, LayerCount → FrozenWeights[clock256]; do(EvaluationOperatorFamily[first-layer S/C,later-stack S/C]) → ReadoutMetric[order,source,operator]>`: the two-factor controlled evaluation makes distinguishable first and later contributions in a fixed learned function. A pure later-block hypothesis is inadequate on the S-trained depth2 support; depth4 has meaningful later-stack responses as well. The same count-dependent availability has different effects on S- and C-trained source checkpoints even though evaluation support is identical, and a W-trained source can respond to the intervention. The graph records source conditioning, physical operator assignment and layerwise support separately from learned state; branch arithmetic and parity/resource guards are *operational witnesses*, not extra causal variables at every global model context. No natural direct/indirect effect, full causal-path mediation, competence on arbitrary order, or generalization to natural language is claimed.
+
+The exact presented operational `query.admg` is a 42-vertex/89-arrow graph, with compiler working ancestors 23 vertices/35 arrows and a 7-vertex,10-directed-arrow/10-bidirected-arc projected query view. Its fixed operator family or guard nodes must not be blindly unioned into the global SCM. The source actions, checkpoint state, layer-indexed `PrefixAnchorPolicy[evaluation]`, `LocalModeResponse`/readout components are mapped into one common Model13/14 family grammar; the actual source is pinned to the original anchor-study lineage.
+
+## Prior work and scope
+
+The recent [Avitan et al. directional NoPE mechanism](https://arxiv.org/html/2612.41896v1), §§4,5.2,7, establishes a two-stage BOS-direction mechanism with measurements and projection/value interventions, and explicitly requires a fixed first token. We do not claim new discovery of BOS positional information or a generic count cue. The distinct question here is whether **same-key count compensation** removes behavior of a fixed source, with separate first/later operator assignments, original matched training-source comparisons, and a terminal that excludes the anchor. This tests a narrower causal property than their position-readout projection interventions. The group's no-anchor, orthogonal target-mode experiments and direct parameter response geometry form the complementary line; see [mode displacement report](../q3-nope-mode-displacement/OBSERVED.md) in the combined branch. This literature comparison was after prospect sealing, not an invented pre-acquisition motivation.
+
+Actual full acquisition through independent external durable verification: **269.89 seconds**, 24 actual retained-source evaluations; physical batch work 12.528 seconds is not substituted for end-to-end. All exact completed receipts, source bindings and prior raw artifacts are preserved privately; public release contains anonymous verified aggregates and exact scientific source/protocol. No retries or new independent unit.
