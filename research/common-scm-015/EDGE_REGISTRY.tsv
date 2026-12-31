@@ -1,0 +1,326 @@
+context	from	to	dependency_type	child_mechanism
+q12-memory	AdamBeta1	OptimizerGuardOperator	asserted functional parent	Compute actual same-state sham, native-selective and projected-gradient AdamW candidates; project the selective-minus-sham displacement against the aligned-loss normal for guarded candidate weights. The new D and M rules choose candidate outputs separately.
+q12-memory	AdamBeta1	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	AdamBeta2	OptimizerGuardOperator	asserted functional parent	Compute actual same-state sham, native-selective and projected-gradient AdamW candidates; project the selective-minus-sham displacement against the aligned-loss normal for guarded candidate weights. The new D and M rules choose candidate outputs separately.
+q12-memory	AdamBeta2	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	AdamEpsilon	OptimizerGuardOperator	asserted functional parent	Compute actual same-state sham, native-selective and projected-gradient AdamW candidates; project the selective-minus-sham displacement against the aligned-loss normal for guarded candidate weights. The new D and M rules choose candidate outputs separately.
+q12-memory	AdamEpsilon	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	AdjacentPolicyEffects_128	DiagnosticWork	actual work/accounting dependency	Recorded parent-fit local diagnostic work from guard v4; inherited historical evidence, not a new native continuation result.
+q12-memory	AdjacentPolicyEffects_128	GuardLocalAlignedDelta128	measured or contrast calculation dependency	Adjacent-batch aligned squared-loss difference between actual step-guard and selective candidate at the restored update128 state.
+q12-memory	AdjacentPolicyEffects_128	GuardVsPcLocalAlignedDelta128	measured or contrast calculation dependency	Adjacent-batch aligned squared-loss difference between actual step-guard and gradient projection at update128, using the same parent state and batch.
+q12-memory	AdjacentPolicyEffects_128	PcLocalAlignedDelta128	measured or contrast calculation dependency	Adjacent-batch aligned squared-loss difference between pre-optimizer gradient projection and selective candidate at the restored update128 state.
+q12-memory	AdjacentPolicyEffects_32	DiagnosticWork	actual work/accounting dependency	Recorded parent-fit local diagnostic work from guard v4; inherited historical evidence, not a new native continuation result.
+q12-memory	AlignedGradientOperator	CandidateGradientBundleOperator	asserted functional parent	Build the sham and selective gradients plus the additional and target-aligned components using the common two forward tapes and the actual backward passes.
+q12-memory	ArchitectureRelation	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-memory	ArchitectureSpec	ActiveParameterCount	actual work/accounting dependency	Number of active named parameter elements in this actual architecture.
+q12-memory	ArchitectureSpec	ActualWork	actual work/accounting dependency	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	ArchitectureSpec	AlignedGradientOperator	asserted functional parent	Analytical backward operator for the supervised target-aligned paired-output error, evaluated in the common current parameter chart.
+q12-memory	ArchitectureSpec	CalibrationRotationEnsemble	measured or contrast calculation dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-memory	ArchitectureSpec	CandidateBundle129	asserted functional parent	Actual same-source state and first new ordered batch produce actual PC and guard candidate weights and PC and native-selective candidate moments. The two selectors operate on these candidate outputs.
+q12-memory	ArchitectureSpec	CandidateGradientBundleOperator	asserted functional parent	Build the sham and selective gradients plus the additional and target-aligned components using the common two forward tapes and the actual backward passes.
+q12-memory	ArchitectureSpec	CheckpointBinding	validation dependency	An identity linking a specific native saved state to the exact source run and update clock that produced it. Original checkpoint bytes contain parameter/moment state, source mask and target identity, initialization/data identity and work. A digest and exact source plan binding prevent restoring the same vector under a rewritten training specification.
+q12-memory	ArchitectureSpec	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	ArchitectureSpec	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	ArchitectureSpec	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	ArchitectureSpec	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	ArchitectureSpec	EvalLayerInput1	asserted functional parent	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-memory	ArchitectureSpec	EvalLayerOutput1	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	ArchitectureSpec	EvalLayerOutput2	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	ArchitectureSpec	EvalLayerOutput3	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	ArchitectureSpec	EvalLayerOutput4	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	ArchitectureSpec	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-memory	ArchitectureSpec	InitialMoments	asserted functional parent	Optimizer's initially zero first/second moment tensors and update clock.
+q12-memory	ArchitectureSpec	NamedInitialTensors	asserted functional parent	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q12-memory	ArchitectureSpec	Predictions	measured or contrast calculation dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-memory	BatchSize	ActualWork	actual work/accounting dependency	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	BatchSize	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-memory	CalibrationA	CalibrationPredictedRawMinusHard	measured or contrast calculation dependency	Difference between raw and hard-projected risk predicted from the separate 64-orbit calibration, before the held-out assessment.
+q12-memory	CalibrationA	OutputRetentionPolicy	asserted functional parent	t=clip(B_cal/A_cal,0,1), frozen before evaluation; zero-denominator handled by registered rule.
+q12-memory	CalibrationB	CalibrationPredictedRawMinusHard	measured or contrast calculation dependency	Difference between raw and hard-projected risk predicted from the separate 64-orbit calibration, before the held-out assessment.
+q12-memory	CalibrationB	OutputRetentionPolicy	asserted functional parent	t=clip(B_cal/A_cal,0,1), frozen before evaluation; zero-denominator handled by registered rule.
+q12-memory	CalibrationPanel	CalibrationRotationEnsemble	measured or contrast calculation dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-memory	CalibrationPanel	CalibrationTarget	measured or contrast calculation dependency	True labels on calibration panel only.
+q12-memory	CalibrationPanelSeed	CalibrationPanel	asserted functional parent	Calibration orbit census, distinct from assessment data.
+q12-memory	CalibrationPanelSeed	PanelExclusion	validation dependency	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-memory	CalibrationRotationEnsemble	CalibrationA	measured or contrast calculation dependency	Breaking-output energy on calibration panel.
+q12-memory	CalibrationRotationEnsemble	CalibrationB	measured or contrast calculation dependency	Inner product of breaking output and breaking true target on calibration panel.
+q12-memory	CalibrationTarget	CalibrationB	measured or contrast calculation dependency	Inner product of breaking output and breaking true target on calibration panel.
+q12-memory	CandidateBundle129	FirstChannelSeparationWitness	validation dependency	Exact first-adoption control: weights and adjacent predictions equal across M at fixed D, chosen moments equal across D at fixed M, from authenticated same candidate source.
+q12-memory	CandidateBundle129	FirstRecomputeWork	actual work/accounting dependency	Independent evaluator recomputes only the first actual same-state candidate step and adjacent prediction; one verification per physical branch, not another trajectory.
+q12-memory	CandidateBundle129	SelectedMoments129	asserted functional parent	Actual PC or native-selective updated AdamW first/second moment tensors chosen by M at the first adoption from the common state.
+q12-memory	CandidateBundle129	SelectedParameters129	asserted functional parent	Actual PC-projected-gradient or step-guard candidate weights chosen by D at the first adoption from the common state.
+q12-memory	CandidateGradientBundleOperator	CandidateBundle129	asserted functional parent	Actual same-source state and first new ordered batch produce actual PC and guard candidate weights and PC and native-selective candidate moments. The two selectors operate on these candidate outputs.
+q12-memory	CandidateGradientBundleOperator	ContinuationTransition	asserted functional parent	At each branch’s current weights and memory, calculate the common candidate bundle then choose actual next weights by D and actual next moment buffers by M; iterate through clock160 using the registered ordered data.
+q12-memory	CandidateGradientBundleOperator	DiagnosticGradientBundle_128	asserted functional parent	At update 128: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	CandidateGradientBundleOperator	DiagnosticGradientBundle_32	asserted functional parent	At update 32: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	CandidateGradientBundleOperator	OptimizerGuardOperator	asserted functional parent	Compute actual same-state sham, native-selective and projected-gradient AdamW candidates; project the selective-minus-sham displacement against the aligned-loss normal for guarded candidate weights. The new D and M rules choose candidate outputs separately.
+q12-memory	CheckpointBinding	SourceCheckpointWitness128	validation dependency	Checks exact authenticated historical native-selective clock128 checkpoint binding, parameters, moment state and stream provenance before continuation.
+q12-memory	ContinuationLabels	CandidateBundle129	asserted functional parent	Actual same-source state and first new ordered batch produce actual PC and guard candidate weights and PC and native-selective candidate moments. The two selectors operate on these candidate outputs.
+q12-memory	ContinuationLabels	ContinuedState160	asserted functional parent	Actual terminal weights, first/second Adam moments, clock160 and input/rotation cursor after adopting the registered 32-step crossed selector continuation from clock128.
+q12-memory	ContinuationOrderedBatches	CandidateBundle129	asserted functional parent	Actual same-source state and first new ordered batch produce actual PC and guard candidate weights and PC and native-selective candidate moments. The two selectors operate on these candidate outputs.
+q12-memory	ContinuationOrderedBatches	ContinuationLabels	asserted functional parent	Actual deterministic teacher labels for the ordered 1,024 new base orbits and their registered paired views.
+q12-memory	ContinuationOrderedBatches	ContinuationStreamWitness	validation dependency	Check exact original parent cursor and subsequent batch/rotation identity, train/panel exclusions and matched work, without supplying a new independent source.
+q12-memory	ContinuationOrderedBatches	ContinuedState160	asserted functional parent	Actual terminal weights, first/second Adam moments, clock160 and input/rotation cursor after adopting the registered 32-step crossed selector continuation from clock128.
+q12-memory	ContinuationOrderedBatches	FirstAdjacentBatch	asserted functional parent	Distinct next training-only pair batch used to measure first adopted weights; common within a source and never selected from protected assessment.
+q12-memory	ContinuationTransition	ContinuationActualWork	actual work/accounting dependency	Recorded actual 32-update continuing training work per branch, including paired views, six backward views, 96 Adam candidates and 32 adopted states; not historical fit work.
+q12-memory	ContinuationTransition	ContinuationGuardWitness	validation dependency	Verification of the actual finite rounded projected/guarded candidates, fallback counts, selected-state history and authenticated continuation work, not an outcome adjustment.
+q12-memory	ContinuationTransition	ContinuedState160	asserted functional parent	Actual terminal weights, first/second Adam moments, clock160 and input/rotation cursor after adopting the registered 32-step crossed selector continuation from clock128.
+q12-memory	ContinuedState160	ContinuationActualWork	actual work/accounting dependency	Recorded actual 32-update continuing training work per branch, including paired views, six backward views, 96 Adam candidates and 32 adopted states; not historical fit work.
+q12-memory	ContinuedState160	ContinuationGuardWitness	validation dependency	Verification of the actual finite rounded projected/guarded candidates, fallback counts, selected-state history and authenticated continuation work, not an outcome adjustment.
+q12-memory	ContinuedState160	FrozenWeights	asserted functional parent	Weights of the actual clock160 continuation endpoint, held fixed during final full-C8 calibration and independent assessment.
+q12-memory	DecayPolicy	OptimizerGuardOperator	asserted functional parent	Compute actual same-state sham, native-selective and projected-gradient AdamW candidates; project the selective-minus-sham displacement against the aligned-loss normal for guarded candidate weights. The new D and M rules choose candidate outputs separately.
+q12-memory	DecayPolicy	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	DiagnosticAdjacentBatch_128	AdjacentPolicyEffects_128	measured or contrast calculation dependency	Actual finite adjacent-distinct-batch risk decomposition for all four candidates computed from the common state at update 128, none adopted by the diagnostic.
+q12-memory	DiagnosticAdjacentBatch_32	AdjacentPolicyEffects_32	measured or contrast calculation dependency	Actual finite adjacent-distinct-batch risk decomposition for all four candidates computed from the common state at update 32, none adopted by the diagnostic.
+q12-memory	DiagnosticCandidateStates_128	AdjacentPolicyEffects_128	measured or contrast calculation dependency	Actual finite adjacent-distinct-batch risk decomposition for all four candidates computed from the common state at update 128, none adopted by the diagnostic.
+q12-memory	DiagnosticCandidateStates_128	DiagnosticWork	actual work/accounting dependency	Recorded parent-fit local diagnostic work from guard v4; inherited historical evidence, not a new native continuation result.
+q12-memory	DiagnosticCandidateStates_32	AdjacentPolicyEffects_32	measured or contrast calculation dependency	Actual finite adjacent-distinct-batch risk decomposition for all four candidates computed from the common state at update 32, none adopted by the diagnostic.
+q12-memory	DiagnosticCandidateStates_32	DiagnosticWork	actual work/accounting dependency	Recorded parent-fit local diagnostic work from guard v4; inherited historical evidence, not a new native continuation result.
+q12-memory	DiagnosticCheckpoint_128	CheckpointBinding	validation dependency	An identity linking a specific native saved state to the exact source run and update clock that produced it. Original checkpoint bytes contain parameter/moment state, source mask and target identity, initialization/data identity and work. A digest and exact source plan binding prevent restoring the same vector under a rewritten training specification.
+q12-memory	DiagnosticCheckpoint_128	DiagnosticCandidateStates_128	asserted functional parent	At update 128: actual sham, selective, pre-optimizer projection and guarded candidate weights/moments, no parent state mutation.
+q12-memory	DiagnosticCheckpoint_128	DiagnosticGradientBundle_128	asserted functional parent	At update 128: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	DiagnosticCheckpoint_128	DiagnosticInputPair_128	asserted functional parent	At update 128: original first-batch orbit-shifted input pair.
+q12-memory	DiagnosticCheckpoint_32	CheckpointBinding	validation dependency	An identity linking a specific native saved state to the exact source run and update clock that produced it. Original checkpoint bytes contain parameter/moment state, source mask and target identity, initialization/data identity and work. A digest and exact source plan binding prevent restoring the same vector under a rewritten training specification.
+q12-memory	DiagnosticCheckpoint_32	DiagnosticCandidateStates_32	asserted functional parent	At update 32: actual sham, selective, pre-optimizer projection and guarded candidate weights/moments, no parent state mutation.
+q12-memory	DiagnosticCheckpoint_32	DiagnosticGradientBundle_32	asserted functional parent	At update 32: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	DiagnosticCheckpoint_32	DiagnosticInputPair_32	asserted functional parent	At update 32: original first-batch orbit-shifted input pair.
+q12-memory	DiagnosticGradientBundle_128	DiagnosticCandidateStates_128	asserted functional parent	At update 128: actual sham, selective, pre-optimizer projection and guarded candidate weights/moments, no parent state mutation.
+q12-memory	DiagnosticGradientBundle_128	DiagnosticGradientCoupling_128	measured or contrast calculation dependency	At update 128: measured native pairwise gradient norm/dot and cosine in the common chart.
+q12-memory	DiagnosticGradientBundle_32	DiagnosticCandidateStates_32	asserted functional parent	At update 32: actual sham, selective, pre-optimizer projection and guarded candidate weights/moments, no parent state mutation.
+q12-memory	DiagnosticGradientBundle_32	DiagnosticGradientCoupling_32	measured or contrast calculation dependency	At update 32: measured native pairwise gradient norm/dot and cosine in the common chart.
+q12-memory	DiagnosticGradientCoupling_128	DiagnosticWork	actual work/accounting dependency	Recorded parent-fit local diagnostic work from guard v4; inherited historical evidence, not a new native continuation result.
+q12-memory	DiagnosticGradientCoupling_32	DiagnosticWork	actual work/accounting dependency	Recorded parent-fit local diagnostic work from guard v4; inherited historical evidence, not a new native continuation result.
+q12-memory	DiagnosticInputPair_128	DiagnosticAdjacentBatch_128	asserted functional parent	At update 128: the next distinct actual ordered training batch for finite candidate evaluation.
+q12-memory	DiagnosticInputPair_128	DiagnosticGradientBundle_128	asserted functional parent	At update 128: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	DiagnosticInputPair_128	DiagnosticTarget_128	asserted functional parent	At update 128: original corresponding supervised teacher labels.
+q12-memory	DiagnosticInputPair_32	DiagnosticAdjacentBatch_32	asserted functional parent	At update 32: the next distinct actual ordered training batch for finite candidate evaluation.
+q12-memory	DiagnosticInputPair_32	DiagnosticGradientBundle_32	asserted functional parent	At update 32: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	DiagnosticInputPair_32	DiagnosticTarget_32	asserted functional parent	At update 32: original corresponding supervised teacher labels.
+q12-memory	DiagnosticTarget_128	DiagnosticGradientBundle_128	asserted functional parent	At update 128: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	DiagnosticTarget_32	DiagnosticGradientBundle_32	asserted functional parent	At update 32: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	EvalAttentionContraction1	EvalLayerOutput1	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalAttentionContraction2	EvalLayerOutput2	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalAttentionContraction3	EvalLayerOutput3	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalAttentionContraction4	EvalLayerOutput4	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalAttentionProbability1	EvalAttentionContraction1	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-memory	EvalAttentionProbability2	EvalAttentionContraction2	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-memory	EvalAttentionProbability3	EvalAttentionContraction3	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-memory	EvalAttentionProbability4	EvalAttentionContraction4	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-memory	EvalForwardTape1	EvalAttentionContraction1	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-memory	EvalForwardTape1	EvalAttentionProbability1	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-memory	EvalForwardTape2	EvalAttentionContraction2	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-memory	EvalForwardTape2	EvalAttentionProbability2	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-memory	EvalForwardTape3	EvalAttentionContraction3	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-memory	EvalForwardTape3	EvalAttentionProbability3	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-memory	EvalForwardTape4	EvalAttentionContraction4	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-memory	EvalForwardTape4	EvalAttentionProbability4	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-memory	EvalLayerInput1	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvalLayerInput1	EvalLayerOutput1	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalLayerInput2	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvalLayerInput2	EvalLayerOutput2	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalLayerInput3	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvalLayerInput3	EvalLayerOutput3	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalLayerInput4	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvalLayerInput4	EvalLayerOutput4	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalLayerOutput1	EvalLayerInput2	asserted functional parent	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	EvalLayerOutput2	EvalLayerInput3	asserted functional parent	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	EvalLayerOutput2	SelectedFinalEvalState	asserted functional parent	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-memory	EvalLayerOutput3	EvalLayerInput4	asserted functional parent	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	EvalLayerOutput4	SelectedFinalEvalState	asserted functional parent	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-memory	EvalPanel	EvalLayerInput1	asserted functional parent	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-memory	EvalPanel	EvalTarget	measured or contrast calculation dependency	True assessment targets on all aligned cyclic views.
+q12-memory	EvalPanel	OutputRotationEnsemble	measured or contrast calculation dependency	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-memory	EvalPanelSeed	EvalPanel	asserted functional parent	Fresh common 64 calibration and distinct 128 held-out full-orbit assessment per matched independent block.
+q12-memory	EvalPanelSeed	PanelExclusion	validation dependency	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-memory	EvalTarget	InvariantComponentError	measured or contrast calculation dependency	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-memory	EvalTarget	SymmetryTargetAlignment	measured or contrast calculation dependency	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-memory	EvalTarget	SymmetryTargetPower	measured or contrast calculation dependency	P = ||y-P_G y||^2, assessment target-break power (NOT total target power).
+q12-memory	EvaluationLayerSupport	CalibrationRotationEnsemble	measured or contrast calculation dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-memory	EvaluationLayerSupport	EvaluationMask1	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	EvaluationLayerSupport	EvaluationMask2	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	EvaluationLayerSupport	EvaluationMask3	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	EvaluationLayerSupport	EvaluationMask4	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	EvaluationMask1	EvalAttentionProbability1	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-memory	EvaluationMask1	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvaluationMask2	EvalAttentionProbability2	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-memory	EvaluationMask2	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvaluationMask3	EvalAttentionProbability3	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-memory	EvaluationMask3	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvaluationMask4	EvalAttentionProbability4	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-memory	EvaluationMask4	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvaluationMaskSchedule	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-memory	FFNWidth	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-memory	FirstAdjacentBatch	FirstAdjacentPrediction	measured or contrast calculation dependency	Actual numerical predictions of clock129 selected weights on the distinct next training pair batch.
+q12-memory	FirstAdjacentBatch	FirstAdjacentTarget	asserted functional parent	True deterministic teacher labels of the distinct adjacent training-only pair batch.
+q12-memory	FirstAdjacentPrediction	FirstAdjacentAlignedError	measured or contrast calculation dependency	Aligned paired-output squared error of actual clock129 selected weights on the distinct adjacent training-only batch, not a held-out endpoint.
+q12-memory	FirstAdjacentPrediction	FirstAdjacentNuisance	measured or contrast calculation dependency	Target-orthogonal paired-output energy on the first adjacent training-only batch under actual clock129 selected weights.
+q12-memory	FirstAdjacentPrediction	FirstChannelSeparationWitness	validation dependency	Exact first-adoption control: weights and adjacent predictions equal across M at fixed D, chosen moments equal across D at fixed M, from authenticated same candidate source.
+q12-memory	FirstAdjacentPrediction	FirstRecomputeWork	actual work/accounting dependency	Independent evaluator recomputes only the first actual same-state candidate step and adjacent prediction; one verification per physical branch, not another trajectory.
+q12-memory	FirstAdjacentTarget	FirstAdjacentAlignedError	measured or contrast calculation dependency	Aligned paired-output squared error of actual clock129 selected weights on the distinct adjacent training-only batch, not a held-out endpoint.
+q12-memory	FirstAdjacentTarget	FirstAdjacentNuisance	measured or contrast calculation dependency	Target-orthogonal paired-output energy on the first adjacent training-only batch under actual clock129 selected weights.
+q12-memory	ForwardBackwardOperator	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	FrozenOutputAuditProtocol	CalibrationRotationEnsemble	measured or contrast calculation dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-memory	FrozenOutputAuditProtocol	EvalPanel	asserted functional parent	Fresh common 64 calibration and distinct 128 held-out full-orbit assessment per matched independent block.
+q12-memory	FrozenOutputAuditProtocol	OutputRotationEnsemble	measured or contrast calculation dependency	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-memory	FrozenWeights	CalibrationRotationEnsemble	measured or contrast calculation dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-memory	FrozenWeights	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	FrozenWeights	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	FrozenWeights	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	FrozenWeights	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	FrozenWeights	EvalLayerInput1	asserted functional parent	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-memory	FrozenWeights	EvalLayerOutput1	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	FrozenWeights	EvalLayerOutput2	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	FrozenWeights	EvalLayerOutput3	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	FrozenWeights	EvalLayerOutput4	asserted functional parent	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	FrozenWeights	Predictions	measured or contrast calculation dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-memory	GroupAction	AlignedGradientOperator	asserted functional parent	Analytical backward operator for the supervised target-aligned paired-output error, evaluated in the common current parameter chart.
+q12-memory	GroupAction	CalibrationB	measured or contrast calculation dependency	Inner product of breaking output and breaking true target on calibration panel.
+q12-memory	GroupAction	CalibrationRotationEnsemble	measured or contrast calculation dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-memory	GroupAction	CalibrationTarget	measured or contrast calculation dependency	True labels on calibration panel only.
+q12-memory	GroupAction	CandidateGradientBundleOperator	asserted functional parent	Build the sham and selective gradients plus the additional and target-aligned components using the common two forward tapes and the actual backward passes.
+q12-memory	GroupAction	EvalPanel	asserted functional parent	Fresh common 64 calibration and distinct 128 held-out full-orbit assessment per matched independent block.
+q12-memory	GroupAction	EvalTarget	measured or contrast calculation dependency	True assessment targets on all aligned cyclic views.
+q12-memory	GroupAction	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-memory	GroupAction	InvariantComponentError	measured or contrast calculation dependency	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-memory	GroupAction	OutputRotationEnsemble	measured or contrast calculation dependency	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-memory	GroupAction	PairedTrainingRotation	asserted functional parent	Nonidentity cyclic transformation assigned to each base training example.
+q12-memory	GroupAction	SymmetryTargetAlignment	measured or contrast calculation dependency	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-memory	GroupAction	SymmetryTargetPower	measured or contrast calculation dependency	P = ||y-P_G y||^2, assessment target-break power (NOT total target power).
+q12-memory	HeadCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-memory	InitSeed	NamedInitialTensors	asserted functional parent	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q12-memory	InitialMoments	InitialState	asserted functional parent	Parameters, moment tensors and initial data cursor.
+q12-memory	InitialState	LearnedState	asserted functional parent	Authentic historical native-selective trained state at update128. A retained input to this study; not regenerated or refit.
+q12-memory	InitialState	State_32	asserted functional parent	Actual trained parameters and optimizer-state checkpoint at update32 under the assigned policy.
+q12-memory	InputLaw	CalibrationPanel	asserted functional parent	Calibration orbit census, distinct from assessment data.
+q12-memory	InputLaw	EvalPanel	asserted functional parent	Fresh common 64 calibration and distinct 128 held-out full-orbit assessment per matched independent block.
+q12-memory	InputLaw	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-memory	InvariantComponentError	CalibratedRisk	measured or contrast calculation dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-memory	InvariantComponentError	HardProjectionRisk	measured or contrast calculation dependency	R(0)=C+P, hard equivariant output projection risk.
+q12-memory	InvariantComponentError	RawRisk	measured or contrast calculation dependency	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-memory	LayerCount	ActualWork	actual work/accounting dependency	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	LayerCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-memory	LayerCount	EvalLayerInput2	asserted functional parent	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	LayerCount	EvalLayerInput3	asserted functional parent	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	LayerCount	EvalLayerInput4	asserted functional parent	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	LayerCount	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-memory	LayerCount	EvaluationMask1	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	LayerCount	EvaluationMask2	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	LayerCount	EvaluationMask3	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	LayerCount	EvaluationMask4	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	LayerCount	SelectedFinalEvalState	asserted functional parent	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-memory	LayerCount	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-memory	LearnedState	ActualWork	actual work/accounting dependency	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	LearnedState	CheckpointBinding	validation dependency	An identity linking a specific native saved state to the exact source run and update clock that produced it. Original checkpoint bytes contain parameter/moment state, source mask and target identity, initialization/data identity and work. A digest and exact source plan binding prevent restoring the same vector under a rewritten training specification.
+q12-memory	LearnedState	DiagnosticCheckpoint_128	asserted functional parent	At update 128: authentic parent snapshot including weights and both Adam moments.
+q12-memory	LearnedState	RealizedProjectionGuardWitness	validation dependency	Checks the actual rounded guarded weight displacement against the first-batch aligned gradient, including sign, finite arithmetic and repair status; not a guarantee of other-batch loss reduction.
+q12-memory	LearnedState	SourceState128	asserted functional parent	Authentic retained native-selective clock128 weights, first/second AdamW moments, step count and ordered stream cursor; fixed source by depth and original block.
+q12-memory	LearningRate	OptimizerGuardOperator	asserted functional parent	Compute actual same-state sham, native-selective and projected-gradient AdamW candidates; project the selective-minus-sham displacement against the aligned-loss normal for guarded candidate weights. The new D and M rules choose candidate outputs separately.
+q12-memory	LearningRate	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	LossObjective	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-memory	NamedInitialTensors	CheckpointBinding	validation dependency	An identity linking a specific native saved state to the exact source run and update clock that produced it. Original checkpoint bytes contain parameter/moment state, source mask and target identity, initialization/data identity and work. A digest and exact source plan binding prevent restoring the same vector under a rewritten training specification.
+q12-memory	NamedInitialTensors	InitialState	asserted functional parent	Parameters, moment tensors and initial data cursor.
+q12-memory	NormPolicy	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-memory	OptimizerGuardOperator	CandidateBundle129	asserted functional parent	Actual same-source state and first new ordered batch produce actual PC and guard candidate weights and PC and native-selective candidate moments. The two selectors operate on these candidate outputs.
+q12-memory	OptimizerGuardOperator	ContinuationTransition	asserted functional parent	At each branch’s current weights and memory, calculate the common candidate bundle then choose actual next weights by D and actual next moment buffers by M; iterate through clock160 using the registered ordered data.
+q12-memory	OptimizerGuardOperator	DiagnosticCandidateStates_128	asserted functional parent	At update 128: actual sham, selective, pre-optimizer projection and guarded candidate weights/moments, no parent state mutation.
+q12-memory	OptimizerGuardOperator	DiagnosticCandidateStates_32	asserted functional parent	At update 32: actual sham, selective, pre-optimizer projection and guarded candidate weights/moments, no parent state mutation.
+q12-memory	OptimizerGuardOperator	RealizedProjectionGuardWitness	validation dependency	Checks the actual rounded guarded weight displacement against the first-batch aligned gradient, including sign, finite arithmetic and repair status; not a guarantee of other-batch loss reduction.
+q12-memory	OptimizerGuardOperator	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	OptimizerMemorySource	ContinuationTransition	asserted functional parent	At each branch’s current weights and memory, calculate the common candidate bundle then choose actual next weights by D and actual next moment buffers by M; iterate through clock160 using the registered ordered data.
+q12-memory	OptimizerMemorySource	SelectedMoments129	asserted functional parent	Actual PC or native-selective updated AdamW first/second moment tensors chosen by M at the first adoption from the common state.
+q12-memory	OrbitPartition	CalibrationPanel	asserted functional parent	Calibration orbit census, distinct from assessment data.
+q12-memory	OrbitPartition	EvalPanel	asserted functional parent	Fresh common 64 calibration and distinct 128 held-out full-orbit assessment per matched independent block.
+q12-memory	OrbitPartition	PanelExclusion	validation dependency	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-memory	OrderedBatchStream	ContinuationOrderedBatches	asserted functional parent	Exact 32 ordered new batches of 32 base orbits continuing the authenticated original cursor, with original paired-rotation law; common across all crossed selectors.
+q12-memory	OrderedBatchStream	DiagnosticAdjacentBatch_128	asserted functional parent	At update 128: the next distinct actual ordered training batch for finite candidate evaluation.
+q12-memory	OrderedBatchStream	DiagnosticAdjacentBatch_32	asserted functional parent	At update 32: the next distinct actual ordered training batch for finite candidate evaluation.
+q12-memory	OrderedBatchStream	DiagnosticInputPair_128	asserted functional parent	At update 128: original first-batch orbit-shifted input pair.
+q12-memory	OrderedBatchStream	DiagnosticInputPair_32	asserted functional parent	At update 32: original first-batch orbit-shifted input pair.
+q12-memory	OrderedBatchStream	PairedTrainingRotation	asserted functional parent	Nonidentity cyclic transformation assigned to each base training example.
+q12-memory	OrderedBatchStream	TrainingInputs	asserted functional parent	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-memory	OutputRetentionPolicy	CalibratedRisk	measured or contrast calculation dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-memory	OutputRotationEnsemble	InvariantComponentError	measured or contrast calculation dependency	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-memory	OutputRotationEnsemble	SymmetryBreakingPower	measured or contrast calculation dependency	A = ||f-P_G f||^2, assessment-panel breaking output energy.
+q12-memory	OutputRotationEnsemble	SymmetryTargetAlignment	measured or contrast calculation dependency	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-memory	PairedRotationSeed	ContinuationOrderedBatches	asserted functional parent	Exact 32 ordered new batches of 32 base orbits continuing the authenticated original cursor, with original paired-rotation law; common across all crossed selectors.
+q12-memory	PairedRotationSeed	DiagnosticAdjacentBatch_128	asserted functional parent	At update 128: the next distinct actual ordered training batch for finite candidate evaluation.
+q12-memory	PairedRotationSeed	DiagnosticAdjacentBatch_32	asserted functional parent	At update 32: the next distinct actual ordered training batch for finite candidate evaluation.
+q12-memory	PairedRotationSeed	DiagnosticInputPair_128	asserted functional parent	At update 128: original first-batch orbit-shifted input pair.
+q12-memory	PairedRotationSeed	DiagnosticInputPair_32	asserted functional parent	At update 32: original first-batch orbit-shifted input pair.
+q12-memory	PairedRotationSeed	PairedTrainingRotation	asserted functional parent	Nonidentity cyclic transformation assigned to each base training example.
+q12-memory	PairedTrainingRotation	TrainingInputs	asserted functional parent	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-memory	PositionalTying	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-memory	Predictions	OutputRotationEnsemble	measured or contrast calculation dependency	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-memory	RequestedUpdates	ActualWork	actual work/accounting dependency	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	RequestedUpdates	LearnedState	asserted functional parent	Authentic historical native-selective trained state at update128. A retained input to this study; not regenerated or refit.
+q12-memory	RequestedUpdates	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-memory	SelectedFinalEvalState	Predictions	measured or contrast calculation dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-memory	SelectedMoments129	FirstChannelSeparationWitness	validation dependency	Exact first-adoption control: weights and adjacent predictions equal across M at fixed D, chosen moments equal across D at fixed M, from authenticated same candidate source.
+q12-memory	SelectedMoments129	State129	asserted functional parent	Actual first adopted continuation state formed by combining the independently selected D weights and M moments, with the same advanced step/cursor.
+q12-memory	SelectedParameters129	FirstAdjacentPrediction	measured or contrast calculation dependency	Actual numerical predictions of clock129 selected weights on the distinct next training pair batch.
+q12-memory	SelectedParameters129	FirstChannelSeparationWitness	validation dependency	Exact first-adoption control: weights and adjacent predictions equal across M at fixed D, chosen moments equal across D at fixed M, from authenticated same candidate source.
+q12-memory	SelectedParameters129	State129	asserted functional parent	Actual first adopted continuation state formed by combining the independently selected D weights and M moments, with the same advanced step/cursor.
+q12-memory	SelectivePenaltyLambda	LossObjective	asserted functional parent	Mean two-view supervised MSE + lambda times minibatch target-orthogonal squared output-difference; exact analytical gradient.
+q12-memory	SiteGeometry	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-memory	SiteGeometry	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-memory	SiteGeometry	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-memory	SiteGeometry	TrainingInputs	asserted functional parent	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-memory	SiteGeometry	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-memory	SourceState128	CandidateBundle129	asserted functional parent	Actual same-source state and first new ordered batch produce actual PC and guard candidate weights and PC and native-selective candidate moments. The two selectors operate on these candidate outputs.
+q12-memory	SourceState128	ContinuationOrderedBatches	asserted functional parent	Exact 32 ordered new batches of 32 base orbits continuing the authenticated original cursor, with original paired-rotation law; common across all crossed selectors.
+q12-memory	SourceState128	ContinuationStreamWitness	validation dependency	Check exact original parent cursor and subsequent batch/rotation identity, train/panel exclusions and matched work, without supplying a new independent source.
+q12-memory	SourceState128	SourceCheckpointWitness128	validation dependency	Checks exact authenticated historical native-selective clock128 checkpoint binding, parameters, moment state and stream provenance before continuation.
+q12-memory	State129	ContinuedState160	asserted functional parent	Actual terminal weights, first/second Adam moments, clock160 and input/rotation cursor after adopting the registered 32-step crossed selector continuation from clock128.
+q12-memory	State_32	DiagnosticCheckpoint_32	asserted functional parent	At update 32: authentic parent snapshot including weights and both Adam moments.
+q12-memory	State_32	LearnedState	asserted functional parent	Authentic historical native-selective trained state at update128. A retained input to this study; not regenerated or refit.
+q12-memory	SymmetryBreakingPower	CalibratedRisk	measured or contrast calculation dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-memory	SymmetryBreakingPower	OrthogonalOutputEnergy	measured or contrast calculation dependency	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-memory	SymmetryBreakingPower	RawMinusProjectedMse	measured or contrast calculation dependency	R(1)-R(0)=A-2B; negative favors retained breaking.
+q12-memory	SymmetryBreakingPower	RawRisk	measured or contrast calculation dependency	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-memory	SymmetryTargetAlignment	CalibratedRisk	measured or contrast calculation dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-memory	SymmetryTargetAlignment	OrthogonalOutputEnergy	measured or contrast calculation dependency	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-memory	SymmetryTargetAlignment	RawMinusProjectedMse	measured or contrast calculation dependency	R(1)-R(0)=A-2B; negative favors retained breaking.
+q12-memory	SymmetryTargetAlignment	RawRisk	measured or contrast calculation dependency	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-memory	SymmetryTargetAlignment	TargetAlignedGain	measured or contrast calculation dependency	alpha = B/P when P>0. At P=0 no such coefficient exists; explicitly degenerate branch, no fabricated ratio.
+q12-memory	SymmetryTargetPower	AlignedSquaredError	measured or contrast calculation dependency	P(1-alpha)^2 for P>0; zero aligned-coordinate contribution when P=0.
+q12-memory	SymmetryTargetPower	CalibratedRisk	measured or contrast calculation dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-memory	SymmetryTargetPower	HardProjectionRisk	measured or contrast calculation dependency	R(0)=C+P, hard equivariant output projection risk.
+q12-memory	SymmetryTargetPower	OrthogonalOutputEnergy	measured or contrast calculation dependency	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-memory	SymmetryTargetPower	RawRisk	measured or contrast calculation dependency	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-memory	SymmetryTargetPower	TargetAlignedGain	measured or contrast calculation dependency	alpha = B/P when P>0. At P=0 no such coefficient exists; explicitly degenerate branch, no fabricated ratio.
+q12-memory	SymmetryUpdatePolicy	ActualWork	actual work/accounting dependency	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	SymmetryUpdatePolicy	SelectivePenaltyLambda	asserted functional parent	Original selective target-orthogonal penalty weight .5, unchanged across all four new continuation branches.
+q12-memory	SymmetryUpdatePolicy	UpdateDirectionRule	asserted functional parent	Native AdamW fixed for the depth and selective training folds.
+q12-memory	TargetAlignedGain	AlignedSquaredError	measured or contrast calculation dependency	P(1-alpha)^2 for P>0; zero aligned-coordinate contribution when P=0.
+q12-memory	TargetMap	AdjacentPolicyEffects_128	measured or contrast calculation dependency	Actual finite adjacent-distinct-batch risk decomposition for all four candidates computed from the common state at update 128, none adopted by the diagnostic.
+q12-memory	TargetMap	AdjacentPolicyEffects_32	measured or contrast calculation dependency	Actual finite adjacent-distinct-batch risk decomposition for all four candidates computed from the common state at update 32, none adopted by the diagnostic.
+q12-memory	TargetMap	CalibrationTarget	measured or contrast calculation dependency	True labels on calibration panel only.
+q12-memory	TargetMap	ContinuationLabels	asserted functional parent	Actual deterministic teacher labels for the ordered 1,024 new base orbits and their registered paired views.
+q12-memory	TargetMap	DiagnosticTarget_128	asserted functional parent	At update 128: original corresponding supervised teacher labels.
+q12-memory	TargetMap	DiagnosticTarget_32	asserted functional parent	At update 32: original corresponding supervised teacher labels.
+q12-memory	TargetMap	EvalTarget	measured or contrast calculation dependency	True assessment targets on all aligned cyclic views.
+q12-memory	TargetMap	FirstAdjacentTarget	asserted functional parent	True deterministic teacher labels of the distinct adjacent training-only pair batch.
+q12-memory	TargetMap	TrainingLabels	asserted functional parent	True target evaluated separately on both input views, not assumed equivariant.
+q12-memory	TeacherChart	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-memory	TrainingInputs	ActualWork	actual work/accounting dependency	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	TrainingInputs	LearnedState	asserted functional parent	Authentic historical native-selective trained state at update128. A retained input to this study; not regenerated or refit.
+q12-memory	TrainingInputs	PanelExclusion	validation dependency	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-memory	TrainingInputs	TrainingInputsPrefix32	asserted functional parent	Prefix of the exact ordered paired training input stream through update32, with the original orbit and rotation assignment.
+q12-memory	TrainingInputs	TrainingLabels	asserted functional parent	True target evaluated separately on both input views, not assumed equivariant.
+q12-memory	TrainingInputsPrefix32	State_32	asserted functional parent	Actual trained parameters and optimizer-state checkpoint at update32 under the assigned policy.
+q12-memory	TrainingLabels	LearnedState	asserted functional parent	Authentic historical native-selective trained state at update128. A retained input to this study; not regenerated or refit.
+q12-memory	TrainingLabels	TrainingLabelsPrefix32	asserted functional parent	Teacher labels aligned with the two paired shifted views of the exact training prefix through update32.
+q12-memory	TrainingLabelsPrefix32	State_32	asserted functional parent	Actual trained parameters and optimizer-state checkpoint at update32 under the assigned policy.
+q12-memory	TrainingLayerSupport	ActualWork	actual work/accounting dependency	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	TrainingLayerSupport	AlignedGradientOperator	asserted functional parent	Analytical backward operator for the supervised target-aligned paired-output error, evaluated in the common current parameter chart.
+q12-memory	TrainingLayerSupport	CandidateGradientBundleOperator	asserted functional parent	Build the sham and selective gradients plus the additional and target-aligned components using the common two forward tapes and the actual backward passes.
+q12-memory	TrainingLayerSupport	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-memory	TrainingMaskSchedule	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-memory	TrainingPoolSeed	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-memory	TrainingTransition	LearnedState	asserted functional parent	Authentic historical native-selective trained state at update128. A retained input to this study; not regenerated or refit.
+q12-memory	TrainingTransition	State_32	asserted functional parent	Actual trained parameters and optimizer-state checkpoint at update32 under the assigned policy.
+q12-memory	UpdateDirectionRule	OptimizerGuardOperator	asserted functional parent	Compute actual same-state sham, native-selective and projected-gradient AdamW candidates; project the selective-minus-sham displacement against the aligned-loss normal for guarded candidate weights. The new D and M rules choose candidate outputs separately.
+q12-memory	UpdateDirectionRule	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	UpdateDisplacementSource	ContinuationTransition	asserted functional parent	At each branch’s current weights and memory, calculate the common candidate bundle then choose actual next weights by D and actual next moment buffers by M; iterate through clock160 using the registered ordered data.
+q12-memory	UpdateDisplacementSource	SelectedParameters129	asserted functional parent	Actual PC-projected-gradient or step-guard candidate weights chosen by D at the first adoption from the common state.
+q12-memory	Width	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.

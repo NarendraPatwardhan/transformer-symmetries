@@ -1,0 +1,26 @@
+{
+  "MemoryFamilyAlpha": {
+    "digest": "5e281017ce0e3c37e69abc41db99f5701f6f9dd6404b4e9add5706b0746c1842",
+    "bytes": 2015993
+  },
+  "MemoryFamilyU": {
+    "digest": "dff7a3d46b5d9d3db750cacc8a09af231d11bc0a506913dd88ead8871ad7aa7d",
+    "bytes": 1907541
+  },
+  "MemoryFamilyRisk": {
+    "digest": "d2ab3855c7e39050c690b52745d9f629d3be2b27b851217838b341622493006b",
+    "bytes": 4290115
+  },
+  "MemoryFamilyC": {
+    "digest": "0a5b99d440c677a67551d23d655294b55ec59c4985b7176159e1da54480ca3c6",
+    "bytes": 1907541
+  },
+  "MemoryFamilyFirstAligned": {
+    "digest": "29388eeefcd32d58aad9025539c95267efa2f9330f4235278eb771513781b4c8",
+    "bytes": 2133016
+  },
+  "MemoryFamilyFirstU": {
+    "digest": "b2e455ac02c75c14e7db60bf5d4cf516d0239bd5b23cdf247ffd8dadfd5671ef",
+    "bytes": 1981042
+  }
+}

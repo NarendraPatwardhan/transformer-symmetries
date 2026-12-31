@@ -1,0 +1,6 @@
+sha256=b88d865d8931c6b67452d7c9abd14807f2b3d4986ad5f0422c271436bd0eaa33
+6 original independent blocks; 12 source states; 48 original native continuations; 0 new independent units
+72 distinct contrasts, 432 actual paired values; 60 risk term rows; first-step memory and interaction contrasts exactly zero
+maximum risk identity discrepancy=1.5765166949677223e-14
+main work: forward MACs 20610809856; backward MACs 123664859136; candidate updates 4608; adopted updates 1536; independent first recomputes 48
+PC fallbacks 0; guard fallbacks 0; full retention 48/48; raw better than hard 48/48; calibration prediction sign agreement 48/48

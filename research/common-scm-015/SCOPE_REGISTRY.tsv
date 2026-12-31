@@ -1,0 +1,3 @@
+context	scope_path	scope_sha256	report_path	report_sha256	working_vertices	working_arrows	projected_vertices	projected_arrows	projected_bidirected_arcs	assurance
+q1-iso-profile	q1-iso-profile/query.scope	f78c1ff0f7142b993185416627408ab2b989519e8011ed25c72c28b60bcb7fb7	q1-iso-profile/scope-report.txt	fec050ffec4e44d45c4dbf19a0f68fca6ae44fe4bf9712d78dbc6d9d5448a116	88	160	12	24	45	graph-only compiled; distinct actual assigned outcome evidence
+q1-iso-profile-positive	q1-iso-profile/query-partial.scope	ce626ca4f48007a33aef26b9c170423e76a1465b1415fddd473d4fb762aa3213	q1-iso-profile/scope-partial-report.txt	d4e7c46a9a5d51225790bfd1bc74072e1f09561f60903d4cbf72909a2891d0ba	83	147	6	8	6	graph-only compiled; distinct actual assigned outcome evidence

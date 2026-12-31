@@ -1,0 +1,147 @@
+context	vertex	role	activation	physical_meaning
+q12-memory	ActiveParameterCount	resource	shared mechanism; actual continuation context	Number of active named parameter elements in this actual architecture.
+q12-memory	ActualWork	resource	inherited guard-v4 source/mechanism; no new parent fit	Historical parent training work at the registered 128-update endpoint; native-selective source reused, never retrained in v5.
+q12-memory	AdamBeta1	exogenous	shared mechanism; actual continuation context	First-moment decay coefficient.
+q12-memory	AdamBeta2	exogenous	shared mechanism; actual continuation context	Second-moment decay coefficient.
+q12-memory	AdamEpsilon	exogenous	shared mechanism; actual continuation context	Adaptive denominator stabilization.
+q12-memory	AdjacentPolicyEffects_128	measurement	inherited guard-v4 source/mechanism; no new parent fit	Actual finite adjacent-distinct-batch risk decomposition for all four candidates computed from the common state at update 128, none adopted by the diagnostic.
+q12-memory	AdjacentPolicyEffects_32	measurement	inherited guard-v4 source/mechanism; no new parent fit	Actual finite adjacent-distinct-batch risk decomposition for all four candidates computed from the common state at update 32, none adopted by the diagnostic.
+q12-memory	AlignedGradientOperator	mechanism	shared mechanism; actual continuation context	Analytical backward operator for the supervised target-aligned paired-output error, evaluated in the common current parameter chart.
+q12-memory	AlignedSquaredError	measurement	shared mechanism; actual continuation context	P(1-alpha)^2 for P>0; zero aligned-coordinate contribution when P=0.
+q12-memory	ArchitectureRelation	exogenous	shared mechanism; actual continuation context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q12-memory	ArchitectureSpec	mechanism	shared mechanism; actual continuation context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-memory	BatchSize	exogenous	shared mechanism; actual continuation context	Number of base examples per update; Q12 includes two views per base orbit.
+q12-memory	CalibratedRisk	measurement	shared mechanism; actual continuation context	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-memory	CalibrationA	measurement	shared mechanism; actual continuation context	Breaking-output energy on calibration panel.
+q12-memory	CalibrationB	measurement	shared mechanism; actual continuation context	Inner product of breaking output and breaking true target on calibration panel.
+q12-memory	CalibrationPanel	exogenous	shared mechanism; actual continuation context	Calibration orbit census, distinct from assessment data.
+q12-memory	CalibrationPanelSeed	exogenous	shared mechanism; actual continuation context	Fresh Development panel seed used only to estimate retention t.
+q12-memory	CalibrationPredictedRawMinusHard	measurement	shared mechanism; actual continuation context	Difference between raw and hard-projected risk predicted from the separate 64-orbit calibration, before the held-out assessment.
+q12-memory	CalibrationRotationEnsemble	measurement	shared mechanism; actual continuation context	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-memory	CalibrationTarget	measurement	shared mechanism; actual continuation context	True labels on calibration panel only.
+q12-memory	CandidateBundle129	state	actual continuation context	Actual same-source state and first new ordered batch produce actual PC and guard candidate weights and PC and native-selective candidate moments. The two selectors operate on these candidate outputs.
+q12-memory	CandidateGradientBundleOperator	mechanism	shared mechanism; actual continuation context	Build the sham and selective gradients plus the additional and target-aligned components using the common two forward tapes and the actual backward passes.
+q12-memory	CheckpointBinding	guard	inherited guard-v4 source/mechanism; no new parent fit	An identity linking a specific native saved state to the exact source run and update clock that produced it. Original checkpoint bytes contain parameter/moment state, source mask and target identity, initialization/data identity and work. A digest and exact source plan binding prevent restoring the same vector under a rewritten training specification.
+q12-memory	ContinuationActualWork	resource	actual continuation context	Recorded actual 32-update continuing training work per branch, including paired views, six backward views, 96 Adam candidates and 32 adopted states; not historical fit work.
+q12-memory	ContinuationGuardWitness	guard	actual continuation context	Verification of the actual finite rounded projected/guarded candidates, fallback counts, selected-state history and authenticated continuation work, not an outcome adjustment.
+q12-memory	ContinuationLabels	state	actual continuation context	Actual deterministic teacher labels for the ordered 1,024 new base orbits and their registered paired views.
+q12-memory	ContinuationOrderedBatches	state	actual continuation context	Exact 32 ordered new batches of 32 base orbits continuing the authenticated original cursor, with original paired-rotation law; common across all crossed selectors.
+q12-memory	ContinuationStreamWitness	guard	actual continuation context	Check exact original parent cursor and subsequent batch/rotation identity, train/panel exclusions and matched work, without supplying a new independent source.
+q12-memory	ContinuationTransition	mechanism	actual continuation context	At each branch’s current weights and memory, calculate the common candidate bundle then choose actual next weights by D and actual next moment buffers by M; iterate through clock160 using the registered ordered data.
+q12-memory	ContinuedState160	state	actual continuation context	Actual terminal weights, first/second Adam moments, clock160 and input/rotation cursor after adopting the registered 32-step crossed selector continuation from clock128.
+q12-memory	DecayPolicy	exogenous	shared mechanism; actual continuation context	Decoupled parameter decay rule and coefficient.
+q12-memory	DiagnosticAdjacentBatch_128	state	inherited guard-v4 source/mechanism; no new parent fit	At update 128: the next distinct actual ordered training batch for finite candidate evaluation.
+q12-memory	DiagnosticAdjacentBatch_32	state	inherited guard-v4 source/mechanism; no new parent fit	At update 32: the next distinct actual ordered training batch for finite candidate evaluation.
+q12-memory	DiagnosticCandidateStates_128	state	inherited guard-v4 source/mechanism; no new parent fit	At update 128: actual sham, selective, pre-optimizer projection and guarded candidate weights/moments, no parent state mutation.
+q12-memory	DiagnosticCandidateStates_32	state	inherited guard-v4 source/mechanism; no new parent fit	At update 32: actual sham, selective, pre-optimizer projection and guarded candidate weights/moments, no parent state mutation.
+q12-memory	DiagnosticCheckpoint_128	state	inherited guard-v4 source/mechanism; no new parent fit	At update 128: authentic parent snapshot including weights and both Adam moments.
+q12-memory	DiagnosticCheckpoint_32	state	inherited guard-v4 source/mechanism; no new parent fit	At update 32: authentic parent snapshot including weights and both Adam moments.
+q12-memory	DiagnosticGradientBundle_128	state	inherited guard-v4 source/mechanism; no new parent fit	At update 128: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	DiagnosticGradientBundle_32	state	inherited guard-v4 source/mechanism; no new parent fit	At update 32: actual analytical supervised/extra/aligned parameter derivatives on the common first batch.
+q12-memory	DiagnosticGradientCoupling_128	measurement	inherited guard-v4 source/mechanism; no new parent fit	At update 128: measured native pairwise gradient norm/dot and cosine in the common chart.
+q12-memory	DiagnosticGradientCoupling_32	measurement	inherited guard-v4 source/mechanism; no new parent fit	At update 32: measured native pairwise gradient norm/dot and cosine in the common chart.
+q12-memory	DiagnosticInputPair_128	state	inherited guard-v4 source/mechanism; no new parent fit	At update 128: original first-batch orbit-shifted input pair.
+q12-memory	DiagnosticInputPair_32	state	inherited guard-v4 source/mechanism; no new parent fit	At update 32: original first-batch orbit-shifted input pair.
+q12-memory	DiagnosticTarget_128	state	inherited guard-v4 source/mechanism; no new parent fit	At update 128: original corresponding supervised teacher labels.
+q12-memory	DiagnosticTarget_32	state	inherited guard-v4 source/mechanism; no new parent fit	At update 32: original corresponding supervised teacher labels.
+q12-memory	DiagnosticWork	resource	inherited guard-v4 source/mechanism; no new parent fit	Recorded parent-fit local diagnostic work from guard v4; inherited historical evidence, not a new native continuation result.
+q12-memory	EvalAttentionContraction1	mechanism	shared mechanism; actual continuation context	Weighted sum of actual projected value vectors.
+q12-memory	EvalAttentionContraction2	mechanism	shared mechanism; actual continuation context	Weighted sum of actual projected value vectors.
+q12-memory	EvalAttentionContraction3	mechanism	shared mechanism; actual continuation context	Weighted sum of actual projected value vectors.
+q12-memory	EvalAttentionContraction4	mechanism	shared mechanism; actual continuation context	Weighted sum of actual projected value vectors.
+q12-memory	EvalAttentionProbability1	mechanism	shared mechanism; actual continuation context	Head-wise normalized attention scores on allowed support.
+q12-memory	EvalAttentionProbability2	mechanism	shared mechanism; actual continuation context	Head-wise normalized attention scores on allowed support.
+q12-memory	EvalAttentionProbability3	mechanism	shared mechanism; actual continuation context	Head-wise normalized attention scores on allowed support.
+q12-memory	EvalAttentionProbability4	mechanism	shared mechanism; actual continuation context	Head-wise normalized attention scores on allowed support.
+q12-memory	EvalForwardTape1	mechanism	shared mechanism; actual continuation context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvalForwardTape2	mechanism	shared mechanism; actual continuation context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvalForwardTape3	mechanism	shared mechanism; actual continuation context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvalForwardTape4	mechanism	shared mechanism; actual continuation context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-memory	EvalLayerInput1	state	shared mechanism; actual continuation context	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-memory	EvalLayerInput2	state	shared mechanism; actual continuation context	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	EvalLayerInput3	state	shared mechanism; actual continuation context	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	EvalLayerInput4	state	shared mechanism; actual continuation context	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-memory	EvalLayerOutput1	state	shared mechanism; actual continuation context	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalLayerOutput2	state	shared mechanism; actual continuation context	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalLayerOutput3	state	shared mechanism; actual continuation context	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalLayerOutput4	state	shared mechanism; actual continuation context	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-memory	EvalPanel	exogenous	shared mechanism; actual continuation context	Fresh common 64 calibration and distinct 128 held-out full-orbit assessment per matched independent block.
+q12-memory	EvalPanelSeed	exogenous	shared mechanism; actual continuation context	Separate protected Discovery assessment panel seed.
+q12-memory	EvalTarget	measurement	shared mechanism; actual continuation context	True assessment targets on all aligned cyclic views.
+q12-memory	EvaluationLayerSupport	mechanism	shared mechanism; actual continuation context	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-memory	EvaluationMask1	mechanism	shared mechanism; actual continuation context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	EvaluationMask2	mechanism	shared mechanism; actual continuation context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	EvaluationMask3	mechanism	shared mechanism; actual continuation context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	EvaluationMask4	mechanism	shared mechanism; actual continuation context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-memory	EvaluationMaskSchedule	exogenous	shared mechanism; actual continuation context	Ordered attention support policy during frozen prediction.
+q12-memory	FFNWidth	exogenous	shared mechanism; actual continuation context	Pointwise feedforward intermediate dimension.
+q12-memory	FirstAdjacentAlignedError	measurement	actual continuation context	Aligned paired-output squared error of actual clock129 selected weights on the distinct adjacent training-only batch, not a held-out endpoint.
+q12-memory	FirstAdjacentBatch	state	actual continuation context	Distinct next training-only pair batch used to measure first adopted weights; common within a source and never selected from protected assessment.
+q12-memory	FirstAdjacentNuisance	measurement	actual continuation context	Target-orthogonal paired-output energy on the first adjacent training-only batch under actual clock129 selected weights.
+q12-memory	FirstAdjacentPrediction	measurement	actual continuation context	Actual numerical predictions of clock129 selected weights on the distinct next training pair batch.
+q12-memory	FirstAdjacentTarget	state	actual continuation context	True deterministic teacher labels of the distinct adjacent training-only pair batch.
+q12-memory	FirstChannelSeparationWitness	guard	actual continuation context	Exact first-adoption control: weights and adjacent predictions equal across M at fixed D, chosen moments equal across D at fixed M, from authenticated same candidate source.
+q12-memory	FirstRecomputeWork	resource	actual continuation context	Independent evaluator recomputes only the first actual same-state candidate step and adjacent prediction; one verification per physical branch, not another trajectory.
+q12-memory	ForwardBackwardOperator	mechanism	shared mechanism; actual continuation context	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-memory	FrozenOutputAuditProtocol	exogenous	shared mechanism; actual continuation context	Full aligned C8 orbit of frozen predictions, all sites/shifts equally weighted.
+q12-memory	FrozenWeights	state	shared mechanism; actual continuation context	Weights of the actual clock160 continuation endpoint, held fixed during final full-C8 calibration and independent assessment.
+q12-memory	GroupAction	exogenous	shared mechanism; actual continuation context	C8 cyclic translations on the ring, aligning prediction and labels to the same site frame.
+q12-memory	GuardLocalAlignedDelta128	measurement	inherited guard-v4 source/mechanism; no new parent fit	Adjacent-batch aligned squared-loss difference between actual step-guard and selective candidate at the restored update128 state.
+q12-memory	GuardVsPcLocalAlignedDelta128	measurement	inherited guard-v4 source/mechanism; no new parent fit	Adjacent-batch aligned squared-loss difference between actual step-guard and gradient projection at update128, using the same parent state and batch.
+q12-memory	HardProjectionRisk	measurement	shared mechanism; actual continuation context	R(0)=C+P, hard equivariant output projection risk.
+q12-memory	HeadCount	exogenous	shared mechanism; actual continuation context	Attention head partition of the hidden vector.
+q12-memory	InitSeed	exogenous	inherited guard-v4 source/mechanism; no new parent fit	Seed for named tensor initialization; shared names match across depth arms.
+q12-memory	InitialMoments	state	inherited guard-v4 source/mechanism; no new parent fit	Optimizer's initially zero first/second moment tensors and update clock.
+q12-memory	InitialState	state	inherited guard-v4 source/mechanism; no new parent fit	Parameters, moment tensors and initial data cursor.
+q12-memory	InputLaw	exogenous	shared mechanism; actual continuation context	Payload distribution and sample-domain partition, not realized examples.
+q12-memory	InvariantComponentError	measurement	shared mechanism; actual continuation context	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-memory	LayerCount	fixed source context	shared mechanism; actual continuation context	Depth2 or depth4 of the actual retained native-selective source architecture. Historically assigned in the parent; held fixed within each new D×M contrast, not freshly randomized.
+q12-memory	LearnedState	state	inherited guard-v4 source/mechanism; no new parent fit	Authentic historical native-selective trained state at update128. A retained input to this study; not regenerated or refit.
+q12-memory	LearningRate	exogenous	shared mechanism; actual continuation context	Scalar optimizer learning rate.
+q12-memory	LossObjective	mechanism	shared mechanism; actual continuation context	Mean two-view supervised MSE + lambda times minibatch target-orthogonal squared output-difference; exact analytical gradient.
+q12-memory	NamedInitialTensors	state	inherited guard-v4 source/mechanism; no new parent fit	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q12-memory	NormPolicy	exogenous	shared mechanism; actual continuation context	Per-token normalization and affine policy used by blocks.
+q12-memory	OptimizerGuardOperator	mechanism	shared mechanism; actual continuation context	Compute actual same-state sham, native-selective and projected-gradient AdamW candidates; project the selective-minus-sham displacement against the aligned-loss normal for guarded candidate weights. The new D and M rules choose candidate outputs separately.
+q12-memory	OptimizerMemorySource	assigned	actual continuation context	Recurring assignment M selecting updated PC-projected-gradient or native-selective first/second AdamW moment buffers. Does not select the current candidate weights.
+q12-memory	OrbitPartition	exogenous	shared mechanism; actual continuation context	Registered disjoint Train, Development and Discovery orbit classes.
+q12-memory	OrderedBatchStream	exogenous	shared mechanism; actual continuation context	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-memory	OrthogonalOutputEnergy	measurement	shared mechanism; actual continuation context	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-memory	OutputRetentionPolicy	mechanism	shared mechanism; actual continuation context	t=clip(B_cal/A_cal,0,1), frozen before evaluation; zero-denominator handled by registered rule.
+q12-memory	OutputRotationEnsemble	measurement	shared mechanism; actual continuation context	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-memory	PairedRotationSeed	exogenous	shared mechanism; actual continuation context	Seed for independently drawn nonidentity rotation of each base training orbit.
+q12-memory	PairedTrainingRotation	mechanism	shared mechanism; actual continuation context	Nonidentity cyclic transformation assigned to each base training example.
+q12-memory	PanelExclusion	guard	shared mechanism; actual continuation context	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-memory	PcLocalAlignedDelta128	measurement	inherited guard-v4 source/mechanism; no new parent fit	Adjacent-batch aligned squared-loss difference between pre-optimizer gradient projection and selective candidate at the restored update128 state.
+q12-memory	PositionalTying	exogenous	shared mechanism; actual continuation context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q12-memory	Predictions	measurement	shared mechanism; actual continuation context	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-memory	RawMinusProjectedMse	measurement	shared mechanism; actual continuation context	R(1)-R(0)=A-2B; negative favors retained breaking.
+q12-memory	RawRisk	measurement	shared mechanism; actual continuation context	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-memory	RealizedProjectionGuardWitness	guard	inherited guard-v4 source/mechanism; no new parent fit	Checks the actual rounded guarded weight displacement against the first-batch aligned gradient, including sign, finite arithmetic and repair status; not a guarantee of other-batch loss reduction.
+q12-memory	RequestedUpdates	fixed source context	inherited guard-v4 source/mechanism; no new parent fit	Original 128-update parent fit clock; the new continuation comprises 32 updates to clock160.
+q12-memory	SelectedFinalEvalState	state	shared mechanism; actual continuation context	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-memory	SelectedMoments129	state	actual continuation context	Actual PC or native-selective updated AdamW first/second moment tensors chosen by M at the first adoption from the common state.
+q12-memory	SelectedParameters129	state	actual continuation context	Actual PC-projected-gradient or step-guard candidate weights chosen by D at the first adoption from the common state.
+q12-memory	SelectivePenaltyLambda	fixed source context	inherited guard-v4 source/mechanism; no new parent fit	Original selective target-orthogonal penalty weight .5, unchanged across all four new continuation branches.
+q12-memory	SiteGeometry	exogenous	shared mechanism; actual continuation context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q12-memory	SourceCheckpointWitness128	guard	actual continuation context	Checks exact authenticated historical native-selective clock128 checkpoint binding, parameters, moment state and stream provenance before continuation.
+q12-memory	SourceState128	state	actual continuation context	Authentic retained native-selective clock128 weights, first/second AdamW moments, step count and ordered stream cursor; fixed source by depth and original block.
+q12-memory	State129	state	actual continuation context	Actual first adopted continuation state formed by combining the independently selected D weights and M moments, with the same advanced step/cursor.
+q12-memory	State_32	state	inherited guard-v4 source/mechanism; no new parent fit	Actual trained parameters and optimizer-state checkpoint at update32 under the assigned policy.
+q12-memory	SymmetryBreakingPower	measurement	shared mechanism; actual continuation context	A = ||f-P_G f||^2, assessment-panel breaking output energy.
+q12-memory	SymmetryTargetAlignment	measurement	shared mechanism; actual continuation context	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-memory	SymmetryTargetPower	measurement	shared mechanism; actual continuation context	P = ||y-P_G y||^2, assessment target-break power (NOT total target power).
+q12-memory	SymmetryUpdatePolicy	fixed source context	inherited guard-v4 source/mechanism; no new parent fit	The previously acquired native-selective parent policy, held fixed in this continuation. New interventions assign weight and moment selection separately.
+q12-memory	TargetAlignedGain	measurement	shared mechanism; actual continuation context	alpha = B/P when P>0. At P=0 no such coefficient exists; explicitly degenerate branch, no fabricated ratio.
+q12-memory	TargetMap	mechanism	shared mechanism; actual continuation context	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-memory	TeacherChart	exogenous	shared mechanism; actual continuation context	Dense cyclic-regression teacher with fixed target symmetry-breaking power .75, held across optimizer policies.
+q12-memory	TrainingInputs	mechanism	shared mechanism; actual continuation context	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-memory	TrainingInputsPrefix32	state	inherited guard-v4 source/mechanism; no new parent fit	Prefix of the exact ordered paired training input stream through update32, with the original orbit and rotation assignment.
+q12-memory	TrainingLabels	mechanism	shared mechanism; actual continuation context	True target evaluated separately on both input views, not assumed equivariant.
+q12-memory	TrainingLabelsPrefix32	state	inherited guard-v4 source/mechanism; no new parent fit	Teacher labels aligned with the two paired shifted views of the exact training prefix through update32.
+q12-memory	TrainingLayerSupport	mechanism	shared mechanism; actual continuation context	Indexed mask support (allowed query,key pairs for each active block).
+q12-memory	TrainingMaskSchedule	exogenous	shared mechanism; actual continuation context	Ordered attention support policy for the training blocks.
+q12-memory	TrainingPoolSeed	exogenous	shared mechanism; actual continuation context	Seed committing the native ordered training stream.
+q12-memory	TrainingTransition	mechanism	shared mechanism; actual continuation context	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-memory	UpdateDirectionRule	exogenous	shared mechanism; actual continuation context	Native AdamW fixed for the depth and selective training folds.
+q12-memory	UpdateDisplacementSource	assigned	actual continuation context	Recurring assignment D selecting actual PC-projected-gradient candidate parameters or actual-step guarded candidate weights. This selector does not choose the candidate moment buffers.
+q12-memory	Width	exogenous	shared mechanism; actual continuation context	Hidden-vector feature dimension.

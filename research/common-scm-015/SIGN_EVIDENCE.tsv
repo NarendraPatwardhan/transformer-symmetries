@@ -1,0 +1,13 @@
+context	contrast	event	k	n	posterior	mean	95pct_low	95pct_high	condition
+Q1	soft-minus-hard-p0-normalized-invariant-error-aulc	positive	5	6	Beta(6,2)	0.750000	0.421277	0.963307	comparable blocks only; not edge probability
+Q1	soft-minus-hard-p0-normalized-invariant-error-aulc	exceeds .02	0	6	Beta(1,7)	0.125000	0.003610	0.409616	comparable blocks only; not edge probability
+Q1	G-minus-A-p1-normalized-aligned-aulc	positive	6	6	Beta(7,1)	0.875000	0.590384	0.996390	comparable blocks only; not edge probability
+Q1	G-minus-A-p2-normalized-aligned-aulc	exceeds .02	6	6	Beta(7,1)	0.875000	0.590384	0.996390	comparable blocks only; not edge probability
+Q12	l2-selective-memory.pc-alpha	gain exceeds .02	6	6	Beta(7,1)	0.875000	0.590384	0.996390	comparable blocks only; not edge probability
+Q12	l2-selective-memory.pc-risk	risk improvement exceeds .01	5	6	Beta(6,2)	0.750000	0.421277	0.963307	comparable blocks only; not edge probability
+Q12	l2-selective-memory.guard-alpha	gain exceeds .02	6	6	Beta(7,1)	0.875000	0.590384	0.996390	comparable blocks only; not edge probability
+Q12	l2-selective-memory.guard-risk	risk improvement exceeds .01	5	6	Beta(6,2)	0.750000	0.421277	0.963307	comparable blocks only; not edge probability
+Q12	l4-selective-memory.pc-alpha	gain exceeds .02	6	6	Beta(7,1)	0.875000	0.590384	0.996390	comparable blocks only; not edge probability
+Q12	l4-selective-memory.pc-risk	risk improvement exceeds .01	5	6	Beta(6,2)	0.750000	0.421277	0.963307	comparable blocks only; not edge probability
+Q12	l4-selective-memory.guard-alpha	gain exceeds .02	6	6	Beta(7,1)	0.875000	0.590384	0.996390	comparable blocks only; not edge probability
+Q12	l4-selective-memory.guard-risk	risk improvement exceeds .01	5	6	Beta(6,2)	0.750000	0.421277	0.963307	comparable blocks only; not edge probability

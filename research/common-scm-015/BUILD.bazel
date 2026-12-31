@@ -1,0 +1,7 @@
+# Stable public additive registry; historical assets live in their original
+# directories. The verification script checks the exact cross-references.
+filegroup(
+    name = "revision_015_evidence",
+    srcs = glob(["**"], exclude = ["BUILD.bazel"]),
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,21 @@
+context	from	to	dependency
+q1-iso-profile	PositionProfile	PositionBasis	assigned functional parent
+q1-iso-profile	PositionBasis	PositionParameterMap	physical parameterization
+q1-iso-profile	PositionParameterMap	ForwardBackwardOperator	physical operator parent
+q1-iso-profile	ForwardBackwardOperator	TrainingTransition	actual training-step function
+q1-iso-profile	TrainingTransition	State_32	repeated state formation
+q1-iso-profile	State_32	LearnedState	ordered later state
+q1-iso-profile	FrozenWeights	Predictions_128	actual frozen predictions
+q12-memory	SourceState128	CandidateBundle129	authentic selected source
+q12-memory	CandidateBundle129	SelectedParameters129	physical candidate choice
+q12-memory	CandidateBundle129	SelectedMoments129	physical candidate memory choice
+q12-memory	UpdateDisplacementSource	SelectedParameters129	assigned first weight selector
+q12-memory	OptimizerMemorySource	SelectedMoments129	assigned first memory selector
+q12-memory	SelectedParameters129	FirstAdjacentPrediction	actual prediction at first adoption
+q12-memory	SelectedParameters129	State129	joined next state
+q12-memory	SelectedMoments129	State129	joined next state
+q12-memory	State129	ContinuedState160	repeated state formation
+q12-memory	OptimizerMemorySource	ContinuationTransition	recurring assigned memory selector
+q12-memory	UpdateDisplacementSource	ContinuationTransition	recurring assigned weight selector
+q12-memory	ContinuationTransition	ContinuedState160	actual finite ordered fold
+q12-memory	ContinuedState160	FrozenWeights	terminal frozen evaluation state

@@ -1,0 +1,17 @@
+path	sha256	role
+q1-iso-profile/RankOneSymmetry.lean	cb79e5a82e0be2f4f559bca73ba512c7b88494b46369595405423b9c924ff82a	previously checked finite symmetry/geometry/resource and risk witness
+q1-iso-profile/paired-contrasts.tsv	65a0fd40c6feee3d9a0156dedc786e97e1b6567dcd7e44935590346682e1c3b4	270 independently validated actual typed paired contrasts across six blocks
+q1-iso-profile/contrast-summary.tsv	7c3d5d24a96cb8399b16f22c944ec51c039109d680de6561bf398ede097bc5c1	independently validated means, SD, signs and intervals
+q1-iso-profile/GRAPH_MAPPING.md	a069255be6e0beec2f5e6f6ff4e2d7347e2bc6d4d12584f867f6051feb5e3a75	complete physical mapping reference
+q1-iso-profile/PROVENANCE.md	b8ea9875e7b8406aac921fb84e6f95a148f18d915bb94bf63affb9291f8ef01e	actual acquisition and verification-only recovery
+q1-iso-profile/SHA256SUMS	942848753173be820c60b742132195d8c86ad11206dd9d407e51a20e93329731	immutable release manifest
+common-scm-014/IDENTITY_AMENDMENT.tsv	71aa130f0e23bbaee55fb050d576e2241a644789b642566a784cc90c1863efb3	inherited canonical physical mechanism families
+q12-memory-v5/ChannelSeparation.lean	372a902a5bc60554a13c3d61cf7f129b1f125fcc90ad21c01e40333511d610fc	exact source-safe Q12 evidence or scope/crosswalk asset
+q12-memory-v5/evidence-summary.json	b88d865d8931c6b67452d7c9abd14807f2b3d4986ad5f0422c271436bd0eaa33	exact source-safe Q12 evidence or scope/crosswalk asset
+q12-memory-v5/paired-contrasts.tsv	02aee558a02c010a77b06a664ebdece73f349f8f79251eed4da31029d8ef670b	exact source-safe Q12 evidence or scope/crosswalk asset
+q12-memory-v5/contrast-summary.tsv	925715767fed8eb4f20cd86c1c5a4a433a33cecd3ee3da5183b8db22ca1faa0f	exact source-safe Q12 evidence or scope/crosswalk asset
+q12-memory-v5/risk-decomposition.tsv	5ecc1d022a7450c37a241acf523fd65feb8305527393d38a11a68056bfde92d0	exact source-safe Q12 evidence or scope/crosswalk asset
+q12-memory-v5/PROTOCOL.md	a7c7de84ff90672a5edc78830823cd52e09349cdc087e5190c101f9eb7a9b2fd	exact source-safe Q12 evidence or scope/crosswalk asset
+q12-memory-v5/PROVENANCE.md	54a4728263e91b48b5c670415924996154736af6bf75e659bc56ea8af176eb1f	exact source-safe Q12 evidence or scope/crosswalk asset
+q12-memory-v5/query-reports.json	9c0c75123173b66f8ee76d8491966dc088ed8e3363abb052e3a688e6f8e2409a	exact source-safe Q12 evidence or scope/crosswalk asset
+q12-memory-v5/projection-witness.tsv	096b74c6f7edc444d8a818b0e9e12475fb5bc76c1e36764e6c5f4d75e03871e5	exact source-safe Q12 evidence or scope/crosswalk asset
