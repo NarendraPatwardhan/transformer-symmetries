@@ -430,3 +430,163 @@ mod diagnostic_tests {
         }
     }
 }
+
+/// The exact native sham and selective gradients plus the aligned-error
+/// gradient, sharing the same two forward tapes. The two native candidate
+/// vectors are bit-for-bit equal to computing the previously admitted
+/// lambda=0 / lambda=.5 functions independently; no new approximation.
+pub struct PolicyGradients {
+    pub sham: Vec<f32>,
+    pub selective: Vec<f32>,
+    pub aligned: Vec<f32>,
+    pub supervised: f64,
+    pub nuisance: f64,
+}
+impl Model {
+    pub fn symmetry_policy_gradients(
+        &self,
+        pairs: &[Pair],
+    ) -> Result<PolicyGradients, &'static str> {
+        let chart = self.pair_chart(pairs)?;
+        let n = self.config.sequence;
+        let normal = (pairs.len() * n) as f64;
+        let mut result = PolicyGradients {
+            sham: vec![0.; self.active_parameters()],
+            selective: vec![0.; self.active_parameters()],
+            aligned: vec![0.; self.active_parameters()],
+            supervised: 0.,
+            nuisance: chart.audit.nuisance,
+        };
+        let mut mse = 0.;
+        for (index, (p, (first, second))) in pairs.iter().zip(&chart.tapes).enumerate() {
+            for i in 0..n {
+                let j = (i + p.shift) % n;
+                let f = first.output[i] as f64;
+                let g = second.output[j] as f64;
+                let y = p.target[i] as f64;
+                let z = p.rotated_target[j] as f64;
+                mse += (f - y).powi(2) + (g - z).powi(2);
+            }
+            for mode in 0..3 {
+                let mut ga = vec![0.; n];
+                let mut gb = vec![0.; n];
+                for i in 0..n {
+                    let j = (i + p.shift) % n;
+                    let k = index * n + i;
+                    let f = first.output[i] as f64;
+                    let g = second.output[j] as f64;
+                    let y = p.target[i] as f64;
+                    let z = p.rotated_target[j] as f64;
+                    if mode == 2 {
+                        let a = (chart.audit.alpha - 1.) * chart.delta_y[k] / (2. * normal);
+                        ga[i] = a as f32;
+                        gb[j] = (-a) as f32;
+                    } else {
+                        let lambda = if mode == 0 { 0. } else { 0.5 };
+                        let select = 2. * lambda * chart.orthogonal[k];
+                        ga[i] = ((f - y + select) / normal) as f32;
+                        gb[j] = ((g - z - select) / normal) as f32;
+                    }
+                }
+                let a = self.backward(&p.input, first, &ga);
+                let b = self.backward(&p.rotated, second, &gb);
+                let dst = match mode {
+                    0 => &mut result.sham,
+                    1 => &mut result.selective,
+                    _ => &mut result.aligned,
+                };
+                for ((d, x), y) in dst.iter_mut().zip(a).zip(b) {
+                    *d += x + y;
+                }
+            }
+        }
+        result.supervised = mse / (2. * normal);
+        if !result.supervised.is_finite()
+            || result
+                .sham
+                .iter()
+                .chain(&result.selective)
+                .chain(&result.aligned)
+                .any(|x| !x.is_finite())
+        {
+            return Err("nonfinite policy gradient bundle");
+        }
+        Ok(result)
+    }
+}
+#[cfg(test)]
+mod policy_bundle_tests {
+    use super::*;
+    use crate::{
+        data::{Content, Teacher},
+        model::{Config, PositionValues, Relation},
+    };
+    #[test]
+    fn gradient_bundle_preserves_native_candidates() {
+        let m = Model::new(
+            Config {
+                sequence: 5,
+                width: 4,
+                heads: 2,
+                layers: 2,
+                inner: 4,
+                relation: Relation::Ring,
+                position_values: PositionValues::Absolute,
+            },
+            99,
+        )
+        .unwrap();
+        let target = Teacher {
+            power: [0., 0.25, 0.75],
+            lag: 1,
+        };
+        let c = Content::new((0..5).map(|i| [i as u8, (2 * i) as u8 + 1]).collect()).unwrap();
+        let d = c.permute(&[3, 4, 0, 1, 2]).unwrap();
+        let p = Pair {
+            input: c.values(),
+            rotated: d.values(),
+            target: target.targets(&c).unwrap(),
+            rotated_target: target.targets(&d).unwrap(),
+            shift: 2,
+        };
+        let pairs = [p];
+        let bundle = m.symmetry_policy_gradients(&pairs).unwrap();
+        let (s0, u0, g0) = m.selective_pair_gradient(&pairs, 0.).unwrap();
+        let (s1, u1, g1) = m.selective_pair_gradient(&pairs, 0.5).unwrap();
+        assert_eq!(
+            bundle.sham.iter().map(|x| x.to_bits()).collect::<Vec<_>>(),
+            g0.iter().map(|x| x.to_bits()).collect::<Vec<_>>()
+        );
+        assert_eq!(
+            bundle
+                .selective
+                .iter()
+                .map(|x| x.to_bits())
+                .collect::<Vec<_>>(),
+            g1.iter().map(|x| x.to_bits()).collect::<Vec<_>>()
+        );
+        assert_eq!(s0.to_bits(), bundle.supervised.to_bits());
+        assert_eq!(s1.to_bits(), bundle.supervised.to_bits());
+        assert_eq!(u0.to_bits(), bundle.nuisance.to_bits());
+        assert_eq!(u1.to_bits(), bundle.nuisance.to_bits());
+        let mut probe = m.clone();
+        let orig = m.parameters().to_vec();
+        for i in (0..orig.len()).step_by(13) {
+            let mut hi = orig.clone();
+            let mut lo = orig.clone();
+            hi[i] += 0.001;
+            lo[i] -= 0.001;
+            let denom = f64::from(hi[i] - lo[i]);
+            probe.replace_parameters(hi).unwrap();
+            let a = probe.pair_audit(&pairs).unwrap().aligned_error;
+            probe.replace_parameters(lo).unwrap();
+            let b = probe.pair_audit(&pairs).unwrap().aligned_error;
+            let fd = (a - b) / denom;
+            assert!(
+                (fd - bundle.aligned[i] as f64).abs() < 0.004 * (1. + fd.abs()),
+                "aligned gradient {i}: {fd} vs {}",
+                bundle.aligned[i]
+            );
+        }
+    }
+}

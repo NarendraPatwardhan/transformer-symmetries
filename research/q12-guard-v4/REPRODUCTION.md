@@ -1,0 +1,7 @@
+# Reproduction and evidence boundaries
+
+The four update policies are implemented in `optimizer_policy.rs`; the paired forward-tape gradient bundle and analytical aligned-error gradient live in `../../trainer/src/selective.rs`. The public runner uses the same fixed profile, native arithmetic, optimizer and named parameter/stream seeds as the acquired training intervention. The public source omits the private research framework's execution and authorization machinery and does not expose protected assessment panels. `optimizer.rs` retains the prior public formatting of the same optimizer implementation.
+
+For independent study, use the Bazel target `//research/q12-guard-v4:reproduce`, providing a zero-based slot and two distinct fresh public calibration/assessment seeds. The runner explicitly checks the public Development orbit keys for overlap before training, uses the first panel only to select the output-retention coefficient, and then evaluates the selected coefficient on the second. It is not a means to recover the original protected Discovery panel. Its native source code exposes the policy intervention and paired orbit measurement rather than private execution receipts. The six blocks contain eight matched endpoints each; the two local diagnostic clocks are nested observations.
+
+The `reproduce_test` target and `//trainer:unit_test` cover the native mathematical and wire contracts. `UpdateGuard.lean` checks the algebraic sign property in exact arithmetic. Neither tests nor that proof substitute for the actual acquired endpoint measurements.

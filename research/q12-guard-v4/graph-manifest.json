@@ -1,0 +1,61 @@
+{
+  "common_parent": "1ab54b72f6482657bfa7f2fe14316f151b28d60f",
+  "actions": [
+    "LayerCount",
+    "SymmetryUpdatePolicy"
+  ],
+  "outcomes": [
+    "TargetAlignedGain",
+    "OrthogonalOutputEnergy",
+    "CalibratedRisk",
+    "InvariantComponentError",
+    "GuardLocalAlignedDelta128",
+    "PcLocalAlignedDelta128",
+    "GuardVsPcLocalAlignedDelta128"
+  ],
+  "guards": [
+    "CheckpointBinding",
+    "RealizedProjectionGuardWitness"
+  ],
+  "resources": [
+    "ActualWork",
+    "DiagnosticWork"
+  ],
+  "validation": [
+    "PanelExclusion"
+  ],
+  "retained": [
+    "ActualWork",
+    "AdjacentPolicyEffects_128",
+    "AdjacentPolicyEffects_32",
+    "CalibratedRisk",
+    "CalibrationPredictedRawMinusHard",
+    "CheckpointBinding",
+    "DiagnosticGradientCoupling_128",
+    "DiagnosticGradientCoupling_32",
+    "DiagnosticWork",
+    "GuardLocalAlignedDelta128",
+    "GuardVsPcLocalAlignedDelta128",
+    "InvariantComponentError",
+    "LayerCount",
+    "OrthogonalOutputEnergy",
+    "PanelExclusion",
+    "PcLocalAlignedDelta128",
+    "RealizedProjectionGuardWitness",
+    "SymmetryUpdatePolicy",
+    "TargetAlignedGain"
+  ],
+  "context_vertices": 124,
+  "context_arrows": 276,
+  "step_template_vertices": 88,
+  "step_template_arrows": 187,
+  "projected_vertices": 19,
+  "projected_arrows": 34,
+  "projected_arcs": 91,
+  "context_sha256": "dacd28d58232a5c3391e908740915c7169f666103a5d02af02d47de1c12697e7",
+  "template_sha256": "c890a14e4531b19a60ebd7729cdfb158f316eee3fd4f689d1892e11dd46d10b8",
+  "projected_sha256": "3d64f6fe937812ad860faf7f2b3bd57612c1b02810209a16030f32b09eebf97e",
+  "witness_sha256": "913cea5c6bdd84fd608416fbf6c3750d1959504e729666214a334f985472ec20",
+  "independent_projection_agreement": true,
+  "independent_step_acyclicity": true
+}

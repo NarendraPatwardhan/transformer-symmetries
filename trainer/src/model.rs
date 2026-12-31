@@ -2039,4 +2039,4 @@ mod layer_support_tests {
 
 #[path = "selective.rs"]
 mod selective;
-pub use selective::{Pair, PairAudit, TensorCoupling};
+pub use selective::{Pair, PairAudit, PolicyGradients, TensorCoupling};

@@ -1,0 +1,1127 @@
+{
+  "scope": "Post-acquisition algebraic/descriptive summaries of the released anonymous aggregate only; risk terms ordered invariant C, aligned squared error P(1-t alpha)^2, retained nuisance t^2 U. Diagnostics are nested contexts, independent n=6.",
+  "contexts": {
+    "2": {
+      "risks": {
+        "sham": [
+          {
+            "mean": 0.080596586240211,
+            "sd": 0.022630254328320987,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.1556554310465948,
+            "sd": 0.0891282597518279,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.15353507398116917,
+            "sd": 0.024131633007074604,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "selective": [
+          {
+            "mean": 0.076099741820661,
+            "sd": 0.020759724213510244,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.34531278609429844,
+            "sd": 0.12155653079035653,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.06060402241724385,
+            "sd": 0.00908303077235574,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "grad-project": [
+          {
+            "mean": 0.07546897339401612,
+            "sd": 0.022016537963560123,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.15058770936739085,
+            "sd": 0.0941926467416969,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.11386426387592836,
+            "sd": 0.0159123386843372,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "step-guard": [
+          {
+            "mean": 0.07544203901118428,
+            "sd": 0.021949402896073025,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.3169019462175355,
+            "sd": 0.11931992849761927,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.06605980356953876,
+            "sd": 0.006697474023183828,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ]
+      },
+      "decomposition": {
+        "grad-project-minus-sham": [
+          {
+            "mean": -0.005127612846194892,
+            "sd": 0.008344472840619833,
+            "negative": 4,
+            "positive": 2,
+            "zero": 0
+          },
+          {
+            "mean": -0.005067721679203954,
+            "sd": 0.019599129146944266,
+            "negative": 4,
+            "positive": 2,
+            "zero": 0
+          },
+          {
+            "mean": -0.03967081010524081,
+            "sd": 0.011267640054509467,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          }
+        ],
+        "step-guard-minus-sham": [
+          {
+            "mean": -0.005154547229026731,
+            "sd": 0.012969720370361757,
+            "negative": 4,
+            "positive": 2,
+            "zero": 0
+          },
+          {
+            "mean": 0.16124651517094066,
+            "sd": 0.04239204464626084,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": -0.0874752704116304,
+            "sd": 0.021406358029832376,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          }
+        ],
+        "grad-project-minus-selective": [
+          {
+            "mean": -0.0006307684266448852,
+            "sd": 0.009677603268530578,
+            "negative": 3,
+            "positive": 3,
+            "zero": 0
+          },
+          {
+            "mean": -0.19472507672690761,
+            "sd": 0.04453545100187355,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          },
+          {
+            "mean": 0.05326024145868452,
+            "sd": 0.019024618286443105,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "step-guard-minus-selective": [
+          {
+            "mean": -0.0006577028094767248,
+            "sd": 0.003948388108519306,
+            "negative": 2,
+            "positive": 4,
+            "zero": 0
+          },
+          {
+            "mean": -0.02841083987676299,
+            "sd": 0.006766921315197059,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          },
+          {
+            "mean": 0.005455781152294922,
+            "sd": 0.004324102177246088,
+            "negative": 1,
+            "positive": 5,
+            "zero": 0
+          }
+        ],
+        "step-guard-minus-grad-project": [
+          {
+            "mean": -0.000026934382831839594,
+            "sd": 0.009798700296637366,
+            "negative": 2,
+            "positive": 4,
+            "zero": 0
+          },
+          {
+            "mean": 0.1663142368501446,
+            "sd": 0.03900143482098605,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": -0.047804460306389594,
+            "sd": 0.01532825164814826,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          }
+        ]
+      },
+      "local": [
+        {
+          "clock": 32,
+          "cosines": {
+            "mean": -0.39182996419280025,
+            "sd": 0.17149442908531987,
+            "negative": 24,
+            "positive": 0,
+            "zero": 0
+          },
+          "historical_diagnostic_contexts": 24,
+          "grad-project": {
+            "sham": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": 0.0000026772563232538293,
+                  "sd": 0.000002911504700801697,
+                  "negative": 5,
+                  "positive": 19,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.0000026772563232538293,
+                  "sd": 0.000002919347047083226,
+                  "negative": 1,
+                  "positive": 5,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": -0.000004719853029167844,
+                  "sd": 0.0000029142595592267255,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.000004719853029167844,
+                  "sd": 0.000002703343192434665,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              }
+            },
+            "selective": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": -0.0000061343383120313994,
+                  "sd": 0.000006924088768494492,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.0000061343383120313994,
+                  "sd": 0.000007355341942493912,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": 0.000003851883656949995,
+                  "sd": 0.000005724582295024616,
+                  "negative": 4,
+                  "positive": 20,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.000003851883656949995,
+                  "sd": 0.000006035206388659586,
+                  "negative": 1,
+                  "positive": 5,
+                  "zero": 0
+                }
+              }
+            },
+            "displacement_dot": {
+              "mean": 7.106204511473283e-7,
+              "sd": 0.000001966485119750194,
+              "negative": 13,
+              "positive": 11,
+              "zero": 0
+            }
+          },
+          "step-guard": {
+            "sham": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": 0.0000018924601988337675,
+                  "sd": 0.0000034353590108170746,
+                  "negative": 11,
+                  "positive": 13,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.0000018924601988337675,
+                  "sd": 0.000003479045456043185,
+                  "negative": 2,
+                  "positive": 4,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": -0.000004159456430444789,
+                  "sd": 0.0000030548249811259096,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.000004159456430444789,
+                  "sd": 0.0000028468667614840952,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              }
+            },
+            "selective": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": -0.000006919134436451461,
+                  "sd": 0.000008127114460896328,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.000006919134436451461,
+                  "sd": 0.000008646766472282346,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": 0.00000441228025567305,
+                  "sd": 0.000006413601199523976,
+                  "negative": 0,
+                  "positive": 24,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.00000441228025567305,
+                  "sd": 0.000006779806736843127,
+                  "negative": 0,
+                  "positive": 6,
+                  "zero": 0
+                }
+              }
+            },
+            "displacement_dot": {
+              "mean": -1.8244782844389553e-10,
+              "sd": 1.7877044762385447e-10,
+              "negative": 24,
+              "positive": 0,
+              "zero": 0
+            }
+          }
+        },
+        {
+          "clock": 128,
+          "cosines": {
+            "mean": -0.7446546541719479,
+            "sd": 0.10792264635616063,
+            "negative": 24,
+            "positive": 0,
+            "zero": 0
+          },
+          "historical_diagnostic_contexts": 24,
+          "grad-project": {
+            "sham": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": 0.0010819699242929177,
+                  "sd": 0.0012797484796127495,
+                  "negative": 1,
+                  "positive": 23,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.0010819699242929177,
+                  "sd": 0.001071131886618221,
+                  "negative": 0,
+                  "positive": 6,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": -0.004450887833254842,
+                  "sd": 0.0033206276720442783,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.004450887833254842,
+                  "sd": 0.002124254448963419,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              }
+            },
+            "selective": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": -0.005604970059222039,
+                  "sd": 0.003502923010425325,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.005604970059222039,
+                  "sd": 0.0033497809135382716,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": 0.012558025288661975,
+                  "sd": 0.010517467979854752,
+                  "negative": 0,
+                  "positive": 24,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.012558025288661977,
+                  "sd": 0.006619322120297652,
+                  "negative": 0,
+                  "positive": 6,
+                  "zero": 0
+                }
+              }
+            },
+            "displacement_dot": {
+              "mean": -0.00001773761869290447,
+              "sd": 0.0003711157408731701,
+              "negative": 16,
+              "positive": 8,
+              "zero": 0
+            }
+          },
+          "step-guard": {
+            "sham": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": 0.0010508666810911246,
+                  "sd": 0.0013473978179706794,
+                  "negative": 2,
+                  "positive": 22,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.0010508666810911246,
+                  "sd": 0.0011587964369727038,
+                  "negative": 0,
+                  "positive": 6,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": -0.004451187024333368,
+                  "sd": 0.0037721167746943185,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.004451187024333368,
+                  "sd": 0.002725732204884266,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              }
+            },
+            "selective": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": -0.005636073302423832,
+                  "sd": 0.0034132514540521322,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.005636073302423832,
+                  "sd": 0.003235122182472852,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": 0.012557726097583452,
+                  "sd": 0.010129155702296349,
+                  "negative": 0,
+                  "positive": 24,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.012557726097583452,
+                  "sd": 0.005970547193479685,
+                  "negative": 0,
+                  "positive": 6,
+                  "zero": 0
+                }
+              }
+            },
+            "displacement_dot": {
+              "mean": -3.782408445377404e-9,
+              "sd": 2.96790049743681e-9,
+              "negative": 24,
+              "positive": 0,
+              "zero": 0
+            }
+          }
+        }
+      ]
+    },
+    "4": {
+      "risks": {
+        "sham": [
+          {
+            "mean": 0.08484656149691498,
+            "sd": 0.024974886766629928,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.3224408529665547,
+            "sd": 0.22316696252304413,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.10900678755706451,
+            "sd": 0.05462999122955266,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "selective": [
+          {
+            "mean": 0.08339059233184458,
+            "sd": 0.014541857574090135,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.4791802963089822,
+            "sd": 0.19935469746512277,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.04087675409210816,
+            "sd": 0.031278312066859666,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "grad-project": [
+          {
+            "mean": 0.08700944042281909,
+            "sd": 0.02017265982386992,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.37696077537528155,
+            "sd": 0.25231229742848393,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.06775626233167749,
+            "sd": 0.04702368715396264,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "step-guard": [
+          {
+            "mean": 0.07975745618807613,
+            "sd": 0.018083410059257548,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.45879908382062906,
+            "sd": 0.2140034012550068,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": 0.04559543459601816,
+            "sd": 0.03482653648223986,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ]
+      },
+      "decomposition": {
+        "grad-project-minus-sham": [
+          {
+            "mean": 0.002162878925904108,
+            "sd": 0.012215028059018444,
+            "negative": 4,
+            "positive": 2,
+            "zero": 0
+          },
+          {
+            "mean": 0.05451992240872686,
+            "sd": 0.06306005123120059,
+            "negative": 1,
+            "positive": 5,
+            "zero": 0
+          },
+          {
+            "mean": -0.041250525225387046,
+            "sd": 0.0198286194734656,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          }
+        ],
+        "step-guard-minus-sham": [
+          {
+            "mean": -0.005089105308838834,
+            "sd": 0.009105615127360873,
+            "negative": 4,
+            "positive": 2,
+            "zero": 0
+          },
+          {
+            "mean": 0.13635823085407436,
+            "sd": 0.06474541385924712,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": -0.06341135296104637,
+            "sd": 0.029055246288596483,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          }
+        ],
+        "grad-project-minus-selective": [
+          {
+            "mean": 0.003618848090974515,
+            "sd": 0.011911911944202797,
+            "negative": 1,
+            "positive": 5,
+            "zero": 0
+          },
+          {
+            "mean": -0.10221952093370067,
+            "sd": 0.06431424887142513,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          },
+          {
+            "mean": 0.02687950823956933,
+            "sd": 0.01797822579098515,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "step-guard-minus-selective": [
+          {
+            "mean": -0.0036331361437684276,
+            "sd": 0.004838161286331102,
+            "negative": 4,
+            "positive": 2,
+            "zero": 0
+          },
+          {
+            "mean": -0.02038121248835317,
+            "sd": 0.01685971593234225,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          },
+          {
+            "mean": 0.004718680503909998,
+            "sd": 0.005061588441472062,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          }
+        ],
+        "step-guard-minus-grad-project": [
+          {
+            "mean": -0.0072519842347429425,
+            "sd": 0.013224318852876352,
+            "negative": 5,
+            "positive": 1,
+            "zero": 0
+          },
+          {
+            "mean": 0.0818383084453475,
+            "sd": 0.04860879084524545,
+            "negative": 0,
+            "positive": 6,
+            "zero": 0
+          },
+          {
+            "mean": -0.02216082773565933,
+            "sd": 0.014395285457656391,
+            "negative": 6,
+            "positive": 0,
+            "zero": 0
+          }
+        ]
+      },
+      "local": [
+        {
+          "clock": 32,
+          "cosines": {
+            "mean": -0.12878863474697996,
+            "sd": 0.32960988286685633,
+            "negative": 12,
+            "positive": 12,
+            "zero": 0
+          },
+          "historical_diagnostic_contexts": 24,
+          "grad-project": {
+            "sham": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": 6.110562325624865e-7,
+                  "sd": 6.353932166495114e-7,
+                  "negative": 4,
+                  "positive": 20,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 6.110562325624865e-7,
+                  "sd": 6.784764137204901e-7,
+                  "negative": 1,
+                  "positive": 5,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": -5.714091426183069e-7,
+                  "sd": 4.824611137667105e-7,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -5.714091426183069e-7,
+                  "sd": 5.018148020420994e-7,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              }
+            },
+            "selective": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": -2.0823822629439936e-7,
+                  "sd": 2.3621032883947897e-7,
+                  "negative": 12,
+                  "positive": 0,
+                  "zero": 12
+                },
+                "independent_block_mean": {
+                  "mean": -2.0823822629439936e-7,
+                  "sd": 2.5299693449249587e-7,
+                  "negative": 3,
+                  "positive": 0,
+                  "zero": 3
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": 4.0528206280401976e-8,
+                  "sd": 4.268762595612276e-8,
+                  "negative": 0,
+                  "positive": 12,
+                  "zero": 12
+                },
+                "independent_block_mean": {
+                  "mean": 4.0528206280401976e-8,
+                  "sd": 4.563458771521312e-8,
+                  "negative": 0,
+                  "positive": 3,
+                  "zero": 3
+                }
+              }
+            },
+            "displacement_dot": {
+              "mean": -8.421243685200614e-7,
+              "sd": 0.0000016101733282369173,
+              "negative": 12,
+              "positive": 12,
+              "zero": 0
+            }
+          },
+          "step-guard": {
+            "sham": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": 6.225492297830723e-7,
+                  "sd": 6.345213202416123e-7,
+                  "negative": 4,
+                  "positive": 20,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 6.225492297830723e-7,
+                  "sd": 6.775432725943715e-7,
+                  "negative": 1,
+                  "positive": 5,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": -5.660403776486901e-7,
+                  "sd": 4.842090777957041e-7,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -5.660403776486901e-7,
+                  "sd": 5.038052788981477e-7,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              }
+            },
+            "selective": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": -1.9674522907381364e-7,
+                  "sd": 2.1842845944253639e-7,
+                  "negative": 12,
+                  "positive": 0,
+                  "zero": 12
+                },
+                "independent_block_mean": {
+                  "mean": -1.9674522907381364e-7,
+                  "sd": 2.3393060832986646e-7,
+                  "negative": 3,
+                  "positive": 0,
+                  "zero": 3
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": 4.589697125001869e-8,
+                  "sd": 4.8740181371470435e-8,
+                  "negative": 0,
+                  "positive": 12,
+                  "zero": 12
+                },
+                "independent_block_mean": {
+                  "mean": 4.589697125001869e-8,
+                  "sd": 5.206861317951699e-8,
+                  "negative": 0,
+                  "positive": 3,
+                  "zero": 3
+                }
+              }
+            },
+            "displacement_dot": {
+              "mean": -8.709619193378516e-7,
+              "sd": 0.0000015933317493877576,
+              "negative": 24,
+              "positive": 0,
+              "zero": 0
+            }
+          }
+        },
+        {
+          "clock": 128,
+          "cosines": {
+            "mean": -0.6986168532534528,
+            "sd": 0.08507536065797973,
+            "negative": 24,
+            "positive": 0,
+            "zero": 0
+          },
+          "historical_diagnostic_contexts": 24,
+          "grad-project": {
+            "sham": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": 0.0008002741889216758,
+                  "sd": 0.0009061702836802418,
+                  "negative": 0,
+                  "positive": 24,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.0008002741889216758,
+                  "sd": 0.0005511453894330849,
+                  "negative": 0,
+                  "positive": 6,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": -0.003597750785527524,
+                  "sd": 0.0038006900502737975,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.003597750785527524,
+                  "sd": 0.002567516414575293,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              }
+            },
+            "selective": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": -0.003833309670531844,
+                  "sd": 0.0038284723159579094,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.003833309670531844,
+                  "sd": 0.0035329881141383545,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": 0.009620602187951032,
+                  "sd": 0.010552674715764867,
+                  "negative": 0,
+                  "positive": 24,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.009620602187951034,
+                  "sd": 0.008426901352488109,
+                  "negative": 0,
+                  "positive": 6,
+                  "zero": 0
+                }
+              }
+            },
+            "displacement_dot": {
+              "mean": 0.0003025219081558544,
+              "sd": 0.0005206821597223197,
+              "negative": 10,
+              "positive": 14,
+              "zero": 0
+            }
+          },
+          "step-guard": {
+            "sham": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": 0.0006036255571219273,
+                  "sd": 0.0012971653514696716,
+                  "negative": 1,
+                  "positive": 23,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.0006036255571219273,
+                  "sd": 0.0007723009619720101,
+                  "negative": 1,
+                  "positive": 5,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": -0.0031177405516997305,
+                  "sd": 0.003520926661793002,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.0031177405516997305,
+                  "sd": 0.0021554278869439737,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              }
+            },
+            "selective": {
+              "aligned_error": {
+                "nested_history_descriptive": {
+                  "mean": -0.004029958302331593,
+                  "sd": 0.004149515998468625,
+                  "negative": 24,
+                  "positive": 0,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": -0.004029958302331593,
+                  "sd": 0.0039870049812321985,
+                  "negative": 6,
+                  "positive": 0,
+                  "zero": 0
+                }
+              },
+              "nuisance": {
+                "nested_history_descriptive": {
+                  "mean": 0.010100612421778827,
+                  "sd": 0.011301548514066213,
+                  "negative": 0,
+                  "positive": 24,
+                  "zero": 0
+                },
+                "independent_block_mean": {
+                  "mean": 0.010100612421778827,
+                  "sd": 0.009367072273311397,
+                  "negative": 0,
+                  "positive": 6,
+                  "zero": 0
+                }
+              }
+            },
+            "displacement_dot": {
+              "mean": -1.6300576166178208e-9,
+              "sd": 1.6585237873436837e-9,
+              "negative": 24,
+              "positive": 0,
+              "zero": 0
+            }
+          }
+        }
+      ]
+    }
+  },
+  "max_identity_error": 1.759703494030873e-14,
+  "calibration": {
+    "sign_match": 48,
+    "sign_total": 48,
+    "raw_beats_hard": 48,
+    "t_1": 47,
+    "absolute_error": {
+      "mean": 0.015965375760597453,
+      "sd": 0.011403698507519992,
+      "negative": 0,
+      "positive": 48,
+      "zero": 0
+    }
+  },
+  "total_actual_training_work": [
+    6144,
+    196608,
+    393216,
+    3145728,
+    82443239424,
+    329772957696,
+    786432,
+    7680
+  ],
+  "total_diagnostic_work": {
+    "clocks": 96,
+    "candidate_updates": 288,
+    "forward_examples": 30720,
+    "backward_examples": 18432,
+    "forward_macs": 6440878080,
+    "backward_macs": 7729053696
+  }
+}
