@@ -174,7 +174,7 @@ The count-dependent operator is being used by the network that learned under it.
 
 [Matched target-power × depth × objective factorial: actual gradient and adaptive-update diagnostic](https://github.com/NarendraPatwardhan/transformer-symmetries/blob/2154c532ad4f3334a4644b08568d278700cae97f/research/q12-factorial-v3/OBSERVED.md).
 
-The new randomized assignments are target broken-symmetry power p=.25/.75, two/four blocks, and sham/selective objective λ=0/.5; six fresh matched blocks, 48 completed endpoints. Every context's selective arm reduces orthogonal energy U and also lowers useful target amplitude α, in every matched block.
+The new matched factorial assignments are target broken-symmetry power p=.25/.75, two/four blocks, and sham/selective objective λ=0/.5; six fresh matched blocks, 48 completed endpoints. Every context's selective arm reduces orthogonal energy U and also lowers useful target amplitude α, in every matched block.
 
 | Target p | Depth | ΔU | Δα | Δ calibrated risk |
 |---:|---:|---:|---:|---:|
