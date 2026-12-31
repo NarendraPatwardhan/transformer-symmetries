@@ -1,0 +1,9 @@
+profile=graph-only-unchecked; no empirical support or Lean certificate
+original vertices=64 arrows=212 arcs=0
+working ancestors vertices=45 arrows=118 arcs=0
+marginalize ordinary joint: BaselineReplay,GramCondition,NoTraining,Raw_LJ_pred_other,Raw_LJ_pred_selected,Raw_LN_assess_other,Raw_LN_cal_other,Raw_LN_norm,Raw_LN_pred_other,Raw_LN_pred_selected,Raw_RJ_pred_other,Raw_RJ_pred_selected,Raw_RN_assess_other,Raw_RN_cal_other,Raw_RN_norm,Raw_RN_pred_other,Raw_RN_pred_selected,RoundedCostRatio,RoundingGuard
+absent actions (retain in scope): 
+inactive actions after surgery (not observational graph): 
+guard ancestors=51 resource ancestors=0 validation ancestors=0
+DAG-projected query view vertices=15 arrows=26 arcs=78
+evidence obligation=FrozenNativeOutsideProfile

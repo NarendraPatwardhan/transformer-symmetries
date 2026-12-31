@@ -1,0 +1,1 @@
+PASS: exact census, real native VJP correction identities, bounded f32 displacement, immutable baseline restore at both depths (correctness only)

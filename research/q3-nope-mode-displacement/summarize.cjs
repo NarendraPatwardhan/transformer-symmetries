@@ -1,0 +1,21 @@
+'use strict';
+// Aggregate exact per-original-source independent scorer records. No model execution.
+const fs=require('fs'),p=require('path'),read=f=>JSON.parse(fs.readFileSync(f,'utf8')),must=(x,m)=>{if(!x)throw Error(m)};
+const [dir]=process.argv.slice(2),manifest=read(p.join(__dirname,'prospective-manifest.json')),rows=[],clocks=[0,32,256],branches=['RN','LN','RJ','LJ'];
+for(let i=0;i<16;i++){
+ const x=read(p.join(dir,i+'.json')),expected=manifest.plan[i];must(x.slot===i&&x.block===expected.block&&x.arm===expected.arm&&x.rows.length===3&&x.priorParity==='768 actual prior prediction rows bit-exact'&&x.nativeTraining===0&&x.rounding==='all12 new parameter vectors and actual costs independently verified','source/guard mismatch');
+ for(let k=0;k<clocks.length;k++){
+  const r=x.rows[k],m=r.measurements;must(r.clock===clocks[k]&&m['prior-parity-guard']===1&&m['rounding-guard']===1&&m['zero-training-work']===0&&m.condition<=1e4&&m.delta>0&&m.epsilon>0,'actual source state guard');
+  for(const field of manifest.metrics)must(Number.isFinite(m[field.name])&&(!field.nonnegative||m[field.name]>=0),'bad '+field.name);
+  for(const b of branches){const q=r.responses[b];must(q.norm<=.100001&&q.norm===m[b+'.norm'],'actual perturbation norm');for(const k of ['pred-selected','pred-other','cal-selected','cal-other','assess-selected','assess-other'])must(q[k]===m[b+'.'+k],'response binding');}
+  must(m['cost-ratio']===r.responses.LJ.norm/r.responses.RJ.norm&&m['joint-cost-gap']===r.responses.LJ.norm-r.responses.RJ.norm,'actual cost contrast');for(const [prefix,b] of [['norm',['RN','LN']],['joint',['RJ','LJ']]])for(const subset of ['cal','assess'])must(m[prefix+'-'+subset+'-gap']===r.responses[b[0]][subset+'-selected']-r.responses[b[1]][subset+'-selected'],'actual registered response contrast');
+ }
+ rows.push(x);
+}
+must(new Set(manifest.plan.map(r=>r.source_outcome_packet_sha256)).size===16,'original source attribution duplicated');
+const blocks=Array.from({length:4},(_,i)=>rows.filter(r=>r.block===i)),arms=[...new Set(manifest.plan.map(r=>r.arm))].sort();
+for(const b of blocks){must(b.length===4&&b.map(r=>r.arm).sort().join(',')===arms.join(','),'missing matched source arm');for(let depth of [2,4]){const same=b.filter(x=>x.arm.startsWith('depth'+depth+'-'));must(same.length===2&&JSON.stringify(same[0].rows[0].measurements)===JSON.stringify(same[1].rows[0].measurements),'identical initial weights must have identical actual intervention measurements across teacher labels');}}
+const summary=values=>{const mean=values.reduce((a,b)=>a+b)/values.length;return {values,mean,min:Math.min(...values),max:Math.max(...values),sampleSD:Math.sqrt(values.reduce((a,b)=>a+(b-mean)**2,0)/(values.length-1)),positive:values.filter(x=>x>0).length,negative:values.filter(x=>x<0).length}};
+const contrasts={};for(const c of manifest.contrasts){let metric=c.metric.replace(/^logic\./,''),v=blocks.map(b=>Object.entries(c.coeff).reduce((s,[arm,k])=>s+k*b.find(x=>x.arm===arm).rows.find(r=>r.clock===c.clock).measurements[metric],0)/c.divisor);contrasts[c.name]={metric,clock:c.clock,unit:c.unit,...summary(v)};}
+const byArm=Object.fromEntries(arms.map(arm=>[arm,Object.fromEntries(clocks.map(clock=>{const b=blocks.map(bl=>bl.find(r=>r.arm===arm).rows.find(x=>x.clock===clock));return [clock,{measurements:Object.fromEntries(manifest.metrics.map(m=>[m.name,summary(b.map(x=>x.measurements[m.name]))])),jointCalibratedBlocks:b.filter(x=>['RJ','LJ'].every(j=>x.measurements[j+'.cal-selected']>=.8&&x.measurements[j+'.cal-selected']<=1.2&&Math.abs(x.measurements[j+'.cal-other'])<=.2)).length,jointAssessmentBlocks:b.filter(x=>['RJ','LJ'].every(j=>x.measurements[j+'.assess-selected']>=.7&&x.measurements[j+'.assess-selected']<=1.3&&Math.abs(x.measurements[j+'.assess-other'])<=.3)).length}]}))]));
+console.log(JSON.stringify({schema:'q3-mode-displacement-complete-matched-summary-v1',independentOriginalSourceBlocks:4,newIndependentUnits:0,nativeTrainingFits:0,frozenSourceCheckpoints:48,physicalDisplacementPanels:192,baselineReplayRows:12288,guard:'exact original checkpoint / gradient packet, old native predictions, source attribution and actual rounded parameter copies; identical initial-state operator response across teacher labels',contrasts,byArm},null,2));

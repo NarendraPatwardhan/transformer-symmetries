@@ -1,0 +1,202 @@
+[
+  {
+    "name": "RN.norm",
+    "unit": "parameter-l2",
+    "nonnegative": true
+  },
+  {
+    "name": "RN.pred-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RN.pred-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RN.cal-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RN.cal-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RN.assess-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RN.assess-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LN.norm",
+    "unit": "parameter-l2",
+    "nonnegative": true
+  },
+  {
+    "name": "LN.pred-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LN.pred-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LN.cal-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LN.cal-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LN.assess-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LN.assess-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RJ.norm",
+    "unit": "parameter-l2",
+    "nonnegative": true
+  },
+  {
+    "name": "RJ.pred-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RJ.pred-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RJ.cal-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RJ.cal-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RJ.assess-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "RJ.assess-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LJ.norm",
+    "unit": "parameter-l2",
+    "nonnegative": true
+  },
+  {
+    "name": "LJ.pred-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LJ.pred-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LJ.cal-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LJ.cal-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LJ.assess-selected",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "LJ.assess-other",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "delta",
+    "unit": "normalized-mode-amplitude",
+    "nonnegative": true
+  },
+  {
+    "name": "epsilon",
+    "unit": "parameter-l2",
+    "nonnegative": true
+  },
+  {
+    "name": "condition",
+    "unit": "ratio",
+    "nonnegative": true
+  },
+  {
+    "name": "cost-ratio",
+    "unit": "ratio",
+    "nonnegative": true
+  },
+  {
+    "name": "prior-parity-guard",
+    "unit": "boolean",
+    "nonnegative": true
+  },
+  {
+    "name": "rounding-guard",
+    "unit": "boolean",
+    "nonnegative": true
+  },
+  {
+    "name": "zero-training-work",
+    "unit": "count",
+    "nonnegative": true
+  },
+  {
+    "name": "joint-cost-gap",
+    "unit": "parameter-l2",
+    "nonnegative": false
+  },
+  {
+    "name": "norm-cal-gap",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "norm-assess-gap",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "joint-cal-gap",
+    "unit": "response-ratio",
+    "nonnegative": false
+  },
+  {
+    "name": "joint-assess-gap",
+    "unit": "response-ratio",
+    "nonnegative": false
+  }
+]

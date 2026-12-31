@@ -1,0 +1,2193 @@
+{
+  "schema": "public-nonidentifying-prospective-design",
+  "plan": [
+    {
+      "slot": 0,
+      "block": 0,
+      "arm": "depth2-ramp",
+      "depth": 2,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 1,
+      "block": 0,
+      "arm": "depth2-residual",
+      "depth": 2,
+      "teacher": "residual"
+    },
+    {
+      "slot": 2,
+      "block": 0,
+      "arm": "depth4-ramp",
+      "depth": 4,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 3,
+      "block": 0,
+      "arm": "depth4-residual",
+      "depth": 4,
+      "teacher": "residual"
+    },
+    {
+      "slot": 4,
+      "block": 1,
+      "arm": "depth2-ramp",
+      "depth": 2,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 5,
+      "block": 1,
+      "arm": "depth2-residual",
+      "depth": 2,
+      "teacher": "residual"
+    },
+    {
+      "slot": 6,
+      "block": 1,
+      "arm": "depth4-ramp",
+      "depth": 4,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 7,
+      "block": 1,
+      "arm": "depth4-residual",
+      "depth": 4,
+      "teacher": "residual"
+    },
+    {
+      "slot": 8,
+      "block": 2,
+      "arm": "depth2-ramp",
+      "depth": 2,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 9,
+      "block": 2,
+      "arm": "depth2-residual",
+      "depth": 2,
+      "teacher": "residual"
+    },
+    {
+      "slot": 10,
+      "block": 2,
+      "arm": "depth4-ramp",
+      "depth": 4,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 11,
+      "block": 2,
+      "arm": "depth4-residual",
+      "depth": 4,
+      "teacher": "residual"
+    },
+    {
+      "slot": 12,
+      "block": 3,
+      "arm": "depth2-ramp",
+      "depth": 2,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 13,
+      "block": 3,
+      "arm": "depth2-residual",
+      "depth": 2,
+      "teacher": "residual"
+    },
+    {
+      "slot": 14,
+      "block": 3,
+      "arm": "depth4-ramp",
+      "depth": 4,
+      "teacher": "ramp"
+    },
+    {
+      "slot": 15,
+      "block": 3,
+      "arm": "depth4-residual",
+      "depth": 4,
+      "teacher": "residual"
+    }
+  ],
+  "metrics": [
+    {
+      "name": "RN.norm",
+      "unit": "parameter-l2",
+      "nonnegative": true
+    },
+    {
+      "name": "RN.pred-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RN.pred-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RN.cal-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RN.cal-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RN.assess-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RN.assess-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LN.norm",
+      "unit": "parameter-l2",
+      "nonnegative": true
+    },
+    {
+      "name": "LN.pred-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LN.pred-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LN.cal-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LN.cal-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LN.assess-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LN.assess-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RJ.norm",
+      "unit": "parameter-l2",
+      "nonnegative": true
+    },
+    {
+      "name": "RJ.pred-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RJ.pred-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RJ.cal-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RJ.cal-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RJ.assess-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "RJ.assess-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LJ.norm",
+      "unit": "parameter-l2",
+      "nonnegative": true
+    },
+    {
+      "name": "LJ.pred-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LJ.pred-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LJ.cal-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LJ.cal-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LJ.assess-selected",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "LJ.assess-other",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "delta",
+      "unit": "normalized-mode-amplitude",
+      "nonnegative": true
+    },
+    {
+      "name": "epsilon",
+      "unit": "parameter-l2",
+      "nonnegative": true
+    },
+    {
+      "name": "condition",
+      "unit": "ratio",
+      "nonnegative": true
+    },
+    {
+      "name": "cost-ratio",
+      "unit": "ratio",
+      "nonnegative": true
+    },
+    {
+      "name": "prior-parity-guard",
+      "unit": "boolean",
+      "nonnegative": true
+    },
+    {
+      "name": "rounding-guard",
+      "unit": "boolean",
+      "nonnegative": true
+    },
+    {
+      "name": "zero-training-work",
+      "unit": "count",
+      "nonnegative": true
+    },
+    {
+      "name": "joint-cost-gap",
+      "unit": "parameter-l2",
+      "nonnegative": false
+    },
+    {
+      "name": "norm-cal-gap",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "norm-assess-gap",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "joint-cal-gap",
+      "unit": "response-ratio",
+      "nonnegative": false
+    },
+    {
+      "name": "joint-assess-gap",
+      "unit": "response-ratio",
+      "nonnegative": false
+    }
+  ],
+  "contrasts": [
+    {
+      "name": "depth2-ramp-joint-cost-gap-k0",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth2-ramp-norm-cal-gap-k0",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth2-ramp-norm-assess-gap-k0",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth2-ramp-joint-cal-gap-k0",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth2-ramp-joint-assess-gap-k0",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth2-ramp-RJ-cal-selected-k0",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth2-ramp-RJ-cal-other-k0",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth2-ramp-RJ-assess-selected-k0",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth2-ramp-RJ-assess-other-k0",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth2-ramp-LJ-cal-selected-k0",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth2-ramp-LJ-cal-other-k0",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth2-ramp-LJ-assess-selected-k0",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth2-ramp-LJ-assess-other-k0",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth2-residual-joint-cost-gap-k0",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth2-residual-norm-cal-gap-k0",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth2-residual-norm-assess-gap-k0",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth2-residual-joint-cal-gap-k0",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth2-residual-joint-assess-gap-k0",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth2-residual-RJ-cal-selected-k0",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth2-residual-RJ-cal-other-k0",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth2-residual-RJ-assess-selected-k0",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth2-residual-RJ-assess-other-k0",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth2-residual-LJ-cal-selected-k0",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth2-residual-LJ-cal-other-k0",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth2-residual-LJ-assess-selected-k0",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth2-residual-LJ-assess-other-k0",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth4-ramp-joint-cost-gap-k0",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth4-ramp-norm-cal-gap-k0",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth4-ramp-norm-assess-gap-k0",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth4-ramp-joint-cal-gap-k0",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth4-ramp-joint-assess-gap-k0",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth4-ramp-RJ-cal-selected-k0",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth4-ramp-RJ-cal-other-k0",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth4-ramp-RJ-assess-selected-k0",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth4-ramp-RJ-assess-other-k0",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth4-ramp-LJ-cal-selected-k0",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth4-ramp-LJ-cal-other-k0",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth4-ramp-LJ-assess-selected-k0",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth4-ramp-LJ-assess-other-k0",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth4-residual-joint-cost-gap-k0",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth4-residual-norm-cal-gap-k0",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth4-residual-norm-assess-gap-k0",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth4-residual-joint-cal-gap-k0",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth4-residual-joint-assess-gap-k0",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth4-residual-RJ-cal-selected-k0",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth4-residual-RJ-cal-other-k0",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth4-residual-RJ-assess-selected-k0",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth4-residual-RJ-assess-other-k0",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth4-residual-LJ-cal-selected-k0",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth4-residual-LJ-cal-other-k0",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth4-residual-LJ-assess-selected-k0",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth4-residual-LJ-assess-other-k0",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 0,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth2-ramp-joint-cost-gap-k32",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth2-ramp-norm-cal-gap-k32",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth2-ramp-norm-assess-gap-k32",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth2-ramp-joint-cal-gap-k32",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth2-ramp-joint-assess-gap-k32",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth2-ramp-RJ-cal-selected-k32",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth2-ramp-RJ-cal-other-k32",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth2-ramp-RJ-assess-selected-k32",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth2-ramp-RJ-assess-other-k32",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth2-ramp-LJ-cal-selected-k32",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth2-ramp-LJ-cal-other-k32",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth2-ramp-LJ-assess-selected-k32",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth2-ramp-LJ-assess-other-k32",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth2-residual-joint-cost-gap-k32",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth2-residual-norm-cal-gap-k32",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth2-residual-norm-assess-gap-k32",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth2-residual-joint-cal-gap-k32",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth2-residual-joint-assess-gap-k32",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth2-residual-RJ-cal-selected-k32",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth2-residual-RJ-cal-other-k32",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth2-residual-RJ-assess-selected-k32",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth2-residual-RJ-assess-other-k32",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth2-residual-LJ-cal-selected-k32",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth2-residual-LJ-cal-other-k32",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth2-residual-LJ-assess-selected-k32",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth2-residual-LJ-assess-other-k32",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth4-ramp-joint-cost-gap-k32",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth4-ramp-norm-cal-gap-k32",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth4-ramp-norm-assess-gap-k32",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth4-ramp-joint-cal-gap-k32",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth4-ramp-joint-assess-gap-k32",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth4-ramp-RJ-cal-selected-k32",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth4-ramp-RJ-cal-other-k32",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth4-ramp-RJ-assess-selected-k32",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth4-ramp-RJ-assess-other-k32",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth4-ramp-LJ-cal-selected-k32",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth4-ramp-LJ-cal-other-k32",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth4-ramp-LJ-assess-selected-k32",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth4-ramp-LJ-assess-other-k32",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth4-residual-joint-cost-gap-k32",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth4-residual-norm-cal-gap-k32",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth4-residual-norm-assess-gap-k32",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth4-residual-joint-cal-gap-k32",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth4-residual-joint-assess-gap-k32",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth4-residual-RJ-cal-selected-k32",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth4-residual-RJ-cal-other-k32",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth4-residual-RJ-assess-selected-k32",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth4-residual-RJ-assess-other-k32",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth4-residual-LJ-cal-selected-k32",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth4-residual-LJ-cal-other-k32",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth4-residual-LJ-assess-selected-k32",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth4-residual-LJ-assess-other-k32",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 32,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth2-ramp-joint-cost-gap-k256",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth2-ramp-norm-cal-gap-k256",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth2-ramp-norm-assess-gap-k256",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth2-ramp-joint-cal-gap-k256",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth2-ramp-joint-assess-gap-k256",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth2-ramp-RJ-cal-selected-k256",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth2-ramp-RJ-cal-other-k256",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth2-ramp-RJ-assess-selected-k256",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth2-ramp-RJ-assess-other-k256",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth2-ramp-LJ-cal-selected-k256",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth2-ramp-LJ-cal-other-k256",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth2-ramp-LJ-assess-selected-k256",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth2-ramp-LJ-assess-other-k256",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth2-residual-joint-cost-gap-k256",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth2-residual-norm-cal-gap-k256",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth2-residual-norm-assess-gap-k256",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth2-residual-joint-cal-gap-k256",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth2-residual-joint-assess-gap-k256",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth2-residual-RJ-cal-selected-k256",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth2-residual-RJ-cal-other-k256",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth2-residual-RJ-assess-selected-k256",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth2-residual-RJ-assess-other-k256",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth2-residual-LJ-cal-selected-k256",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth2-residual-LJ-cal-other-k256",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth2-residual-LJ-assess-selected-k256",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth2-residual-LJ-assess-other-k256",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth2-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth4-ramp-joint-cost-gap-k256",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth4-ramp-norm-cal-gap-k256",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth4-ramp-norm-assess-gap-k256",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth4-ramp-joint-cal-gap-k256",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth4-ramp-joint-assess-gap-k256",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth4-ramp-RJ-cal-selected-k256",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth4-ramp-RJ-cal-other-k256",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth4-ramp-RJ-assess-selected-k256",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth4-ramp-RJ-assess-other-k256",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth4-ramp-LJ-cal-selected-k256",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth4-ramp-LJ-cal-other-k256",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth4-ramp-LJ-assess-selected-k256",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth4-ramp-LJ-assess-other-k256",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-ramp": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    },
+    {
+      "name": "depth4-residual-joint-cost-gap-k256",
+      "metric": "logic.joint-cost-gap",
+      "unit": "parameter-l2",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cost_gap",
+      "physical": "joint-cost-gap"
+    },
+    {
+      "name": "depth4-residual-norm-cal-gap-k256",
+      "metric": "logic.norm-cal-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_cal_gap",
+      "physical": "norm-cal-gap"
+    },
+    {
+      "name": "depth4-residual-norm-assess-gap-k256",
+      "metric": "logic.norm-assess-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_norm_assess_gap",
+      "physical": "norm-assess-gap"
+    },
+    {
+      "name": "depth4-residual-joint-cal-gap-k256",
+      "metric": "logic.joint-cal-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_cal_gap",
+      "physical": "joint-cal-gap"
+    },
+    {
+      "name": "depth4-residual-joint-assess-gap-k256",
+      "metric": "logic.joint-assess-gap",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_joint_assess_gap",
+      "physical": "joint-assess-gap"
+    },
+    {
+      "name": "depth4-residual-RJ-cal-selected-k256",
+      "metric": "logic.RJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_selected",
+      "physical": "RJ.cal-selected"
+    },
+    {
+      "name": "depth4-residual-RJ-cal-other-k256",
+      "metric": "logic.RJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_cal_other",
+      "physical": "RJ.cal-other"
+    },
+    {
+      "name": "depth4-residual-RJ-assess-selected-k256",
+      "metric": "logic.RJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_selected",
+      "physical": "RJ.assess-selected"
+    },
+    {
+      "name": "depth4-residual-RJ-assess-other-k256",
+      "metric": "logic.RJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_RJ_assess_other",
+      "physical": "RJ.assess-other"
+    },
+    {
+      "name": "depth4-residual-LJ-cal-selected-k256",
+      "metric": "logic.LJ.cal-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_selected",
+      "physical": "LJ.cal-selected"
+    },
+    {
+      "name": "depth4-residual-LJ-cal-other-k256",
+      "metric": "logic.LJ.cal-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_cal_other",
+      "physical": "LJ.cal-other"
+    },
+    {
+      "name": "depth4-residual-LJ-assess-selected-k256",
+      "metric": "logic.LJ.assess-selected",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_selected",
+      "physical": "LJ.assess-selected"
+    },
+    {
+      "name": "depth4-residual-LJ-assess-other-k256",
+      "metric": "logic.LJ.assess-other",
+      "unit": "response-ratio",
+      "clock": 256,
+      "coeff": {
+        "depth4-residual": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_LJ_assess_other",
+      "physical": "LJ.assess-other"
+    }
+  ]
+}
