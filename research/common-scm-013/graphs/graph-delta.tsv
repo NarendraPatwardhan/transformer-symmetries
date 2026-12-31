@@ -1,0 +1,281 @@
+context	change	first	second
+q3-anchor	add vertex	AnchorMassGuard	-
+q3-anchor	add vertex	AnchorMassSpan	-
+q3-anchor	add vertex	EvaluationAnchorLogitMultiplicity	-
+q3-anchor	add vertex	EvaluationAnchorMode	-
+q3-anchor	add vertex	NormalizedFeatureSpread	-
+q3-anchor	add vertex	TrainingAnchorLogitMultiplicity	-
+q3-anchor	add vertex	TrainingAnchorMode	-
+q3-anchor	retire from context only	NormalizedPrefixColorClass	-
+q3-anchor	retire from context only	PrefixAnchorPolicy	-
+q3-anchor	change context description	LayerCount	-
+q3-anchor	change context description	SiteGeometry	-
+q3-anchor	change context description	TerminalReadoutAccess	-
+q3-anchor	add arrow	AnchorMassSpan	AnchorMassGuard
+q3-anchor	add arrow	EvalAttentionProbability1	AnchorMassGuard
+q3-anchor	add arrow	EvalAttentionProbability1	AnchorMassSpan
+q3-anchor	add arrow	EvalForwardTape2	NormalizedFeatureSpread
+q3-anchor	add arrow	EvalPanel	AnchorMassSpan
+q3-anchor	add arrow	EvalPanel	NormalizedFeatureSpread
+q3-anchor	add arrow	EvaluationAnchorLogitMultiplicity	EvalForwardTape1
+q3-anchor	add arrow	EvaluationAnchorLogitMultiplicity	EvalForwardTape2
+q3-anchor	add arrow	EvaluationAnchorLogitMultiplicity	EvalForwardTape3
+q3-anchor	add arrow	EvaluationAnchorLogitMultiplicity	EvalForwardTape4
+q3-anchor	add arrow	EvaluationAnchorMode	AnchorMassGuard
+q3-anchor	add arrow	EvaluationAnchorMode	EvaluationAnchorLogitMultiplicity
+q3-anchor	add arrow	EvaluationAnchorMode	EvaluationLayerSupport
+q3-anchor	add arrow	EvaluationLayerSupport	EvaluationAnchorLogitMultiplicity
+q3-anchor	add arrow	SiteGeometry	AnchorMassSpan
+q3-anchor	add arrow	SiteGeometry	EvaluationAnchorLogitMultiplicity
+q3-anchor	add arrow	SiteGeometry	NormalizedFeatureSpread
+q3-anchor	add arrow	SiteGeometry	TrainingAnchorLogitMultiplicity
+q3-anchor	add arrow	TrainingAnchorLogitMultiplicity	ForwardBackwardOperator
+q3-anchor	add arrow	TrainingAnchorMode	TrainingAnchorLogitMultiplicity
+q3-anchor	add arrow	TrainingAnchorMode	TrainingLayerSupport
+q3-anchor	add arrow	TrainingLayerSupport	TrainingAnchorLogitMultiplicity
+q3-anchor	remove context arrow	InputLaw	NormalizedPrefixColorClass
+q3-anchor	remove context arrow	LayerCount	NormalizedPrefixColorClass
+q3-anchor	remove context arrow	PrefixAnchorPolicy	ArchitectureSpec
+q3-anchor	remove context arrow	PrefixAnchorPolicy	EvaluationLayerSupport
+q3-anchor	remove context arrow	PrefixAnchorPolicy	NormalizedPrefixColorClass
+q3-anchor	remove context arrow	PrefixAnchorPolicy	TrainingLayerSupport
+q3-anchor	remove context arrow	SiteGeometry	NormalizedPrefixColorClass
+q3-anchor	remove context arrow	TerminalReadoutAccess	NormalizedPrefixColorClass
+q3-anchor	remove context arrow	TrainingLayerSupport	NormalizedPrefixColorClass
+q3-anchor-step	add vertex	TrainingAnchorLogitMultiplicity	-
+q3-anchor-step	add vertex	TrainingAnchorMode	-
+q3-anchor-step	retire from context only	NormalizedPrefixColorClass	-
+q3-anchor-step	retire from context only	PrefixAnchorPolicy	-
+q3-anchor-step	change context description	LayerCount	-
+q3-anchor-step	change context description	SiteGeometry	-
+q3-anchor-step	change context description	TerminalReadoutAccess	-
+q3-anchor-step	add arrow	SiteGeometry	TrainingAnchorLogitMultiplicity
+q3-anchor-step	add arrow	TrainingAnchorLogitMultiplicity	ForwardTape1
+q3-anchor-step	add arrow	TrainingAnchorLogitMultiplicity	ForwardTape2
+q3-anchor-step	add arrow	TrainingAnchorLogitMultiplicity	ForwardTape3
+q3-anchor-step	add arrow	TrainingAnchorLogitMultiplicity	ForwardTape4
+q3-anchor-step	add arrow	TrainingAnchorMode	TrainingAnchorLogitMultiplicity
+q3-anchor-step	add arrow	TrainingAnchorMode	TrainingLayerSupport
+q3-anchor-step	add arrow	TrainingLayerSupport	TrainingAnchorLogitMultiplicity
+q3-anchor-step	remove context arrow	InputLaw	NormalizedPrefixColorClass
+q3-anchor-step	remove context arrow	LayerCount	NormalizedPrefixColorClass
+q3-anchor-step	remove context arrow	PrefixAnchorPolicy	ArchitectureSpec
+q3-anchor-step	remove context arrow	PrefixAnchorPolicy	EvaluationLayerSupport
+q3-anchor-step	remove context arrow	PrefixAnchorPolicy	NormalizedPrefixColorClass
+q3-anchor-step	remove context arrow	PrefixAnchorPolicy	TrainingLayerSupport
+q3-anchor-step	remove context arrow	SiteGeometry	NormalizedPrefixColorClass
+q3-anchor-step	remove context arrow	TerminalReadoutAccess	NormalizedPrefixColorClass
+q3-anchor-step	remove context arrow	TrainingLayerSupport	NormalizedPrefixColorClass
+q12-factorial	add vertex	CalibrationPredictedRawBenefit	-
+q12-factorial	add vertex	CalibrationPredictionAbsError	-
+q12-factorial	add vertex	CalibrationPredictionSignConsistent	-
+q12-factorial	add vertex	DiagnosticAdjacentAlignedError	-
+q12-factorial	add vertex	DiagnosticAdjacentBatch	-
+q12-factorial	add vertex	DiagnosticAdjacentLabels	-
+q12-factorial	add vertex	DiagnosticAdjacentMeanError	-
+q12-factorial	add vertex	DiagnosticAdjacentPredictions	-
+q12-factorial	add vertex	DiagnosticAdjacentU	-
+q12-factorial	add vertex	DiagnosticAlignedOutputDerivative	-
+q12-factorial	add vertex	DiagnosticAlignedParameterGradient	-
+q12-factorial	add vertex	DiagnosticCheckpoint	-
+q12-factorial	add vertex	DiagnosticClock	-
+q12-factorial	add vertex	DiagnosticNuisanceOutputDerivative	-
+q12-factorial	add vertex	DiagnosticNuisanceParameterGradient	-
+q12-factorial	add vertex	DiagnosticPairLabels	-
+q12-factorial	add vertex	DiagnosticPairOutputs	-
+q12-factorial	add vertex	DiagnosticState32	-
+q12-factorial	add vertex	DiagnosticTrainingBatch	-
+q12-factorial	add vertex	DiagnosticTwinGradient	-
+q12-factorial	add vertex	DiagnosticTwinRule	-
+q12-factorial	add vertex	DiagnosticTwinUpdatedState	-
+q12-factorial	add vertex	DiagnosticWork	-
+q12-factorial	add vertex	EvalAttentionContraction3	-
+q12-factorial	add vertex	EvalAttentionContraction4	-
+q12-factorial	add vertex	EvalAttentionProbability3	-
+q12-factorial	add vertex	EvalAttentionProbability4	-
+q12-factorial	add vertex	EvalForwardTape3	-
+q12-factorial	add vertex	EvalForwardTape4	-
+q12-factorial	add vertex	EvalLayerInput3	-
+q12-factorial	add vertex	EvalLayerInput4	-
+q12-factorial	add vertex	EvalLayerOutput3	-
+q12-factorial	add vertex	EvalLayerOutput4	-
+q12-factorial	add vertex	EvaluationMask3	-
+q12-factorial	add vertex	EvaluationMask4	-
+q12-factorial	add vertex	ParameterGradientCoupling	-
+q12-factorial	add vertex	TargetBrokenPower	-
+q12-factorial	change context description	LayerCount	-
+q12-factorial	change context description	TeacherChart	-
+q12-factorial	add arrow	AdamBeta1	DiagnosticTwinUpdatedState
+q12-factorial	add arrow	AdamBeta2	DiagnosticTwinUpdatedState
+q12-factorial	add arrow	AdamEpsilon	DiagnosticTwinUpdatedState
+q12-factorial	add arrow	ArchitectureSpec	DiagnosticAdjacentPredictions
+q12-factorial	add arrow	ArchitectureSpec	DiagnosticAlignedParameterGradient
+q12-factorial	add arrow	ArchitectureSpec	DiagnosticNuisanceParameterGradient
+q12-factorial	add arrow	ArchitectureSpec	DiagnosticPairOutputs
+q12-factorial	add arrow	ArchitectureSpec	DiagnosticTwinGradient
+q12-factorial	add arrow	ArchitectureSpec	EvalForwardTape3
+q12-factorial	add arrow	ArchitectureSpec	EvalForwardTape4
+q12-factorial	add arrow	ArchitectureSpec	EvalLayerOutput3
+q12-factorial	add arrow	ArchitectureSpec	EvalLayerOutput4
+q12-factorial	add arrow	BatchSize	DiagnosticAdjacentBatch
+q12-factorial	add arrow	BatchSize	DiagnosticTrainingBatch
+q12-factorial	add arrow	CalibrationA	CalibrationPredictedRawBenefit
+q12-factorial	add arrow	CalibrationB	CalibrationPredictedRawBenefit
+q12-factorial	add arrow	CalibrationPredictedRawBenefit	CalibrationPredictionAbsError
+q12-factorial	add arrow	CalibrationPredictedRawBenefit	CalibrationPredictionSignConsistent
+q12-factorial	add arrow	DecayPolicy	DiagnosticTwinUpdatedState
+q12-factorial	add arrow	DiagnosticAdjacentBatch	DiagnosticAdjacentLabels
+q12-factorial	add arrow	DiagnosticAdjacentBatch	DiagnosticAdjacentPredictions
+q12-factorial	add arrow	DiagnosticAdjacentBatch	DiagnosticWork
+q12-factorial	add arrow	DiagnosticAdjacentLabels	DiagnosticAdjacentAlignedError
+q12-factorial	add arrow	DiagnosticAdjacentLabels	DiagnosticAdjacentMeanError
+q12-factorial	add arrow	DiagnosticAdjacentLabels	DiagnosticAdjacentU
+q12-factorial	add arrow	DiagnosticAdjacentPredictions	DiagnosticAdjacentAlignedError
+q12-factorial	add arrow	DiagnosticAdjacentPredictions	DiagnosticAdjacentMeanError
+q12-factorial	add arrow	DiagnosticAdjacentPredictions	DiagnosticAdjacentU
+q12-factorial	add arrow	DiagnosticAdjacentPredictions	DiagnosticWork
+q12-factorial	add arrow	DiagnosticAlignedOutputDerivative	DiagnosticAlignedParameterGradient
+q12-factorial	add arrow	DiagnosticAlignedParameterGradient	DiagnosticWork
+q12-factorial	add arrow	DiagnosticAlignedParameterGradient	ParameterGradientCoupling
+q12-factorial	add arrow	DiagnosticCheckpoint	DiagnosticAdjacentBatch
+q12-factorial	add arrow	DiagnosticCheckpoint	DiagnosticAlignedParameterGradient
+q12-factorial	add arrow	DiagnosticCheckpoint	DiagnosticNuisanceParameterGradient
+q12-factorial	add arrow	DiagnosticCheckpoint	DiagnosticPairOutputs
+q12-factorial	add arrow	DiagnosticCheckpoint	DiagnosticTrainingBatch
+q12-factorial	add arrow	DiagnosticCheckpoint	DiagnosticTwinGradient
+q12-factorial	add arrow	DiagnosticCheckpoint	DiagnosticTwinUpdatedState
+q12-factorial	add arrow	DiagnosticClock	DiagnosticCheckpoint
+q12-factorial	add arrow	DiagnosticNuisanceOutputDerivative	DiagnosticNuisanceParameterGradient
+q12-factorial	add arrow	DiagnosticNuisanceParameterGradient	DiagnosticWork
+q12-factorial	add arrow	DiagnosticNuisanceParameterGradient	ParameterGradientCoupling
+q12-factorial	add arrow	DiagnosticPairLabels	DiagnosticAlignedOutputDerivative
+q12-factorial	add arrow	DiagnosticPairLabels	DiagnosticNuisanceOutputDerivative
+q12-factorial	add arrow	DiagnosticPairLabels	DiagnosticTwinGradient
+q12-factorial	add arrow	DiagnosticPairOutputs	DiagnosticAlignedOutputDerivative
+q12-factorial	add arrow	DiagnosticPairOutputs	DiagnosticAlignedParameterGradient
+q12-factorial	add arrow	DiagnosticPairOutputs	DiagnosticNuisanceOutputDerivative
+q12-factorial	add arrow	DiagnosticPairOutputs	DiagnosticNuisanceParameterGradient
+q12-factorial	add arrow	DiagnosticPairOutputs	DiagnosticTwinGradient
+q12-factorial	add arrow	DiagnosticPairOutputs	DiagnosticWork
+q12-factorial	add arrow	DiagnosticState32	DiagnosticCheckpoint
+q12-factorial	add arrow	DiagnosticTrainingBatch	DiagnosticPairLabels
+q12-factorial	add arrow	DiagnosticTrainingBatch	DiagnosticPairOutputs
+q12-factorial	add arrow	DiagnosticTwinGradient	DiagnosticTwinUpdatedState
+q12-factorial	add arrow	DiagnosticTwinRule	DiagnosticTwinGradient
+q12-factorial	add arrow	DiagnosticTwinUpdatedState	DiagnosticAdjacentPredictions
+q12-factorial	add arrow	DiagnosticTwinUpdatedState	DiagnosticWork
+q12-factorial	add arrow	EvalAttentionContraction3	EvalLayerOutput3
+q12-factorial	add arrow	EvalAttentionContraction4	EvalLayerOutput4
+q12-factorial	add arrow	EvalAttentionProbability3	EvalAttentionContraction3
+q12-factorial	add arrow	EvalAttentionProbability4	EvalAttentionContraction4
+q12-factorial	add arrow	EvalForwardTape3	EvalAttentionContraction3
+q12-factorial	add arrow	EvalForwardTape3	EvalAttentionProbability3
+q12-factorial	add arrow	EvalForwardTape4	EvalAttentionContraction4
+q12-factorial	add arrow	EvalForwardTape4	EvalAttentionProbability4
+q12-factorial	add arrow	EvalLayerInput3	EvalForwardTape3
+q12-factorial	add arrow	EvalLayerInput3	EvalLayerOutput3
+q12-factorial	add arrow	EvalLayerInput4	EvalForwardTape4
+q12-factorial	add arrow	EvalLayerInput4	EvalLayerOutput4
+q12-factorial	add arrow	EvalLayerOutput2	EvalLayerInput3
+q12-factorial	add arrow	EvalLayerOutput3	EvalLayerInput4
+q12-factorial	add arrow	EvalLayerOutput4	SelectedFinalEvalState
+q12-factorial	add arrow	EvaluationLayerSupport	EvaluationMask3
+q12-factorial	add arrow	EvaluationLayerSupport	EvaluationMask4
+q12-factorial	add arrow	EvaluationMask3	EvalAttentionProbability3
+q12-factorial	add arrow	EvaluationMask3	EvalForwardTape3
+q12-factorial	add arrow	EvaluationMask4	EvalAttentionProbability4
+q12-factorial	add arrow	EvaluationMask4	EvalForwardTape4
+q12-factorial	add arrow	FrozenWeights	EvalForwardTape3
+q12-factorial	add arrow	FrozenWeights	EvalForwardTape4
+q12-factorial	add arrow	FrozenWeights	EvalLayerOutput3
+q12-factorial	add arrow	FrozenWeights	EvalLayerOutput4
+q12-factorial	add arrow	GroupAction	DiagnosticAdjacentBatch
+q12-factorial	add arrow	GroupAction	DiagnosticAdjacentLabels
+q12-factorial	add arrow	GroupAction	DiagnosticAdjacentPredictions
+q12-factorial	add arrow	GroupAction	DiagnosticPairLabels
+q12-factorial	add arrow	GroupAction	DiagnosticPairOutputs
+q12-factorial	add arrow	GroupAction	DiagnosticTrainingBatch
+q12-factorial	add arrow	InitialState	DiagnosticState32
+q12-factorial	add arrow	InputLaw	DiagnosticAdjacentBatch
+q12-factorial	add arrow	InputLaw	DiagnosticTrainingBatch
+q12-factorial	add arrow	LayerCount	EvalLayerInput3
+q12-factorial	add arrow	LayerCount	EvalLayerInput4
+q12-factorial	add arrow	LayerCount	EvaluationMask3
+q12-factorial	add arrow	LayerCount	EvaluationMask4
+q12-factorial	add arrow	LearnedState	DiagnosticCheckpoint
+q12-factorial	add arrow	LearningRate	DiagnosticTwinUpdatedState
+q12-factorial	add arrow	PairedRotationSeed	DiagnosticAdjacentBatch
+q12-factorial	add arrow	PairedRotationSeed	DiagnosticTrainingBatch
+q12-factorial	add arrow	RawMinusProjectedMse	CalibrationPredictionAbsError
+q12-factorial	add arrow	RawMinusProjectedMse	CalibrationPredictionSignConsistent
+q12-factorial	add arrow	TargetBrokenPower	TargetMap
+q12-factorial	add arrow	TargetMap	DiagnosticAdjacentLabels
+q12-factorial	add arrow	TargetMap	DiagnosticPairLabels
+q12-factorial	add arrow	TrainingInputs	DiagnosticState32
+q12-factorial	add arrow	TrainingLabels	DiagnosticState32
+q12-factorial	add arrow	TrainingLayerSupport	DiagnosticAdjacentPredictions
+q12-factorial	add arrow	TrainingLayerSupport	DiagnosticPairOutputs
+q12-factorial	add arrow	TrainingPoolSeed	DiagnosticAdjacentBatch
+q12-factorial	add arrow	TrainingPoolSeed	DiagnosticTrainingBatch
+q12-factorial	add arrow	TrainingTransition	DiagnosticState32
+q12-factorial	add arrow	UpdateDirectionRule	DiagnosticTwinUpdatedState
+q12-factorial-step	add vertex	AttentionContraction3	-
+q12-factorial-step	add vertex	AttentionContraction4	-
+q12-factorial-step	add vertex	AttentionProbability3	-
+q12-factorial-step	add vertex	AttentionProbability4	-
+q12-factorial-step	add vertex	BackwardGradient3	-
+q12-factorial-step	add vertex	BackwardGradient4	-
+q12-factorial-step	add vertex	ForwardTape3	-
+q12-factorial-step	add vertex	ForwardTape4	-
+q12-factorial-step	add vertex	LayerInput3	-
+q12-factorial-step	add vertex	LayerInput4	-
+q12-factorial-step	add vertex	LayerOutput3	-
+q12-factorial-step	add vertex	LayerOutput4	-
+q12-factorial-step	add vertex	TargetBrokenPower	-
+q12-factorial-step	add vertex	TrainingMask3	-
+q12-factorial-step	add vertex	TrainingMask4	-
+q12-factorial-step	change context description	LayerCount	-
+q12-factorial-step	change context description	TeacherChart	-
+q12-factorial-step	add arrow	ArchitectureSpec	ForwardTape3
+q12-factorial-step	add arrow	ArchitectureSpec	ForwardTape4
+q12-factorial-step	add arrow	ArchitectureSpec	LayerOutput3
+q12-factorial-step	add arrow	ArchitectureSpec	LayerOutput4
+q12-factorial-step	add arrow	AttentionContraction3	LayerOutput3
+q12-factorial-step	add arrow	AttentionContraction4	LayerOutput4
+q12-factorial-step	add arrow	AttentionProbability3	AttentionContraction3
+q12-factorial-step	add arrow	AttentionProbability4	AttentionContraction4
+q12-factorial-step	add arrow	BackwardGradient3	BackwardGradient2
+q12-factorial-step	add arrow	BackwardGradient3	ParameterGradient
+q12-factorial-step	add arrow	BackwardGradient4	BackwardGradient3
+q12-factorial-step	add arrow	BackwardGradient4	ParameterGradient
+q12-factorial-step	add arrow	FinalHiddenGradient	BackwardGradient4
+q12-factorial-step	add arrow	ForwardTape3	AttentionContraction3
+q12-factorial-step	add arrow	ForwardTape3	AttentionProbability3
+q12-factorial-step	add arrow	ForwardTape3	BackwardGradient3
+q12-factorial-step	add arrow	ForwardTape4	AttentionContraction4
+q12-factorial-step	add arrow	ForwardTape4	AttentionProbability4
+q12-factorial-step	add arrow	ForwardTape4	BackwardGradient4
+q12-factorial-step	add arrow	LayerCount	BackwardGradient3
+q12-factorial-step	add arrow	LayerCount	BackwardGradient4
+q12-factorial-step	add arrow	LayerCount	LayerInput3
+q12-factorial-step	add arrow	LayerCount	LayerInput4
+q12-factorial-step	add arrow	LayerCount	TrainingMask3
+q12-factorial-step	add arrow	LayerCount	TrainingMask4
+q12-factorial-step	add arrow	LayerInput3	ForwardTape3
+q12-factorial-step	add arrow	LayerInput3	LayerOutput3
+q12-factorial-step	add arrow	LayerInput4	ForwardTape4
+q12-factorial-step	add arrow	LayerInput4	LayerOutput4
+q12-factorial-step	add arrow	LayerOutput2	LayerInput3
+q12-factorial-step	add arrow	LayerOutput3	LayerInput4
+q12-factorial-step	add arrow	LayerOutput4	SelectedFinalTrainingState
+q12-factorial-step	add arrow	State_t	ForwardTape3
+q12-factorial-step	add arrow	State_t	ForwardTape4
+q12-factorial-step	add arrow	State_t	LayerOutput3
+q12-factorial-step	add arrow	State_t	LayerOutput4
+q12-factorial-step	add arrow	TargetBrokenPower	TargetMap
+q12-factorial-step	add arrow	TrainingLayerSupport	TrainingMask3
+q12-factorial-step	add arrow	TrainingLayerSupport	TrainingMask4
+q12-factorial-step	add arrow	TrainingMask3	AttentionProbability3
+q12-factorial-step	add arrow	TrainingMask3	ForwardTape3
+q12-factorial-step	add arrow	TrainingMask4	AttentionProbability4
+q12-factorial-step	add arrow	TrainingMask4	ForwardTape4

@@ -1,0 +1,299 @@
+context	change	first	second
+q4-normalization	add vertex	AlongCoeff_0	-
+q4-normalization	add vertex	AlongCoeff_32	-
+q4-normalization	add vertex	BasisFunctions	-
+q4-normalization	add vertex	ChannelMeanProjection	-
+q4-normalization	add vertex	EvalFinalNormalizationTape	-
+q4-normalization	add vertex	FrozenEvaluationOperator	-
+q4-normalization	add vertex	Gram	-
+q4-normalization	add vertex	GramGate	-
+q4-normalization	add vertex	InitialEvaluationTape	-
+q4-normalization	add vertex	Mse_0	-
+q4-normalization	add vertex	Mse_32	-
+q4-normalization	add vertex	NormalizationChannelEnergy_0	-
+q4-normalization	add vertex	NormalizationChannelEnergy_32	-
+q4-normalization	add vertex	NormalizationCheckpointWitness	-
+q4-normalization	add vertex	NormalizationDataOrderWitness	-
+q4-normalization	add vertex	NormalizationFinalSiteMeanEnergyFraction_0	-
+q4-normalization	add vertex	NormalizationFinalSiteMeanEnergyFraction_32	-
+q4-normalization	add vertex	NormalizationFirstSiteMeanEnergyFraction_0	-
+q4-normalization	add vertex	NormalizationFirstSiteMeanEnergyFraction_32	-
+q4-normalization	add vertex	NormalizationMaskWitness	-
+q4-normalization	add vertex	NormalizationMatchedInitWitness	-
+q4-normalization	add vertex	NormalizationOffGain	-
+q4-normalization	add vertex	NormalizationRiskIdentityWitness	-
+q4-normalization	add vertex	NormalizationTargetPerpendicular_0	-
+q4-normalization	add vertex	NormalizationTargetPerpendicular_32	-
+q4-normalization	add vertex	NormalizerDenominatorRule	-
+q4-normalization	add vertex	OffCoeff_0	-
+q4-normalization	add vertex	OffCoeff_32	-
+q4-normalization	add vertex	Predictions_0	-
+q4-normalization	add vertex	RawInner_0	-
+q4-normalization	add vertex	RawInner_32	-
+q4-normalization	add vertex	SharedSpatialEquivarianceLaw	-
+q4-normalization	add vertex	TargetChartCoefficients	-
+q4-normalization	add vertex	TemplateError_0	-
+q4-normalization	add vertex	TemplateError_32	-
+q4-normalization	add vertex	TemplateResidual_0	-
+q4-normalization	add vertex	TemplateResidual_32	-
+q4-normalization	retire from this context, not history	AlignedSquaredError	-
+q4-normalization	retire from this context, not history	CalibratedRisk	-
+q4-normalization	retire from this context, not history	CalibrationA	-
+q4-normalization	retire from this context, not history	CalibrationB	-
+q4-normalization	retire from this context, not history	CalibrationPanel	-
+q4-normalization	retire from this context, not history	CalibrationPanelSeed	-
+q4-normalization	retire from this context, not history	CalibrationRotationEnsemble	-
+q4-normalization	retire from this context, not history	CalibrationTarget	-
+q4-normalization	retire from this context, not history	FrozenOutputAuditProtocol	-
+q4-normalization	retire from this context, not history	HardProjectionRisk	-
+q4-normalization	retire from this context, not history	InvariantComponentError	-
+q4-normalization	retire from this context, not history	OrthogonalOutputEnergy	-
+q4-normalization	retire from this context, not history	OutputRetentionPolicy	-
+q4-normalization	retire from this context, not history	OutputRotationEnsemble	-
+q4-normalization	retire from this context, not history	PairedRotationSeed	-
+q4-normalization	retire from this context, not history	PairedTrainingRotation	-
+q4-normalization	retire from this context, not history	RawMinusProjectedMse	-
+q4-normalization	retire from this context, not history	RawRisk	-
+q4-normalization	retire from this context, not history	SelectivePenaltyLambda	-
+q4-normalization	retire from this context, not history	SymmetryBreakingPower	-
+q4-normalization	retire from this context, not history	SymmetryTargetAlignment	-
+q4-normalization	retire from this context, not history	SymmetryTargetPower	-
+q4-normalization	retire from this context, not history	TargetAlignedGain	-
+q4-normalization	change context description	ActualWork	-
+q4-normalization	change context description	ArchitectureSpec	-
+q4-normalization	change context description	EvalForwardTape1	-
+q4-normalization	change context description	EvalForwardTape2	-
+q4-normalization	change context description	EvalPanel	-
+q4-normalization	change context description	EvalTarget	-
+q4-normalization	change context description	ForwardBackwardOperator	-
+q4-normalization	change context description	FrozenWeights	-
+q4-normalization	change context description	GroupAction	-
+q4-normalization	change context description	LayerCount	-
+q4-normalization	change context description	LossObjective	-
+q4-normalization	change context description	NormPolicy	-
+q4-normalization	change context description	PanelExclusion	-
+q4-normalization	change context description	Predictions	-
+q4-normalization	change context description	TeacherChart	-
+q4-normalization	change context description	TrainingInputs	-
+q4-normalization	change context description	TrainingLabels	-
+q4-normalization	add arrow	ActualWork	NormalizationCheckpointWitness
+q4-normalization	add arrow	AlongCoeff_0	NormalizationTargetPerpendicular_0
+q4-normalization	add arrow	AlongCoeff_0	TemplateError_0
+q4-normalization	add arrow	AlongCoeff_0	TemplateResidual_0
+q4-normalization	add arrow	AlongCoeff_32	NormalizationTargetPerpendicular_32
+q4-normalization	add arrow	AlongCoeff_32	TemplateError_32
+q4-normalization	add arrow	AlongCoeff_32	TemplateResidual_32
+q4-normalization	add arrow	ArchitectureRelation	SharedSpatialEquivarianceLaw
+q4-normalization	add arrow	ArchitectureSpec	EvalFinalNormalizationTape
+q4-normalization	add arrow	ArchitectureSpec	FrozenEvaluationOperator
+q4-normalization	add arrow	BasisFunctions	Gram
+q4-normalization	add arrow	BasisFunctions	RawInner_0
+q4-normalization	add arrow	BasisFunctions	RawInner_32
+q4-normalization	add arrow	BasisFunctions	TemplateResidual_0
+q4-normalization	add arrow	BasisFunctions	TemplateResidual_32
+q4-normalization	add arrow	ChannelMeanProjection	EvalFinalNormalizationTape
+q4-normalization	add arrow	ChannelMeanProjection	EvalForwardTape1
+q4-normalization	add arrow	ChannelMeanProjection	EvalForwardTape2
+q4-normalization	add arrow	ChannelMeanProjection	ForwardBackwardOperator
+q4-normalization	add arrow	ChannelMeanProjection	FrozenEvaluationOperator
+q4-normalization	add arrow	ChannelMeanProjection	SharedSpatialEquivarianceLaw
+q4-normalization	add arrow	EvalAttentionProbability1	NormalizationMaskWitness
+q4-normalization	add arrow	EvalAttentionProbability2	NormalizationMaskWitness
+q4-normalization	add arrow	EvalFinalNormalizationTape	NormalizationChannelEnergy_32
+q4-normalization	add arrow	EvalFinalNormalizationTape	Predictions
+q4-normalization	add arrow	EvalForwardTape1	NormalizationChannelEnergy_32
+q4-normalization	add arrow	EvalForwardTape2	NormalizationChannelEnergy_32
+q4-normalization	add arrow	EvalPanel	BasisFunctions
+q4-normalization	add arrow	EvalPanel	InitialEvaluationTape
+q4-normalization	add arrow	EvalPanel	NormalizationCheckpointWitness
+q4-normalization	add arrow	EvalTarget	Mse_0
+q4-normalization	add arrow	EvalTarget	Mse_32
+q4-normalization	add arrow	EvaluationLayerSupport	FrozenEvaluationOperator
+q4-normalization	add arrow	EvaluationLayerSupport	NormalizationMaskWitness
+q4-normalization	add arrow	EvaluationLayerSupport	SharedSpatialEquivarianceLaw
+q4-normalization	add arrow	FrozenEvaluationOperator	InitialEvaluationTape
+q4-normalization	add arrow	FrozenWeights	EvalFinalNormalizationTape
+q4-normalization	add arrow	Gram	AlongCoeff_0
+q4-normalization	add arrow	Gram	AlongCoeff_32
+q4-normalization	add arrow	Gram	GramGate
+q4-normalization	add arrow	Gram	NormalizationRiskIdentityWitness
+q4-normalization	add arrow	Gram	OffCoeff_0
+q4-normalization	add arrow	Gram	OffCoeff_32
+q4-normalization	add arrow	Gram	TemplateError_0
+q4-normalization	add arrow	Gram	TemplateError_32
+q4-normalization	add arrow	GroupAction	SharedSpatialEquivarianceLaw
+q4-normalization	add arrow	InitialEvaluationTape	NormalizationChannelEnergy_0
+q4-normalization	add arrow	InitialEvaluationTape	NormalizationMaskWitness
+q4-normalization	add arrow	InitialEvaluationTape	Predictions_0
+q4-normalization	add arrow	InitialMoments	NormalizationMatchedInitWitness
+q4-normalization	add arrow	InitialState	InitialEvaluationTape
+q4-normalization	add arrow	InitialState	NormalizationCheckpointWitness
+q4-normalization	add arrow	LearnedState	NormalizationCheckpointWitness
+q4-normalization	add arrow	Mse_0	NormalizationRiskIdentityWitness
+q4-normalization	add arrow	Mse_32	NormalizationRiskIdentityWitness
+q4-normalization	add arrow	NamedInitialTensors	NormalizationMatchedInitWitness
+q4-normalization	add arrow	NormPolicy	ChannelMeanProjection
+q4-normalization	add arrow	NormPolicy	NormalizationCheckpointWitness
+q4-normalization	add arrow	NormPolicy	NormalizerDenominatorRule
+q4-normalization	add arrow	NormalizationChannelEnergy_0	NormalizationFinalSiteMeanEnergyFraction_0
+q4-normalization	add arrow	NormalizationChannelEnergy_0	NormalizationFirstSiteMeanEnergyFraction_0
+q4-normalization	add arrow	NormalizationChannelEnergy_32	NormalizationFinalSiteMeanEnergyFraction_32
+q4-normalization	add arrow	NormalizationChannelEnergy_32	NormalizationFirstSiteMeanEnergyFraction_32
+q4-normalization	add arrow	NormalizerDenominatorRule	EvalFinalNormalizationTape
+q4-normalization	add arrow	NormalizerDenominatorRule	EvalForwardTape1
+q4-normalization	add arrow	NormalizerDenominatorRule	EvalForwardTape2
+q4-normalization	add arrow	NormalizerDenominatorRule	ForwardBackwardOperator
+q4-normalization	add arrow	NormalizerDenominatorRule	FrozenEvaluationOperator
+q4-normalization	add arrow	NormalizerDenominatorRule	SharedSpatialEquivarianceLaw
+q4-normalization	add arrow	OffCoeff_0	NormalizationOffGain
+q4-normalization	add arrow	OffCoeff_0	NormalizationTargetPerpendicular_0
+q4-normalization	add arrow	OffCoeff_0	TemplateError_0
+q4-normalization	add arrow	OffCoeff_0	TemplateResidual_0
+q4-normalization	add arrow	OffCoeff_32	NormalizationOffGain
+q4-normalization	add arrow	OffCoeff_32	NormalizationTargetPerpendicular_32
+q4-normalization	add arrow	OffCoeff_32	TemplateError_32
+q4-normalization	add arrow	OffCoeff_32	TemplateResidual_32
+q4-normalization	add arrow	OrderedBatchStream	NormalizationDataOrderWitness
+q4-normalization	add arrow	PositionalTying	SharedSpatialEquivarianceLaw
+q4-normalization	add arrow	Predictions	Mse_32
+q4-normalization	add arrow	Predictions	RawInner_32
+q4-normalization	add arrow	Predictions	TemplateResidual_32
+q4-normalization	add arrow	Predictions_0	Mse_0
+q4-normalization	add arrow	Predictions_0	RawInner_0
+q4-normalization	add arrow	Predictions_0	TemplateResidual_0
+q4-normalization	add arrow	RawInner_0	AlongCoeff_0
+q4-normalization	add arrow	RawInner_0	OffCoeff_0
+q4-normalization	add arrow	RawInner_32	AlongCoeff_32
+q4-normalization	add arrow	RawInner_32	OffCoeff_32
+q4-normalization	add arrow	SelectedFinalEvalState	EvalFinalNormalizationTape
+q4-normalization	add arrow	SiteGeometry	BasisFunctions
+q4-normalization	add arrow	SiteGeometry	SharedSpatialEquivarianceLaw
+q4-normalization	add arrow	TargetChartCoefficients	NormalizationTargetPerpendicular_0
+q4-normalization	add arrow	TargetChartCoefficients	NormalizationTargetPerpendicular_32
+q4-normalization	add arrow	TargetChartCoefficients	TemplateError_0
+q4-normalization	add arrow	TargetChartCoefficients	TemplateError_32
+q4-normalization	add arrow	TeacherChart	TargetChartCoefficients
+q4-normalization	add arrow	TemplateError_0	NormalizationRiskIdentityWitness
+q4-normalization	add arrow	TemplateError_32	NormalizationRiskIdentityWitness
+q4-normalization	add arrow	TemplateResidual_0	NormalizationRiskIdentityWitness
+q4-normalization	add arrow	TemplateResidual_32	NormalizationRiskIdentityWitness
+q4-normalization	add arrow	TrainingInputs	NormalizationDataOrderWitness
+q4-normalization	add arrow	TrainingLayerSupport	SharedSpatialEquivarianceLaw
+q4-normalization	retire context arrow	ArchitectureSpec	CalibrationRotationEnsemble
+q4-normalization	retire context arrow	CalibrationA	OutputRetentionPolicy
+q4-normalization	retire context arrow	CalibrationB	OutputRetentionPolicy
+q4-normalization	retire context arrow	CalibrationPanel	CalibrationRotationEnsemble
+q4-normalization	retire context arrow	CalibrationPanel	CalibrationTarget
+q4-normalization	retire context arrow	CalibrationPanelSeed	CalibrationPanel
+q4-normalization	retire context arrow	CalibrationPanelSeed	PanelExclusion
+q4-normalization	retire context arrow	CalibrationRotationEnsemble	CalibrationA
+q4-normalization	retire context arrow	CalibrationRotationEnsemble	CalibrationB
+q4-normalization	retire context arrow	CalibrationTarget	CalibrationB
+q4-normalization	retire context arrow	EvalPanel	OutputRotationEnsemble
+q4-normalization	retire context arrow	EvalTarget	InvariantComponentError
+q4-normalization	retire context arrow	EvalTarget	SymmetryTargetAlignment
+q4-normalization	retire context arrow	EvalTarget	SymmetryTargetPower
+q4-normalization	retire context arrow	EvaluationLayerSupport	CalibrationRotationEnsemble
+q4-normalization	retire context arrow	FrozenOutputAuditProtocol	CalibrationRotationEnsemble
+q4-normalization	retire context arrow	FrozenOutputAuditProtocol	EvalPanel
+q4-normalization	retire context arrow	FrozenOutputAuditProtocol	OutputRotationEnsemble
+q4-normalization	retire context arrow	FrozenWeights	CalibrationRotationEnsemble
+q4-normalization	retire context arrow	GroupAction	CalibrationB
+q4-normalization	retire context arrow	GroupAction	CalibrationRotationEnsemble
+q4-normalization	retire context arrow	GroupAction	CalibrationTarget
+q4-normalization	retire context arrow	GroupAction	EvalPanel
+q4-normalization	retire context arrow	GroupAction	EvalTarget
+q4-normalization	retire context arrow	GroupAction	ForwardBackwardOperator
+q4-normalization	retire context arrow	GroupAction	InvariantComponentError
+q4-normalization	retire context arrow	GroupAction	OutputRotationEnsemble
+q4-normalization	retire context arrow	GroupAction	PairedTrainingRotation
+q4-normalization	retire context arrow	GroupAction	SymmetryTargetAlignment
+q4-normalization	retire context arrow	GroupAction	SymmetryTargetPower
+q4-normalization	retire context arrow	InputLaw	CalibrationPanel
+q4-normalization	retire context arrow	InvariantComponentError	CalibratedRisk
+q4-normalization	retire context arrow	InvariantComponentError	HardProjectionRisk
+q4-normalization	retire context arrow	InvariantComponentError	RawRisk
+q4-normalization	retire context arrow	NormPolicy	ArchitectureSpec
+q4-normalization	retire context arrow	OrbitPartition	CalibrationPanel
+q4-normalization	retire context arrow	OrderedBatchStream	PairedTrainingRotation
+q4-normalization	retire context arrow	OutputRetentionPolicy	CalibratedRisk
+q4-normalization	retire context arrow	OutputRotationEnsemble	InvariantComponentError
+q4-normalization	retire context arrow	OutputRotationEnsemble	SymmetryBreakingPower
+q4-normalization	retire context arrow	OutputRotationEnsemble	SymmetryTargetAlignment
+q4-normalization	retire context arrow	PairedRotationSeed	PairedTrainingRotation
+q4-normalization	retire context arrow	PairedTrainingRotation	TrainingInputs
+q4-normalization	retire context arrow	Predictions	OutputRotationEnsemble
+q4-normalization	retire context arrow	SelectedFinalEvalState	Predictions
+q4-normalization	retire context arrow	SelectivePenaltyLambda	LossObjective
+q4-normalization	retire context arrow	SymmetryBreakingPower	CalibratedRisk
+q4-normalization	retire context arrow	SymmetryBreakingPower	OrthogonalOutputEnergy
+q4-normalization	retire context arrow	SymmetryBreakingPower	RawMinusProjectedMse
+q4-normalization	retire context arrow	SymmetryBreakingPower	RawRisk
+q4-normalization	retire context arrow	SymmetryTargetAlignment	CalibratedRisk
+q4-normalization	retire context arrow	SymmetryTargetAlignment	OrthogonalOutputEnergy
+q4-normalization	retire context arrow	SymmetryTargetAlignment	RawMinusProjectedMse
+q4-normalization	retire context arrow	SymmetryTargetAlignment	RawRisk
+q4-normalization	retire context arrow	SymmetryTargetAlignment	TargetAlignedGain
+q4-normalization	retire context arrow	SymmetryTargetPower	AlignedSquaredError
+q4-normalization	retire context arrow	SymmetryTargetPower	CalibratedRisk
+q4-normalization	retire context arrow	SymmetryTargetPower	HardProjectionRisk
+q4-normalization	retire context arrow	SymmetryTargetPower	OrthogonalOutputEnergy
+q4-normalization	retire context arrow	SymmetryTargetPower	RawRisk
+q4-normalization	retire context arrow	SymmetryTargetPower	TargetAlignedGain
+q4-normalization	retire context arrow	TargetAlignedGain	AlignedSquaredError
+q4-normalization	retire context arrow	TargetMap	CalibrationTarget
+q4-normalization-step	add vertex	ChannelMeanProjection	-
+q4-normalization-step	add vertex	NormalizerDenominatorRule	-
+q4-normalization-step	add vertex	SharedSpatialEquivarianceLaw	-
+q4-normalization-step	add vertex	TrainingFinalNormalizationTape	-
+q4-normalization-step	retire from this context, not history	PairedRotationSeed	-
+q4-normalization-step	retire from this context, not history	PairedTrainingRotation	-
+q4-normalization-step	retire from this context, not history	SelectivePenaltyLambda	-
+q4-normalization-step	retire from this context, not history	TrainingPairResidual	-
+q4-normalization-step	change context description	ArchitectureSpec	-
+q4-normalization-step	change context description	FinalHiddenGradient	-
+q4-normalization-step	change context description	ForwardTape1	-
+q4-normalization-step	change context description	ForwardTape2	-
+q4-normalization-step	change context description	GroupAction	-
+q4-normalization-step	change context description	LayerCount	-
+q4-normalization-step	change context description	LossObjective	-
+q4-normalization-step	change context description	NormPolicy	-
+q4-normalization-step	change context description	TeacherChart	-
+q4-normalization-step	change context description	TrainingInputs	-
+q4-normalization-step	change context description	TrainingLabels	-
+q4-normalization-step	change context description	TrainingPrediction	-
+q4-normalization-step	add arrow	ArchitectureRelation	SharedSpatialEquivarianceLaw
+q4-normalization-step	add arrow	ArchitectureSpec	TrainingFinalNormalizationTape
+q4-normalization-step	add arrow	ChannelMeanProjection	ForwardTape1
+q4-normalization-step	add arrow	ChannelMeanProjection	ForwardTape2
+q4-normalization-step	add arrow	ChannelMeanProjection	SharedSpatialEquivarianceLaw
+q4-normalization-step	add arrow	ChannelMeanProjection	TrainingFinalNormalizationTape
+q4-normalization-step	add arrow	EvaluationLayerSupport	SharedSpatialEquivarianceLaw
+q4-normalization-step	add arrow	GroupAction	SharedSpatialEquivarianceLaw
+q4-normalization-step	add arrow	NormPolicy	ChannelMeanProjection
+q4-normalization-step	add arrow	NormPolicy	NormalizerDenominatorRule
+q4-normalization-step	add arrow	NormalizerDenominatorRule	ForwardTape1
+q4-normalization-step	add arrow	NormalizerDenominatorRule	ForwardTape2
+q4-normalization-step	add arrow	NormalizerDenominatorRule	SharedSpatialEquivarianceLaw
+q4-normalization-step	add arrow	NormalizerDenominatorRule	TrainingFinalNormalizationTape
+q4-normalization-step	add arrow	PositionalTying	SharedSpatialEquivarianceLaw
+q4-normalization-step	add arrow	SelectedFinalTrainingState	TrainingFinalNormalizationTape
+q4-normalization-step	add arrow	SiteGeometry	SharedSpatialEquivarianceLaw
+q4-normalization-step	add arrow	State_t	TrainingFinalNormalizationTape
+q4-normalization-step	add arrow	TrainingFinalNormalizationTape	FinalHiddenGradient
+q4-normalization-step	add arrow	TrainingFinalNormalizationTape	ReadoutGradient
+q4-normalization-step	add arrow	TrainingFinalNormalizationTape	TrainingPrediction
+q4-normalization-step	add arrow	TrainingLayerSupport	SharedSpatialEquivarianceLaw
+q4-normalization-step	retire context arrow	GroupAction	PairedTrainingRotation
+q4-normalization-step	retire context arrow	NormPolicy	ArchitectureSpec
+q4-normalization-step	retire context arrow	OrderedBatch	PairedTrainingRotation
+q4-normalization-step	retire context arrow	PairedRotationSeed	PairedTrainingRotation
+q4-normalization-step	retire context arrow	PairedTrainingRotation	TrainingInputs
+q4-normalization-step	retire context arrow	PairedTrainingRotation	TrainingPairResidual
+q4-normalization-step	retire context arrow	SelectedFinalTrainingState	FinalHiddenGradient
+q4-normalization-step	retire context arrow	SelectedFinalTrainingState	ReadoutGradient
+q4-normalization-step	retire context arrow	SelectedFinalTrainingState	TrainingPrediction
+q4-normalization-step	retire context arrow	SelectivePenaltyLambda	LossObjective
+q4-normalization-step	retire context arrow	TrainingLabels	TrainingPairResidual
+q4-normalization-step	retire context arrow	TrainingPairResidual	OutputLossGradient
+q4-normalization-step	retire context arrow	TrainingPrediction	TrainingPairResidual

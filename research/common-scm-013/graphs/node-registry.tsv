@@ -1,0 +1,351 @@
+context	vertex	role	activation	physical_meaning
+q3-anchor	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q3-anchor	ActualWork	resource	active in this context	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q3-anchor	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q3-anchor	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q3-anchor	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q3-anchor	AnchorMassGuard	guard	active in this context	Check exact zero W mass, C span ≤1e−5, S nonincreasing up to numerical tolerance; a saturated head can yield negligible available mass cue.
+q3-anchor	AnchorMassSpan	measurement	active in this context	Average span (max−min over payload positions) of actual first-block per-head anchor probabilities on two homogeneous inputs, not an inferred attention mechanism from task accuracy.
+q3-anchor	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q3-anchor	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor	BasisFunctions	mechanism	active in this context	The invariant I and signed interior O target coordinates evaluated at each census input.
+q3-anchor	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q3-anchor	CompetenceGuard	guard	active in this context	Original jointly declared thresholds for MSE, invariant and signed-order amplitudes, never used to adjust the treatment effect.
+q3-anchor	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q3-anchor	EvalAttentionContraction1	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q3-anchor	EvalAttentionContraction2	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q3-anchor	EvalAttentionContraction3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Weighted sum of actual projected value vectors.
+q3-anchor	EvalAttentionContraction4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Weighted sum of actual projected value vectors.
+q3-anchor	EvalAttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvalAttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvalAttentionProbability3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvalAttentionProbability4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvalForwardTape1	mechanism	active in this context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvalForwardTape2	mechanism	active in this context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvalForwardTape3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvalForwardTape4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvalLayerInput1	state	active in this context	Actual input embedding/positional representation of the frozen evaluation panel.
+q3-anchor	EvalLayerInput2	state	active in this context	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	EvalLayerInput3	state	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	EvalLayerInput4	state	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	EvalLayerOutput1	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalLayerOutput2	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalLayerOutput3	state	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalLayerOutput4	state	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalPanel	exogenous	active in this context	Exact complete finite census of the 256 sign-valued eight-token payloads, not 256 independent training units.
+q3-anchor	EvalTarget	measurement	active in this context	Census truth I+O with I=sum(x)/4 and O=(x6-x3)/2.
+q3-anchor	EvaluationAnchorLogitMultiplicity	mechanism	active in this context	Frozen scoring adjustment matching the assigned evaluator mode; C adds log(j) to its allowed anchor key and uses identical Boolean support as S.
+q3-anchor	EvaluationAnchorMode	assigned	active in this context	Independently chosen frozen forward operator W/S/C for every trained checkpoint. Native evaluation uses its training mode, but the complete controlled evaluation design crosses all three modes. No training-state mutation.
+q3-anchor	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor	EvaluationMask1	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	EvaluationMask2	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	EvaluationMask3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	EvaluationMask4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q3-anchor	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q3-anchor	ForwardBackwardOperator	mechanism	active in this context	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q3-anchor	FrozenWeights	state	active in this context	Trainable parameters retained at the registered training endpoint; evaluation does not change them.
+q3-anchor	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q3-anchor	InitSeed	exogenous	active in this context	Seed for named tensor initialization; shared names match across depth arms.
+q3-anchor	InitialMoments	state	active in this context	Optimizer's initially zero first/second moment tensors and update clock.
+q3-anchor	InitialState	state	active in this context	Parameters, moment tensors and initial data cursor.
+q3-anchor	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q3-anchor	InteriorOrderAmplitude	measurement	active in this context	E[p O]/0.5, signed recovery of the interior contrast.
+q3-anchor	InvariantAmplitude	measurement	active in this context	E[p I]/0.5, recovery of the bag-invariant target coordinate.
+q3-anchor	LayerCount	assigned	active in this context	Assigned initialized/trained 2 or 4 blocks; fixed exposure, not equal active parameters/MACs.
+q3-anchor	LearnedState	state	active in this context	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q3-anchor	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q3-anchor	LossObjective	exogenous	active in this context	Registered supervised mean squared loss.
+q3-anchor	MaximumInteriorSwapResponse	measurement	active in this context	Maximum pairing within census across the fixed site 3/6 swap, preserving bag and endpoints.
+q3-anchor	Mse	measurement	active in this context	Mean squared error on the complete fixed census.
+q3-anchor	NamedInitialTensors	state	active in this context	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q3-anchor	NonlinearPredictionPower	measurement	active in this context	Power of prediction remaining after the additive sign projection, not a separately trained predictor.
+q3-anchor	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q3-anchor	NormalizedFeatureSpread	measurement	active in this context	RMS variation of actual normalized payload representations entering block 2, on the two homogeneous inputs; diagnostic, not target accuracy or an independently assigned mediator.
+q3-anchor	OrderedBatchStream	exogenous	active in this context	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q3-anchor	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q3-anchor	Predictions	measurement	active in this context	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q3-anchor	RequestedUpdates	exogenous	active in this context	Number of optimizer updates defining the finite fold.
+q3-anchor	SelectedFinalEvalState	state	active in this context	Select exactly the output of active final block; inactive deeper outputs are not read.
+q3-anchor	SelectiveAddressingGuard	guard	active in this context	Actual sign at site 3 and site 6 peak versus adjacent sites, not a claim about a hidden mechanism.
+q3-anchor	SiteGeometry	exogenous	active in this context	Ten fixed typed sites: anchor [0,-1], eight sign payloads [x_j,0], and terminal [0,1]. Same shape in W/S/C; no position embeddings or learned relative bias.
+q3-anchor	SiteLinearCoefficients	measurement	active in this context	Vector beta_j=E[p*x_j] over the eight independent signs, measuring learned behavior not attention weights.
+q3-anchor	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q3-anchor	TeacherChart	exogenous	active in this context	Coefficients and structural law of the experiment's supervised teacher.
+q3-anchor	TerminalReadoutAccess	exogenous	active in this context	Terminal query reads exactly all eight payload keys, never anchor or terminal; anchor query sees only itself. Access fixed across all assigned/frozen modes.
+q3-anchor	TrainingAnchorLogitMultiplicity	mechanism	active in this context	On permitted anchor edges, log(j) correction for C, zero for S, absent for W. j is the payload prefix length. This changes score normalization, not Boolean support, tensor count or parameter initialization.
+q3-anchor	TrainingAnchorMode	assigned	active in this context	Training operator value W withheld, S single visible anchor, C same visible support plus log(prefix length) anchor score correction. The fixed ten-site shape and named initialization are identical within depth.
+q3-anchor	TrainingInputs	mechanism	active in this context	Actual ordered input draws used by the training fold.
+q3-anchor	TrainingLabels	mechanism	active in this context	Teacher targets for the actual ordered input draws.
+q3-anchor	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q3-anchor	TrainingPoolSeed	exogenous	active in this context	Seed committing the native ordered training stream.
+q3-anchor	TrainingTransition	mechanism	active in this context	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-anchor	UpdateDirectionRule	exogenous	active in this context	Native AdamW fixed for the depth and selective training folds.
+q3-anchor	Width	exogenous	active in this context	Hidden-vector feature dimension.
+q3-anchor-step	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q3-anchor-step	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q3-anchor-step	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q3-anchor-step	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q3-anchor-step	AdaptiveUpdateNorm	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q3-anchor-step	AppliedAdaptiveUpdate	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q3-anchor-step	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q3-anchor-step	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	AttentionContraction1	mechanism	active in this context	Weighted contraction of projected value vectors.
+q3-anchor-step	AttentionContraction2	mechanism	active in this context	Weighted contraction of projected value vectors.
+q3-anchor-step	AttentionContraction3	mechanism	LayerCount >= 3; otherwise typed Inactive	Weighted contraction of projected value vectors.
+q3-anchor-step	AttentionContraction4	mechanism	LayerCount >= 4; otherwise typed Inactive	Weighted contraction of projected value vectors.
+q3-anchor-step	AttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	AttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	AttentionProbability3	mechanism	LayerCount >= 3; otherwise typed Inactive	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	AttentionProbability4	mechanism	LayerCount >= 4; otherwise typed Inactive	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	BackwardGradient1	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	BackwardGradient2	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	BackwardGradient3	mechanism	LayerCount >= 3; otherwise typed Inactive	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	BackwardGradient4	mechanism	LayerCount >= 4; otherwise typed Inactive	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q3-anchor-step	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q3-anchor-step	EmbeddingGradient	mechanism	active in this context	Backward gradient of input embedding/positional parameters.
+q3-anchor-step	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor-step	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q3-anchor-step	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q3-anchor-step	FinalHiddenGradient	mechanism	active in this context	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q3-anchor-step	ForwardTape1	mechanism	active in this context	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	ForwardTape2	mechanism	active in this context	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	ForwardTape3	mechanism	LayerCount >= 3; otherwise typed Inactive	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	ForwardTape4	mechanism	LayerCount >= 4; otherwise typed Inactive	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q3-anchor-step	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q3-anchor-step	LayerCount	assigned	active in this context	Assigned initialized/trained 2 or 4 blocks; fixed exposure, not equal active parameters/MACs.
+q3-anchor-step	LayerInput1	state	active in this context	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q3-anchor-step	LayerInput2	state	active in this context	Previous active block output enters this block.
+q3-anchor-step	LayerInput3	state	LayerCount >= 3; otherwise typed Inactive	Previous active block output enters this block.
+q3-anchor-step	LayerInput4	state	LayerCount >= 4; otherwise typed Inactive	Previous active block output enters this block.
+q3-anchor-step	LayerOutput1	state	active in this context	Attention residual and pointwise feedforward output.
+q3-anchor-step	LayerOutput2	state	active in this context	Attention residual and pointwise feedforward output.
+q3-anchor-step	LayerOutput3	state	LayerCount >= 3; otherwise typed Inactive	Attention residual and pointwise feedforward output.
+q3-anchor-step	LayerOutput4	state	LayerCount >= 4; otherwise typed Inactive	Attention residual and pointwise feedforward output.
+q3-anchor-step	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q3-anchor-step	LossObjective	exogenous	active in this context	Registered mean squared loss.
+q3-anchor-step	NativeAdaptiveVector	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q3-anchor-step	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q3-anchor-step	OrderedBatch	exogenous	active in this context	One actual next ordered base minibatch at this state; stream assignment shared by matched arms.
+q3-anchor-step	OutputLossGradient	mechanism	active in this context	Analytical gradient with respect to the current presented outputs.
+q3-anchor-step	ParameterGradient	mechanism	active in this context	Aggregate native analytical gradient over real presented views and active tensors.
+q3-anchor-step	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q3-anchor-step	ReadoutGradient	mechanism	active in this context	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q3-anchor-step	SelectedFinalTrainingState	state	active in this context	Actual active last-block output; no reading inactive states.
+q3-anchor-step	SiteGeometry	exogenous	active in this context	Ten fixed typed sites: anchor [0,-1], eight sign payloads [x_j,0], and terminal [0,1]. Same shape in W/S/C; no position embeddings or learned relative bias.
+q3-anchor-step	State_next	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q3-anchor-step	State_t	state	active in this context	One actual pre-update parameter/moment/cursor state supplied by the fold, not simultaneously the entire trajectory.
+q3-anchor-step	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q3-anchor-step	TeacherChart	exogenous	active in this context	Coefficients and structural law of the experiment's supervised teacher.
+q3-anchor-step	TerminalReadoutAccess	exogenous	active in this context	Terminal query reads exactly all eight payload keys, never anchor or terminal; anchor query sees only itself. Access fixed across all assigned/frozen modes.
+q3-anchor-step	TrainingAnchorLogitMultiplicity	mechanism	active in this context	On permitted anchor edges, log(j) correction for C, zero for S, absent for W. j is the payload prefix length. This changes score normalization, not Boolean support, tensor count or parameter initialization.
+q3-anchor-step	TrainingAnchorMode	assigned	active in this context	Training operator value W withheld, S single visible anchor, C same visible support plus log(prefix length) anchor score correction. The fixed ten-site shape and named initialization are identical within depth.
+q3-anchor-step	TrainingInputs	mechanism	active in this context	Actual current batch input signs.
+q3-anchor-step	TrainingLabels	mechanism	active in this context	Actual teacher targets calculated independently for every presented input view.
+q3-anchor-step	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor-step	TrainingMask1	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q3-anchor-step	TrainingMask2	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q3-anchor-step	TrainingMask3	mechanism	LayerCount >= 3; otherwise typed Inactive	Allowed current-layer training query/key pairs.
+q3-anchor-step	TrainingMask4	mechanism	LayerCount >= 4; otherwise typed Inactive	Allowed current-layer training query/key pairs.
+q3-anchor-step	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q3-anchor-step	TrainingPrediction	mechanism	active in this context	Current outputs from the real forward on presented inputs.
+q3-anchor-step	UpdateDirectionRule	exogenous	active in this context	Native AdamW or own-state per-tensor norm-matched first moment; Q3/Q12 native fixed.
+q3-anchor-step	UpdatedOptimizerMoments	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q3-anchor-step	Width	exogenous	active in this context	Hidden-vector feature dimension.
+q12-factorial	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q12-factorial	ActualWork	resource	active in this context	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q12-factorial	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q12-factorial	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q12-factorial	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q12-factorial	AlignedSquaredError	measurement	active in this context	P(1-alpha)^2 for P>0; zero aligned-coordinate contribution when P=0.
+q12-factorial	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q12-factorial	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q12-factorial	CalibratedRisk	measurement	active in this context	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-factorial	CalibrationA	measurement	active in this context	Breaking-output energy on calibration panel.
+q12-factorial	CalibrationB	measurement	active in this context	Inner product of breaking output and breaking true target on calibration panel.
+q12-factorial	CalibrationPanel	exogenous	active in this context	Calibration orbit census, distinct from assessment data.
+q12-factorial	CalibrationPanelSeed	exogenous	active in this context	Fresh Development panel seed used only to estimate retention t.
+q12-factorial	CalibrationPredictedRawBenefit	measurement	active in this context	Raw minus hard projection risk prediction A_cal−2B_cal from distinct calibration panel only; predicted before accessing assessment.
+q12-factorial	CalibrationPredictionAbsError	measurement	active in this context	Absolute difference between predicted calibration raw−hard contrast and measured heldout contrast.
+q12-factorial	CalibrationPredictionSignConsistent	measurement	active in this context	Compare the prespecified calibration sign prediction against actually observed heldout raw-minus-hard risk sign; not identity on same rows.
+q12-factorial	CalibrationRotationEnsemble	measurement	active in this context	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-factorial	CalibrationTarget	measurement	active in this context	True labels on calibration panel only.
+q12-factorial	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q12-factorial	DiagnosticAdjacentAlignedError	measurement	active in this context	Target-aligned difference squared error in adjacent batch after the copied one-step intervention.
+q12-factorial	DiagnosticAdjacentBatch	mechanism	active in this context	Next distinct base-orbit diagnostic batch from the same cursor. Never used to form either copy's update gradient.
+q12-factorial	DiagnosticAdjacentLabels	measurement	active in this context	Teacher labels on adjacent distinct training-partition batch, never used to update source copy.
+q12-factorial	DiagnosticAdjacentMeanError	measurement	active in this context	Adjacent-batch mean-view error after the copied step.
+q12-factorial	DiagnosticAdjacentPredictions	measurement	active in this context	Both actual presented-view predictions on same distinct adjacent training-partition batch, after the single copied AdamW step. This is training-local, not heldout evidence.
+q12-factorial	DiagnosticAdjacentU	measurement	active in this context	Adjacent-batch target-orthogonal pair nuisance after the copied step.
+q12-factorial	DiagnosticAlignedOutputDerivative	mechanism	active in this context	Derivative of minibatch target-aligned squared error, fitted pair coefficient α_pair. Separate component output derivative, not total supervised gradient.
+q12-factorial	DiagnosticAlignedParameterGradient	measurement	active in this context	Actual analytical pullback J^T of aligned-output derivative through same frozen network; native computation of separate parameter gradient, not explicit stored whole Jacobian.
+q12-factorial	DiagnosticCheckpoint	state	active in this context	Select exact State[32] or terminal State[128] by DiagnosticClock, including parameters, moments and native training/rotation cursor. The actual trajectory is never replaced by copies.
+q12-factorial	DiagnosticClock	exogenous	active in this context	Fixed recorded diagnostic clock index 32 or 128; repeated measurement of the same training assignment, not a new independent seed unit.
+q12-factorial	DiagnosticNuisanceOutputDerivative	mechanism	active in this context	Derivative of orthogonal pair nuisance residual. Orthogonal to aligned output derivative; zero-denominator handled by registered projection rule.
+q12-factorial	DiagnosticNuisanceParameterGradient	measurement	active in this context	Actual analytical pullback J^T of nuisance derivative at same checkpoint and first diagnostic minibatch.
+q12-factorial	DiagnosticPairLabels	mechanism	active in this context	Actual teacher labels on both first-batch presented views; alignment uses same assigned nonidentity rotation.
+q12-factorial	DiagnosticPairOutputs	mechanism	active in this context	Actual analytical frozen first-batch forward/tapes under trained network on both presented views, aligned to common coordinates.
+q12-factorial	DiagnosticState32	state	active in this context	Exact checkpoint and optimizer state at clock32: apply the same finite fold to the first 32 ordered updates only. No causal dependence on endpoint parameters.
+q12-factorial	DiagnosticTrainingBatch	mechanism	active in this context	First of the next two actual training-partition batches from frozen cursor; all rule copies use the same paired views and nonidentity rotations.
+q12-factorial	DiagnosticTwinGradient	mechanism	active in this context	Actual full two-view supervised + locally assigned λ nuisance gradient of first batch on exact frozen copy source. Uses complete loss, not just gradient cosine or one component.
+q12-factorial	DiagnosticTwinRule	assigned	active in this context	Independent LOCAL copied-state step policy: λ0 versus λ.5, keeping exact checkpoint, moment state, first diagnostic batch and AdamW hyperparameters equal. Not the historical training λ assignment.
+q12-factorial	DiagnosticTwinUpdatedState	state	active in this context	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	DiagnosticWork	resource	active in this context	Actual recorded diagnostic work distinct from main fit: 10 forward views ×32, 8 backward views ×32, two copy updates per clock in the paired protocol.
+q12-factorial	EvalAttentionContraction1	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q12-factorial	EvalAttentionContraction2	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q12-factorial	EvalAttentionContraction3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Weighted sum of actual projected value vectors.
+q12-factorial	EvalAttentionContraction4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Weighted sum of actual projected value vectors.
+q12-factorial	EvalAttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvalAttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvalAttentionProbability3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvalAttentionProbability4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvalForwardTape1	mechanism	active in this context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvalForwardTape2	mechanism	active in this context	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvalForwardTape3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvalForwardTape4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvalLayerInput1	state	active in this context	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-factorial	EvalLayerInput2	state	active in this context	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	EvalLayerInput3	state	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	EvalLayerInput4	state	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	EvalLayerOutput1	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalLayerOutput2	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalLayerOutput3	state	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalLayerOutput4	state	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalPanel	exogenous	active in this context	Protected assessment orbits independent of calibration values.
+q12-factorial	EvalPanelSeed	exogenous	active in this context	Separate protected Discovery assessment panel seed.
+q12-factorial	EvalTarget	measurement	active in this context	True assessment targets on all aligned cyclic views.
+q12-factorial	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-factorial	EvaluationMask1	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	EvaluationMask2	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	EvaluationMask3	mechanism	LayerCount >= 3; otherwise typed Inactive (not an observed zero)	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	EvaluationMask4	mechanism	LayerCount >= 4; otherwise typed Inactive (not an observed zero)	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q12-factorial	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q12-factorial	ForwardBackwardOperator	mechanism	active in this context	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-factorial	FrozenOutputAuditProtocol	exogenous	active in this context	Full aligned C8 orbit of frozen predictions, all sites/shifts equally weighted.
+q12-factorial	FrozenWeights	state	active in this context	Trainable parameters retained at the registered training endpoint; evaluation does not change them.
+q12-factorial	GroupAction	exogenous	active in this context	C8 cyclic translations on the ring, aligning prediction and labels to the same site frame.
+q12-factorial	HardProjectionRisk	measurement	active in this context	R(0)=C+P, hard equivariant output projection risk.
+q12-factorial	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q12-factorial	InitSeed	exogenous	active in this context	Seed for named tensor initialization; shared names match across depth arms.
+q12-factorial	InitialMoments	state	active in this context	Optimizer's initially zero first/second moment tensors and update clock.
+q12-factorial	InitialState	state	active in this context	Parameters, moment tensors and initial data cursor.
+q12-factorial	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q12-factorial	InvariantComponentError	measurement	active in this context	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-factorial	LayerCount	assigned	active in this context	Actual depth2 or depth4 of dense Ring/Absolute model: four real sequential blocks; matched shared named parameters, additional named initialization, fixed exposure.
+q12-factorial	LearnedState	state	active in this context	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q12-factorial	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q12-factorial	LossObjective	mechanism	active in this context	Mean two-view supervised MSE + lambda times minibatch target-orthogonal squared output-difference; exact analytical gradient.
+q12-factorial	NamedInitialTensors	state	active in this context	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q12-factorial	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q12-factorial	OrbitPartition	exogenous	active in this context	Registered disjoint Train, Development and Discovery orbit classes.
+q12-factorial	OrderedBatchStream	exogenous	active in this context	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-factorial	OrthogonalOutputEnergy	measurement	active in this context	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-factorial	OutputRetentionPolicy	mechanism	active in this context	t=clip(B_cal/A_cal,0,1), frozen before evaluation; zero-denominator handled by registered rule.
+q12-factorial	OutputRotationEnsemble	measurement	active in this context	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-factorial	PairedRotationSeed	exogenous	active in this context	Seed for independently drawn nonidentity rotation of each base training orbit.
+q12-factorial	PairedTrainingRotation	mechanism	active in this context	Nonidentity cyclic transformation assigned to each base training example.
+q12-factorial	PanelExclusion	guard	active in this context	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-factorial	ParameterGradientCoupling	measurement	active in this context	Euclidean cosine of separate actual parameter gradients, from tensor-wise dot and squared norms. Defined for nonzero norms only; not an optimizer displacement or an identified endpoint mediator.
+q12-factorial	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q12-factorial	Predictions	measurement	active in this context	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-factorial	RawMinusProjectedMse	measurement	active in this context	R(1)-R(0)=A-2B; negative favors retained breaking.
+q12-factorial	RawRisk	measurement	active in this context	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-factorial	RequestedUpdates	exogenous	active in this context	Number of optimizer updates defining the finite fold.
+q12-factorial	SelectedFinalEvalState	state	active in this context	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-factorial	SelectivePenaltyLambda	assigned	active in this context	Actual weight of the supervised target-orthogonal output penalty: 0 sham or 0.5 selective.
+q12-factorial	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q12-factorial	SymmetryBreakingPower	measurement	active in this context	A = ||f-P_G f||^2, assessment-panel breaking output energy.
+q12-factorial	SymmetryTargetAlignment	measurement	active in this context	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-factorial	SymmetryTargetPower	measurement	active in this context	P = ||y-P_G y||^2, assessment target-break power (NOT total target power).
+q12-factorial	TargetAlignedGain	measurement	P > 0	alpha = B/P when P>0. At P=0 no such coefficient exists; explicitly degenerate branch, no fabricated ratio.
+q12-factorial	TargetBrokenPower	assigned	active in this context	Assigned population target broken-symmetry power p=.25 or .75: y=sqrt(1−p)h_C+sqrt(p)h_A. Finite assessment power P is independently measured, not imputed from p.
+q12-factorial	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-factorial	TeacherChart	exogenous	active in this context	Fixed basis functions h_C and h_A and registered signed-lag cue; assigned broken target power is separate from the teacher basis geometry.
+q12-factorial	TrainingInputs	mechanism	active in this context	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-factorial	TrainingLabels	mechanism	active in this context	True target evaluated separately on both input views, not assumed equivariant.
+q12-factorial	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q12-factorial	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q12-factorial	TrainingPoolSeed	exogenous	active in this context	Seed committing the native ordered training stream.
+q12-factorial	TrainingTransition	mechanism	active in this context	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-factorial	UpdateDirectionRule	exogenous	active in this context	Native AdamW fixed for the depth and selective training folds.
+q12-factorial	Width	exogenous	active in this context	Hidden-vector feature dimension.
+q12-factorial-step	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q12-factorial-step	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q12-factorial-step	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q12-factorial-step	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q12-factorial-step	AdaptiveUpdateNorm	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q12-factorial-step	AppliedAdaptiveUpdate	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q12-factorial-step	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q12-factorial-step	ArchitectureSpec	mechanism	active in this context	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	AttentionContraction1	mechanism	active in this context	Weighted contraction of projected value vectors.
+q12-factorial-step	AttentionContraction2	mechanism	active in this context	Weighted contraction of projected value vectors.
+q12-factorial-step	AttentionContraction3	mechanism	LayerCount >= 3; otherwise typed Inactive	Weighted contraction of projected value vectors.
+q12-factorial-step	AttentionContraction4	mechanism	LayerCount >= 4; otherwise typed Inactive	Weighted contraction of projected value vectors.
+q12-factorial-step	AttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	AttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	AttentionProbability3	mechanism	LayerCount >= 3; otherwise typed Inactive	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	AttentionProbability4	mechanism	LayerCount >= 4; otherwise typed Inactive	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	BackwardGradient1	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	BackwardGradient2	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	BackwardGradient3	mechanism	LayerCount >= 3; otherwise typed Inactive	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	BackwardGradient4	mechanism	LayerCount >= 4; otherwise typed Inactive	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q12-factorial-step	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q12-factorial-step	EmbeddingGradient	mechanism	active in this context	Backward gradient of input embedding/positional parameters.
+q12-factorial-step	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-factorial-step	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q12-factorial-step	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q12-factorial-step	FinalHiddenGradient	mechanism	active in this context	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q12-factorial-step	ForwardTape1	mechanism	active in this context	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	ForwardTape2	mechanism	active in this context	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	ForwardTape3	mechanism	LayerCount >= 3; otherwise typed Inactive	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	ForwardTape4	mechanism	LayerCount >= 4; otherwise typed Inactive	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	GroupAction	exogenous	active in this context	C8 cyclic translations on ring.
+q12-factorial-step	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q12-factorial-step	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q12-factorial-step	LayerCount	assigned	active in this context	Actual two/four blocks, extended same shared training layer family.
+q12-factorial-step	LayerInput1	state	active in this context	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q12-factorial-step	LayerInput2	state	active in this context	Previous active block output enters this block.
+q12-factorial-step	LayerInput3	state	LayerCount >= 3; otherwise typed Inactive	Previous active block output enters this block.
+q12-factorial-step	LayerInput4	state	LayerCount >= 4; otherwise typed Inactive	Previous active block output enters this block.
+q12-factorial-step	LayerOutput1	state	active in this context	Attention residual and pointwise feedforward output.
+q12-factorial-step	LayerOutput2	state	active in this context	Attention residual and pointwise feedforward output.
+q12-factorial-step	LayerOutput3	state	LayerCount >= 3; otherwise typed Inactive	Attention residual and pointwise feedforward output.
+q12-factorial-step	LayerOutput4	state	LayerCount >= 4; otherwise typed Inactive	Attention residual and pointwise feedforward output.
+q12-factorial-step	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q12-factorial-step	LossObjective	mechanism	active in this context	Two-view supervised objective plus weighted target-informed projected residual.
+q12-factorial-step	NativeAdaptiveVector	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q12-factorial-step	NormPolicy	exogenous	active in this context	Per-token normalization and affine policy used by blocks.
+q12-factorial-step	OrderedBatch	exogenous	active in this context	One actual next ordered base minibatch at this state; stream assignment shared by matched arms.
+q12-factorial-step	OutputLossGradient	mechanism	active in this context	Analytical gradient with respect to the current presented outputs.
+q12-factorial-step	PairedRotationSeed	exogenous	active in this context	Registered nonidentity minibatch rotation stream.
+q12-factorial-step	PairedTrainingRotation	mechanism	active in this context	Actual nonidentity cyclic transformation for the current batch.
+q12-factorial-step	ParameterGradient	mechanism	active in this context	Aggregate native analytical gradient over real presented views and active tensors.
+q12-factorial-step	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q12-factorial-step	ReadoutGradient	mechanism	active in this context	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q12-factorial-step	SelectedFinalTrainingState	state	active in this context	Actual active last-block output; no reading inactive states.
+q12-factorial-step	SelectivePenaltyLambda	assigned	active in this context	Weight 0/.5 of target-orthogonal output penalty.
+q12-factorial-step	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q12-factorial-step	State_next	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q12-factorial-step	State_t	state	active in this context	One actual pre-update parameter/moment/cursor state supplied by the fold, not simultaneously the entire trajectory.
+q12-factorial-step	TargetBrokenPower	assigned	active in this context	Assigned population broken-symmetry target power p=.25 or .75.
+q12-factorial-step	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-factorial-step	TeacherChart	exogenous	active in this context	Fixed h_C/h_A teacher basis; assigned population broken power represented separately.
+q12-factorial-step	TrainingInputs	mechanism	active in this context	The two real views in each base pair.
+q12-factorial-step	TrainingLabels	mechanism	active in this context	Actual teacher targets calculated independently for every presented input view.
+q12-factorial-step	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q12-factorial-step	TrainingMask1	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q12-factorial-step	TrainingMask2	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q12-factorial-step	TrainingMask3	mechanism	LayerCount >= 3; otherwise typed Inactive	Allowed current-layer training query/key pairs.
+q12-factorial-step	TrainingMask4	mechanism	LayerCount >= 4; otherwise typed Inactive	Allowed current-layer training query/key pairs.
+q12-factorial-step	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q12-factorial-step	TrainingPairResidual	mechanism	active in this context	Aligned pair difference d_f minus fitted minibatch alpha*d_y, with zero-denominator guard. Its Jacobian output direction is target-orthogonal; parameter-space coupling remains unmeasured.
+q12-factorial-step	TrainingPrediction	mechanism	active in this context	Current outputs from the real forward on presented inputs.
+q12-factorial-step	UpdateDirectionRule	exogenous	active in this context	Native AdamW or own-state per-tensor norm-matched first moment; Q3/Q12 native fixed.
+q12-factorial-step	UpdatedOptimizerMoments	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q12-factorial-step	Width	exogenous	active in this context	Hidden-vector feature dimension.

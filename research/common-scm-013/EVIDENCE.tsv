@@ -1,0 +1,65 @@
+context	intervention contrast or diagnostic	endpoint	matched independent blocks	mean difference or diagnostic value	signs in applicable units	qualification
+Q3 depth2	native S−native C	order amplitude	4	+0.09112	4/4 positive	Total assigned training+evaluation contrast; below .15 material rule.
+Q3 depth4	native S−native C	order amplitude	4	+0.04932	4/4 positive	Near-zero region boundary, positive finite response.
+Q3 depth2	S-trained frozen S−C	order amplitude	4	+0.1188	4/4 positive	Controlled evaluator effect, no natural mediation.
+Q3 depth4	S-trained frozen S−C	order amplitude	4	+0.11780	paired same-source observations	Controlled evaluator effect.
+Q3 depth2	C-trained frozen S−C	order amplitude	4	−0.00361	paired same-source observations	Near-zero response from differently trained checkpoint.
+Q3 depth4	C-trained frozen S−C	order amplitude	4	+0.00626	paired same-source observations	Near-zero response from differently trained checkpoint.
+Q3 depth2	(S-trained S−C) minus (C-trained S−C)	order amplitude interaction	4	+0.1224	4/4 positive	Training source changes expression of count-dependent evaluator effect.
+Q3 depth4	(S-trained S−C) minus (C-trained S−C)	order amplitude interaction	4	+0.11154	4/4 positive	Same interaction across 4 matched seed blocks.
+Q3 depth4	S-trained minus C-trained under common frozen C	order amplitude	4	−0.06848	4/4 negative	Controlled training regime contrast; +.11780 eval and −.06848 training sum to +.04932 native.
+Q3 depth2	native C−native W	order amplitude	4	−0.03479	finite paired block contrast	No support for generic anchor gain.
+Q3 depth4	native C−native W	order amplitude	4	−0.08120	4/4 negative	Generic compensated anchor not beneficial on average.
+Q3 all contexts	competence gate	MSE≤.40 and I≥.60 and O≥.40	4	0/24 fits pass	24 fits share four independent blocks	No robust signed positional addressing established.
+Q12 p=.25,L2	λ .5−0	aligned gain α	6	−0.14673	6/6 negative	Total assigned training-policy effect.
+Q12 p=.25,L4	λ .5−0	aligned gain α	6	−0.16731	6/6 negative	Depth does not mitigate alignment loss in low-power context.
+Q12 p=.75,L2	λ .5−0	aligned gain α	6	−0.18810	6/6 negative	High-power context.
+Q12 p=.75,L4	λ .5−0	aligned gain α	6	−0.13734	6/6 negative	High-power mitigation of .05076 in interaction, not universal.
+Q12 p=.25,L2	λ .5−0	full-orbit nuisance U	6	−0.02265	6/6 negative	Nuisance suppression.
+Q12 p=.25,L4	λ .5−0	full-orbit nuisance U	6	−0.02511	6/6 negative	Nuisance suppression.
+Q12 p=.75,L2	λ .5−0	full-orbit nuisance U	6	−0.07251	6/6 negative	Nuisance suppression.
+Q12 p=.75,L4	λ .5−0	full-orbit nuisance U	6	−0.05619	6/6 negative	Nuisance suppression.
+Q12 p=.25,L2	λ .5−0	calibrated risk	6	+0.01610	5/6 positive	Overall low-power 8/12 context-pairs worsened, not 12 independent units.
+Q12 p=.25,L4	λ .5−0	calibrated risk	6	+0.01195	3/6 positive	Low-power depth mitigation of risk −.00415 below declared .005 improvement.
+Q12 p=.75,L2	λ .5−0	calibrated risk	6	+0.08109	6/6 positive	High-power risk worsened.
+Q12 p=.75,L4	λ .5−0	calibrated risk	6	+0.04365	6/6 positive	High-power depth−interaction −.03744 but risk still worse.
+Q12 all contexts clock32	actual parameter gradient overlap	cosine	6	−0.29692	40/48 negative (nonindependent fits)	Separate analytical aligned and nuisance parameter gradients; no population-pooled sign posterior.
+Q12 all contexts clock128	actual parameter gradient overlap	cosine	6	−0.72890	48/48 negative (nonindependent fits)	Local gradient cross term, not global mediation.
+Q12 all contexts clock32	actual same-state copied AdamW λ .5−0	adjacent batch aligned error	6	+0.000077	41/48 worsened (nonindependent fits)	Training-local; no source checkpoint mutation or heldout claim.
+Q12 all contexts clock128	actual same-state copied AdamW λ .5−0	adjacent batch aligned error	6	+0.005595	48/48 worsened (nonindependent fits)	Fixed moments/first batch; real next-batch copy intervention.
+Q12 all contexts clock128	actual same-state copied AdamW λ .5−0	adjacent batch pair nuisance	6	−0.017236	all 48 reduced both clocks	Training-local pair nuisance, not full-orbit endpoint U.
+Q12 all contexts	calibration prediction vs untouched assessment	raw−hard risk sign	6	48/48 correct	48 fits are not independent	Calibration-derived D=A−2B transferred to separate assessment in all measured fits; no universal guarantee.
+Q12 all contexts clock32	actual same-state copied AdamW λ .5−0	adjacent batch pair nuisance	6	−0.000167	48/48 reduced (nonindependent fits)	Training local.
+Q3 depth2 S native	actual first-layer homogeneous attention	anchor mass span	4	.36228	head/sign averaged	Compensated span ~1.33e−7, W exact zero.
+Q3 depth4 S native	actual first-layer homogeneous attention	anchor mass span	4	.30367	head/sign averaged	Compensated span ~1.23e−7, W exact zero.
+Q3 depths2/4 S native	actual normalized homogeneous features entering block2	RMS spread	4	.21309/.14935	matched contexts	Compensation ~1.2e−7.
+Q4 N clock32	B−A scaling-policy	Off gain β_off32−β_off0	6 fresh	−.001792278785 ± .004563291913 SD	1 positive, 5 negative	Centered numerator in both; mean inside practical ±.02 region; no signed equivalence claim.
+Q4 N clock32	C−B channel projection	Off gain β_off32−β_off0	6 fresh	+.001789131589 ± .012370169487 SD	3 positive, 3 negative	Same denominator function, no robust signed reverse selection.
+Q4 O clock32	B−A scaling-policy	Off gain β_off32−β_off0	6 fresh	−.000700919456 ± .001995913908 SD	1 positive, 5 negative	Same spatial symmetry and fixed exposure.
+Q4 O clock32	C−B channel projection	Off gain β_off32−β_off0	6 fresh	+.001175689627 ± .010806872744 SD	3 positive, 3 negative	No universal direction improvement.
+Q4 N clock32	|C−B| minus |B−A|	Absolute off-gain contrast magnitude	6 fresh	+.007532028671 ± .007980845867 SD	5 positive, 1 negative	Projective intervention larger magnitude on average; only one primary C−B contrast outside practical .02 band.
+Q4 N clock32	C−B channel projection	TemplateError	6 fresh	−.007062713371 ± .007476467553 SD	1 positive, 5 negative	Better fitted two-template response; exact raw risk decomposition.
+Q4 N clock32	C−B channel projection	TemplateResidual	6 fresh	+.007486623590 ± .008560582359 SD	5 positive, 1 negative	Out-of-template prediction energy increases; no independent mediation assignment.
+Q4 N clock32	C−B channel projection	Raw MSE	6 fresh	+.000423910220 ± .010284536233 SD	3 positive, 3 negative	Opposing risk components nearly cancel, mixed signs.
+Q4 O clock32	C−B channel projection	TemplateError	6 fresh	−.006181585832 ± .012974631249 SD	1 positive, 5 negative	Within-template error decreases on average.
+Q4 O clock32	C−B channel projection	TemplateResidual	6 fresh	+.004519928706 ± .008743471592 SD	3 positive, 3 negative	Mixed residual effects.
+Q4 O clock32	C−B channel projection	Raw MSE	6 fresh	−.001661657126 ± .010718200223 SD	3 positive, 3 negative	Mixed overall effect, not uniform better norm.
+Q4 N clock32	B−A scaling-policy	NormalizationFinalSiteMeanEnergyFraction	6 fresh	+.014627220276 ± .013447270646 SD	6 positive	Actual final-readout raw mean-energy share increases under scaling-only change despite centered numerator retained.
+Q4 O clock32	B−A scaling-policy	NormalizationFinalSiteMeanEnergyFraction	6 fresh	+.013533150148 ± .009324351371 SD	6 positive	Same observed diagnostic direction on O; same blocks, not independent 12.
+Q4 N clock32	B−A scaling-policy	NormalizationFirstSiteMeanEnergyFraction	6 fresh	−.000128711285 ± .000573891335 SD	4 positive, 2 negative	First-site raw input ratio approximately unchanged on average, distinct scalar.
+Q4 O clock32	B−A scaling-policy	NormalizationFirstSiteMeanEnergyFraction	6 fresh	+.000190575929 ± .000529565133 SD	3 positive, 3 negative	First-site raw input ratio approximately unchanged on average.
+Q4 N clock32	C−B channel projection	NormalizationFinalSiteMeanEnergyFraction	6 fresh	+.001362944236 ± .0088097823043 SD	3 positive, 3 negative	Distinct from B−A final-site effect.
+Q4 O clock32	C−B channel projection	NormalizationFinalSiteMeanEnergyFraction	6 fresh	−.001182028176 ± .007553190335 SD	2 positive, 4 negative	Mixed final-site effect.
+Q4 N clock32	C−B channel projection	NormalizationFirstSiteMeanEnergyFraction	6 fresh	+.000110959478 ± .002700523794 SD	4 positive, 2 negative	First-site diagnostic, no mediation claim.
+Q4 O clock32	C−B channel projection	NormalizationFirstSiteMeanEnergyFraction	6 fresh	+.000032475599 ± .002573821554 SD	3 positive, 3 negative	First-site diagnostic.
+Q4 N/O clock0	matched A/B/C operator and same initial weights	Off coefficient A/B/C	6 fresh	−.008783305158 / −.008381455123 / −.007410120733	shared across O/N at initial checkpoint	Initial function response differs by norm even with same named weights.
+Q4 N clock32	actual A/B/C fitted endpoint	Off coefficient A/B/C	6 fresh	.029095960026 / .027705531277 / .030465997256	actual block means	Same common finite target basis.
+Q4 O clock32	actual A/B/C fitted endpoint	Off coefficient A/B/C	6 fresh	.038338998662 / .038039929241 / .040186953258	actual block means	Same basis and same initial off per norm.
+Q4 N learned gain	actual A/B/C off gain	OffCoeff32−OffCoeff0	6 fresh	.037879265185 / .036086986400 / .037876117988	actual block means	A and C similar mean, not equivalence.
+Q4 O learned gain	actual A/B/C off gain	OffCoeff32−OffCoeff0	6 fresh	.047122303820 / .046421384364 / .047597073991	actual block means	Same-panel checkpoint subtraction.
+Q4 N clock32 B−A scaling-policy	actual finite projection risk split	TemplateError	6 fresh	+.0033442 ± .0100075 SD	2 positive, 4 negative	Public rounded exact-readout aggregate.
+Q4 N clock32 B−A scaling-policy	actual finite projection risk split	TemplateResidual	6 fresh	−.0016946 ± .0033282 SD	2 positive, 4 negative	Public rounded exact-readout aggregate.
+Q4 N clock32 B−A scaling-policy	actual finite projection risk split	Raw MSE	6 fresh	+.0016497 ± .0072921 SD	2 positive, 4 negative	Public rounded exact-readout aggregate.
+Q4 O clock32 B−A scaling-policy	actual finite projection risk split	TemplateError	6 fresh	−.0003388 ± .0037674 SD	3 positive, 3 negative	Public rounded exact-readout aggregate.
+Q4 O clock32 B−A scaling-policy	actual finite projection risk split	TemplateResidual	6 fresh	−.0001081 ± .0028199 SD	3 positive, 3 negative	Public rounded exact-readout aggregate.
+Q4 O clock32 B−A scaling-policy	actual finite projection risk split	Raw MSE	6 fresh	−.0004469 ± .0034797 SD	4 positive, 2 negative	Public rounded exact-readout aggregate.

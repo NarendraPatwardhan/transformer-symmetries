@@ -1,0 +1,157 @@
+context	vertex	role	activation	physical_meaning
+q4-normalization	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q4-normalization	ActualWork	resource	active in this context	Per actual arm 32 completed updates ×32 unique Train inputs, 140247040 leading forward and 280494080 backward MACs, two actual 512-example panel forwards without extra energy measurement pass; same counts across all matched policies.
+q4-normalization	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q4-normalization	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q4-normalization	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q4-normalization	AlongCoeff_0	measurement	active in this context	Signed along coefficient of G⁻¹<H,f>, with valid finite Gram.
+q4-normalization	AlongCoeff_32	measurement	active in this context	Signed along coefficient of G⁻¹<H,f>, with valid finite Gram.
+q4-normalization	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q4-normalization	ArchitectureSpec	mechanism	active in this context	Fixed n=8 width32 heads4 FFN64 two-block circular LL2-compatible shapes, shared positional row and signed relative bias parameterization; normalization row FUNCTION represented separately and does not change named tensor shapes/values.
+q4-normalization	BasisFunctions	mechanism	active in this context	The two actual independent finite reference template functions H evaluated on panel inputs; fixed geometry, same basis for O/N.
+q4-normalization	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q4-normalization	ChannelMeanProjection	mechanism	active in this context	A/B remove the all-ones feature-channel direction x−μ1, C retains x. This is a per-token channel operation, not a spatial projection.
+q4-normalization	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q4-normalization	EvalAttentionContraction1	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q4-normalization	EvalAttentionContraction2	mechanism	active in this context	Weighted sum of actual projected value vectors.
+q4-normalization	EvalAttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q4-normalization	EvalAttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on allowed support.
+q4-normalization	EvalFinalNormalizationTape	mechanism	active in this context	Fifth actual shared normalization site at final selected hidden row, including raw channel mean/variance energy and normalized pre-readout output (same γ,β tensor shape).
+q4-normalization	EvalForwardTape1	mechanism	active in this context	Actual block forward tape contains its pre-attention and pre-FFN row inputs, normalization statistics, normalized outputs, attention and residual/feedforward operations at the selected numerator/denominator policies.
+q4-normalization	EvalForwardTape2	mechanism	active in this context	Actual block forward tape contains its pre-attention and pre-FFN row inputs, normalization statistics, normalized outputs, attention and residual/feedforward operations at the selected numerator/denominator policies.
+q4-normalization	EvalLayerInput1	state	active in this context	Actual input embedding/positional representation of the frozen evaluation panel.
+q4-normalization	EvalLayerInput2	state	active in this context	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q4-normalization	EvalLayerOutput1	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q4-normalization	EvalLayerOutput2	state	active in this context	Residual/attention/feedforward block output with shared tokenwise operations.
+q4-normalization	EvalPanel	exogenous	active in this context	One fresh common 512-example Development panel per matched block. All six panels mutually disjoint and exclude earlier/reserved same-domain orbits; same panel both clocks and all six arms, no repeated C8 full-orbit averaging.
+q4-normalization	EvalPanelSeed	exogenous	active in this context	Separate protected Discovery assessment panel seed.
+q4-normalization	EvalTarget	measurement	active in this context	Actual O or N teacher target on common panel, same H basis with assigned coefficient vector a.
+q4-normalization	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q4-normalization	EvaluationMask1	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q4-normalization	EvaluationMask2	mechanism	active in this context	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q4-normalization	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q4-normalization	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q4-normalization	ForwardBackwardOperator	mechanism	active in this context	Analytical transformer step with the shared two-block architecture, actual fixed LL2 masks, ordinary square loss, and selected channel numerator/denominator at each of five sites. Native handwritten backward depends on both policies; B differentiates second-moment denominator with direction x/s, not centered z.
+q4-normalization	FrozenEvaluationOperator	mechanism	active in this context	Same declared two-block native forward/readout including all five selected row functions; the immutable state and chosen panel are supplied as arguments.
+q4-normalization	FrozenWeights	state	active in this context	Actual trained weights at clock32. Initial weights at clock0 are accessed from InitialState separately; frozen forwards do not retrain either checkpoint.
+q4-normalization	Gram	measurement	active in this context	Finite evaluation Gram matrix G of actual two basis functions, same for all arms within each block.
+q4-normalization	GramGate	guard	active in this context	Actual Gram-validity gate with eigenvalues [.5,1.5]; fitted coefficients defined only when this holds.
+q4-normalization	GroupAction	exogenous	active in this context	Fixed cyclic translations C8 on the sequence; not a data augmentation operation in this normalization study.
+q4-normalization	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q4-normalization	InitSeed	exogenous	active in this context	Seed for named tensor initialization; shared names match across depth arms.
+q4-normalization	InitialEvaluationTape	mechanism	active in this context	One actual clock0 forward from InitialState under the assigned norm on the common panel, returning output, all attention and all five raw input-channel energy observations; no influence from trained weights.
+q4-normalization	InitialMoments	state	active in this context	Optimizer's initially zero first/second moment tensors and update clock.
+q4-normalization	InitialState	state	active in this context	Parameters, moment tensors and initial data cursor.
+q4-normalization	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q4-normalization	LayerCount	exogenous	active in this context	Two fixed active blocks in every normalization arm.
+q4-normalization	LearnedState	state	active in this context	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q4-normalization	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q4-normalization	LossObjective	exogenous	active in this context	Fixed ordinary mean squared supervised loss; no selective paired penalty in this normalization study.
+q4-normalization	Mse_0	measurement	active in this context	Raw prediction MSE directly versus actual target; no selected shrinkage.
+q4-normalization	Mse_32	measurement	active in this context	Raw prediction MSE directly versus actual target; no selected shrinkage.
+q4-normalization	NamedInitialTensors	state	active in this context	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q4-normalization	NormPolicy	assigned	active in this context	A centered numerator and centered-variance denominator; B centered numerator and uncentered second-moment denominator; C retains the channel mean in numerator at that same denominator FUNCTION. All five shared sites, same γ,β and epsilon. B/C may realize different scalars as states evolve.
+q4-normalization	NormalizationChannelEnergy_0	measurement	active in this context	Five-site actual mean-energy and total-energy vector from raw input rows at clock0, computed in same forward tape: E[μ²] and E[μ²+variance] before applying row normalization/affine.
+q4-normalization	NormalizationChannelEnergy_32	measurement	active in this context	Five-site actual mean-energy and total-energy vector at clock32 from raw inputs to pre-attention/pre-FFN/final-readout norms, measured in same forward (not output of normalization).
+q4-normalization	NormalizationCheckpointWitness	guard	active in this context	Native capture and independent verification bind the actual initial and trained checkpoints, same evaluation panel, completed work and declared policy.
+q4-normalization	NormalizationDataOrderWitness	guard	active in this context	Verify all actual common ordered unique Train inputs and cursor, independent of teacher chart/N policy.
+q4-normalization	NormalizationFinalSiteMeanEnergyFraction_0	measurement	active in this context	Distinct site4 (final-readout normalization input) mean-channel energy divided by total row energy at this clock. Not the first-site scalar, standardized output, or mediator.
+q4-normalization	NormalizationFinalSiteMeanEnergyFraction_32	measurement	active in this context	Distinct site4 (final-readout normalization input) mean-channel energy divided by total row energy at this clock. Not the first-site scalar, standardized output, or mediator.
+q4-normalization	NormalizationFirstSiteMeanEnergyFraction_0	measurement	active in this context	Distinct site0 (first pre-attention normalization input) mean-channel energy divided by total row energy at this clock; actual ratio of measured sums.
+q4-normalization	NormalizationFirstSiteMeanEnergyFraction_32	measurement	active in this context	Distinct site0 (first pre-attention normalization input) mean-channel energy divided by total row energy at this clock; actual ratio of measured sums.
+q4-normalization	NormalizationMaskWitness	guard	active in this context	Each of the actual two forwards per arm checks all 98,304 forbidden LL2 attention entries zero; same support across both clocks and all policies.
+q4-normalization	NormalizationMatchedInitWitness	guard	active in this context	Verify bit-identical named initial parameters and common affine shapes within every matched seed block; same shape across A/B/C.
+q4-normalization	NormalizationOffGain	measurement	active in this context	Actual fitted off coefficient at clock32 minus same-panel clock0 off coefficient, preventing raw initial-function differences from being mislabeled learned gain.
+q4-normalization	NormalizationRiskIdentityWitness	guard	active in this context	Independent actual finite Gram fit and two-clock decomposition: risk=in-template error+orthogonal residual within tolerance.
+q4-normalization	NormalizationTargetPerpendicular_0	measurement	active in this context	Target-perpendicular fitted direction a[0]*β_off−a[1]*β_along; signed.
+q4-normalization	NormalizationTargetPerpendicular_32	measurement	active in this context	Target-perpendicular fitted direction a[0]*β_off−a[1]*β_along; signed.
+q4-normalization	NormalizerDenominatorRule	mechanism	active in this context	A scales by sqrt(centered variance+ε); B/C scale by sqrt(E[x²]+ε), same function of each own row, not same realized scalar across evolved models. ε=10⁻⁵.
+q4-normalization	OffCoeff_0	measurement	active in this context	Signed off (reverse-neighbor) coefficient of G⁻¹<H,f>, not an attention-map measurement.
+q4-normalization	OffCoeff_32	measurement	active in this context	Signed off (reverse-neighbor) coefficient of G⁻¹<H,f>, not an attention-map measurement.
+q4-normalization	OrbitPartition	exogenous	active in this context	Registered disjoint Train, Development and Discovery orbit classes.
+q4-normalization	OrderedBatchStream	exogenous	active in this context	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q4-normalization	PanelExclusion	guard	active in this context	Verify actual Train/Development disjoint classes and exclusion of all preceding/reserved Development orbits with six newly disjoint panels. Not an outcome adjustment.
+q4-normalization	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q4-normalization	Predictions	measurement	active in this context	Actual clock32 panel outputs from normalized final hidden state and trained readout; no projection or shrinkage.
+q4-normalization	Predictions_0	measurement	active in this context	Clock0 actual panel predictions from the same initial evaluation tape, not a zero or imputed baseline.
+q4-normalization	RawInner_0	measurement	active in this context	Actual inner-product vector <H,f> on common panel, prior to finite Gram correction.
+q4-normalization	RawInner_32	measurement	active in this context	Actual inner-product vector <H,f> on common panel, prior to finite Gram correction.
+q4-normalization	RequestedUpdates	exogenous	active in this context	Number of optimizer updates defining the finite fold.
+q4-normalization	SelectedFinalEvalState	state	active in this context	Select exactly the output of active final block; inactive deeper outputs are not read.
+q4-normalization	SharedSpatialEquivarianceLaw	mechanism	active in this context	Shared pointwise row maps commute with site reindexing. Under registered circular support, tied bias and shared position rows all three normalizers preserve the same C8 symmetry. This is a structural law, not an outcome improvement or an assessed extra mediator.
+q4-normalization	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q4-normalization	TargetChartCoefficients	mechanism	active in this context	Registered assigned coefficient vector a for O or N in the common basis, not fitted model coefficients.
+q4-normalization	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q4-normalization	TeacherChart	assigned	active in this context	Assigned original O or novel N mixture of the same two finite target-basis functions. Labels change; common named parameters, ordered input sequence and evaluation panel do not.
+q4-normalization	TemplateError_0	measurement	active in this context	In-template squared error (β−a)^T G (β−a), separate from orthogonal residual.
+q4-normalization	TemplateError_32	measurement	active in this context	In-template squared error (β−a)^T G (β−a), separate from orthogonal residual.
+q4-normalization	TemplateResidual_0	measurement	active in this context	Out-of-template prediction energy E[(f−Hβ)²], without assuming it is independent of or a mediator of other errors.
+q4-normalization	TemplateResidual_32	measurement	active in this context	Out-of-template prediction energy E[(f−Hβ)²], without assuming it is independent of or a mediator of other errors.
+q4-normalization	TrainingInputs	mechanism	active in this context	Actual ordinary ordered training input draws, without paired rotational views, matched across all six O/N × A/B/C arms within a seed block.
+q4-normalization	TrainingLabels	mechanism	active in this context	Actual original or novel teacher labels applied to each given ordinary input; same geometric basis and input stream.
+q4-normalization	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q4-normalization	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q4-normalization	TrainingPoolSeed	exogenous	active in this context	Seed committing the native ordered training stream.
+q4-normalization	TrainingTransition	mechanism	active in this context	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q4-normalization	UpdateDirectionRule	exogenous	active in this context	Native AdamW fixed for the depth and selective training folds.
+q4-normalization	Width	exogenous	active in this context	Hidden-vector feature dimension.
+q4-normalization-step	ActiveParameterCount	resource	active in this context	Number of active named parameter elements in this actual architecture.
+q4-normalization-step	AdamBeta1	exogenous	active in this context	First-moment decay coefficient.
+q4-normalization-step	AdamBeta2	exogenous	active in this context	Second-moment decay coefficient.
+q4-normalization-step	AdamEpsilon	exogenous	active in this context	Adaptive denominator stabilization.
+q4-normalization-step	AdaptiveUpdateNorm	mechanism	active in this context	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q4-normalization-step	AppliedAdaptiveUpdate	mechanism	active in this context	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q4-normalization-step	ArchitectureRelation	exogenous	active in this context	Relative-position scoring family (none in NoPE, registered relation in ring profiles).
+q4-normalization-step	ArchitectureSpec	mechanism	active in this context	Fixed n=8 width32 heads4 FFN64 two-block circular LL2-compatible shapes, shared positional row and signed relative bias parameterization; normalization row FUNCTION represented separately and does not change named tensor shapes/values.
+q4-normalization-step	AttentionContraction1	mechanism	active in this context	Weighted contraction of projected value vectors.
+q4-normalization-step	AttentionContraction2	mechanism	active in this context	Weighted contraction of projected value vectors.
+q4-normalization-step	AttentionProbability1	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q4-normalization-step	AttentionProbability2	mechanism	active in this context	Head-wise normalized attention scores on actual training support.
+q4-normalization-step	BackwardGradient1	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q4-normalization-step	BackwardGradient2	mechanism	active in this context	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q4-normalization-step	BatchSize	exogenous	active in this context	Number of base examples per update; Q12 includes two views per base orbit.
+q4-normalization-step	ChannelMeanProjection	mechanism	active in this context	A/B remove the all-ones feature-channel direction x−μ1, C retains x. This is a per-token channel operation, not a spatial projection.
+q4-normalization-step	DecayPolicy	exogenous	active in this context	Decoupled parameter decay rule and coefficient.
+q4-normalization-step	EmbeddingGradient	mechanism	active in this context	Backward gradient of input embedding/positional parameters.
+q4-normalization-step	EvaluationLayerSupport	mechanism	active in this context	Indexed frozen attention supports, independent of any training-mask assignment.
+q4-normalization-step	EvaluationMaskSchedule	exogenous	active in this context	Ordered attention support policy during frozen prediction.
+q4-normalization-step	FFNWidth	exogenous	active in this context	Pointwise feedforward intermediate dimension.
+q4-normalization-step	FinalHiddenGradient	mechanism	active in this context	Analytical readout and final-normalization backward derivative to selected last block, respecting centered/full second moment derivative direction (B uses x/s, A/C use standardized direction).
+q4-normalization-step	ForwardTape1	mechanism	active in this context	Actual block analytical forward with pre-attention and pre-FFN normalization tapes, selected channel numerator and denominator, frozen support; backward uses the same tape and policy.
+q4-normalization-step	ForwardTape2	mechanism	active in this context	Actual block analytical forward with pre-attention and pre-FFN normalization tapes, selected channel numerator and denominator, frozen support; backward uses the same tape and policy.
+q4-normalization-step	GroupAction	exogenous	active in this context	Fixed cyclic translations C8 on the sequence; not a data augmentation operation in this normalization study.
+q4-normalization-step	HeadCount	exogenous	active in this context	Attention head partition of the hidden vector.
+q4-normalization-step	InputLaw	exogenous	active in this context	Payload distribution and sample-domain partition, not realized examples.
+q4-normalization-step	LayerCount	exogenous	active in this context	Two fixed active blocks in every normalization arm.
+q4-normalization-step	LayerInput1	state	active in this context	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q4-normalization-step	LayerInput2	state	active in this context	Previous active block output enters this block.
+q4-normalization-step	LayerOutput1	state	active in this context	Attention residual and pointwise feedforward output.
+q4-normalization-step	LayerOutput2	state	active in this context	Attention residual and pointwise feedforward output.
+q4-normalization-step	LearningRate	exogenous	active in this context	Scalar optimizer learning rate.
+q4-normalization-step	LossObjective	exogenous	active in this context	Fixed ordinary mean squared supervised loss; no selective paired penalty in this normalization study.
+q4-normalization-step	NativeAdaptiveVector	mechanism	active in this context	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q4-normalization-step	NormPolicy	assigned	active in this context	A centered numerator and centered-variance denominator; B centered numerator and uncentered second-moment denominator; C retains the channel mean in numerator at that same denominator FUNCTION. All five shared sites, same γ,β and epsilon. B/C may realize different scalars as states evolve.
+q4-normalization-step	NormalizerDenominatorRule	mechanism	active in this context	A scales by sqrt(centered variance+ε); B/C scale by sqrt(E[x²]+ε), same function of each own row, not same realized scalar across evolved models. ε=10⁻⁵.
+q4-normalization-step	OrderedBatch	exogenous	active in this context	One actual next ordered base minibatch at this state; stream assignment shared by matched arms.
+q4-normalization-step	OutputLossGradient	mechanism	active in this context	Analytical gradient with respect to the current presented outputs.
+q4-normalization-step	ParameterGradient	mechanism	active in this context	Aggregate native analytical gradient over real presented views and active tensors.
+q4-normalization-step	PositionalTying	exogenous	active in this context	Parameter-sharing policy for positional contributions, absent in NoPE.
+q4-normalization-step	ReadoutGradient	mechanism	active in this context	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q4-normalization-step	SelectedFinalTrainingState	state	active in this context	Actual active last-block output; no reading inactive states.
+q4-normalization-step	SharedSpatialEquivarianceLaw	mechanism	active in this context	Shared pointwise row maps commute with site reindexing. Under registered circular support, tied bias and shared position rows all three normalizers preserve the same C8 symmetry. This is a structural law, not an outcome improvement or an assessed extra mediator.
+q4-normalization-step	SiteGeometry	exogenous	active in this context	The position set, geometry and readout site: cyclic ring for Model11/Q12 or ordered payload plus terminal for NoPE. Historical name RingGeometry is an alias only.
+q4-normalization-step	State_next	state	active in this context	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q4-normalization-step	State_t	state	active in this context	One actual pre-update parameter/moment/cursor state supplied by the fold, not simultaneously the entire trajectory.
+q4-normalization-step	TargetMap	mechanism	active in this context	Deterministic teacher mapping from input and chart in the registered geometry.
+q4-normalization-step	TeacherChart	assigned	active in this context	Assigned original O or novel N mixture of the same two finite target-basis functions. Labels change; common named parameters, ordered input sequence and evaluation panel do not.
+q4-normalization-step	TrainingFinalNormalizationTape	mechanism	active in this context	Fifth actual row normalization before readout, storing raw input statistics, selected center/denominator rule and affine standardized output required for analytical backward.
+q4-normalization-step	TrainingInputs	mechanism	active in this context	Actual ordinary ordered training input draws, without paired rotational views, matched across all six O/N × A/B/C arms within a seed block.
+q4-normalization-step	TrainingLabels	mechanism	active in this context	Actual original or novel teacher labels applied to each given ordinary input; same geometric basis and input stream.
+q4-normalization-step	TrainingLayerSupport	mechanism	active in this context	Indexed mask support (allowed query,key pairs for each active block).
+q4-normalization-step	TrainingMask1	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q4-normalization-step	TrainingMask2	mechanism	active in this context	Allowed current-layer training query/key pairs.
+q4-normalization-step	TrainingMaskSchedule	exogenous	active in this context	Ordered attention support policy for the training blocks.
+q4-normalization-step	TrainingPrediction	mechanism	active in this context	Actual readout of final normalized active last-block output; no projection.
+q4-normalization-step	UpdateDirectionRule	exogenous	active in this context	Native AdamW or own-state per-tensor norm-matched first moment; Q3/Q12 native fixed.
+q4-normalization-step	UpdatedOptimizerMoments	state	active in this context	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q4-normalization-step	Width	exogenous	active in this context	Hidden-vector feature dimension.

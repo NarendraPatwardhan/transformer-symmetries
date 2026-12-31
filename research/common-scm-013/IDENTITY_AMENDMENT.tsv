@@ -1,0 +1,49 @@
+context	new concrete identity	common semantic family	physical/domain restriction
+Q3 anchor	TrainingAnchorMode	PrefixAnchorPolicy[training]	W,S,C assigned at actual training; same ten-site shape. Old fixed absent value stays in Model12 context.
+Q3 anchor	EvaluationAnchorMode	PrefixAnchorPolicy[evaluation]	W,S,C fixed operator choice on each source checkpoint; native mode equals training mode only in native contrast.
+Q3 anchor	TrainingAnchorLogitMultiplicity	AnchorLogitMultiplicity[training]	C applies log(j) to permitted typed anchor score; W absent; S zero.
+Q3 anchor	EvaluationAnchorLogitMultiplicity	AnchorLogitMultiplicity[evaluation]	Same mechanism, independently chosen frozen evaluator. No training influence.
+Q3 anchor	AnchorMassSpan	AttentionProbability[layer=1,anchor,homogeneous_panel] summary	Actual per-head anchor mass span; structural cue check, not learned mediator.
+Q3 anchor	NormalizedFeatureSpread	ForwardTape[layer=2,homogeneous_panel] summary	Measured normalized payload input spread; not extra seed or causal treatment.
+Q3 anchor	InteriorOrderAmplitude	ReadoutMetric[order,source,evaluation_mode]	Existing signed prefix coordinate indexed by actual frozen source and chosen operator; native contrast external paired arithmetic.
+Q12 factorial	TargetBrokenPower	TeacherChart[assigned population power]	Assigned p=.25/.75 affects TargetMap, independent of input distribution. Distinct from finite SymmetryTargetPower P.
+Q12 factorial	EvalLayerInput3/4 etc.	Existing indexed EvalLayer/Mask/Attention/ForwardTape families	Active iff actual LayerCount≥index; selected final output 2 or 4, not unrelated graph.
+Q12 factorial	LayerInput3/4 etc.	Existing indexed TrainingLayer/Mask/Attention/ForwardTape/BackwardGradient families	Same grammar as NoPE, but dense cyclic relation and corresponding frozen source biases.
+Q12 factorial	DiagnosticState32	State[clock=32]	Exact prefix fold of first 32 ordered updates, not a fictional earlier outcome of final parameters.
+Q12 factorial	LearnedState	State[clock=128]	Exact terminal fold; used for actual snapshot at clock 128.
+Q12 factorial	DiagnosticCheckpoint	State[DiagnosticClock] selection	Whole frozen parameters,moments,cursor, two repeated clocks not new independent units.
+Q12 factorial	DiagnosticTrainingBatch	OrderedBatch[checkpoint_cursor+1,diagnostic]	Current training-partition paired examples and rotation sequence; shared by both local policies.
+Q12 factorial	DiagnosticAdjacentBatch	OrderedBatch[checkpoint_cursor+2,diagnostic]	Distinct adjacent training-partition paired examples; no update-gradient path.
+Q12 factorial	DiagnosticPairOutputs	ForwardBackwardOperator[diagnostic,first_batch] forward tape	Actual two views and aligned scores before copy change.
+Q12 factorial	DiagnosticAlignedOutputDerivative	OutputLossGradient[aligned component]	Analytical separate pair-aligned objective derivative, not all supervised loss.
+Q12 factorial	DiagnosticNuisanceOutputDerivative	OutputLossGradient[nuisance component]	Analytical target-orthogonal output derivative.
+Q12 factorial	DiagnosticAlignedParameterGradient	ParameterGradient[clock,diagnostic,aligned]	Shared analytic J^T pullback, actual parameter vector.
+Q12 factorial	DiagnosticNuisanceParameterGradient	ParameterGradient[clock,diagnostic,nuisance]	Actual separate native pullback at same checkpoint and batch.
+Q12 factorial	ParameterGradientCoupling	LocalModeResponse[clock,diagnostic,normalized cross term]	Cosine on nonzero gradients, not proof of global mediation.
+Q12 factorial	DiagnosticTwinRule	SelectivePenaltyLambda[diagnostic one-step]	Local λ0/.5 copy action distinct from historically assigned training λ.
+Q12 factorial	DiagnosticTwinGradient	ParameterGradient[diagnostic,local rule]	Actual complete supervised + local weighted nuisance gradient; not cosine substituted for update.
+Q12 factorial	DiagnosticTwinUpdatedState	State[clock+1,diagnostic local copy]	Same common state recurrence/AdamW law, no overwrite of actual training trajectory.
+Q12 factorial	DiagnosticAdjacentPredictions	Predictions[training-local adjacent batch,copy]	Actual next-batch two-view scores evaluated after one copied update.
+Q12 factorial	DiagnosticAdjacentAlignedError	ReadoutMetric[aligned pair error,adjacent batch,copy]	One-step local treatment response, distinct from endpoint trained risk.
+Q12 factorial	DiagnosticAdjacentU	ReadoutMetric[orthogonal pair nuisance,adjacent batch,copy]	One-step local paired nuisance response; not heldout full-orbit U.
+Q12 factorial	CalibrationPredictedRawBenefit	RawMinusProjectedMse[calibration]	D_cal=A_cal−2B_cal on distinct calibration only.
+Q12 factorial	RawMinusProjectedMse	RawMinusProjectedMse[assessment]	Actual independent protected assessment; comparison to calibration prediction external deterministic measurement.
+Q4 normalization	NormPolicy	NormPolicy[ordinary training+frozen evaluator]	Assigned A/B/C at all five shared normalizers, fixed trained profile and same named affine parameters.
+Q4 normalization	ChannelMeanProjection	NormalizerNumeratorRule[channel]	A/B remove x channel mean; C retains it. No tokenwise spatial projection.
+Q4 normalization	NormalizerDenominatorRule	NormalizerDenominatorRule[channel]	A centered variance; B/C full second-moment function. Realized rows and scalars may differ.
+Q4 normalization	TeacherChart	TeacherChart[O/N]	Assigned O/N mixture of two common finite target templates; same input stream and initialization.
+Q4 normalization	ArchitectureSpec	ArchitectureSpec[shape,sharing,relative bias]	In this context excludes norm rule from tensor shape/init mechanism because all six arms identical named tensors initially.
+Q4 normalization	InitialEvaluationTape	FrozenEvaluationOperator[clock=0,panel]	One actual initial frozen forward with prediction and normalization/attention traces.
+Q4 normalization	EvalFinalNormalizationTape	NormalizationTape[site=4,clock=32]	Actual terminal/final-readout raw row and normalized output, not first pre-attention normalization.
+Q4 normalization	TrainingFinalNormalizationTape	NormalizationTape[site=4,training step]	Same row function and actual handwritten backward before readout.
+Q4 normalization	Predictions_0 / Predictions	Predictions[clock=0/32]	Initial and actual learned outputs on same panel. No cyclic output shrinkage here.
+Q4 normalization	RawInner_0/32	RawInner[clock]	Actual <H,f> before Gram correction.
+Q4 normalization	AlongCoeff_0/32 and OffCoeff_0/32	AlongCoeff[clock], OffCoeff[clock]	Actual signed finite Gram-fit basis coefficients, not attention-probability parameters.
+Q4 normalization	NormalizationOffGain	OffCoeff[32]−OffCoeff[0]	Derived learning readout on same panel; corrects initial function response difference.
+Q4 normalization	NormalizationTargetPerpendicular_0/32	TargetPerpendicular[clock]	Actual chart a signed orthogonal template coordinate, not Q12 breaking energy.
+Q4 normalization	TemplateError_0/32	TemplateError[clock,mode_basis]	Fitted within-basis error (β−a)^T G (β−a), context-specific basis.
+Q4 normalization	TemplateResidual_0/32	TemplateResidual[clock,mode_basis]	Orthogonal prediction energy outside Hβ. Raw MSE sum measured, not mediator.
+Q4 normalization	NormalizationChannelEnergy_0/32	NormalizationChannelEnergy[clock,site]	Five actual raw row input μ² and μ²+variance energy sums from same forward tape; not standardized output.
+Q4 normalization	NormalizationFirstSiteMeanEnergyFraction_0/32	NormalizationMeanEnergyFraction[clock,site=0]	Distinct first pre-attention raw input ratio of sums.
+Q4 normalization	NormalizationFinalSiteMeanEnergyFraction_0/32	NormalizationMeanEnergyFraction[clock,site=4]	Distinct final-readout raw input ratio of sums; no alias to site0 or causal mediation claim.
+Q4 normalization	SharedSpatialEquivarianceLaw	StructuralSpatialEquivarianceConstraint[context]	All shared sitewise row maps commute with reindexing; fixed ring support and tying keep C8, independent of channel formula.

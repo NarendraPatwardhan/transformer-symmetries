@@ -1,0 +1,9 @@
+profile=graph-only-unchecked; no empirical support or Lean certificate
+original vertices=84 arrows=172 arcs=0
+working ancestors vertices=71 arrows=138 arcs=0
+marginalize ordinary joint: ActiveParameterCount,ActualWork,AnchorMassGuard,AnchorMassSpan,CompetenceGuard,EvalTarget,InvariantAmplitude,MaximumInteriorSwapResponse,Mse,NonlinearPredictionPower,NormalizedFeatureSpread,SelectiveAddressingGuard,SiteLinearCoefficients
+absent actions (retain in scope): 
+inactive actions after surgery (not observational graph): 
+guard ancestors=55 resource ancestors=0 validation ancestors=0
+DAG-projected query view vertices=5 arrows=5 arcs=1
+evidence obligation=CheckPairedSourceSupport

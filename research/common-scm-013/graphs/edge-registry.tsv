@@ -1,0 +1,750 @@
+context	from	to	dependency_type	child_mechanism
+q3-anchor	AdamBeta1	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-anchor	AdamBeta2	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-anchor	AdamEpsilon	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-anchor	AnchorMassSpan	AnchorMassGuard	validation dependency	Check exact zero W mass, C span ≤1e−5, S nonincreasing up to numerical tolerance; a saturated head can yield negligible available mass cue.
+q3-anchor	ArchitectureRelation	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor	ArchitectureSpec	ActiveParameterCount	resource accounting	Number of active named parameter elements in this actual architecture.
+q3-anchor	ArchitectureSpec	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q3-anchor	ArchitectureSpec	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	ArchitectureSpec	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	ArchitectureSpec	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	ArchitectureSpec	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	ArchitectureSpec	EvalLayerInput1	state recurrence or selection	Actual input embedding/positional representation of the frozen evaluation panel.
+q3-anchor	ArchitectureSpec	EvalLayerOutput1	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	ArchitectureSpec	EvalLayerOutput2	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	ArchitectureSpec	EvalLayerOutput3	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	ArchitectureSpec	EvalLayerOutput4	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	ArchitectureSpec	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q3-anchor	ArchitectureSpec	InitialMoments	state recurrence or selection	Optimizer's initially zero first/second moment tensors and update clock.
+q3-anchor	ArchitectureSpec	NamedInitialTensors	state recurrence or selection	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q3-anchor	ArchitectureSpec	Predictions	measurement dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q3-anchor	BasisFunctions	InteriorOrderAmplitude	measurement dependency	E[p O]/0.5, signed recovery of the interior contrast.
+q3-anchor	BasisFunctions	InvariantAmplitude	measurement dependency	E[p I]/0.5, recovery of the bag-invariant target coordinate.
+q3-anchor	BatchSize	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q3-anchor	BatchSize	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q3-anchor	DecayPolicy	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-anchor	EvalAttentionContraction1	EvalLayerOutput1	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalAttentionContraction2	EvalLayerOutput2	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalAttentionContraction3	EvalLayerOutput3	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalAttentionContraction4	EvalLayerOutput4	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalAttentionProbability1	AnchorMassGuard	validation dependency	Check exact zero W mass, C span ≤1e−5, S nonincreasing up to numerical tolerance; a saturated head can yield negligible available mass cue.
+q3-anchor	EvalAttentionProbability1	AnchorMassSpan	measurement dependency	Average span (max−min over payload positions) of actual first-block per-head anchor probabilities on two homogeneous inputs, not an inferred attention mechanism from task accuracy.
+q3-anchor	EvalAttentionProbability1	EvalAttentionContraction1	asserted functional parent	Weighted sum of actual projected value vectors.
+q3-anchor	EvalAttentionProbability2	EvalAttentionContraction2	asserted functional parent	Weighted sum of actual projected value vectors.
+q3-anchor	EvalAttentionProbability3	EvalAttentionContraction3	asserted functional parent	Weighted sum of actual projected value vectors.
+q3-anchor	EvalAttentionProbability4	EvalAttentionContraction4	asserted functional parent	Weighted sum of actual projected value vectors.
+q3-anchor	EvalForwardTape1	EvalAttentionContraction1	asserted functional parent	Weighted sum of actual projected value vectors.
+q3-anchor	EvalForwardTape1	EvalAttentionProbability1	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvalForwardTape2	EvalAttentionContraction2	asserted functional parent	Weighted sum of actual projected value vectors.
+q3-anchor	EvalForwardTape2	EvalAttentionProbability2	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvalForwardTape2	NormalizedFeatureSpread	measurement dependency	RMS variation of actual normalized payload representations entering block 2, on the two homogeneous inputs; diagnostic, not target accuracy or an independently assigned mediator.
+q3-anchor	EvalForwardTape3	EvalAttentionContraction3	asserted functional parent	Weighted sum of actual projected value vectors.
+q3-anchor	EvalForwardTape3	EvalAttentionProbability3	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvalForwardTape4	EvalAttentionContraction4	asserted functional parent	Weighted sum of actual projected value vectors.
+q3-anchor	EvalForwardTape4	EvalAttentionProbability4	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvalLayerInput1	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvalLayerInput1	EvalLayerOutput1	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalLayerInput2	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvalLayerInput2	EvalLayerOutput2	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalLayerInput3	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvalLayerInput3	EvalLayerOutput3	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalLayerInput4	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvalLayerInput4	EvalLayerOutput4	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	EvalLayerOutput1	EvalLayerInput2	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	EvalLayerOutput2	EvalLayerInput3	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	EvalLayerOutput2	SelectedFinalEvalState	state recurrence or selection	Select exactly the output of active final block; inactive deeper outputs are not read.
+q3-anchor	EvalLayerOutput3	EvalLayerInput4	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	EvalLayerOutput4	SelectedFinalEvalState	state recurrence or selection	Select exactly the output of active final block; inactive deeper outputs are not read.
+q3-anchor	EvalPanel	AnchorMassSpan	measurement dependency	Average span (max−min over payload positions) of actual first-block per-head anchor probabilities on two homogeneous inputs, not an inferred attention mechanism from task accuracy.
+q3-anchor	EvalPanel	BasisFunctions	asserted functional parent	The invariant I and signed interior O target coordinates evaluated at each census input.
+q3-anchor	EvalPanel	EvalLayerInput1	state recurrence or selection	Actual input embedding/positional representation of the frozen evaluation panel.
+q3-anchor	EvalPanel	EvalTarget	measurement dependency	Census truth I+O with I=sum(x)/4 and O=(x6-x3)/2.
+q3-anchor	EvalPanel	MaximumInteriorSwapResponse	measurement dependency	Maximum pairing within census across the fixed site 3/6 swap, preserving bag and endpoints.
+q3-anchor	EvalPanel	NonlinearPredictionPower	measurement dependency	Power of prediction remaining after the additive sign projection, not a separately trained predictor.
+q3-anchor	EvalPanel	NormalizedFeatureSpread	measurement dependency	RMS variation of actual normalized payload representations entering block 2, on the two homogeneous inputs; diagnostic, not target accuracy or an independently assigned mediator.
+q3-anchor	EvalPanel	SiteLinearCoefficients	measurement dependency	Vector beta_j=E[p*x_j] over the eight independent signs, measuring learned behavior not attention weights.
+q3-anchor	EvalTarget	Mse	measurement dependency	Mean squared error on the complete fixed census.
+q3-anchor	EvaluationAnchorLogitMultiplicity	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvaluationAnchorLogitMultiplicity	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvaluationAnchorLogitMultiplicity	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvaluationAnchorLogitMultiplicity	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvaluationAnchorMode	AnchorMassGuard	validation dependency	Check exact zero W mass, C span ≤1e−5, S nonincreasing up to numerical tolerance; a saturated head can yield negligible available mass cue.
+q3-anchor	EvaluationAnchorMode	EvaluationAnchorLogitMultiplicity	asserted functional parent	Frozen scoring adjustment matching the assigned evaluator mode; C adds log(j) to its allowed anchor key and uses identical Boolean support as S.
+q3-anchor	EvaluationAnchorMode	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor	EvaluationLayerSupport	EvaluationAnchorLogitMultiplicity	asserted functional parent	Frozen scoring adjustment matching the assigned evaluator mode; C adds log(j) to its allowed anchor key and uses identical Boolean support as S.
+q3-anchor	EvaluationLayerSupport	EvaluationMask1	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	EvaluationLayerSupport	EvaluationMask2	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	EvaluationLayerSupport	EvaluationMask3	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	EvaluationLayerSupport	EvaluationMask4	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	EvaluationMask1	EvalAttentionProbability1	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvaluationMask1	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvaluationMask2	EvalAttentionProbability2	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvaluationMask2	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvaluationMask3	EvalAttentionProbability3	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvaluationMask3	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvaluationMask4	EvalAttentionProbability4	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q3-anchor	EvaluationMask4	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	EvaluationMaskSchedule	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor	FFNWidth	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor	ForwardBackwardOperator	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-anchor	FrozenWeights	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	FrozenWeights	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	FrozenWeights	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	FrozenWeights	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q3-anchor	FrozenWeights	EvalLayerInput1	state recurrence or selection	Actual input embedding/positional representation of the frozen evaluation panel.
+q3-anchor	FrozenWeights	EvalLayerOutput1	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	FrozenWeights	EvalLayerOutput2	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	FrozenWeights	EvalLayerOutput3	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	FrozenWeights	EvalLayerOutput4	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q3-anchor	FrozenWeights	Predictions	measurement dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q3-anchor	HeadCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor	InitSeed	NamedInitialTensors	state recurrence or selection	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q3-anchor	InitialMoments	InitialState	state recurrence or selection	Parameters, moment tensors and initial data cursor.
+q3-anchor	InitialState	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q3-anchor	InputLaw	EvalPanel	asserted functional parent	Exact complete finite census of the 256 sign-valued eight-token payloads, not 256 independent training units.
+q3-anchor	InputLaw	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q3-anchor	InteriorOrderAmplitude	CompetenceGuard	validation dependency	Original jointly declared thresholds for MSE, invariant and signed-order amplitudes, never used to adjust the treatment effect.
+q3-anchor	InvariantAmplitude	CompetenceGuard	validation dependency	Original jointly declared thresholds for MSE, invariant and signed-order amplitudes, never used to adjust the treatment effect.
+q3-anchor	LayerCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor	LayerCount	EvalLayerInput2	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	LayerCount	EvalLayerInput3	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	LayerCount	EvalLayerInput4	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q3-anchor	LayerCount	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor	LayerCount	EvaluationMask1	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	LayerCount	EvaluationMask2	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	LayerCount	EvaluationMask3	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	LayerCount	EvaluationMask4	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q3-anchor	LayerCount	SelectedFinalEvalState	state recurrence or selection	Select exactly the output of active final block; inactive deeper outputs are not read.
+q3-anchor	LayerCount	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor	LearnedState	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q3-anchor	LearnedState	FrozenWeights	state recurrence or selection	Trainable parameters retained at the registered training endpoint; evaluation does not change them.
+q3-anchor	LearningRate	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-anchor	LossObjective	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q3-anchor	Mse	CompetenceGuard	validation dependency	Original jointly declared thresholds for MSE, invariant and signed-order amplitudes, never used to adjust the treatment effect.
+q3-anchor	NamedInitialTensors	InitialState	state recurrence or selection	Parameters, moment tensors and initial data cursor.
+q3-anchor	NormPolicy	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor	OrderedBatchStream	TrainingInputs	asserted functional parent	Actual ordered input draws used by the training fold.
+q3-anchor	PositionalTying	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor	Predictions	InteriorOrderAmplitude	measurement dependency	E[p O]/0.5, signed recovery of the interior contrast.
+q3-anchor	Predictions	InvariantAmplitude	measurement dependency	E[p I]/0.5, recovery of the bag-invariant target coordinate.
+q3-anchor	Predictions	MaximumInteriorSwapResponse	measurement dependency	Maximum pairing within census across the fixed site 3/6 swap, preserving bag and endpoints.
+q3-anchor	Predictions	Mse	measurement dependency	Mean squared error on the complete fixed census.
+q3-anchor	Predictions	NonlinearPredictionPower	measurement dependency	Power of prediction remaining after the additive sign projection, not a separately trained predictor.
+q3-anchor	Predictions	SiteLinearCoefficients	measurement dependency	Vector beta_j=E[p*x_j] over the eight independent signs, measuring learned behavior not attention weights.
+q3-anchor	RequestedUpdates	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q3-anchor	RequestedUpdates	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q3-anchor	RequestedUpdates	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q3-anchor	SelectedFinalEvalState	Predictions	measurement dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q3-anchor	SiteGeometry	AnchorMassSpan	measurement dependency	Average span (max−min over payload positions) of actual first-block per-head anchor probabilities on two homogeneous inputs, not an inferred attention mechanism from task accuracy.
+q3-anchor	SiteGeometry	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor	SiteGeometry	BasisFunctions	asserted functional parent	The invariant I and signed interior O target coordinates evaluated at each census input.
+q3-anchor	SiteGeometry	EvalPanel	asserted functional parent	Exact complete finite census of the 256 sign-valued eight-token payloads, not 256 independent training units.
+q3-anchor	SiteGeometry	EvaluationAnchorLogitMultiplicity	asserted functional parent	Frozen scoring adjustment matching the assigned evaluator mode; C adds log(j) to its allowed anchor key and uses identical Boolean support as S.
+q3-anchor	SiteGeometry	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor	SiteGeometry	MaximumInteriorSwapResponse	measurement dependency	Maximum pairing within census across the fixed site 3/6 swap, preserving bag and endpoints.
+q3-anchor	SiteGeometry	NormalizedFeatureSpread	measurement dependency	RMS variation of actual normalized payload representations entering block 2, on the two homogeneous inputs; diagnostic, not target accuracy or an independently assigned mediator.
+q3-anchor	SiteGeometry	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q3-anchor	SiteGeometry	TrainingAnchorLogitMultiplicity	asserted functional parent	On permitted anchor edges, log(j) correction for C, zero for S, absent for W. j is the payload prefix length. This changes score normalization, not Boolean support, tensor count or parameter initialization.
+q3-anchor	SiteGeometry	TrainingInputs	asserted functional parent	Actual ordered input draws used by the training fold.
+q3-anchor	SiteGeometry	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor	SiteLinearCoefficients	NonlinearPredictionPower	measurement dependency	Power of prediction remaining after the additive sign projection, not a separately trained predictor.
+q3-anchor	SiteLinearCoefficients	SelectiveAddressingGuard	validation dependency	Actual sign at site 3 and site 6 peak versus adjacent sites, not a claim about a hidden mechanism.
+q3-anchor	TargetMap	EvalTarget	measurement dependency	Census truth I+O with I=sum(x)/4 and O=(x6-x3)/2.
+q3-anchor	TargetMap	TrainingLabels	asserted functional parent	Teacher targets for the actual ordered input draws.
+q3-anchor	TeacherChart	BasisFunctions	asserted functional parent	The invariant I and signed interior O target coordinates evaluated at each census input.
+q3-anchor	TeacherChart	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q3-anchor	TerminalReadoutAccess	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor	TerminalReadoutAccess	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor	TrainingAnchorLogitMultiplicity	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q3-anchor	TrainingAnchorMode	TrainingAnchorLogitMultiplicity	asserted functional parent	On permitted anchor edges, log(j) correction for C, zero for S, absent for W. j is the payload prefix length. This changes score normalization, not Boolean support, tensor count or parameter initialization.
+q3-anchor	TrainingAnchorMode	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor	TrainingInputs	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q3-anchor	TrainingInputs	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q3-anchor	TrainingInputs	TrainingLabels	asserted functional parent	Teacher targets for the actual ordered input draws.
+q3-anchor	TrainingLabels	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q3-anchor	TrainingLayerSupport	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q3-anchor	TrainingLayerSupport	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q3-anchor	TrainingLayerSupport	TrainingAnchorLogitMultiplicity	asserted functional parent	On permitted anchor edges, log(j) correction for C, zero for S, absent for W. j is the payload prefix length. This changes score normalization, not Boolean support, tensor count or parameter initialization.
+q3-anchor	TrainingMaskSchedule	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor	TrainingPoolSeed	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q3-anchor	TrainingTransition	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q3-anchor	UpdateDirectionRule	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q3-anchor	Width	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	AdamBeta1	UpdatedOptimizerMoments	state recurrence or selection	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q3-anchor-step	AdamBeta2	UpdatedOptimizerMoments	state recurrence or selection	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q3-anchor-step	AdamEpsilon	NativeAdaptiveVector	asserted functional parent	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q3-anchor-step	AdaptiveUpdateNorm	AppliedAdaptiveUpdate	asserted functional parent	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q3-anchor-step	AppliedAdaptiveUpdate	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q3-anchor-step	ArchitectureRelation	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	ArchitectureSpec	ActiveParameterCount	resource accounting	Number of active named parameter elements in this actual architecture.
+q3-anchor-step	ArchitectureSpec	AdaptiveUpdateNorm	asserted functional parent	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q3-anchor-step	ArchitectureSpec	FinalHiddenGradient	asserted functional parent	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q3-anchor-step	ArchitectureSpec	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	ArchitectureSpec	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	ArchitectureSpec	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	ArchitectureSpec	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	ArchitectureSpec	LayerInput1	state recurrence or selection	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q3-anchor-step	ArchitectureSpec	LayerOutput1	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	ArchitectureSpec	LayerOutput2	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	ArchitectureSpec	LayerOutput3	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	ArchitectureSpec	LayerOutput4	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	ArchitectureSpec	TrainingPrediction	asserted functional parent	Current outputs from the real forward on presented inputs.
+q3-anchor-step	AttentionContraction1	LayerOutput1	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	AttentionContraction2	LayerOutput2	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	AttentionContraction3	LayerOutput3	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	AttentionContraction4	LayerOutput4	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	AttentionProbability1	AttentionContraction1	asserted functional parent	Weighted contraction of projected value vectors.
+q3-anchor-step	AttentionProbability2	AttentionContraction2	asserted functional parent	Weighted contraction of projected value vectors.
+q3-anchor-step	AttentionProbability3	AttentionContraction3	asserted functional parent	Weighted contraction of projected value vectors.
+q3-anchor-step	AttentionProbability4	AttentionContraction4	asserted functional parent	Weighted contraction of projected value vectors.
+q3-anchor-step	BackwardGradient1	EmbeddingGradient	asserted functional parent	Backward gradient of input embedding/positional parameters.
+q3-anchor-step	BackwardGradient1	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q3-anchor-step	BackwardGradient2	BackwardGradient1	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	BackwardGradient2	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q3-anchor-step	BackwardGradient3	BackwardGradient2	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	BackwardGradient3	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q3-anchor-step	BackwardGradient4	BackwardGradient3	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	BackwardGradient4	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q3-anchor-step	DecayPolicy	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q3-anchor-step	EmbeddingGradient	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q3-anchor-step	EvaluationMaskSchedule	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor-step	FFNWidth	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	FinalHiddenGradient	BackwardGradient2	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	FinalHiddenGradient	BackwardGradient4	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	ForwardTape1	AttentionContraction1	asserted functional parent	Weighted contraction of projected value vectors.
+q3-anchor-step	ForwardTape1	AttentionProbability1	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	ForwardTape1	BackwardGradient1	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	ForwardTape2	AttentionContraction2	asserted functional parent	Weighted contraction of projected value vectors.
+q3-anchor-step	ForwardTape2	AttentionProbability2	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	ForwardTape2	BackwardGradient2	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	ForwardTape3	AttentionContraction3	asserted functional parent	Weighted contraction of projected value vectors.
+q3-anchor-step	ForwardTape3	AttentionProbability3	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	ForwardTape3	BackwardGradient3	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	ForwardTape4	AttentionContraction4	asserted functional parent	Weighted contraction of projected value vectors.
+q3-anchor-step	ForwardTape4	AttentionProbability4	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	ForwardTape4	BackwardGradient4	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	HeadCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	LayerCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	LayerCount	BackwardGradient1	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	LayerCount	BackwardGradient2	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	LayerCount	BackwardGradient3	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	LayerCount	BackwardGradient4	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q3-anchor-step	LayerCount	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor-step	LayerCount	LayerInput2	state recurrence or selection	Previous active block output enters this block.
+q3-anchor-step	LayerCount	LayerInput3	state recurrence or selection	Previous active block output enters this block.
+q3-anchor-step	LayerCount	LayerInput4	state recurrence or selection	Previous active block output enters this block.
+q3-anchor-step	LayerCount	SelectedFinalTrainingState	state recurrence or selection	Actual active last-block output; no reading inactive states.
+q3-anchor-step	LayerCount	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor-step	LayerCount	TrainingMask1	asserted functional parent	Allowed current-layer training query/key pairs.
+q3-anchor-step	LayerCount	TrainingMask2	asserted functional parent	Allowed current-layer training query/key pairs.
+q3-anchor-step	LayerCount	TrainingMask3	asserted functional parent	Allowed current-layer training query/key pairs.
+q3-anchor-step	LayerCount	TrainingMask4	asserted functional parent	Allowed current-layer training query/key pairs.
+q3-anchor-step	LayerInput1	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	LayerInput1	LayerOutput1	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	LayerInput2	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	LayerInput2	LayerOutput2	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	LayerInput3	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	LayerInput3	LayerOutput3	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	LayerInput4	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	LayerInput4	LayerOutput4	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	LayerOutput1	LayerInput2	state recurrence or selection	Previous active block output enters this block.
+q3-anchor-step	LayerOutput2	LayerInput3	state recurrence or selection	Previous active block output enters this block.
+q3-anchor-step	LayerOutput2	SelectedFinalTrainingState	state recurrence or selection	Actual active last-block output; no reading inactive states.
+q3-anchor-step	LayerOutput3	LayerInput4	state recurrence or selection	Previous active block output enters this block.
+q3-anchor-step	LayerOutput4	SelectedFinalTrainingState	state recurrence or selection	Actual active last-block output; no reading inactive states.
+q3-anchor-step	LearningRate	NativeAdaptiveVector	asserted functional parent	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q3-anchor-step	LearningRate	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q3-anchor-step	LossObjective	OutputLossGradient	asserted functional parent	Analytical gradient with respect to the current presented outputs.
+q3-anchor-step	NativeAdaptiveVector	AdaptiveUpdateNorm	asserted functional parent	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q3-anchor-step	NativeAdaptiveVector	AppliedAdaptiveUpdate	asserted functional parent	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q3-anchor-step	NormPolicy	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	OrderedBatch	TrainingInputs	asserted functional parent	Actual current batch input signs.
+q3-anchor-step	OutputLossGradient	FinalHiddenGradient	asserted functional parent	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q3-anchor-step	OutputLossGradient	ReadoutGradient	asserted functional parent	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q3-anchor-step	ParameterGradient	UpdatedOptimizerMoments	state recurrence or selection	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q3-anchor-step	PositionalTying	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	ReadoutGradient	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q3-anchor-step	SelectedFinalTrainingState	FinalHiddenGradient	asserted functional parent	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q3-anchor-step	SelectedFinalTrainingState	ReadoutGradient	asserted functional parent	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q3-anchor-step	SelectedFinalTrainingState	TrainingPrediction	asserted functional parent	Current outputs from the real forward on presented inputs.
+q3-anchor-step	SiteGeometry	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q3-anchor-step	SiteGeometry	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor-step	SiteGeometry	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q3-anchor-step	SiteGeometry	TrainingAnchorLogitMultiplicity	asserted functional parent	On permitted anchor edges, log(j) correction for C, zero for S, absent for W. j is the payload prefix length. This changes score normalization, not Boolean support, tensor count or parameter initialization.
+q3-anchor-step	SiteGeometry	TrainingInputs	asserted functional parent	Actual current batch input signs.
+q3-anchor-step	SiteGeometry	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor-step	State_t	EmbeddingGradient	asserted functional parent	Backward gradient of input embedding/positional parameters.
+q3-anchor-step	State_t	FinalHiddenGradient	asserted functional parent	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q3-anchor-step	State_t	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	State_t	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	State_t	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	State_t	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	State_t	LayerInput1	state recurrence or selection	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q3-anchor-step	State_t	LayerOutput1	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	State_t	LayerOutput2	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	State_t	LayerOutput3	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	State_t	LayerOutput4	state recurrence or selection	Attention residual and pointwise feedforward output.
+q3-anchor-step	State_t	ReadoutGradient	asserted functional parent	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q3-anchor-step	State_t	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q3-anchor-step	State_t	TrainingPrediction	asserted functional parent	Current outputs from the real forward on presented inputs.
+q3-anchor-step	State_t	UpdatedOptimizerMoments	state recurrence or selection	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q3-anchor-step	TargetMap	TrainingLabels	asserted functional parent	Actual teacher targets calculated independently for every presented input view.
+q3-anchor-step	TeacherChart	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q3-anchor-step	TerminalReadoutAccess	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q3-anchor-step	TerminalReadoutAccess	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor-step	TrainingAnchorLogitMultiplicity	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	TrainingAnchorLogitMultiplicity	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	TrainingAnchorLogitMultiplicity	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	TrainingAnchorLogitMultiplicity	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	TrainingAnchorMode	TrainingAnchorLogitMultiplicity	asserted functional parent	On permitted anchor edges, log(j) correction for C, zero for S, absent for W. j is the payload prefix length. This changes score normalization, not Boolean support, tensor count or parameter initialization.
+q3-anchor-step	TrainingAnchorMode	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor-step	TrainingInputs	EmbeddingGradient	asserted functional parent	Backward gradient of input embedding/positional parameters.
+q3-anchor-step	TrainingInputs	LayerInput1	state recurrence or selection	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q3-anchor-step	TrainingInputs	TrainingLabels	asserted functional parent	Actual teacher targets calculated independently for every presented input view.
+q3-anchor-step	TrainingLabels	OutputLossGradient	asserted functional parent	Analytical gradient with respect to the current presented outputs.
+q3-anchor-step	TrainingLayerSupport	TrainingAnchorLogitMultiplicity	asserted functional parent	On permitted anchor edges, log(j) correction for C, zero for S, absent for W. j is the payload prefix length. This changes score normalization, not Boolean support, tensor count or parameter initialization.
+q3-anchor-step	TrainingLayerSupport	TrainingMask1	asserted functional parent	Allowed current-layer training query/key pairs.
+q3-anchor-step	TrainingLayerSupport	TrainingMask2	asserted functional parent	Allowed current-layer training query/key pairs.
+q3-anchor-step	TrainingLayerSupport	TrainingMask3	asserted functional parent	Allowed current-layer training query/key pairs.
+q3-anchor-step	TrainingLayerSupport	TrainingMask4	asserted functional parent	Allowed current-layer training query/key pairs.
+q3-anchor-step	TrainingMask1	AttentionProbability1	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	TrainingMask1	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	TrainingMask2	AttentionProbability2	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	TrainingMask2	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	TrainingMask3	AttentionProbability3	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	TrainingMask3	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	TrainingMask4	AttentionProbability4	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q3-anchor-step	TrainingMask4	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q3-anchor-step	TrainingMaskSchedule	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q3-anchor-step	TrainingPrediction	OutputLossGradient	asserted functional parent	Analytical gradient with respect to the current presented outputs.
+q3-anchor-step	UpdateDirectionRule	AppliedAdaptiveUpdate	asserted functional parent	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q3-anchor-step	UpdatedOptimizerMoments	AppliedAdaptiveUpdate	asserted functional parent	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q3-anchor-step	UpdatedOptimizerMoments	NativeAdaptiveVector	asserted functional parent	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q3-anchor-step	UpdatedOptimizerMoments	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q3-anchor-step	Width	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	AdamBeta1	DiagnosticTwinUpdatedState	state recurrence or selection	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	AdamBeta1	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-factorial	AdamBeta2	DiagnosticTwinUpdatedState	state recurrence or selection	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	AdamBeta2	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-factorial	AdamEpsilon	DiagnosticTwinUpdatedState	state recurrence or selection	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	AdamEpsilon	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-factorial	ArchitectureRelation	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	ArchitectureSpec	ActiveParameterCount	resource accounting	Number of active named parameter elements in this actual architecture.
+q12-factorial	ArchitectureSpec	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q12-factorial	ArchitectureSpec	CalibrationRotationEnsemble	measurement dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-factorial	ArchitectureSpec	DiagnosticAdjacentPredictions	measurement dependency	Both actual presented-view predictions on same distinct adjacent training-partition batch, after the single copied AdamW step. This is training-local, not heldout evidence.
+q12-factorial	ArchitectureSpec	DiagnosticAlignedParameterGradient	measurement dependency	Actual analytical pullback J^T of aligned-output derivative through same frozen network; native computation of separate parameter gradient, not explicit stored whole Jacobian.
+q12-factorial	ArchitectureSpec	DiagnosticNuisanceParameterGradient	measurement dependency	Actual analytical pullback J^T of nuisance derivative at same checkpoint and first diagnostic minibatch.
+q12-factorial	ArchitectureSpec	DiagnosticPairOutputs	asserted functional parent	Actual analytical frozen first-batch forward/tapes under trained network on both presented views, aligned to common coordinates.
+q12-factorial	ArchitectureSpec	DiagnosticTwinGradient	asserted functional parent	Actual full two-view supervised + locally assigned λ nuisance gradient of first batch on exact frozen copy source. Uses complete loss, not just gradient cosine or one component.
+q12-factorial	ArchitectureSpec	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	ArchitectureSpec	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	ArchitectureSpec	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	ArchitectureSpec	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	ArchitectureSpec	EvalLayerInput1	state recurrence or selection	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-factorial	ArchitectureSpec	EvalLayerOutput1	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	ArchitectureSpec	EvalLayerOutput2	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	ArchitectureSpec	EvalLayerOutput3	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	ArchitectureSpec	EvalLayerOutput4	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	ArchitectureSpec	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-factorial	ArchitectureSpec	InitialMoments	state recurrence or selection	Optimizer's initially zero first/second moment tensors and update clock.
+q12-factorial	ArchitectureSpec	NamedInitialTensors	state recurrence or selection	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q12-factorial	ArchitectureSpec	Predictions	measurement dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-factorial	BatchSize	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q12-factorial	BatchSize	DiagnosticAdjacentBatch	asserted functional parent	Next distinct base-orbit diagnostic batch from the same cursor. Never used to form either copy's update gradient.
+q12-factorial	BatchSize	DiagnosticTrainingBatch	asserted functional parent	First of the next two actual training-partition batches from frozen cursor; all rule copies use the same paired views and nonidentity rotations.
+q12-factorial	BatchSize	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-factorial	CalibrationA	CalibrationPredictedRawBenefit	measurement dependency	Raw minus hard projection risk prediction A_cal−2B_cal from distinct calibration panel only; predicted before accessing assessment.
+q12-factorial	CalibrationA	OutputRetentionPolicy	asserted functional parent	t=clip(B_cal/A_cal,0,1), frozen before evaluation; zero-denominator handled by registered rule.
+q12-factorial	CalibrationB	CalibrationPredictedRawBenefit	measurement dependency	Raw minus hard projection risk prediction A_cal−2B_cal from distinct calibration panel only; predicted before accessing assessment.
+q12-factorial	CalibrationB	OutputRetentionPolicy	asserted functional parent	t=clip(B_cal/A_cal,0,1), frozen before evaluation; zero-denominator handled by registered rule.
+q12-factorial	CalibrationPanel	CalibrationRotationEnsemble	measurement dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-factorial	CalibrationPanel	CalibrationTarget	measurement dependency	True labels on calibration panel only.
+q12-factorial	CalibrationPanelSeed	CalibrationPanel	asserted functional parent	Calibration orbit census, distinct from assessment data.
+q12-factorial	CalibrationPanelSeed	PanelExclusion	validation dependency	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-factorial	CalibrationPredictedRawBenefit	CalibrationPredictionAbsError	measurement dependency	Absolute difference between predicted calibration raw−hard contrast and measured heldout contrast.
+q12-factorial	CalibrationPredictedRawBenefit	CalibrationPredictionSignConsistent	measurement dependency	Compare the prespecified calibration sign prediction against actually observed heldout raw-minus-hard risk sign; not identity on same rows.
+q12-factorial	CalibrationRotationEnsemble	CalibrationA	measurement dependency	Breaking-output energy on calibration panel.
+q12-factorial	CalibrationRotationEnsemble	CalibrationB	measurement dependency	Inner product of breaking output and breaking true target on calibration panel.
+q12-factorial	CalibrationTarget	CalibrationB	measurement dependency	Inner product of breaking output and breaking true target on calibration panel.
+q12-factorial	DecayPolicy	DiagnosticTwinUpdatedState	state recurrence or selection	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	DecayPolicy	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-factorial	DiagnosticAdjacentBatch	DiagnosticAdjacentLabels	measurement dependency	Teacher labels on adjacent distinct training-partition batch, never used to update source copy.
+q12-factorial	DiagnosticAdjacentBatch	DiagnosticAdjacentPredictions	measurement dependency	Both actual presented-view predictions on same distinct adjacent training-partition batch, after the single copied AdamW step. This is training-local, not heldout evidence.
+q12-factorial	DiagnosticAdjacentBatch	DiagnosticWork	resource accounting	Actual recorded diagnostic work distinct from main fit: 10 forward views ×32, 8 backward views ×32, two copy updates per clock in the paired protocol.
+q12-factorial	DiagnosticAdjacentLabels	DiagnosticAdjacentAlignedError	measurement dependency	Target-aligned difference squared error in adjacent batch after the copied one-step intervention.
+q12-factorial	DiagnosticAdjacentLabels	DiagnosticAdjacentMeanError	measurement dependency	Adjacent-batch mean-view error after the copied step.
+q12-factorial	DiagnosticAdjacentLabels	DiagnosticAdjacentU	measurement dependency	Adjacent-batch target-orthogonal pair nuisance after the copied step.
+q12-factorial	DiagnosticAdjacentPredictions	DiagnosticAdjacentAlignedError	measurement dependency	Target-aligned difference squared error in adjacent batch after the copied one-step intervention.
+q12-factorial	DiagnosticAdjacentPredictions	DiagnosticAdjacentMeanError	measurement dependency	Adjacent-batch mean-view error after the copied step.
+q12-factorial	DiagnosticAdjacentPredictions	DiagnosticAdjacentU	measurement dependency	Adjacent-batch target-orthogonal pair nuisance after the copied step.
+q12-factorial	DiagnosticAdjacentPredictions	DiagnosticWork	resource accounting	Actual recorded diagnostic work distinct from main fit: 10 forward views ×32, 8 backward views ×32, two copy updates per clock in the paired protocol.
+q12-factorial	DiagnosticAlignedOutputDerivative	DiagnosticAlignedParameterGradient	measurement dependency	Actual analytical pullback J^T of aligned-output derivative through same frozen network; native computation of separate parameter gradient, not explicit stored whole Jacobian.
+q12-factorial	DiagnosticAlignedParameterGradient	DiagnosticWork	resource accounting	Actual recorded diagnostic work distinct from main fit: 10 forward views ×32, 8 backward views ×32, two copy updates per clock in the paired protocol.
+q12-factorial	DiagnosticAlignedParameterGradient	ParameterGradientCoupling	measurement dependency	Euclidean cosine of separate actual parameter gradients, from tensor-wise dot and squared norms. Defined for nonzero norms only; not an optimizer displacement or an identified endpoint mediator.
+q12-factorial	DiagnosticCheckpoint	DiagnosticAdjacentBatch	asserted functional parent	Next distinct base-orbit diagnostic batch from the same cursor. Never used to form either copy's update gradient.
+q12-factorial	DiagnosticCheckpoint	DiagnosticAlignedParameterGradient	measurement dependency	Actual analytical pullback J^T of aligned-output derivative through same frozen network; native computation of separate parameter gradient, not explicit stored whole Jacobian.
+q12-factorial	DiagnosticCheckpoint	DiagnosticNuisanceParameterGradient	measurement dependency	Actual analytical pullback J^T of nuisance derivative at same checkpoint and first diagnostic minibatch.
+q12-factorial	DiagnosticCheckpoint	DiagnosticPairOutputs	asserted functional parent	Actual analytical frozen first-batch forward/tapes under trained network on both presented views, aligned to common coordinates.
+q12-factorial	DiagnosticCheckpoint	DiagnosticTrainingBatch	asserted functional parent	First of the next two actual training-partition batches from frozen cursor; all rule copies use the same paired views and nonidentity rotations.
+q12-factorial	DiagnosticCheckpoint	DiagnosticTwinGradient	asserted functional parent	Actual full two-view supervised + locally assigned λ nuisance gradient of first batch on exact frozen copy source. Uses complete loss, not just gradient cosine or one component.
+q12-factorial	DiagnosticCheckpoint	DiagnosticTwinUpdatedState	state recurrence or selection	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	DiagnosticClock	DiagnosticCheckpoint	state recurrence or selection	Select exact State[32] or terminal State[128] by DiagnosticClock, including parameters, moments and native training/rotation cursor. The actual trajectory is never replaced by copies.
+q12-factorial	DiagnosticNuisanceOutputDerivative	DiagnosticNuisanceParameterGradient	measurement dependency	Actual analytical pullback J^T of nuisance derivative at same checkpoint and first diagnostic minibatch.
+q12-factorial	DiagnosticNuisanceParameterGradient	DiagnosticWork	resource accounting	Actual recorded diagnostic work distinct from main fit: 10 forward views ×32, 8 backward views ×32, two copy updates per clock in the paired protocol.
+q12-factorial	DiagnosticNuisanceParameterGradient	ParameterGradientCoupling	measurement dependency	Euclidean cosine of separate actual parameter gradients, from tensor-wise dot and squared norms. Defined for nonzero norms only; not an optimizer displacement or an identified endpoint mediator.
+q12-factorial	DiagnosticPairLabels	DiagnosticAlignedOutputDerivative	asserted functional parent	Derivative of minibatch target-aligned squared error, fitted pair coefficient α_pair. Separate component output derivative, not total supervised gradient.
+q12-factorial	DiagnosticPairLabels	DiagnosticNuisanceOutputDerivative	asserted functional parent	Derivative of orthogonal pair nuisance residual. Orthogonal to aligned output derivative; zero-denominator handled by registered projection rule.
+q12-factorial	DiagnosticPairLabels	DiagnosticTwinGradient	asserted functional parent	Actual full two-view supervised + locally assigned λ nuisance gradient of first batch on exact frozen copy source. Uses complete loss, not just gradient cosine or one component.
+q12-factorial	DiagnosticPairOutputs	DiagnosticAlignedOutputDerivative	asserted functional parent	Derivative of minibatch target-aligned squared error, fitted pair coefficient α_pair. Separate component output derivative, not total supervised gradient.
+q12-factorial	DiagnosticPairOutputs	DiagnosticAlignedParameterGradient	measurement dependency	Actual analytical pullback J^T of aligned-output derivative through same frozen network; native computation of separate parameter gradient, not explicit stored whole Jacobian.
+q12-factorial	DiagnosticPairOutputs	DiagnosticNuisanceOutputDerivative	asserted functional parent	Derivative of orthogonal pair nuisance residual. Orthogonal to aligned output derivative; zero-denominator handled by registered projection rule.
+q12-factorial	DiagnosticPairOutputs	DiagnosticNuisanceParameterGradient	measurement dependency	Actual analytical pullback J^T of nuisance derivative at same checkpoint and first diagnostic minibatch.
+q12-factorial	DiagnosticPairOutputs	DiagnosticTwinGradient	asserted functional parent	Actual full two-view supervised + locally assigned λ nuisance gradient of first batch on exact frozen copy source. Uses complete loss, not just gradient cosine or one component.
+q12-factorial	DiagnosticPairOutputs	DiagnosticWork	resource accounting	Actual recorded diagnostic work distinct from main fit: 10 forward views ×32, 8 backward views ×32, two copy updates per clock in the paired protocol.
+q12-factorial	DiagnosticState32	DiagnosticCheckpoint	state recurrence or selection	Select exact State[32] or terminal State[128] by DiagnosticClock, including parameters, moments and native training/rotation cursor. The actual trajectory is never replaced by copies.
+q12-factorial	DiagnosticTrainingBatch	DiagnosticPairLabels	asserted functional parent	Actual teacher labels on both first-batch presented views; alignment uses same assigned nonidentity rotation.
+q12-factorial	DiagnosticTrainingBatch	DiagnosticPairOutputs	asserted functional parent	Actual analytical frozen first-batch forward/tapes under trained network on both presented views, aligned to common coordinates.
+q12-factorial	DiagnosticTwinGradient	DiagnosticTwinUpdatedState	state recurrence or selection	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	DiagnosticTwinRule	DiagnosticTwinGradient	asserted functional parent	Actual full two-view supervised + locally assigned λ nuisance gradient of first batch on exact frozen copy source. Uses complete loss, not just gradient cosine or one component.
+q12-factorial	DiagnosticTwinUpdatedState	DiagnosticAdjacentPredictions	measurement dependency	Both actual presented-view predictions on same distinct adjacent training-partition batch, after the single copied AdamW step. This is training-local, not heldout evidence.
+q12-factorial	DiagnosticTwinUpdatedState	DiagnosticWork	resource accounting	Actual recorded diagnostic work distinct from main fit: 10 forward views ×32, 8 backward views ×32, two copy updates per clock in the paired protocol.
+q12-factorial	EvalAttentionContraction1	EvalLayerOutput1	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalAttentionContraction2	EvalLayerOutput2	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalAttentionContraction3	EvalLayerOutput3	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalAttentionContraction4	EvalLayerOutput4	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalAttentionProbability1	EvalAttentionContraction1	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-factorial	EvalAttentionProbability2	EvalAttentionContraction2	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-factorial	EvalAttentionProbability3	EvalAttentionContraction3	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-factorial	EvalAttentionProbability4	EvalAttentionContraction4	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-factorial	EvalForwardTape1	EvalAttentionContraction1	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-factorial	EvalForwardTape1	EvalAttentionProbability1	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvalForwardTape2	EvalAttentionContraction2	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-factorial	EvalForwardTape2	EvalAttentionProbability2	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvalForwardTape3	EvalAttentionContraction3	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-factorial	EvalForwardTape3	EvalAttentionProbability3	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvalForwardTape4	EvalAttentionContraction4	asserted functional parent	Weighted sum of actual projected value vectors.
+q12-factorial	EvalForwardTape4	EvalAttentionProbability4	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvalLayerInput1	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvalLayerInput1	EvalLayerOutput1	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalLayerInput2	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvalLayerInput2	EvalLayerOutput2	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalLayerInput3	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvalLayerInput3	EvalLayerOutput3	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalLayerInput4	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvalLayerInput4	EvalLayerOutput4	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	EvalLayerOutput1	EvalLayerInput2	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	EvalLayerOutput2	EvalLayerInput3	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	EvalLayerOutput2	SelectedFinalEvalState	state recurrence or selection	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-factorial	EvalLayerOutput3	EvalLayerInput4	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	EvalLayerOutput4	SelectedFinalEvalState	state recurrence or selection	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-factorial	EvalPanel	EvalLayerInput1	state recurrence or selection	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-factorial	EvalPanel	EvalTarget	measurement dependency	True assessment targets on all aligned cyclic views.
+q12-factorial	EvalPanel	OutputRotationEnsemble	measurement dependency	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-factorial	EvalPanelSeed	EvalPanel	asserted functional parent	Protected assessment orbits independent of calibration values.
+q12-factorial	EvalPanelSeed	PanelExclusion	validation dependency	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-factorial	EvalTarget	InvariantComponentError	measurement dependency	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-factorial	EvalTarget	SymmetryTargetAlignment	measurement dependency	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-factorial	EvalTarget	SymmetryTargetPower	measurement dependency	P = ||y-P_G y||^2, assessment target-break power (NOT total target power).
+q12-factorial	EvaluationLayerSupport	CalibrationRotationEnsemble	measurement dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-factorial	EvaluationLayerSupport	EvaluationMask1	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	EvaluationLayerSupport	EvaluationMask2	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	EvaluationLayerSupport	EvaluationMask3	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	EvaluationLayerSupport	EvaluationMask4	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	EvaluationMask1	EvalAttentionProbability1	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvaluationMask1	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvaluationMask2	EvalAttentionProbability2	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvaluationMask2	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvaluationMask3	EvalAttentionProbability3	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvaluationMask3	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvaluationMask4	EvalAttentionProbability4	asserted functional parent	Head-wise normalized attention scores on allowed support.
+q12-factorial	EvaluationMask4	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	EvaluationMaskSchedule	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-factorial	FFNWidth	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	ForwardBackwardOperator	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-factorial	FrozenOutputAuditProtocol	CalibrationRotationEnsemble	measurement dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-factorial	FrozenOutputAuditProtocol	EvalPanel	asserted functional parent	Protected assessment orbits independent of calibration values.
+q12-factorial	FrozenOutputAuditProtocol	OutputRotationEnsemble	measurement dependency	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-factorial	FrozenWeights	CalibrationRotationEnsemble	measurement dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-factorial	FrozenWeights	EvalForwardTape1	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	FrozenWeights	EvalForwardTape2	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	FrozenWeights	EvalForwardTape3	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	FrozenWeights	EvalForwardTape4	asserted functional parent	Block-local normalization, Q/K/V and other intermediate quantities computed from actual input and frozen tensors.
+q12-factorial	FrozenWeights	EvalLayerInput1	state recurrence or selection	Actual input embedding/positional representation of the frozen evaluation panel.
+q12-factorial	FrozenWeights	EvalLayerOutput1	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	FrozenWeights	EvalLayerOutput2	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	FrozenWeights	EvalLayerOutput3	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	FrozenWeights	EvalLayerOutput4	state recurrence or selection	Residual/attention/feedforward block output with shared tokenwise operations.
+q12-factorial	FrozenWeights	Predictions	measurement dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-factorial	GroupAction	CalibrationB	measurement dependency	Inner product of breaking output and breaking true target on calibration panel.
+q12-factorial	GroupAction	CalibrationRotationEnsemble	measurement dependency	Same frozen evaluation mechanism on calibration panel across all aligned cyclic translations.
+q12-factorial	GroupAction	CalibrationTarget	measurement dependency	True labels on calibration panel only.
+q12-factorial	GroupAction	DiagnosticAdjacentBatch	asserted functional parent	Next distinct base-orbit diagnostic batch from the same cursor. Never used to form either copy's update gradient.
+q12-factorial	GroupAction	DiagnosticAdjacentLabels	measurement dependency	Teacher labels on adjacent distinct training-partition batch, never used to update source copy.
+q12-factorial	GroupAction	DiagnosticAdjacentPredictions	measurement dependency	Both actual presented-view predictions on same distinct adjacent training-partition batch, after the single copied AdamW step. This is training-local, not heldout evidence.
+q12-factorial	GroupAction	DiagnosticPairLabels	asserted functional parent	Actual teacher labels on both first-batch presented views; alignment uses same assigned nonidentity rotation.
+q12-factorial	GroupAction	DiagnosticPairOutputs	asserted functional parent	Actual analytical frozen first-batch forward/tapes under trained network on both presented views, aligned to common coordinates.
+q12-factorial	GroupAction	DiagnosticTrainingBatch	asserted functional parent	First of the next two actual training-partition batches from frozen cursor; all rule copies use the same paired views and nonidentity rotations.
+q12-factorial	GroupAction	EvalPanel	asserted functional parent	Protected assessment orbits independent of calibration values.
+q12-factorial	GroupAction	EvalTarget	measurement dependency	True assessment targets on all aligned cyclic views.
+q12-factorial	GroupAction	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-factorial	GroupAction	InvariantComponentError	measurement dependency	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-factorial	GroupAction	OutputRotationEnsemble	measurement dependency	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-factorial	GroupAction	PairedTrainingRotation	asserted functional parent	Nonidentity cyclic transformation assigned to each base training example.
+q12-factorial	GroupAction	SymmetryTargetAlignment	measurement dependency	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-factorial	GroupAction	SymmetryTargetPower	measurement dependency	P = ||y-P_G y||^2, assessment target-break power (NOT total target power).
+q12-factorial	HeadCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	InitSeed	NamedInitialTensors	state recurrence or selection	One initialized named parameter map; additional layers instantiate additional independent named tensors.
+q12-factorial	InitialMoments	InitialState	state recurrence or selection	Parameters, moment tensors and initial data cursor.
+q12-factorial	InitialState	DiagnosticState32	state recurrence or selection	Exact checkpoint and optimizer state at clock32: apply the same finite fold to the first 32 ordered updates only. No causal dependence on endpoint parameters.
+q12-factorial	InitialState	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q12-factorial	InputLaw	CalibrationPanel	asserted functional parent	Calibration orbit census, distinct from assessment data.
+q12-factorial	InputLaw	DiagnosticAdjacentBatch	asserted functional parent	Next distinct base-orbit diagnostic batch from the same cursor. Never used to form either copy's update gradient.
+q12-factorial	InputLaw	DiagnosticTrainingBatch	asserted functional parent	First of the next two actual training-partition batches from frozen cursor; all rule copies use the same paired views and nonidentity rotations.
+q12-factorial	InputLaw	EvalPanel	asserted functional parent	Protected assessment orbits independent of calibration values.
+q12-factorial	InputLaw	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-factorial	InvariantComponentError	CalibratedRisk	measurement dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-factorial	InvariantComponentError	HardProjectionRisk	measurement dependency	R(0)=C+P, hard equivariant output projection risk.
+q12-factorial	InvariantComponentError	RawRisk	measurement dependency	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-factorial	LayerCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	LayerCount	EvalLayerInput2	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	LayerCount	EvalLayerInput3	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	LayerCount	EvalLayerInput4	state recurrence or selection	Previous active block output enters this block; no signal is manufactured at an inactive block.
+q12-factorial	LayerCount	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-factorial	LayerCount	EvaluationMask1	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	LayerCount	EvaluationMask2	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	LayerCount	EvaluationMask3	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	LayerCount	EvaluationMask4	asserted functional parent	Allowed query/key pairs in the specific block; forbidden scores never contribute.
+q12-factorial	LayerCount	SelectedFinalEvalState	state recurrence or selection	Select exactly the output of active final block; inactive deeper outputs are not read.
+q12-factorial	LayerCount	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-factorial	LearnedState	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q12-factorial	LearnedState	DiagnosticCheckpoint	state recurrence or selection	Select exact State[32] or terminal State[128] by DiagnosticClock, including parameters, moments and native training/rotation cursor. The actual trajectory is never replaced by copies.
+q12-factorial	LearnedState	FrozenWeights	state recurrence or selection	Trainable parameters retained at the registered training endpoint; evaluation does not change them.
+q12-factorial	LearningRate	DiagnosticTwinUpdatedState	state recurrence or selection	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	LearningRate	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-factorial	LossObjective	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-factorial	NamedInitialTensors	InitialState	state recurrence or selection	Parameters, moment tensors and initial data cursor.
+q12-factorial	NormPolicy	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	OrbitPartition	CalibrationPanel	asserted functional parent	Calibration orbit census, distinct from assessment data.
+q12-factorial	OrbitPartition	EvalPanel	asserted functional parent	Protected assessment orbits independent of calibration values.
+q12-factorial	OrbitPartition	PanelExclusion	validation dependency	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-factorial	OrderedBatchStream	PairedTrainingRotation	asserted functional parent	Nonidentity cyclic transformation assigned to each base training example.
+q12-factorial	OrderedBatchStream	TrainingInputs	asserted functional parent	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-factorial	OutputRetentionPolicy	CalibratedRisk	measurement dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-factorial	OutputRotationEnsemble	InvariantComponentError	measurement dependency	C = ||P_G f-P_G y||^2, invariant-component error.
+q12-factorial	OutputRotationEnsemble	SymmetryBreakingPower	measurement dependency	A = ||f-P_G f||^2, assessment-panel breaking output energy.
+q12-factorial	OutputRotationEnsemble	SymmetryTargetAlignment	measurement dependency	B = <f-P_G f,y-P_G y>, target-aligned breaking response.
+q12-factorial	PairedRotationSeed	DiagnosticAdjacentBatch	asserted functional parent	Next distinct base-orbit diagnostic batch from the same cursor. Never used to form either copy's update gradient.
+q12-factorial	PairedRotationSeed	DiagnosticTrainingBatch	asserted functional parent	First of the next two actual training-partition batches from frozen cursor; all rule copies use the same paired views and nonidentity rotations.
+q12-factorial	PairedRotationSeed	PairedTrainingRotation	asserted functional parent	Nonidentity cyclic transformation assigned to each base training example.
+q12-factorial	PairedTrainingRotation	TrainingInputs	asserted functional parent	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-factorial	PositionalTying	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	Predictions	OutputRotationEnsemble	measurement dependency	Aligned C8 response vectors from real, frozen per-view predictions.
+q12-factorial	RawMinusProjectedMse	CalibrationPredictionAbsError	measurement dependency	Absolute difference between predicted calibration raw−hard contrast and measured heldout contrast.
+q12-factorial	RawMinusProjectedMse	CalibrationPredictionSignConsistent	measurement dependency	Compare the prespecified calibration sign prediction against actually observed heldout raw-minus-hard risk sign; not identity on same rows.
+q12-factorial	RequestedUpdates	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q12-factorial	RequestedUpdates	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q12-factorial	RequestedUpdates	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-factorial	SelectedFinalEvalState	Predictions	measurement dependency	Frozen scalar/site readout of the selected final hidden state under the registered readout policy.
+q12-factorial	SelectivePenaltyLambda	LossObjective	asserted functional parent	Mean two-view supervised MSE + lambda times minibatch target-orthogonal squared output-difference; exact analytical gradient.
+q12-factorial	SiteGeometry	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial	SiteGeometry	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-factorial	SiteGeometry	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-factorial	SiteGeometry	TrainingInputs	asserted functional parent	Two real input views x and g x in the ordered stream; both will be forwarded, not post-hoc transformed predictions.
+q12-factorial	SiteGeometry	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-factorial	SymmetryBreakingPower	CalibratedRisk	measurement dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-factorial	SymmetryBreakingPower	OrthogonalOutputEnergy	measurement dependency	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-factorial	SymmetryBreakingPower	RawMinusProjectedMse	measurement dependency	R(1)-R(0)=A-2B; negative favors retained breaking.
+q12-factorial	SymmetryBreakingPower	RawRisk	measurement dependency	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-factorial	SymmetryTargetAlignment	CalibratedRisk	measurement dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-factorial	SymmetryTargetAlignment	OrthogonalOutputEnergy	measurement dependency	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-factorial	SymmetryTargetAlignment	RawMinusProjectedMse	measurement dependency	R(1)-R(0)=A-2B; negative favors retained breaking.
+q12-factorial	SymmetryTargetAlignment	RawRisk	measurement dependency	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-factorial	SymmetryTargetAlignment	TargetAlignedGain	measurement dependency	alpha = B/P when P>0. At P=0 no such coefficient exists; explicitly degenerate branch, no fabricated ratio.
+q12-factorial	SymmetryTargetPower	AlignedSquaredError	measurement dependency	P(1-alpha)^2 for P>0; zero aligned-coordinate contribution when P=0.
+q12-factorial	SymmetryTargetPower	CalibratedRisk	measurement dependency	R(t)=C+P+t²A-2tB using calibration-frozen t without assessment leakage.
+q12-factorial	SymmetryTargetPower	HardProjectionRisk	measurement dependency	R(0)=C+P, hard equivariant output projection risk.
+q12-factorial	SymmetryTargetPower	OrthogonalOutputEnergy	measurement dependency	U=A-B^2/P for P>0; when P=0, U=A and B=0. Separate from minibatch training U_pair.
+q12-factorial	SymmetryTargetPower	RawRisk	measurement dependency	R(1)=C+P+A-2B; actual raw frozen output risk.
+q12-factorial	SymmetryTargetPower	TargetAlignedGain	measurement dependency	alpha = B/P when P>0. At P=0 no such coefficient exists; explicitly degenerate branch, no fabricated ratio.
+q12-factorial	TargetAlignedGain	AlignedSquaredError	measurement dependency	P(1-alpha)^2 for P>0; zero aligned-coordinate contribution when P=0.
+q12-factorial	TargetBrokenPower	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-factorial	TargetMap	CalibrationTarget	measurement dependency	True labels on calibration panel only.
+q12-factorial	TargetMap	DiagnosticAdjacentLabels	measurement dependency	Teacher labels on adjacent distinct training-partition batch, never used to update source copy.
+q12-factorial	TargetMap	DiagnosticPairLabels	asserted functional parent	Actual teacher labels on both first-batch presented views; alignment uses same assigned nonidentity rotation.
+q12-factorial	TargetMap	EvalTarget	measurement dependency	True assessment targets on all aligned cyclic views.
+q12-factorial	TargetMap	TrainingLabels	asserted functional parent	True target evaluated separately on both input views, not assumed equivariant.
+q12-factorial	TeacherChart	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-factorial	TrainingInputs	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q12-factorial	TrainingInputs	DiagnosticState32	state recurrence or selection	Exact checkpoint and optimizer state at clock32: apply the same finite fold to the first 32 ordered updates only. No causal dependence on endpoint parameters.
+q12-factorial	TrainingInputs	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q12-factorial	TrainingInputs	PanelExclusion	validation dependency	Scientific obligation: Train, calibration and assessment orbit classes must be disjoint; no selection on measured outcomes.
+q12-factorial	TrainingInputs	TrainingLabels	asserted functional parent	True target evaluated separately on both input views, not assumed equivariant.
+q12-factorial	TrainingLabels	DiagnosticState32	state recurrence or selection	Exact checkpoint and optimizer state at clock32: apply the same finite fold to the first 32 ordered updates only. No causal dependence on endpoint parameters.
+q12-factorial	TrainingLabels	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q12-factorial	TrainingLayerSupport	ActualWork	resource accounting	Completed update count, actual examples and leading matrix/attention MAC accounting, not an adjustment variable for a fixed-exposure depth effect.
+q12-factorial	TrainingLayerSupport	DiagnosticAdjacentPredictions	measurement dependency	Both actual presented-view predictions on same distinct adjacent training-partition batch, after the single copied AdamW step. This is training-local, not heldout evidence.
+q12-factorial	TrainingLayerSupport	DiagnosticPairOutputs	asserted functional parent	Actual analytical frozen first-batch forward/tapes under trained network on both presented views, aligned to common coordinates.
+q12-factorial	TrainingLayerSupport	ForwardBackwardOperator	asserted functional parent	Compiled one-step analytical gradient function using the indexed transformer forward/backward template and loss; a function, not an observed gradient.
+q12-factorial	TrainingMaskSchedule	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-factorial	TrainingPoolSeed	DiagnosticAdjacentBatch	asserted functional parent	Next distinct base-orbit diagnostic batch from the same cursor. Never used to form either copy's update gradient.
+q12-factorial	TrainingPoolSeed	DiagnosticTrainingBatch	asserted functional parent	First of the next two actual training-partition batches from frozen cursor; all rule copies use the same paired views and nonidentity rotations.
+q12-factorial	TrainingPoolSeed	OrderedBatchStream	asserted functional parent	Full ordered stream of actual base examples; generated once from the native law, seed and fixed exposure.
+q12-factorial	TrainingTransition	DiagnosticState32	state recurrence or selection	Exact checkpoint and optimizer state at clock32: apply the same finite fold to the first 32 ordered updates only. No causal dependence on endpoint parameters.
+q12-factorial	TrainingTransition	LearnedState	state recurrence or selection	Deterministic finite fold of TrainingTransition over the INITIAL state and ordered input/target stream (each new state feeds next step). The fold is not a slice with cyclic State_t/State_next arcs.
+q12-factorial	UpdateDirectionRule	DiagnosticTwinUpdatedState	state recurrence or selection	One actual AdamW step on cloned parameters AND moments at fixed first diagnostic batch, using the local assigned gradient; same update mechanism as common State_t→State_next, not a new permanent model.
+q12-factorial	UpdateDirectionRule	TrainingTransition	asserted functional parent	The actual step function obtained by composing ForwardBackwardOperator with the optimizer update rule and moment recurrence.
+q12-factorial	Width	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	AdamBeta1	UpdatedOptimizerMoments	state recurrence or selection	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q12-factorial-step	AdamBeta2	UpdatedOptimizerMoments	state recurrence or selection	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q12-factorial-step	AdamEpsilon	NativeAdaptiveVector	asserted functional parent	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q12-factorial-step	AdaptiveUpdateNorm	AppliedAdaptiveUpdate	asserted functional parent	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q12-factorial-step	AppliedAdaptiveUpdate	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q12-factorial-step	ArchitectureRelation	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	ArchitectureSpec	ActiveParameterCount	resource accounting	Number of active named parameter elements in this actual architecture.
+q12-factorial-step	ArchitectureSpec	AdaptiveUpdateNorm	asserted functional parent	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q12-factorial-step	ArchitectureSpec	FinalHiddenGradient	asserted functional parent	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q12-factorial-step	ArchitectureSpec	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	ArchitectureSpec	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	ArchitectureSpec	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	ArchitectureSpec	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	ArchitectureSpec	LayerInput1	state recurrence or selection	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q12-factorial-step	ArchitectureSpec	LayerOutput1	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	ArchitectureSpec	LayerOutput2	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	ArchitectureSpec	LayerOutput3	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	ArchitectureSpec	LayerOutput4	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	ArchitectureSpec	TrainingPrediction	asserted functional parent	Current outputs from the real forward on presented inputs.
+q12-factorial-step	AttentionContraction1	LayerOutput1	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	AttentionContraction2	LayerOutput2	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	AttentionContraction3	LayerOutput3	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	AttentionContraction4	LayerOutput4	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	AttentionProbability1	AttentionContraction1	asserted functional parent	Weighted contraction of projected value vectors.
+q12-factorial-step	AttentionProbability2	AttentionContraction2	asserted functional parent	Weighted contraction of projected value vectors.
+q12-factorial-step	AttentionProbability3	AttentionContraction3	asserted functional parent	Weighted contraction of projected value vectors.
+q12-factorial-step	AttentionProbability4	AttentionContraction4	asserted functional parent	Weighted contraction of projected value vectors.
+q12-factorial-step	BackwardGradient1	EmbeddingGradient	asserted functional parent	Backward gradient of input embedding/positional parameters.
+q12-factorial-step	BackwardGradient1	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q12-factorial-step	BackwardGradient2	BackwardGradient1	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	BackwardGradient2	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q12-factorial-step	BackwardGradient3	BackwardGradient2	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	BackwardGradient3	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q12-factorial-step	BackwardGradient4	BackwardGradient3	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	BackwardGradient4	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q12-factorial-step	DecayPolicy	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q12-factorial-step	EmbeddingGradient	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q12-factorial-step	EvaluationMaskSchedule	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-factorial-step	FFNWidth	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	FinalHiddenGradient	BackwardGradient2	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	FinalHiddenGradient	BackwardGradient4	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	ForwardTape1	AttentionContraction1	asserted functional parent	Weighted contraction of projected value vectors.
+q12-factorial-step	ForwardTape1	AttentionProbability1	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	ForwardTape1	BackwardGradient1	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	ForwardTape2	AttentionContraction2	asserted functional parent	Weighted contraction of projected value vectors.
+q12-factorial-step	ForwardTape2	AttentionProbability2	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	ForwardTape2	BackwardGradient2	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	ForwardTape3	AttentionContraction3	asserted functional parent	Weighted contraction of projected value vectors.
+q12-factorial-step	ForwardTape3	AttentionProbability3	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	ForwardTape3	BackwardGradient3	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	ForwardTape4	AttentionContraction4	asserted functional parent	Weighted contraction of projected value vectors.
+q12-factorial-step	ForwardTape4	AttentionProbability4	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	ForwardTape4	BackwardGradient4	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	GroupAction	PairedTrainingRotation	asserted functional parent	Actual nonidentity cyclic transformation for the current batch.
+q12-factorial-step	HeadCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	LayerCount	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	LayerCount	BackwardGradient1	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	LayerCount	BackwardGradient2	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	LayerCount	BackwardGradient3	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	LayerCount	BackwardGradient4	asserted functional parent	Actual layer-specific analytical backward computation through its forward tape; use final hidden gradient only at the selected last active layer, otherwise next active block gradient.
+q12-factorial-step	LayerCount	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-factorial-step	LayerCount	LayerInput2	state recurrence or selection	Previous active block output enters this block.
+q12-factorial-step	LayerCount	LayerInput3	state recurrence or selection	Previous active block output enters this block.
+q12-factorial-step	LayerCount	LayerInput4	state recurrence or selection	Previous active block output enters this block.
+q12-factorial-step	LayerCount	SelectedFinalTrainingState	state recurrence or selection	Actual active last-block output; no reading inactive states.
+q12-factorial-step	LayerCount	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-factorial-step	LayerCount	TrainingMask1	asserted functional parent	Allowed current-layer training query/key pairs.
+q12-factorial-step	LayerCount	TrainingMask2	asserted functional parent	Allowed current-layer training query/key pairs.
+q12-factorial-step	LayerCount	TrainingMask3	asserted functional parent	Allowed current-layer training query/key pairs.
+q12-factorial-step	LayerCount	TrainingMask4	asserted functional parent	Allowed current-layer training query/key pairs.
+q12-factorial-step	LayerInput1	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	LayerInput1	LayerOutput1	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	LayerInput2	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	LayerInput2	LayerOutput2	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	LayerInput3	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	LayerInput3	LayerOutput3	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	LayerInput4	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	LayerInput4	LayerOutput4	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	LayerOutput1	LayerInput2	state recurrence or selection	Previous active block output enters this block.
+q12-factorial-step	LayerOutput2	LayerInput3	state recurrence or selection	Previous active block output enters this block.
+q12-factorial-step	LayerOutput2	SelectedFinalTrainingState	state recurrence or selection	Actual active last-block output; no reading inactive states.
+q12-factorial-step	LayerOutput3	LayerInput4	state recurrence or selection	Previous active block output enters this block.
+q12-factorial-step	LayerOutput4	SelectedFinalTrainingState	state recurrence or selection	Actual active last-block output; no reading inactive states.
+q12-factorial-step	LearningRate	NativeAdaptiveVector	asserted functional parent	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q12-factorial-step	LearningRate	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q12-factorial-step	LossObjective	OutputLossGradient	asserted functional parent	Analytical gradient with respect to the current presented outputs.
+q12-factorial-step	NativeAdaptiveVector	AdaptiveUpdateNorm	asserted functional parent	L2 norm of own native adaptive vector per named tensor, used as the alternate rule's shadow reference (not another arm's later norm).
+q12-factorial-step	NativeAdaptiveVector	AppliedAdaptiveUpdate	asserted functional parent	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q12-factorial-step	NormPolicy	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	OrderedBatch	PairedTrainingRotation	asserted functional parent	Actual nonidentity cyclic transformation for the current batch.
+q12-factorial-step	OrderedBatch	TrainingInputs	asserted functional parent	The two real views in each base pair.
+q12-factorial-step	OutputLossGradient	FinalHiddenGradient	asserted functional parent	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q12-factorial-step	OutputLossGradient	ReadoutGradient	asserted functional parent	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q12-factorial-step	PairedRotationSeed	PairedTrainingRotation	asserted functional parent	Actual nonidentity cyclic transformation for the current batch.
+q12-factorial-step	PairedTrainingRotation	TrainingInputs	asserted functional parent	The two real views in each base pair.
+q12-factorial-step	PairedTrainingRotation	TrainingPairResidual	asserted functional parent	Aligned pair difference d_f minus fitted minibatch alpha*d_y, with zero-denominator guard. Its Jacobian output direction is target-orthogonal; parameter-space coupling remains unmeasured.
+q12-factorial-step	ParameterGradient	UpdatedOptimizerMoments	state recurrence or selection	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q12-factorial-step	PositionalTying	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	ReadoutGradient	ParameterGradient	asserted functional parent	Aggregate native analytical gradient over real presented views and active tensors.
+q12-factorial-step	SelectedFinalTrainingState	FinalHiddenGradient	asserted functional parent	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q12-factorial-step	SelectedFinalTrainingState	ReadoutGradient	asserted functional parent	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q12-factorial-step	SelectedFinalTrainingState	TrainingPrediction	asserted functional parent	Current outputs from the real forward on presented inputs.
+q12-factorial-step	SelectivePenaltyLambda	LossObjective	asserted functional parent	Two-view supervised objective plus weighted target-informed projected residual.
+q12-factorial-step	SiteGeometry	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.
+q12-factorial-step	SiteGeometry	EvaluationLayerSupport	asserted functional parent	Indexed frozen attention supports, independent of any training-mask assignment.
+q12-factorial-step	SiteGeometry	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-factorial-step	SiteGeometry	TrainingInputs	asserted functional parent	The two real views in each base pair.
+q12-factorial-step	SiteGeometry	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-factorial-step	State_t	EmbeddingGradient	asserted functional parent	Backward gradient of input embedding/positional parameters.
+q12-factorial-step	State_t	FinalHiddenGradient	asserted functional parent	Readout backward derivative with respect to the selected final hidden state; only the active last block receives it directly.
+q12-factorial-step	State_t	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	State_t	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	State_t	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	State_t	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	State_t	LayerInput1	state recurrence or selection	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q12-factorial-step	State_t	LayerOutput1	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	State_t	LayerOutput2	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	State_t	LayerOutput3	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	State_t	LayerOutput4	state recurrence or selection	Attention residual and pointwise feedforward output.
+q12-factorial-step	State_t	ReadoutGradient	asserted functional parent	Gradient of terminal/site readout parameters from current output gradient and actual active final hidden states.
+q12-factorial-step	State_t	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q12-factorial-step	State_t	TrainingPrediction	asserted functional parent	Current outputs from the real forward on presented inputs.
+q12-factorial-step	State_t	UpdatedOptimizerMoments	state recurrence or selection	First and second moments and optimizer clock updated from this branch's own previous state and actual gradient.
+q12-factorial-step	TargetBrokenPower	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-factorial-step	TargetMap	TrainingLabels	asserted functional parent	Actual teacher targets calculated independently for every presented input view.
+q12-factorial-step	TeacherChart	TargetMap	asserted functional parent	Deterministic teacher mapping from input and chart in the registered geometry.
+q12-factorial-step	TrainingInputs	EmbeddingGradient	asserted functional parent	Backward gradient of input embedding/positional parameters.
+q12-factorial-step	TrainingInputs	LayerInput1	state recurrence or selection	Actual train input embedding and positional terms, with both paired views treated as inputs.
+q12-factorial-step	TrainingInputs	TrainingLabels	asserted functional parent	Actual teacher targets calculated independently for every presented input view.
+q12-factorial-step	TrainingLabels	OutputLossGradient	asserted functional parent	Analytical gradient with respect to the current presented outputs.
+q12-factorial-step	TrainingLabels	TrainingPairResidual	asserted functional parent	Aligned pair difference d_f minus fitted minibatch alpha*d_y, with zero-denominator guard. Its Jacobian output direction is target-orthogonal; parameter-space coupling remains unmeasured.
+q12-factorial-step	TrainingLayerSupport	TrainingMask1	asserted functional parent	Allowed current-layer training query/key pairs.
+q12-factorial-step	TrainingLayerSupport	TrainingMask2	asserted functional parent	Allowed current-layer training query/key pairs.
+q12-factorial-step	TrainingLayerSupport	TrainingMask3	asserted functional parent	Allowed current-layer training query/key pairs.
+q12-factorial-step	TrainingLayerSupport	TrainingMask4	asserted functional parent	Allowed current-layer training query/key pairs.
+q12-factorial-step	TrainingMask1	AttentionProbability1	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	TrainingMask1	ForwardTape1	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	TrainingMask2	AttentionProbability2	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	TrainingMask2	ForwardTape2	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	TrainingMask3	AttentionProbability3	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	TrainingMask3	ForwardTape3	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	TrainingMask4	AttentionProbability4	asserted functional parent	Head-wise normalized attention scores on actual training support.
+q12-factorial-step	TrainingMask4	ForwardTape4	asserted functional parent	Current block forward intermediates at the current parameters, including Q/K/V.
+q12-factorial-step	TrainingMaskSchedule	TrainingLayerSupport	asserted functional parent	Indexed mask support (allowed query,key pairs for each active block).
+q12-factorial-step	TrainingPairResidual	OutputLossGradient	asserted functional parent	Analytical gradient with respect to the current presented outputs.
+q12-factorial-step	TrainingPrediction	OutputLossGradient	asserted functional parent	Analytical gradient with respect to the current presented outputs.
+q12-factorial-step	TrainingPrediction	TrainingPairResidual	asserted functional parent	Aligned pair difference d_f minus fitted minibatch alpha*d_y, with zero-denominator guard. Its Jacobian output direction is target-orthogonal; parameter-space coupling remains unmeasured.
+q12-factorial-step	UpdateDirectionRule	AppliedAdaptiveUpdate	asserted functional parent	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q12-factorial-step	UpdatedOptimizerMoments	AppliedAdaptiveUpdate	asserted functional parent	Native direction, or bias-corrected first moment rescaled to own native per-tensor norm, scalar/zero shams preserved.
+q12-factorial-step	UpdatedOptimizerMoments	NativeAdaptiveVector	asserted functional parent	Native adaptive step vector computed from own new bias-corrected moments and registered epsilon/LR, excluding decoupled decay.
+q12-factorial-step	UpdatedOptimizerMoments	State_next	state recurrence or selection	Updated parameters after the chosen adaptive displacement and decoupled decay, rounded in native arithmetic, with branch-local new moments and incremented data cursor.
+q12-factorial-step	Width	ArchitectureSpec	asserted functional parent	Actual layer shape, positional family, tie policy and pointwise normalization; resolves mask-independent code parameters.

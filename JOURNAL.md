@@ -224,3 +224,26 @@ Actual end-to-end normalization acquisition 227.84 seconds, reduced by the revie
 [Post hoc grouped tensor contributions](https://github.com/NarendraPatwardhan/transformer-symmetries/blob/55245a11948e809ede10b44578b5fe2dab515df7/research/q12-factorial-v3/TENSOR_COUPLING.md).
 
 The previously acquired parameter-gradient inner products at clock128 can be grouped by named tensor family without new training. On the high broken-power task, attention projections plus feedforward transformations account for approximately 53%/60% of the negative inner-product mass at depths two/four, while absolute position embeddings account for less than 16% in each context. This is a scale-weighted post hoc description of the same six matched blocks and repeated state histories, not proof of causal mediation by named layers. It strengthens the motivation to test an optimizer-space correction involving the actual shared parameter vector rather than only modifying the absolute-position coordinates.
+
+### Entry 16 — common structural Model 13 and a local mode-response theory
+
+[Integrated common revision 13, typed context amendments, evidence, query scopes and Lean obligations](research/common-scm-013/README.md).
+
+Model 13 preserves the immutable prior Model 12 source graphs and branch scopes. Three actual experimental contexts add phase-indexed anchor policy and key mass, target broken-power/depth/penalty plus fixed-clock gradient and optimizer-step diagnostics, and normalization numerator/denominator rule with distinct initial/final measurement sites. The shared state, gradient, layer and evaluation families retain their meaning. The new structures compile for the actual assigned and frozen-source queries rather than constructing one flat supergraph or multiplying independent units.
+
+| Actual context | Vertices | Directed arrows | Relevant query ancestors |
+|---|---:|---:|---:|
+| Anchor training/frozen evaluation | 84 | 172 | 73 / 142 (joint); 71 / 138 (frozen) |
+| Anchor indexed training step | 72 | 152 | Within fold |
+| Target power × depth × objective | 119 | 273 | 88 / 172 (total); 53 / 100 (same-state twin) |
+| Factorial indexed training step | 75 | 152 | Within fold |
+| Normalization rules × teacher | 96 | 199 | 77 / 142 |
+| Normalization indexed training step | 60 | 118 | Within fold |
+
+All five actual-scope compiler receipts reproduce byte-identically on a clean run. Lean checks the directed-path and chronological obligations, the ideal local response algebra and the shared-site commutation theorem; it does not prove that the measured network implements a proposed internal representation.
+
+The distinct results now motivate a coherent local mode-response explanation. For a fixed finite panel, orthogonal target/output modes φ_j and actual current output Jacobian J define parameter-space directions g_j=Jᵀφ_j. Under the local linear approximation and a fixed symmetric nonnegative preconditioner D, the response matrix is K^D_jk=g_jᵀDg_k. The exact bilinear identities and fixed-D positivity are mathematical properties; the first-order response through that matrix is conditional on the local approximation. A learned Transformer with a causal mask, a specific normalization rule, a chosen depth and a particular parameter state need not have an isotropic or diagonal response operator in target-mode coordinates. Real AdamW updates also depend nonlinearly on the accumulated moments and gradient, so matched same-state adaptive displacement interventions are measured rather than equated with a fixed-D theory.
+
+This distinction is scientifically useful: Q3's count-dependent operator effect and failed selective addressing constrain structural accessibility versus learned mode response; Q12's measured late negative gradient cosine and adjacent-batch adaptive twin give direct local evidence of conflicting responses; Q4's normalization mean-projection intervention changes the target-span versus residual error balance without changing hard spatial equivariance. Together they motivate a causal account of directional learnability under architecture and update policy. They do not prove one unmeasured mediator explains all three.
+
+Scoped effect uncertainty remains attached to matched contrast evidence; conditional sign posteriors never become arbitrary edge weights. Source reuse, repeated clocks/contexts and measured validity checks remain explicit. Next actual studies distinguish orthogonal interior modes and frozen readout potential, test a constructive optimizer-space guard relative to ordinary gradient projection, and separate internal from final normalization expression on retained source states. Each requires its own prospective review and actual evidence; the public structural revision does not grant those acquisitions.

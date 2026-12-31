@@ -1,0 +1,45 @@
+./BUILD.bazel: OK
+./COMPILED_SHA256SUMS: OK
+./EVIDENCE.tsv: OK
+./IDENTITY_AMENDMENT.tsv: OK
+./LocalModeResponse.check.log: OK
+./LocalModeResponse.lean: OK
+./MODEL12_INPUT_SHA256SUMS: OK
+./README.md: OK
+./amend.rs: OK
+./graphs/AmendmentObligations.check.log: OK
+./graphs/AmendmentObligations.lean: OK
+./graphs/anchor-frozen.compile.log: OK
+./graphs/anchor-frozen.scope: OK
+./graphs/anchor-joint.compile.log: OK
+./graphs/anchor-joint.scope: OK
+./graphs/delta-counts.tsv: OK
+./graphs/edge-registry.tsv: OK
+./graphs/factorial-local-twin.compile.log: OK
+./graphs/factorial-local-twin.scope: OK
+./graphs/factorial-total.compile.log: OK
+./graphs/factorial-total.scope: OK
+./graphs/graph-delta.tsv: OK
+./graphs/node-registry.tsv: OK
+./graphs/q12-factorial-step.admg: OK
+./graphs/q12-factorial.admg: OK
+./graphs/q3-anchor-step.admg: OK
+./graphs/q3-anchor.admg: OK
+./verify.sh: OK
+graphs/q3-depth.admg: OK
+graphs/q3-step-template.admg: OK
+graphs/q12-selective.admg: OK
+graphs/q12-step-template.admg: OK
+graphs/node-registry.tsv: OK
+graphs/GraphObligations.lean: OK
+context	old_vertices	old_arrows	new_vertices	new_arrows	added_vertices	removed_vertices	changed_vertex_descriptions	added_arrows	removed_arrows
+q3-anchor	79	159	84	172	7	2	3	22	9
+q3-anchor-step	72	153	72	152	2	2	3	8	9
+q12-factorial	82	159	119	273	37	0	2	114	0
+q12-factorial-step	60	109	75	152	15	0	2	43	0
+PASS: four new actual-context scopes; Model12 sources unchanged; asserted graph DAG and mandatory nonreachability checks.
+anchor-frozen.compiled: OK
+anchor-joint.compiled: OK
+factorial-local-twin.compiled: OK
+factorial-total.compiled: OK
+PASS: Model12 input identity, actual new scopes, graph proof and local symbolic algebra verified; no acquisition.

@@ -1,0 +1,5 @@
+context	old_vertices	old_arrows	new_vertices	new_arrows	added_vertices	removed_vertices	changed_vertex_descriptions	added_arrows	removed_arrows
+q3-anchor	79	159	84	172	7	2	3	22	9
+q3-anchor-step	72	153	72	152	2	2	3	8	9
+q12-factorial	82	159	119	273	37	0	2	114	0
+q12-factorial-step	60	109	75	152	15	0	2	43	0
