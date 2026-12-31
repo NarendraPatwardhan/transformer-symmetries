@@ -1,0 +1,7 @@
+rustc 1.95.0 (59807616e 2026-04-14)
+nope_target_modes
+PASS: full and grouped exact mode Gram, symmetry and endpoint exclusion, matched shared init, actual own-mode features and unit terminal VJP finite difference per active tensor at both depths.
+nope_mode_geometry
+PASS: exact census, real native VJP correction identities, bounded f32 displacement, immutable baseline restore at both depths (correctness only)
+nope_anchor_path
+PASS: exact fixed finite census matrix, all-source profile identity replay, layer-zero S/C equality under later interventions, exact unchanged terminal keys.

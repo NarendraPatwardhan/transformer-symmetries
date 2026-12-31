@@ -1,0 +1,48 @@
+revision q3-anchor-path-v1
+context common12 frozen source first-layer versus later-stack single-compensated anchor product, fixed finite census
+regime frozen-native
+guards FirstLayerIdentityGuard,Measured_first_at_C,Measured_first_at_S,Measured_interaction,Measured_later_at_C,Measured_later_at_S,NoTrainingWorkWitness,PriorActualReplayGuard,Raw_CC_first_span,Raw_CC_invariant,Raw_CC_later_span,Raw_CC_order,Raw_CC_risk,Raw_CS_first_span,Raw_CS_invariant,Raw_CS_later_span,Raw_CS_order,Raw_CS_risk,Raw_SC_first_span,Raw_SC_invariant,Raw_SC_later_span,Raw_SC_order,Raw_SC_risk,Raw_SS_first_span,Raw_SS_invariant,Raw_SS_later_span,Raw_SS_order,Raw_SS_risk
+resources -
+validation -
+support EvalPanel fixed unmeasured
+support EvaluationOperatorFamily fixed unmeasured
+support FirstLayerIdentityGuard forbidden measurement
+support FrozenWeights forbidden unmeasured
+support LayerCount admitted unmeasured
+support Logical_first_at_C forbidden measurement
+support Logical_first_at_S forbidden measurement
+support Logical_interaction forbidden measurement
+support Logical_later_at_C forbidden measurement
+support Logical_later_at_S forbidden measurement
+support Measured_first_at_C forbidden measurement
+support Measured_first_at_S forbidden measurement
+support Measured_interaction forbidden measurement
+support Measured_later_at_C forbidden measurement
+support Measured_later_at_S forbidden measurement
+support NoTrainingWorkWitness forbidden measurement
+support Operator_CC fixed unmeasured
+support Operator_CS fixed unmeasured
+support Operator_SC fixed unmeasured
+support Operator_SS fixed unmeasured
+support PriorActualReplayGuard forbidden measurement
+support Raw_CC_first_span forbidden measurement
+support Raw_CC_invariant forbidden measurement
+support Raw_CC_later_span forbidden measurement
+support Raw_CC_order forbidden measurement
+support Raw_CC_risk forbidden measurement
+support Raw_CS_first_span forbidden measurement
+support Raw_CS_invariant forbidden measurement
+support Raw_CS_later_span forbidden measurement
+support Raw_CS_order forbidden measurement
+support Raw_CS_risk forbidden measurement
+support Raw_SC_first_span forbidden measurement
+support Raw_SC_invariant forbidden measurement
+support Raw_SC_later_span forbidden measurement
+support Raw_SC_order forbidden measurement
+support Raw_SC_risk forbidden measurement
+support Raw_SS_first_span forbidden measurement
+support Raw_SS_invariant forbidden measurement
+support Raw_SS_later_span forbidden measurement
+support Raw_SS_order forbidden measurement
+support Raw_SS_risk forbidden measurement
+support TrainingAnchorMode admitted unmeasured

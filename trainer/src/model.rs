@@ -193,12 +193,18 @@ pub enum AttentionSchedule {
     /// geometric predicate through every active layer.
     RepeatedTerminalNope,
     RepeatedAnchoredPrefix(PrefixAnchorMode),
+    /// Frozen evaluation only: first block and remaining block anchor
+    /// operators are assigned independently on the same loaded state.
+    LayerwiseAnchoredPrefix {
+        first: PrefixAnchorMode,
+        later: PrefixAnchorMode,
+    },
 }
 impl AttentionSchedule {
     pub fn validate(self, config: &Config) -> Result<(), &'static str> {
         match self {
             Self::Dense => Ok(()),
-            Self::RepeatedAnchoredPrefix(_)
+            Self::RepeatedAnchoredPrefix(_) | Self::LayerwiseAnchoredPrefix { .. }
                 if config.sequence == 10
                     && config.relation == Relation::None
                     && config.position_values == PositionValues::None =>
@@ -226,6 +232,9 @@ impl AttentionSchedule {
             Self::Dense => AttentionSupport::Global,
             Self::RepeatedTerminalNope => AttentionSupport::TerminalNope { causal: true },
             Self::RepeatedAnchoredPrefix(mode) => AttentionSupport::AnchoredPrefix { mode },
+            Self::LayerwiseAnchoredPrefix { first, later } => AttentionSupport::AnchoredPrefix {
+                mode: if layer == 0 { first } else { later },
+            },
             Self::TwoLayer(supports) => supports[layer],
         }
     }
@@ -256,7 +265,10 @@ impl AttentionSchedule {
                 }
             }
         }
-        if matches!(self, Self::RepeatedAnchoredPrefix(_)) {
+        if matches!(
+            self,
+            Self::RepeatedAnchoredPrefix(_) | Self::LayerwiseAnchoredPrefix { .. }
+        ) {
             hash.update(b"fixed-log-multiplicity:v1");
             for layer in 0..config.layers {
                 for query in 0..config.sequence {
@@ -709,6 +721,37 @@ impl Model {
             None
         };
         Ok((tape.output[terminal], features, gradient))
+    }
+    /// Source must be an actual ordinary anchor-trained frozen model.
+    /// No new gradient or optimizer operation; change only per-layer anchor
+    /// operator under precisely the same terminal/payload support vocabulary.
+    pub fn evaluate_layerwise_anchor(
+        &self,
+        input: &[f32],
+        first: PrefixAnchorMode,
+        later: PrefixAnchorMode,
+        probe: bool,
+    ) -> Result<(f32, Vec<f32>), &'static str> {
+        if !matches!(self.schedule, AttentionSchedule::RepeatedAnchoredPrefix(_)) {
+            return Err("unsupported frozen anchor source");
+        }
+        let override_schedule = AttentionSchedule::LayerwiseAnchoredPrefix { first, later };
+        override_schedule.validate(&self.config)?;
+        let tape = self
+            .forward_inner_schedule(input, None, None, Some(override_schedule), None, false)?
+            .0;
+        let mut masses = Vec::new();
+        if probe {
+            let n = self.config.sequence;
+            for cache in &tape.blocks {
+                for head in 0..self.config.heads {
+                    for site in 1..n - 1 {
+                        masses.push(cache.attention.probability[(head * n + site) * n]);
+                    }
+                }
+            }
+        }
+        Ok((tape.output[self.config.sequence - 1], masses))
     }
     fn forward(&self, input: &[f32]) -> Result<Tape, &'static str> {
         Ok(self.forward_inner(input, None, None, None, None)?.0)

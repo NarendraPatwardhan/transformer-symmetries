@@ -1,0 +1,142 @@
+[
+  {
+    "name": "CC.risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "CC.order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "CC.invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "CC.first-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "CC.later-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "CS.risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "CS.order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "CS.invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "CS.first-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "CS.later-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "SC.risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "SC.order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "SC.invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "SC.first-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "SC.later-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "SS.risk",
+    "unit": "normalized-target-squared",
+    "nonnegative": true
+  },
+  {
+    "name": "SS.order",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "SS.invariant",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "SS.first-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "SS.later-span",
+    "unit": "probability",
+    "nonnegative": true
+  },
+  {
+    "name": "first-at-C",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "later-at-C",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "first-at-S",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "later-at-S",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "interaction",
+    "unit": "fraction-of-teacher",
+    "nonnegative": false
+  },
+  {
+    "name": "prior-parity-guard",
+    "unit": "boolean",
+    "nonnegative": true
+  },
+  {
+    "name": "unchanged-first-guard",
+    "unit": "boolean",
+    "nonnegative": true
+  },
+  {
+    "name": "zero-training-work",
+    "unit": "count",
+    "nonnegative": true
+  }
+]

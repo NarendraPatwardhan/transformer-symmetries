@@ -1,0 +1,1 @@
+PASS: exact fixed finite census matrix, all-source profile identity replay, layer-zero S/C equality under later interventions, exact unchanged terminal keys.

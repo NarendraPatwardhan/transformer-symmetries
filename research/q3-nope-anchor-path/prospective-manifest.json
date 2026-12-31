@@ -1,0 +1,695 @@
+{
+  "schema": "public-nonidentifying-prospective-design",
+  "plan": [
+    {
+      "slot": 0,
+      "block": 0,
+      "arm": "depth2-withheld",
+      "depth": 2
+    },
+    {
+      "slot": 1,
+      "block": 0,
+      "arm": "depth2-single",
+      "depth": 2
+    },
+    {
+      "slot": 2,
+      "block": 0,
+      "arm": "depth2-compensated",
+      "depth": 2
+    },
+    {
+      "slot": 3,
+      "block": 0,
+      "arm": "depth4-withheld",
+      "depth": 4
+    },
+    {
+      "slot": 4,
+      "block": 0,
+      "arm": "depth4-single",
+      "depth": 4
+    },
+    {
+      "slot": 5,
+      "block": 0,
+      "arm": "depth4-compensated",
+      "depth": 4
+    },
+    {
+      "slot": 6,
+      "block": 1,
+      "arm": "depth2-withheld",
+      "depth": 2
+    },
+    {
+      "slot": 7,
+      "block": 1,
+      "arm": "depth2-single",
+      "depth": 2
+    },
+    {
+      "slot": 8,
+      "block": 1,
+      "arm": "depth2-compensated",
+      "depth": 2
+    },
+    {
+      "slot": 9,
+      "block": 1,
+      "arm": "depth4-withheld",
+      "depth": 4
+    },
+    {
+      "slot": 10,
+      "block": 1,
+      "arm": "depth4-single",
+      "depth": 4
+    },
+    {
+      "slot": 11,
+      "block": 1,
+      "arm": "depth4-compensated",
+      "depth": 4
+    },
+    {
+      "slot": 12,
+      "block": 2,
+      "arm": "depth2-withheld",
+      "depth": 2
+    },
+    {
+      "slot": 13,
+      "block": 2,
+      "arm": "depth2-single",
+      "depth": 2
+    },
+    {
+      "slot": 14,
+      "block": 2,
+      "arm": "depth2-compensated",
+      "depth": 2
+    },
+    {
+      "slot": 15,
+      "block": 2,
+      "arm": "depth4-withheld",
+      "depth": 4
+    },
+    {
+      "slot": 16,
+      "block": 2,
+      "arm": "depth4-single",
+      "depth": 4
+    },
+    {
+      "slot": 17,
+      "block": 2,
+      "arm": "depth4-compensated",
+      "depth": 4
+    },
+    {
+      "slot": 18,
+      "block": 3,
+      "arm": "depth2-withheld",
+      "depth": 2
+    },
+    {
+      "slot": 19,
+      "block": 3,
+      "arm": "depth2-single",
+      "depth": 2
+    },
+    {
+      "slot": 20,
+      "block": 3,
+      "arm": "depth2-compensated",
+      "depth": 2
+    },
+    {
+      "slot": 21,
+      "block": 3,
+      "arm": "depth4-withheld",
+      "depth": 4
+    },
+    {
+      "slot": 22,
+      "block": 3,
+      "arm": "depth4-single",
+      "depth": 4
+    },
+    {
+      "slot": 23,
+      "block": 3,
+      "arm": "depth4-compensated",
+      "depth": 4
+    }
+  ],
+  "metrics": [
+    {
+      "name": "CC.risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "CC.order",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "CC.invariant",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "CC.first-span",
+      "unit": "probability",
+      "nonnegative": true
+    },
+    {
+      "name": "CC.later-span",
+      "unit": "probability",
+      "nonnegative": true
+    },
+    {
+      "name": "CS.risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "CS.order",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "CS.invariant",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "CS.first-span",
+      "unit": "probability",
+      "nonnegative": true
+    },
+    {
+      "name": "CS.later-span",
+      "unit": "probability",
+      "nonnegative": true
+    },
+    {
+      "name": "SC.risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "SC.order",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "SC.invariant",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "SC.first-span",
+      "unit": "probability",
+      "nonnegative": true
+    },
+    {
+      "name": "SC.later-span",
+      "unit": "probability",
+      "nonnegative": true
+    },
+    {
+      "name": "SS.risk",
+      "unit": "normalized-target-squared",
+      "nonnegative": true
+    },
+    {
+      "name": "SS.order",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "SS.invariant",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "SS.first-span",
+      "unit": "probability",
+      "nonnegative": true
+    },
+    {
+      "name": "SS.later-span",
+      "unit": "probability",
+      "nonnegative": true
+    },
+    {
+      "name": "first-at-C",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "later-at-C",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "first-at-S",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "later-at-S",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "interaction",
+      "unit": "fraction-of-teacher",
+      "nonnegative": false
+    },
+    {
+      "name": "prior-parity-guard",
+      "unit": "boolean",
+      "nonnegative": true
+    },
+    {
+      "name": "unchanged-first-guard",
+      "unit": "boolean",
+      "nonnegative": true
+    },
+    {
+      "name": "zero-training-work",
+      "unit": "count",
+      "nonnegative": true
+    }
+  ],
+  "contrasts": [
+    {
+      "name": "depth2-compensated-first-at-C",
+      "metric": "logic.first-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_C"
+    },
+    {
+      "name": "depth2-compensated-later-at-C",
+      "metric": "logic.later-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_C"
+    },
+    {
+      "name": "depth2-compensated-first-at-S",
+      "metric": "logic.first-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_S"
+    },
+    {
+      "name": "depth2-compensated-later-at-S",
+      "metric": "logic.later-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_S"
+    },
+    {
+      "name": "depth2-compensated-interaction",
+      "metric": "logic.interaction",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_interaction"
+    },
+    {
+      "name": "depth2-single-first-at-C",
+      "metric": "logic.first-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_C"
+    },
+    {
+      "name": "depth2-single-later-at-C",
+      "metric": "logic.later-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_C"
+    },
+    {
+      "name": "depth2-single-first-at-S",
+      "metric": "logic.first-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_S"
+    },
+    {
+      "name": "depth2-single-later-at-S",
+      "metric": "logic.later-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_S"
+    },
+    {
+      "name": "depth2-single-interaction",
+      "metric": "logic.interaction",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_interaction"
+    },
+    {
+      "name": "depth2-withheld-first-at-C",
+      "metric": "logic.first-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_C"
+    },
+    {
+      "name": "depth2-withheld-later-at-C",
+      "metric": "logic.later-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_C"
+    },
+    {
+      "name": "depth2-withheld-first-at-S",
+      "metric": "logic.first-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_S"
+    },
+    {
+      "name": "depth2-withheld-later-at-S",
+      "metric": "logic.later-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_S"
+    },
+    {
+      "name": "depth2-withheld-interaction",
+      "metric": "logic.interaction",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_interaction"
+    },
+    {
+      "name": "depth4-compensated-first-at-C",
+      "metric": "logic.first-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_C"
+    },
+    {
+      "name": "depth4-compensated-later-at-C",
+      "metric": "logic.later-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_C"
+    },
+    {
+      "name": "depth4-compensated-first-at-S",
+      "metric": "logic.first-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_S"
+    },
+    {
+      "name": "depth4-compensated-later-at-S",
+      "metric": "logic.later-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_S"
+    },
+    {
+      "name": "depth4-compensated-interaction",
+      "metric": "logic.interaction",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-compensated": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_interaction"
+    },
+    {
+      "name": "depth4-single-first-at-C",
+      "metric": "logic.first-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_C"
+    },
+    {
+      "name": "depth4-single-later-at-C",
+      "metric": "logic.later-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_C"
+    },
+    {
+      "name": "depth4-single-first-at-S",
+      "metric": "logic.first-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_S"
+    },
+    {
+      "name": "depth4-single-later-at-S",
+      "metric": "logic.later-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_S"
+    },
+    {
+      "name": "depth4-single-interaction",
+      "metric": "logic.interaction",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-single": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_interaction"
+    },
+    {
+      "name": "depth4-withheld-first-at-C",
+      "metric": "logic.first-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_C"
+    },
+    {
+      "name": "depth4-withheld-later-at-C",
+      "metric": "logic.later-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_C"
+    },
+    {
+      "name": "depth4-withheld-first-at-S",
+      "metric": "logic.first-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_S"
+    },
+    {
+      "name": "depth4-withheld-later-at-S",
+      "metric": "logic.later-at-S",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_S"
+    },
+    {
+      "name": "depth4-withheld-interaction",
+      "metric": "logic.interaction",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-withheld": 1
+      },
+      "divisor": 1,
+      "vertex": "Logical_interaction"
+    },
+    {
+      "name": "d2-single-minus-compensated-first-at-C",
+      "metric": "logic.first-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-single": 1,
+        "depth2-compensated": -1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_C"
+    },
+    {
+      "name": "d2-single-minus-compensated-later-at-C",
+      "metric": "logic.later-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-single": 1,
+        "depth2-compensated": -1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_C"
+    },
+    {
+      "name": "d2-single-minus-compensated-interaction",
+      "metric": "logic.interaction",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth2-single": 1,
+        "depth2-compensated": -1
+      },
+      "divisor": 1,
+      "vertex": "Logical_interaction"
+    },
+    {
+      "name": "d4-single-minus-compensated-first-at-C",
+      "metric": "logic.first-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-single": 1,
+        "depth4-compensated": -1
+      },
+      "divisor": 1,
+      "vertex": "Logical_first_at_C"
+    },
+    {
+      "name": "d4-single-minus-compensated-later-at-C",
+      "metric": "logic.later-at-C",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-single": 1,
+        "depth4-compensated": -1
+      },
+      "divisor": 1,
+      "vertex": "Logical_later_at_C"
+    },
+    {
+      "name": "d4-single-minus-compensated-interaction",
+      "metric": "logic.interaction",
+      "unit": "fraction-of-teacher",
+      "clock": 256,
+      "coeff": {
+        "depth4-single": 1,
+        "depth4-compensated": -1
+      },
+      "divisor": 1,
+      "vertex": "Logical_interaction"
+    }
+  ]
+}
